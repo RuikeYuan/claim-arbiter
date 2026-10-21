@@ -1,0 +1,73 @@
+{
+  "evidence": {
+    "P": 0.214,
+    "R": 0.971,
+    "F1": 0.35,
+    "points_of_7": 0.0
+  },
+  "supporting": {
+    "P": 0.108,
+    "R": 0.929,
+    "points_of_12": 6.0,
+    "per_question": [
+      {
+        "question_id": "q_001",
+        "P": 0.16,
+        "R": 1.0,
+        "pred": 25,
+        "gold": 4,
+        "hit": 4
+      },
+      {
+        "question_id": "q_002",
+        "P": 0.085,
+        "R": 0.8,
+        "pred": 47,
+        "gold": 5,
+        "hit": 4
+      },
+      {
+        "question_id": "q_003",
+        "P": 0.089,
+        "R": 1.0,
+        "pred": 56,
+        "gold": 5,
+        "hit": 5
+      }
+    ]
+  },
+  "conflicting": {
+    "P": 0.086,
+    "R": 0.318,
+    "points_of_13": 0.0,
+    "per_question": [
+      {
+        "question_id": "q_001",
+        "P": 0.25,
+        "R": 0.857,
+        "pred": 24,
+        "gold": 7,
+        "hit": 6
+      },
+      {
+        "question_id": "q_002",
+        "P": 0.021,
+        "R": 0.143,
+        "pred": 47,
+        "gold": 7,
+        "hit": 1
+      },
+      {
+        "question_id": "q_003",
+        "P": 0.0,
+        "R": 0.0,
+        "pred": 0,
+        "gold": 8,
+        "hit": 0
+      }
+    ]
+  },
+  "exact_match_points_of_32": 6.0,
+  "matching": "精确+语义",
+  "note": "字段准确率(3)、结论一致性(15)未计入"
+}
