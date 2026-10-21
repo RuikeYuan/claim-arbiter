@@ -31,30 +31,24 @@ class FakeLLM:
 
     def _screen(self, system, user):
         head, body = user.split("===段落===", 1)
-        claims = {}
-        cur_q = None
-        for line in head.splitlines():
-            m = re.match(r"Q (q_\d+):", line)
-            if m:
-                cur_q = m.group(1)
-            m = re.match(r"\s+说法 (\w+): (.+)", line)
-            if m and cur_q:
-                claims[(cur_q, m.group(1))] = set(tokenize(m.group(2)))
+        qs = {m.group(1): set(tokenize(m.group(2))) for m in re.finditer(r"^Q (q_\d+): (.+)$", head, re.M)}
         hits = []
         for pid, text in re.findall(r"【([^】]+)】[^\n]*\n(.*?)(?=\n\n【|\Z)", body, re.S):
             toks = Counter(tokenize(text))
-            for (qid, cid), ct in claims.items():
-                ov = sum(1 for t in ct if t in toks)
-                if ct and ov / len(ct) >= 0.6:
-                    hits.append({"para_id": pid, "question_id": qid, "claim_id": cid, "relation": "asserts",
-                                 "strength": "full" if ov == len(ct) else "partial", "why": "fake"})
+            for qid, qt in qs.items():
+                ov = sum(1 for t in qt if t in toks)
+                if qt and ov / len(qt) >= 0.5:
+                    hits.append({"para_id": pid, "question_id": qid,
+                                 "strength": "full" if ov / len(qt) >= 0.8 else "partial", "why": "fake"})
         return {"hits": hits}
 
     def _extract(self, system, user):
         facts = []
-        for pid, meta, text in re.findall(r"【([^】]+)】\(([^)]*)\)\n(.*?)(?=\n\n【|\Z)", user, re.S):
+        cids = re.findall(r"^\s+说法 (\w+): ", user, re.M) or ["A"]
+        for i, (pid, meta, text) in enumerate(re.findall(r"【([^】]+)】\(([^)]*)\)\n(.*?)(?=\n\n【|\Z)", user, re.S)):
             date = re.search(r"\d{4}-\d{2}-\d{2}", meta)
-            facts.append({"para_id": pid, "fact_des": text[:60],
+            facts.append({"para_id": pid, "links": [{"claim_id": cids[i % len(cids)], "relation": "asserts", "strength": "full"}],
+                          "fact_des": text[:60],
                           "argument": {"时间": date.group(0) if date else "", "主体": "", "地点": "",
                                        "内容": text[:40], "影响": "", "数值口径": ""},
                           "entities": list(dict.fromkeys(tokenize(text)))[:5],
@@ -82,7 +76,10 @@ class FakeLLM:
                                             for c in cs[1:]],
                                "parallel": [], "why_adopted": "fake", "intermediate_conclusion": "fake",
                                "minority_opinion": "fake", "reopen_if": "fake"}],
-                "conclusion": "离线假模型生成的占位结论 99999", "depends_on": ["G1"], "causal": []}
+                "conclusion": "离线假模型生成的占位结论 99999", "depends_on": ["G1"], "causal": [],
+                "supporting_evidence": re.findall(r"【([^】]+)】时间", user)[:3],
+                "conflicting_evidence": [{"para_id": p, "resolution_type": "Credibility", "why": "fake"}
+                                         for p in re.findall(r"【([^】]+)】时间", user)[3:5]]}
 
     def _rewrite(self, system, user):
         return {"conclusion": "离线假模型生成的占位结论"}

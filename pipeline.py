@@ -85,16 +85,19 @@ class TopicRun:
             cur.append(block); size += len(block)
         if cur:
             batches.append(cur)
-        qtext = _fmt_questions(self.parsed)
+        # 初筛只给问题、不给说法：说法拆分改动时初筛缓存仍可复用
+        qtext = "\n".join(f"Q {q['question_id']}: {q['question']}" for q in self.questions)
         logger.info(f"[{self.corpus.name}] 初筛 {len(paras)} 段，{len(batches)} 批")
         results = pmap(lambda b: self.llm.json("screen", P.SCREEN, f"{qtext}\n\n===段落===\n" + "\n\n".join(b)), batches)
-        valid_q = {q["question_id"]: {c["claim_id"] for c in q["claims"]} for q in self.parsed}
-        self.hits = defaultdict(list)  # (qid, para_id) -> [ {claim_id, relation, strength, why} ]
+        valid_q = {q["question_id"] for q in self.parsed}
+        self.hits = {}  # (qid, para_id) -> {strength, why}
         for r in results:
             for h in r.get("hits", []):
                 qid, pid = h.get("question_id"), h.get("para_id")
-                if pid in self.pmap and qid in valid_q and h.get("claim_id") in valid_q[qid]:
-                    self.hits[(qid, pid)].append({k: h.get(k) for k in ("claim_id", "relation", "strength", "why")})
+                if pid in self.pmap and qid in valid_q:
+                    prev = self.hits.get((qid, pid))
+                    if not prev or h.get("strength") == "full":
+                        self.hits[(qid, pid)] = {"strength": h.get("strength", "partial"), "why": h.get("why", "")}
         logger.info(f"[{self.corpus.name}] 初筛命中 {len(self.hits)} 个(问题,段落)对")
 
     # 3. 结构化抽取
@@ -110,22 +113,30 @@ class TopicRun:
 
         def run(job):
             q, pids = job
-            user = f"问题：{q['question']}\n\n" + "\n\n".join(_fmt_para(self.pmap[p], 3000) for p in pids)
+            claims = "\n".join(f"  说法 {c['claim_id']}: {c['text']}" for c in q["claims"])
+            user = f"问题：{q['question']}\n候选说法：\n{claims}\n\n" + "\n\n".join(_fmt_para(self.pmap[p], 3000) for p in pids)
             return q["question_id"], self.llm.json("extract", P.EXTRACT, user).get("facts", [])
 
+        valid_c = {q["question_id"]: {c["claim_id"] for c in q["claims"]} for q in self.parsed}
         facts = {}
         for qid, fs in pmap(run, jobs):
             for f in fs:
-                if (qid, f.get("para_id")) in self.hits:
-                    facts[(qid, f["para_id"])] = f
+                if (qid, f.get("para_id")) not in self.hits:
+                    continue
+                links = [l for l in f.get("links") or []
+                         if l.get("claim_id") in valid_c[qid] and l.get("relation") in ("asserts", "refutes", "context")]
+                if links:  # 与任何说法都无关的段落在此丢弃（第二道精度过滤）
+                    facts[(qid, f["para_id"])] = f | {"links": links}
+        dropped = len(self.hits) - len(facts)
+        logger.info(f"[{self.corpus.name}] 抽取后保留 {len(facts)} 个(问题,段落)对，丢弃 {dropped} 个无关段落")
         # 同源聚类（全专题证据段落）
-        ev_pids = sorted({pid for (_, pid) in self.hits})
+        ev_pids = sorted({pid for (_, pid) in facts})
         clusters = same_source_clusters({pid: self.pmap[pid].text for pid in ev_pids})
         self.evidence = defaultdict(list)  # qid -> [evidence dict]
         n = 0
-        for (qid, pid), links in sorted(self.hits.items()):
+        for (qid, pid), f in sorted(facts.items()):
             p = self.pmap[pid]
-            f = facts.get((qid, pid), {})
+            links = f["links"]
             strength = "full" if any(l.get("strength") == "full" for l in links) else "partial"
             n += 1
             self.evidence[qid].append({
@@ -185,7 +196,27 @@ class TopicRun:
             for r in d.get("rejected", []):
                 rejected[r["claim_id"]] = {**r, "group_id": d.get("group_id")}
         support, conflict = [], []
-        for e in self.evidence[qid]:
+        by_pid = {e["para_id"]: e for e in self.evidence[qid]}
+        sel_sup = [p for p in arb.get("supporting_evidence") or [] if p in by_pid]
+        sel_conf = [c for c in arb.get("conflicting_evidence") or []
+                    if isinstance(c, dict) and c.get("para_id") in by_pid and c["para_id"] not in sel_sup]
+        if sel_sup or sel_conf:
+            # 仲裁者亲自挑选的证据优先（只选直接陈述结论断言的段落）
+            for pid in dict.fromkeys(sel_sup):
+                e = by_pid[pid]
+                label = "full_support" if e["strength"] == "full" else "partial_support"
+                support.append({k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")} | {"verdict_label": label})
+            seen = set()
+            for c in sel_conf:
+                if c["para_id"] in seen:
+                    continue
+                seen.add(c["para_id"])
+                e = by_pid[c["para_id"]]
+                label = "full_support" if e["strength"] == "full" else "partial_support"
+                conflict.append({k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")}
+                                | {"verdict_label": label, "resolution_type": c.get("resolution_type", "Other"),
+                                   "why": c.get("why", "")})
+        for e in ([] if (sel_sup or sel_conf) else self.evidence[qid]):  # 兜底：按说法映射
             s_score = c_score = 0
             c_type = None
             for l in e["links"]:
@@ -290,11 +321,18 @@ class TopicRun:
             d = self.deliberate(q)
             self.trace.setdefault("deliberation", {})[q["question_id"]] = d
             outs.append(self.assemble(q, d))
-        evidence = [{k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "char_start", "char_end",
-                                        "fact_des", "argument", "entities")} | {"question_id": qid}
-                    for qid, evs in self.evidence.items() for e in evs]
+        keep = lambda e: {k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "char_start", "char_end",
+                                             "fact_des", "argument", "entities")}
+        candidates = [keep(e) | {"question_id": qid, "links": e["links"], "source_level": e["source_level"]}
+                      for qid, evs in self.evidence.items() for e in evs]
+        # 提交的证据 = 各题被选入支撑或冲突的证据（评分按此比对）
+        chosen = {(o["conclusion"]["question_id"], f["para_id"]) for o in outs
+                  for f in o["conclusion"]["supporting_facts"] + o["conclusion"]["conflicting_facts"]}
+        evidence = [keep(e) | {"question_id": qid} for qid, evs in self.evidence.items() for e in evs
+                    if (qid, e["para_id"]) in chosen]
         files = {
             "evidence.json": evidence,
+            "evidence_candidates.json": candidates,
             "conclusions.json": [o["conclusion"] for o in outs],
             "confidence.json": [o["confidence"] for o in outs],
             "resolution.json": [r for o in outs for r in o["resolution"]],
