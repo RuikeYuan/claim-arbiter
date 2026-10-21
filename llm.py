@@ -68,16 +68,28 @@ class LLM:
         last_err = None
         for attempt in range(retries):
             try:
-                resp = self.client.chat.completions.create(
+                # 流式接收：思考模型单次请求可能超过 5 分钟，非流式长连接会被网络中间层切断
+                stream = self.client.chat.completions.create(
                     model=self.model, temperature=self.temperature, max_tokens=max_tokens,
-                    extra_body=self.extra_body or None,
+                    extra_body=self.extra_body or None, stream=True,
+                    stream_options={"include_usage": True},
                     messages=[{"role": "system", "content": system + "\n\n只输出 JSON，不要输出任何其他文字。"},
                               {"role": "user", "content": user}])
+                parts, finish = [], None
+                for chunk in stream:
+                    if getattr(chunk, "usage", None):
+                        self.usage["prompt_tokens"] += chunk.usage.prompt_tokens or 0
+                        self.usage["completion_tokens"] += chunk.usage.completion_tokens or 0
+                    if chunk.choices:
+                        d = chunk.choices[0].delta
+                        if d and d.content:
+                            parts.append(d.content)
+                        finish = chunk.choices[0].finish_reason or finish
                 self.usage["calls"] += 1
-                if resp.usage:
-                    self.usage["prompt_tokens"] += resp.usage.prompt_tokens or 0
-                    self.usage["completion_tokens"] += resp.usage.completion_tokens or 0
-                data = parse_json(resp.choices[0].message.content or "")
+                content = "".join(parts)
+                if not content.strip() and finish == "length":
+                    raise ValueError("输出被截断（思考过程占满 max_tokens），请调小批量或调大 DUOZHI_LLM_MAX_TOKENS")
+                data = parse_json(content)
                 cp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
                 return data
             except Exception as e:  # noqa: BLE001
