@@ -50,14 +50,16 @@ class LLM:
         self.client = OpenAI(api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
                              base_url=base_url or os.getenv("DUOZHI_LLM_BASE_URL"), max_retries=0)
         self.temperature = temperature
-        self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0}
+        # 厂商专有参数，例：智谱 '{"thinking":{"type":"enabled","effort":"low"}}'
+        self.extra_body = json.loads(os.getenv("DUOZHI_LLM_EXTRA", "{}") or "{}")
+        self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0, "errors": 0}
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     def _cache_path(self, task: str, system: str, user: str) -> Path:
         h = hashlib.sha256(f"{self.model}\n{task}\n{system}\n{user}".encode()).hexdigest()[:24]
         return CACHE_DIR / f"{task}-{h}.json"
 
-    def json(self, task: str, system: str, user: str, retries: int = 3, max_tokens: int = 8000) -> Any:
+    def json(self, task: str, system: str, user: str, retries: int = 6, max_tokens: int = 16000) -> Any:
         cp = self._cache_path(task, system, user)
         if cp.exists():
             self.usage["cached"] += 1
@@ -67,6 +69,7 @@ class LLM:
             try:
                 resp = self.client.chat.completions.create(
                     model=self.model, temperature=self.temperature, max_tokens=max_tokens,
+                    extra_body=self.extra_body or None,
                     messages=[{"role": "system", "content": system + "\n\n只输出 JSON，不要输出任何其他文字。"},
                               {"role": "user", "content": user}])
                 self.usage["calls"] += 1
@@ -78,8 +81,9 @@ class LLM:
                 return data
             except Exception as e:  # noqa: BLE001
                 last_err = e
-                logger.warning(f"[{task}] 第 {attempt + 1} 次调用失败：{e}")
-                time.sleep(2 ** attempt)
+                self.usage["errors"] += 1
+                logger.warning(f"[{task}] 第 {attempt + 1} 次调用失败：{str(e)[:200]}")
+                time.sleep(min(60, 3 * 2 ** attempt))  # 限流/过载时退避
         raise RuntimeError(f"[{task}] 调用失败：{last_err}")
 
 

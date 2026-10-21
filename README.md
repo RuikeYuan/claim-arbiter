@@ -28,7 +28,7 @@
 pip install openai loguru rank_bm25 jieba
 export DUOZHI_LLM_API_KEY=sk-...
 export DUOZHI_LLM_BASE_URL=https://api.deepseek.com      # 或其他 OpenAI 兼容端点
-export DUOZHI_LLM_MODEL=deepseek-chat
+export DUOZHI_LLM_MODEL=deepseek-flash
 python -m duozhi.run_all <样例集目录> runs/v1              # 全部专题
 python -m duozhi.run_all <样例集目录> runs/v1 --only 刘翔   # 单个专题
 python -m duozhi.run_all <样例集目录> runs/v1 --screen topk # 先用 BM25 缩小候选再初筛（省钱，召回会降）
