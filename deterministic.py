@@ -1,0 +1,102 @@
+"""
+不依赖大模型的确定性模块：同源检测、来源等级权重、置信度公式、结论数字回查。
+全部可由评委按公式复算。
+"""
+from __future__ import annotations
+
+import math
+import re
+from typing import Dict, Iterable, List, Set
+
+# ---------- 同源检测：字符 5-gram Jaccard，超过阈值并查集合并 ----------
+
+def _shingles(text: str, n: int = 5) -> Set[str]:
+    t = re.sub(r"\s+|\[\d+\]", "", text)
+    return {t[i:i + n] for i in range(max(1, len(t) - n + 1))}
+
+
+def same_source_clusters(paras: Dict[str, str], threshold: float = 0.45) -> Dict[str, str]:
+    """返回 para_id -> cluster_id。转载通稿的段落文本高度重合，归为同一独立来源"""
+    ids = list(paras)
+    sh = {i: _shingles(paras[i]) for i in ids}
+    parent = {i: i for i in ids}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    for a_i, a in enumerate(ids):
+        for b in ids[a_i + 1:]:
+            sa, sb = sh[a], sh[b]
+            small = min(len(sa), len(sb)) or 1
+            if len(sa & sb) / small >= threshold:  # 以较短者为分母，捕捉"节选转载"
+                parent[find(a)] = find(b)
+    roots = {}
+    return {i: roots.setdefault(find(i), f"S{len(roots) + 1}") for i in ids}
+
+
+# ---------- 来源等级 ----------
+
+LEVEL_WEIGHT = {"官方程序记录": 1.0, "官方表态": 0.9, "权威媒体": 0.8, "主流媒体": 0.65,
+                "匿名信源": 0.4, "自媒体转述": 0.3}
+STRENGTH_WEIGHT = {"full": 1.0, "partial": 0.6}
+
+
+def evidence_confidence(source_credibility: float | None, source_level: str, strength: str) -> Dict:
+    """单条证据置信度 = 0.4×信源可信度 + 0.4×来源等级权重 + 0.2×陈述完整度"""
+    c = source_credibility if source_credibility is not None else 0.5
+    lw = LEVEL_WEIGHT.get(source_level, 0.5)
+    sw = STRENGTH_WEIGHT.get(strength, 0.6)
+    score = 0.4 * c + 0.4 * lw + 0.2 * sw
+    return {"score": round(score, 3), "tier": tier(score),
+            "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+            "terms": {"source_credibility": c, "level_weight": lw, "source_level": source_level,
+                      "strength_weight": sw, "strength": strength},
+            "calc": f"0.4×{c} + 0.4×{lw} + 0.2×{sw} = {score:.3f}"}
+
+
+def claim_confidence(support: List[Dict], conflict_unresolved: int, chain_steps: int, chain_steps_with_evidence: int) -> Dict:
+    """
+    结论/说法置信度 = S_src × S_indep × S_consist × S_chain
+      S_src     信源可信度：支撑证据置信度均值
+      S_indep   证据数量：1 - 0.5^n，n 为独立来源（同源簇）数
+      S_consist 一致性：1 / (1 + 未消解冲突簇数)
+      S_chain   推理链完整度：有证据支撑的推理环节 / 推理环节总数
+    """
+    if not support:
+        return {"score": 0.0, "tier": "低", "formula": "无支撑证据", "terms": {}, "calc": "0"}
+    s_src = sum(e["confidence"]["score"] for e in support) / len(support)
+    n_indep = len({e["cluster"] for e in support})
+    s_indep = 1 - 0.5 ** n_indep
+    s_cons = 1 / (1 + conflict_unresolved)
+    s_chain = chain_steps_with_evidence / chain_steps if chain_steps else 0.0
+    score = s_src * s_indep * s_cons * s_chain
+    return {"score": round(score, 3), "tier": tier(score),
+            "formula": "S_src × S_indep × S_consist × S_chain",
+            "terms": {"S_src": round(s_src, 3), "S_indep": round(s_indep, 3), "n_independent_sources": n_indep,
+                      "S_consist": round(s_cons, 3), "unresolved_conflict_clusters": conflict_unresolved,
+                      "S_chain": round(s_chain, 3), "chain_steps": chain_steps,
+                      "chain_steps_with_evidence": chain_steps_with_evidence},
+            "calc": f"{s_src:.3f} × {s_indep:.3f} × {s_cons:.3f} × {s_chain:.3f} = {score:.3f}"}
+
+
+def tier(score: float) -> str:
+    return "高" if score >= 0.7 else ("中" if score >= 0.45 else "低")
+
+
+# ---------- 结论数字回查 ----------
+
+_NUM_RE = re.compile(r"\d+(?:\.\d+)?")
+
+
+def unsupported_numbers(conclusion: str, evidence_texts: Iterable[str], question: str = "") -> List[str]:
+    """结论中出现、但在证据原文和问题中都找不到的数字"""
+    pool = " ".join(evidence_texts) + " " + question
+    pool_nums = set(_NUM_RE.findall(pool))
+    bad = []
+    for n in _NUM_RE.findall(conclusion):
+        if n not in pool_nums and n not in bad:
+            bad.append(n)
+    return bad

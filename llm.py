@@ -1,0 +1,96 @@
+"""
+大模型客户端：OpenAI 兼容接口（DeepSeek / 通义 / 硅基流动 / Anthropic 兼容端点均可）
+
+环境变量：
+  DUOZHI_LLM_API_KEY    必填（或设置 DUOZHI_LLM_FAKE=1 使用离线假模型）
+  DUOZHI_LLM_BASE_URL   例：https://api.deepseek.com  /  https://api.anthropic.com/v1/
+  DUOZHI_LLM_MODEL      例：deepseek-chat  /  qwen-plus  /  claude-sonnet-5-5
+  DUOZHI_LLM_CONCURRENCY 并发数，默认 4
+特性：强制 JSON 输出与解析修复、失败重试、磁盘缓存（相同输入不重复计费，结果可复现）
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Any, Callable, List, Optional
+
+from loguru import logger
+
+CACHE_DIR = Path(os.getenv("DUOZHI_CACHE_DIR", Path(__file__).parent / ".cache"))
+
+
+def parse_json(text: str) -> Any:
+    """容错解析：去掉 ```json 包裹、截取首个 JSON 对象/数组"""
+    t = text.strip()
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        pass
+    for open_c, close_c in (("{", "}"), ("[", "]")):
+        s, e = t.find(open_c), t.rfind(close_c)
+        if s != -1 and e > s:
+            try:
+                return json.loads(t[s:e + 1])
+            except json.JSONDecodeError:
+                continue
+    raise ValueError(f"无法解析为 JSON：{t[:200]}")
+
+
+class LLM:
+    def __init__(self, api_key: Optional[str] = None, base_url: Optional[str] = None,
+                 model: Optional[str] = None, temperature: float = 0.0):
+        from openai import OpenAI
+        self.model = model or os.environ["DUOZHI_LLM_MODEL"]
+        self.client = OpenAI(api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
+                             base_url=base_url or os.getenv("DUOZHI_LLM_BASE_URL"), max_retries=0)
+        self.temperature = temperature
+        self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0}
+        CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+    def _cache_path(self, task: str, system: str, user: str) -> Path:
+        h = hashlib.sha256(f"{self.model}\n{task}\n{system}\n{user}".encode()).hexdigest()[:24]
+        return CACHE_DIR / f"{task}-{h}.json"
+
+    def json(self, task: str, system: str, user: str, retries: int = 3, max_tokens: int = 8000) -> Any:
+        cp = self._cache_path(task, system, user)
+        if cp.exists():
+            self.usage["cached"] += 1
+            return json.loads(cp.read_text(encoding="utf-8"))
+        last_err = None
+        for attempt in range(retries):
+            try:
+                resp = self.client.chat.completions.create(
+                    model=self.model, temperature=self.temperature, max_tokens=max_tokens,
+                    messages=[{"role": "system", "content": system + "\n\n只输出 JSON，不要输出任何其他文字。"},
+                              {"role": "user", "content": user}])
+                self.usage["calls"] += 1
+                if resp.usage:
+                    self.usage["prompt_tokens"] += resp.usage.prompt_tokens or 0
+                    self.usage["completion_tokens"] += resp.usage.completion_tokens or 0
+                data = parse_json(resp.choices[0].message.content or "")
+                cp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+                return data
+            except Exception as e:  # noqa: BLE001
+                last_err = e
+                logger.warning(f"[{task}] 第 {attempt + 1} 次调用失败：{e}")
+                time.sleep(2 ** attempt)
+        raise RuntimeError(f"[{task}] 调用失败：{last_err}")
+
+
+def pmap(fn: Callable, items: List, workers: Optional[int] = None) -> List:
+    workers = workers or int(os.getenv("DUOZHI_LLM_CONCURRENCY", "4"))
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        return list(ex.map(fn, items))
+
+
+def get_llm():
+    if os.getenv("DUOZHI_LLM_FAKE") == "1":
+        from duozhi.fake_llm import FakeLLM
+        return FakeLLM()
+    return LLM()

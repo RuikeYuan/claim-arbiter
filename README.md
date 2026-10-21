@@ -1,0 +1,46 @@
+# duozhi：多智能体可信研判与证据链溯源（揭榜赛题）
+
+基于 BettaFish 改造。QueryEngine 改为检索本地赛题语料（`DUOZHI_TOPIC_DIR`），研判流水线位于本目录。
+
+## 流水线
+
+```
+问题解析 → 段落初筛(逐段对"说法"判定) → 结构化抽取 → 同源聚类
+  → 辩护人(每个说法一个) → 核查员 → 仲裁者 → 结论数字回查
+  → 说法映射为支撑/冲突 → 置信度 / 冲突消解 / 因果 / 推理图
+```
+
+| 文件 | 作用 |
+|---|---|
+| `corpus.py` | 语料加载、段落切分（quote 按 char_start/char_end 截取）、BM25 检索 |
+| `llm.py` | OpenAI 兼容客户端，JSON 解析修复、重试、磁盘缓存 |
+| `prompts.py` | 各智能体提示词 |
+| `deterministic.py` | 同源检测、置信度公式、结论数字回查（不依赖大模型，可复算） |
+| `pipeline.py` | 单专题流水线 |
+| `run_all.py` | 批量运行并按评分标准汇总 |
+| `scorer.py` | 复现评分标准中的程序评测部分（精确匹配） |
+| `fake_llm.py` | 离线假模型，仅验证管道 |
+| `exp_retrieval.py` | BM25 召回率实验 |
+
+## 运行
+
+```bash
+pip install openai loguru rank_bm25 jieba
+export DUOZHI_LLM_API_KEY=sk-...
+export DUOZHI_LLM_BASE_URL=https://api.deepseek.com      # 或其他 OpenAI 兼容端点
+export DUOZHI_LLM_MODEL=deepseek-chat
+python -m duozhi.run_all <样例集目录> runs/v1              # 全部专题
+python -m duozhi.run_all <样例集目录> runs/v1 --only 刘翔   # 单个专题
+python -m duozhi.run_all <样例集目录> runs/v1 --screen topk # 先用 BM25 缩小候选再初筛（省钱，召回会降）
+DUOZHI_LLM_FAKE=1 python -m duozhi.run_all ...             # 离线管道自测
+```
+
+正式测试集：`python -m duozhi.pipeline <专题目录> <输出目录> --questions questions.json`
+
+## 输出（每个专题）
+
+`evidence.json` `conclusions.json`（与样例同构）、`confidence.json`、`resolution.json`、`causal.json`、`graph.json`（推理图，供可视化）、`trace.json`（各智能体完整发言，可追溯）。
+
+## 规模
+
+样例 6 个专题全量初筛约 150 万字输入，整轮约 1.5M token；结果有磁盘缓存，改动后续阶段不会重复初筛计费。
