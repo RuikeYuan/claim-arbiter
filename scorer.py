@@ -55,16 +55,81 @@ def _resolve_fact_paras(conclusions: List[dict], evidence: List[dict]) -> None:
                     f["para_id"] = by_id[f["fact_id"]]["para_id"]
 
 
-def score(gold_dir: Path, sub_dir: Path) -> Dict:
+SEMANTIC_JUDGE = """你是评测程序中的"同一事实判定器"。给你两组证据：S（选手提交）与 G（标准答案）。
+判定哪些 (S, G) 陈述的是**同一事实**：必须主体、时点、数值、统计口径四项一致才算同一事实；同一事件的不同方面、不同口径的数字、不同时点的通报都不算。
+一条 S 最多匹配一条 G，一条 G 最多匹配一条 S。没有匹配时输出空列表。
+输出 {"pairs":[[S编号, G编号], ...]}"""
+
+
+def _text(item: dict, by_key: Dict[Key, dict]) -> str:
+    src = by_key.get((item["doc_id"], item.get("para_id")), item)
+    des = src.get("fact_des") or item.get("fact_des") or ""
+    quote = (src.get("quote") or item.get("quote") or "")[:300]
+    return f"{des}｜原文：{quote}"
+
+
+def _match(pred: List[dict], gold: List[dict], judge, texts: Dict[Key, dict], chunk: int = 30):
+    """两阶段匹配：精确匹配 doc_id+para_id，剩余交由大模型做语义判定（一对一）。返回 (命中的提交键, 命中的标准键)"""
+    pk = {(x["doc_id"], x.get("para_id")): x for x in pred}
+    gk = {(x["doc_id"], x.get("para_id")): x for x in gold}
+    hit_p = set(pk) & set(gk)
+    hit_g = set(hit_p)
+    if judge is None:
+        return hit_p, hit_g
+    rest_g = [k for k in gk if k not in hit_g]
+    rest_p = [k for k in pk if k not in hit_p]
+    for i in range(0, len(rest_p), chunk):
+        cand_g = [k for k in rest_g if k not in hit_g]
+        part = rest_p[i:i + chunk]
+        if not cand_g or not part:
+            break
+        user = ("===S===\n" + "\n".join(f"S{j}: {_text(pk[k], texts)}" for j, k in enumerate(part)) +
+                "\n\n===G===\n" + "\n".join(f"G{j}: {_text(gk[k], texts)}" for j, k in enumerate(cand_g)))
+        try:
+            pairs = judge.json("semjudge", SEMANTIC_JUDGE, user).get("pairs", [])
+        except Exception:  # noqa: BLE001
+            pairs = []
+        for pr in pairs:
+            try:
+                si = int(str(pr[0]).lstrip("Ss")); gi = int(str(pr[1]).lstrip("Gg"))
+            except (ValueError, IndexError, TypeError):
+                continue
+            if 0 <= si < len(part) and 0 <= gi < len(cand_g) and part[si] not in hit_p and cand_g[gi] not in hit_g:
+                hit_p.add(part[si]); hit_g.add(cand_g[gi])
+    return hit_p, hit_g
+
+
+def _prf_counts(n_hit_p, n_pred, n_hit_g, n_gold):
+    p = n_hit_p / n_pred if n_pred else 0.0
+    r = n_hit_g / n_gold if n_gold else 0.0
+    f = 2 * p * r / (p + r) if p + r else 0.0
+    return p, r, f
+
+
+def score(gold_dir: Path, sub_dir: Path, judge=None) -> Dict:
     g_ev = json.loads((gold_dir / "evidence_samples.json").read_text(encoding="utf-8"))
     g_cl = json.loads((gold_dir / "conclusions.json").read_text(encoding="utf-8"))
     s_ev = json.loads((sub_dir / "evidence.json").read_text(encoding="utf-8"))
     s_cl = json.loads((sub_dir / "conclusions.json").read_text(encoding="utf-8"))
     _resolve_fact_paras(g_cl, g_ev)
     _resolve_fact_paras(s_cl, s_ev)
+    texts = {(e["doc_id"], e.get("para_id")): e for e in g_ev + s_ev}
 
-    # 2.2.1
-    p, r, f = prf(_keys(s_ev), _keys(g_ev))
+    # 2.2.1：按题分桶做两阶段匹配（标准证据按其所属结论归题），再在全专题去重统计
+    g_q = {}
+    for gq in g_cl:
+        for side in ("supporting_facts", "conflicting_facts"):
+            for fct in gq.get(side, []):
+                g_q.setdefault(gq["question_id"], {})[(fct["doc_id"], fct.get("para_id"))] = fct
+    g_all = {(e["doc_id"], e.get("para_id")): e for e in g_ev}
+    s_all = {(e["doc_id"], e.get("para_id")): e for e in s_ev}
+    hit_p_all, hit_g_all = set(_keys(s_ev)) & set(g_all), set(_keys(s_ev)) & set(g_all)
+    if judge is not None:
+        for qid, gd in g_q.items():
+            sp = [e for e in s_ev if e.get("question_id") == qid] or s_ev
+            hp, hg = _match(sp, [g_all.get(k, v) for k, v in gd.items()], judge, texts)
+            hit_p_all |= hp; hit_g_all |= hg
+    p, r, f = _prf_counts(len(hit_p_all & set(s_all)), len(s_all), len(hit_g_all & set(g_all)), len(g_all))
     ev_pts = 7 if (f >= 0.85 and p >= 0.8 and r >= 0.8) else tier(f, [(0.75, 5), (0.65, 3)])
 
     # 2.4 / 2.5：逐题计算，按标准答案规模加权
@@ -74,13 +139,15 @@ def score(gold_dir: Path, sub_dir: Path) -> Dict:
         wp = wr = wsum = 0.0
         per_q = []
         for gq in g_cl:
-            gold = _keys(gq.get(side, []))
-            pred = _keys(sub_by_q.get(gq["question_id"], {}).get(side, []))
-            qp, qr, _ = prf(pred, gold)
-            w = len(gold)
+            gold = gq.get(side, [])
+            pred = sub_by_q.get(gq["question_id"], {}).get(side, [])
+            hp, hg = _match(pred, gold, judge, texts)
+            n_pred, n_gold = len(_keys(pred)), len(_keys(gold))
+            qp, qr, _ = _prf_counts(len(hp), n_pred, len(hg), n_gold)
+            w = n_gold
             wp += qp * w; wr += qr * w; wsum += w
             per_q.append({"question_id": gq["question_id"], "P": round(qp, 3), "R": round(qr, 3),
-                          "pred": len(pred), "gold": len(gold)})
+                          "pred": n_pred, "gold": n_gold, "hit": len(hg)})
         agg[side] = {"P": wp / wsum if wsum else 0, "R": wr / wsum if wsum else 0, "per_question": per_q}
 
     sup, conf = agg["supporting_facts"], agg["conflicting_facts"]
@@ -94,9 +161,16 @@ def score(gold_dir: Path, sub_dir: Path) -> Dict:
         "conflicting": {"P": round(conf["P"], 3), "R": round(conf["R"], 3), "points_of_13": conf_pts,
                         "per_question": conf["per_question"]},
         "exact_match_points_of_32": ev_pts + sup_pts + conf_pts,
-        "note": "仅第一阶段精确匹配；字段准确率(3)、结论一致性(15)需接入大模型评判",
+        "matching": "精确+语义" if judge is not None else "仅精确",
+        "note": "字段准确率(3)、结论一致性(15)未计入",
     }
 
 
 if __name__ == "__main__":
-    print(json.dumps(score(Path(sys.argv[1]), Path(sys.argv[2])), ensure_ascii=False, indent=2))
+    use_sem = "--semantic" in sys.argv
+    args = [a for a in sys.argv[1:] if a != "--semantic"]
+    judge = None
+    if use_sem:
+        from duozhi.llm import get_llm
+        judge = get_llm()
+    print(json.dumps(score(Path(args[0]), Path(args[1]), judge), ensure_ascii=False, indent=2))
