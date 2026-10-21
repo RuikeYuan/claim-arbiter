@@ -39,6 +39,15 @@ def parse_json(text: str) -> Any:
                 return json.loads(t[s:e + 1])
             except json.JSONDecodeError:
                 continue
+    # 兜底修复：字符串内未转义的英文引号（如 "买断"）、尾逗号、截断等
+    if t.lstrip()[:1] in "{[":
+        try:
+            import json_repair
+            fixed = json_repair.loads(t)
+            if isinstance(fixed, (dict, list)) and fixed:
+                return fixed
+        except Exception:  # noqa: BLE001
+            pass
     raise ValueError(f"无法解析为 JSON：{t[:200]}")
 
 
