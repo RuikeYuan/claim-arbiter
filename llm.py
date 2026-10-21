@@ -59,7 +59,8 @@ class LLM:
         h = hashlib.sha256(f"{self.model}\n{task}\n{system}\n{user}".encode()).hexdigest()[:24]
         return CACHE_DIR / f"{task}-{h}.json"
 
-    def json(self, task: str, system: str, user: str, retries: int = 6, max_tokens: int = 16000) -> Any:
+    def json(self, task: str, system: str, user: str, retries: int = 6,
+             max_tokens: int = int(os.getenv("DUOZHI_LLM_MAX_TOKENS", "32000"))) -> Any:
         cp = self._cache_path(task, system, user)
         if cp.exists():
             self.usage["cached"] += 1
