@@ -22,6 +22,8 @@ from typing import Any, Callable, List, Optional
 from loguru import logger
 
 CACHE_DIR = Path(os.getenv("DUOZHI_CACHE_DIR", Path(__file__).parent / ".cache"))
+# 调用钩子：每次调用完成后依次调用 hook(rec)，rec 含角色、任务、输入、输出、耗时、token；操作台用它实时展示进度
+HOOKS: List[Callable[[dict], None]] = []
 
 
 def parse_json(text: str) -> Any:
@@ -80,13 +82,16 @@ class LLM:
         self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0, "errors": 0}
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-    def _dump(self, task: str, system: str, user: str, output, cached: bool) -> None:
-        """DUOZHI_IO_DUMP=<文件>：把每次调用的完整输入输出追加写入 jsonl，便于审阅与演示"""
+    def _dump(self, task: str, system: str, user: str, output, cached: bool,
+              secs: float = 0.0, tokens: tuple = (0, 0)) -> None:
+        """DUOZHI_IO_DUMP=<文件>：把每次调用的完整输入输出追加写入 jsonl，便于审阅与演示；并通知 HOOKS"""
+        rec = {"role": self.role, "task": task, "model": self.model, "cached": cached,
+               "system": system, "user": user, "output": output}
+        for h in HOOKS:
+            h({**rec, "secs": round(secs, 1), "prompt_tokens": tokens[0], "completion_tokens": tokens[1]})
         path = os.getenv("DUOZHI_IO_DUMP")
         if not path:
             return
-        rec = {"role": self.role, "task": task, "model": self.model, "cached": cached,
-               "system": system, "user": user, "output": output}
         with open(path, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
@@ -101,6 +106,7 @@ class LLM:
     def json(self, task: str, system: str, user: str, retries: int = 6,
              max_tokens: int = int(os.getenv("DUOZHI_LLM_MAX_TOKENS", "32000"))) -> Any:
         cp = self._cache_path(task, system, user)
+        t0 = time.time()
         if cp.exists():
             self.usage["cached"] += 1
             data = json.loads(cp.read_text(encoding="utf-8"))
@@ -116,11 +122,12 @@ class LLM:
                     stream_options={"include_usage": True},
                     messages=[{"role": "system", "content": system + "\n\n只输出 JSON，不要输出任何其他文字。"},
                               {"role": "user", "content": user}])
-                parts, finish = [], None
+                parts, finish, pt, ct = [], None, 0, 0
                 for chunk in stream:
                     if getattr(chunk, "usage", None):
-                        self.usage["prompt_tokens"] += chunk.usage.prompt_tokens or 0
-                        self.usage["completion_tokens"] += chunk.usage.completion_tokens or 0
+                        pt, ct = chunk.usage.prompt_tokens or 0, chunk.usage.completion_tokens or 0
+                        self.usage["prompt_tokens"] += pt
+                        self.usage["completion_tokens"] += ct
                     if chunk.choices:
                         d = chunk.choices[0].delta
                         if d and d.content:
@@ -132,7 +139,7 @@ class LLM:
                     raise ValueError("输出被截断（思考过程占满 max_tokens），请调小批量或调大 DUOZHI_LLM_MAX_TOKENS")
                 data = parse_json(content)
                 cp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-                self._dump(task, system, user, data, False)
+                self._dump(task, system, user, data, False, time.time() - t0, (pt, ct))
                 return data
             except Exception as e:  # noqa: BLE001
                 last_err = e

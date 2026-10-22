@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研判操作台</title>
+<style>
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d1f23; --ink2:#5b616b; --ink3:#8a909a; --line:#e3e1dc; --soft:#efede8;
+  --acc:#1f5eff; --acc-soft:#e6edff; --ok:#1a7f4b; --ok-soft:#e3f3ea; --warn:#a15c00; --warn-soft:#fbefdc;
+  --bad:#b42318; --bad-soft:#fbe7e5; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417; --panel:#1a1d21; --ink:#e8e9eb; --ink2:#a6abb3; --ink3:#767c86; --line:#2b2f35; --soft:#22262b;
+  --acc:#6d95ff; --acc-soft:#1f2a45; --ok:#4cc38a; --ok-soft:#173226; --warn:#e0a24a; --warn-soft:#3a2c17;
+  --bad:#f0857a; --bad-soft:#3d1f1c;}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px}
+button:hover{border-color:var(--ink3)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.primary:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent}
+button.danger{color:var(--bad)}
+input,textarea{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;width:100%}
+.mono{font-family:var(--mono);font-size:12px}
+.muted{color:var(--ink2)} .faint{color:var(--ink3)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.acc{background:var(--acc-soft);color:var(--acc)}
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+header .sp{flex:1}
+.app{display:grid;grid-template-columns:320px 1fr;height:calc(100% - 53px)}
+aside{border-right:1px solid var(--line);overflow:auto;padding:16px;background:var(--panel)}
+main{overflow:auto;padding:18px 22px 40px}
+h2{font-size:12px;font-weight:700;color:var(--ink3);letter-spacing:.08em;margin:18px 0 8px}
+h2:first-child{margin-top:0}
+.group{font-size:12px;color:var(--ink3);margin:10px 0 4px}
+.topic{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:8px;cursor:pointer}
+.topic:hover{background:var(--soft)}
+.topic input{width:auto;margin-top:3px}
+.topic .nm{font-weight:600}
+.topic .meta{font-size:12px;color:var(--ink3)}
+.topic .qs{font-size:12px;color:var(--ink2);margin-top:4px;display:none}
+.topic.open .qs{display:block}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;border-radius:0;padding:7px}
+.seg button.on{background:var(--ink);color:var(--panel)}
+.row{display:flex;gap:8px;align-items:center}
+.run{padding:7px 8px;border-radius:8px;cursor:pointer;font-size:13px}
+.run:hover,.run.on{background:var(--soft)}
+.run .t{font-family:var(--mono);font-size:12px}
+
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.stat .k{font-size:12px;color:var(--ink3)} .stat .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v.small{font-size:14px;font-weight:600}
+
+.flow{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
+.flow .lanes{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-top:10px}
+.node{flex:1;min-width:92px;text-align:center;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);position:relative;transition:.2s}
+.node .n{font-weight:700;font-size:13px}
+.node .c{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.node.done{border-color:var(--ok);background:var(--ok-soft)}
+.node.active{border-color:var(--acc);background:var(--acc-soft);box-shadow:0 0 0 3px var(--acc-soft)}
+.node.active .n::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:5px;vertical-align:middle;animation:p 1s infinite}
+@keyframes p{50%{opacity:.2}}
+.arrow{align-self:center;color:var(--ink3);padding:0 4px;font-size:13px}
+.box{border:1px dashed var(--line);border-radius:12px;padding:8px;display:flex;gap:0;align-items:stretch;position:relative}
+.box::before{content:"逐题研判（多智能体协同）";position:absolute;top:-9px;left:10px;background:var(--panel);font-size:11px;color:var(--ink3);padding:0 6px}
+.flow .cur{margin-top:12px;font-size:13px;color:var(--ink2);min-height:20px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+.card>.hd{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700}
+.card>.hd .sp{flex:1}
+.feed{height:520px;overflow:auto;padding:6px 0}
+.ev{display:grid;grid-template-columns:46px 112px 1fr;gap:8px;padding:6px 14px;font-size:13px;border-bottom:1px solid var(--soft);cursor:default}
+.ev.call{cursor:pointer} .ev.call:hover{background:var(--soft)}
+.ev .tm{font-family:var(--mono);font-size:11px;color:var(--ink3);padding-top:2px}
+.ev .who{font-weight:600;font-size:12px;padding-top:1px}
+.ev .tx{min-width:0;overflow-wrap:anywhere}
+.ev.stage{background:var(--soft);font-weight:600}
+.ev.topic{background:var(--acc-soft);color:var(--acc);font-weight:700}
+.ev.warn .tx{color:var(--warn)} .ev.err .tx{color:var(--bad);white-space:pre-wrap;font-family:var(--mono);font-size:12px}
+.res{padding:12px 14px;max-height:520px;overflow:auto}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.q .qh{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.q .qq{font-weight:600;flex:1}
+.q .cl{font-size:13px;color:var(--ink)}
+.q .calc{font-family:var(--mono);font-size:11px;color:var(--ink3);margin-top:6px}
+.tier{font-weight:700;font-size:12px;padding:2px 8px;border-radius:99px}
+.tier.高{background:var(--ok-soft);color:var(--ok)} .tier.中{background:var(--warn-soft);color:var(--warn)} .tier.低{background:var(--bad-soft);color:var(--bad)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--soft)} th{color:var(--ink3);font-weight:600;font-size:12px}
+td.num{font-variant-numeric:tabular-nums}
+.empty{color:var(--ink3);text-align:center;padding:40px 10px}
+
+.drawer{position:fixed;inset:0 0 0 auto;width:min(760px,96vw);background:var(--panel);border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(0,0,0,.12);transform:translateX(105%);transition:.2s;display:flex;flex-direction:column;z-index:20}
+.drawer.on{transform:none}
+.drawer .hd{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.drawer .tabs{display:flex;gap:4px;padding:8px 16px;border-bottom:1px solid var(--line)}
+.drawer .tabs button{border:0;background:transparent;color:var(--ink2)} .drawer .tabs button.on{background:var(--soft);color:var(--ink);font-weight:600}
+.drawer pre{margin:0;flex:1;overflow:auto;padding:14px 16px;font-family:var(--mono);font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:30}
+.modal.on{display:flex}
+.modal .in{background:var(--panel);border-radius:14px;padding:20px;width:min(520px,94vw);display:grid;gap:12px}
+.modal label{font-size:12px;color:var(--ink2);display:grid;gap:4px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--panel);padding:8px 16px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;z-index:40;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:1100px){.cols{grid-template-columns:1fr}.strip{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){header .sp{display:none}.strip{grid-template-columns:repeat(2,1fr)}.app{grid-template-columns:1fr;height:auto}aside{border-right:0;border-bottom:1px solid var(--line)}main{padding:14px 16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>多智能体可信研判 · 操作台</h1>
+  <span class="sp"></span>
+  <span id="model" class="tag"></span>
+  <span id="keyst" class="tag"></span>
+  <span id="period" class="tag"></span>
+</header>
+<div class="app">
+<aside>
+  <h2>专题</h2>
+  <div id="topics"><div class="faint">加载中…</div></div>
+  <div class="row" style="margin-top:10px">
+    <button class="ghost" onclick="openUpload()">＋ 上传专题</button>
+    <button class="ghost" onclick="selAll()">全选</button>
+  </div>
+  <h2>模式</h2>
+  <div class="seg" id="mode">
+    <button class="on" data-m="multi">多智能体协同</button>
+    <button data-m="single">单智能体基线</button>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <button class="primary" id="runBtn" style="flex:1" onclick="startRun()">开始研判</button>
+    <button class="danger" id="stopBtn" onclick="stopJob()" disabled>停止</button>
+  </div>
+  <div class="faint" style="font-size:12px;margin-top:8px">相同输入会命中缓存，重跑不重复计费。</div>
+  <h2>历史运行</h2>
+  <div id="runs"></div>
+</aside>
+<main>
+  <div class="strip">
+    <div class="stat"><div class="k">状态</div><div class="v small" id="s_status">空闲</div></div>
+    <div class="stat"><div class="k">当前专题 / 题目</div><div class="v small" id="s_where">—</div></div>
+    <div class="stat"><div class="k">用时</div><div class="v" id="s_time">0s</div></div>
+    <div class="stat"><div class="k">模型调用（缓存）</div><div class="v" id="s_calls">0</div></div>
+    <div class="stat"><div class="k">Token 入 / 出</div><div class="v small" id="s_tok">0 / 0</div></div>
+    <div class="stat"><div class="k">估算费用</div><div class="v" id="s_cost">¥0</div></div>
+  </div>
+
+  <div class="flow">
+    <div class="lanes" id="lanes"></div>
+    <div class="cur" id="cur"></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <div class="hd">智能体事件流 <span class="faint" style="font-weight:400;font-size:12px">点击任一调用查看完整输入输出</span><span class="sp"></span>
+        <label class="faint" style="font-weight:400;font-size:12px;display:flex;gap:4px;align-items:center"><input type="checkbox" id="showlog" style="width:auto"> 显示日志</label></div>
+      <div class="feed" id="feed"><div class="empty">选择左侧专题，点「开始研判」</div></div>
+    </div>
+    <div class="card">
+      <div class="hd"><span id="resTitle">研判结论</span><span class="sp"></span><span id="resRun" class="tag"></span></div>
+      <div class="res" id="res"><div class="empty">结论会在每道题研判完成后出现</div></div>
+      <div class="actions" id="acts" style="display:none">
+        <button onclick="openPanel()">打开研判面板</button>
+        <button onclick="downloadZip()">下载提交包</button>
+        <button id="scoreBtn" onclick="startScore()">对照标准答案评分</button>
+      </div>
+    </div>
+  </div>
+</main>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="hd"><b id="dTitle"></b><span class="sp" style="flex:1"></span><button onclick="copyD()">复制</button><button onclick="closeD()">关闭</button></div>
+  <div class="tabs" id="dTabs"></div>
+  <pre id="dBody"></pre>
+</div>
+
+<div class="modal" id="upModal"><div class="in">
+  <b>上传专题</b>
+  <div class="faint" style="font-size:12px">格式与样例集相同：raw_documents.json（文档数组）＋ 问题文件（questions.json 或 conclusions.json，含 question_id 与 question）。</div>
+  <label>专题名称<input id="upName" placeholder="例：测试专题7"></label>
+  <label>raw_documents.json<input type="file" id="upRaw" accept=".json"></label>
+  <label>问题文件<input type="file" id="upQ" accept=".json"></label>
+  <div class="row" style="justify-content:flex-end"><button onclick="closeUpload()">取消</button><button class="primary" onclick="doUpload()">上传</button></div>
+</div></div>
+
+<div class="modal" id="keyModal"><div class="in">
+  <b>设置 API Key</b>
+  <div class="faint" style="font-size:12px">只在本次启动的程序内有效，不写入任何文件。长期使用请在 code 目录放 .env.local。</div>
+  <label>API Key<input id="kKey" type="password" placeholder="sk-…"></label>
+  <label>接口地址<input id="kUrl" value="https://api.deepseek.com"></label>
+  <label>模型<input id="kModel" value="deepseek-flash"></label>
+  <div class="row" style="justify-content:flex-end"><button onclick="$('keyModal').classList.remove('on')">取消</button><button class="primary" onclick="saveKey()">保存</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ROLE = {PARSE:"问题解析",SCREEN:"初筛",EXTRACT:"事实抽取",ADVOCATE:"辩护人",CHECKER:"核查员",ARBITER:"仲裁者",SELECTOR:"证据挑选员",REVIEWER:"审校员",JUDGE:"评测员",DEFAULT:"模型"};
+const PRE = ["PARSE","SCREEN","EXTRACT"], DELIB = ["ADVOCATE","CHECKER","ARBITER","SELECTOR","REVIEWER"];
+let topics = [], mode = "multi", job = null, since = 0, poll = null, counts = {}, lastRole = "", curRun = null, curHasGold = false;
+let selected = new Set(JSON.parse(safeGet("sel") || "[]"));
+function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2200)}
+async function api(p, body){
+  const r = await fetch(p, body ? {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)} : {});
+  const j = await r.json().catch(()=>({error:"响应解析失败"}));
+  if (!r.ok) throw new Error(j && j.error || r.status);
+  return j;
+}
+
+// ---------- 流程图
+function drawLanes(){
+  const node = r => `<div class="node" id="n_${r}"><div class="n">${ROLE[r]}</div><div class="c" id="c_${r}">0 次</div></div>`;
+  const ar = '<div class="arrow">→</div>';
+  $("lanes").innerHTML = PRE.map(node).join(ar) + ar +
+    `<div class="box">${DELIB.map(node).join(ar)}</div>` + ar +
+    `<div class="node" id="n_OUT"><div class="n">结论与五个 JSON</div><div class="c" id="c_OUT">0 题</div></div>`;
+}
+function setRole(r){
+  const order = PRE.concat(DELIB);
+  document.querySelectorAll(".node").forEach(n=>n.classList.remove("active"));
+  const el = $("n_"+r); if (el) el.classList.add("active");
+  const i = order.indexOf(r);
+  if (i>=0 && i<3) order.slice(0,i).forEach(x=>$("n_"+x).classList.add("done"));
+  if (i>=3) PRE.forEach(x=>$("n_"+x).classList.add("done"));
+}
+function resetLanes(){counts={};drawLanes()}
+
+// ---------- 专题
+async function loadTopics(){
+  topics = await api("/api/topics");
+  const groups = {};
+  topics.forEach(t => (groups[t.group] = groups[t.group] || []).push(t));
+  $("topics").innerHTML = Object.keys(groups).length ? Object.entries(groups).map(([g, ts]) =>
+    `<div class="group">${esc(g)}</div>` + ts.map(t => `
+      <div class="topic" data-k="${esc(t.key)}">
+        <input type="checkbox" ${selected.has(t.key)?"checked":""} onclick="event.stopPropagation();togSel('${esc(t.key)}',this.checked)">
+        <div style="min-width:0" onclick="this.parentNode.classList.toggle('open')">
+          <div class="nm">${esc(t.name)}</div>
+          <div class="meta">${t.docs} 篇 · ${t.paras} 段 · ${t.questions.length} 题 ${t.has_gold?'<span class="tag ok">有标准答案</span>':''}</div>
+          <div class="qs">${t.questions.map(q=>`<div>${esc(q.question_id)}：${esc(q.question)}</div>`).join("")}</div>
+        </div>
+      </div>`).join("")).join("") : `<div class="faint">数据目录下没有专题。把样例集或测试集放进 data 目录，或点「上传专题」。</div>`;
+}
+function togSel(k, on){on ? selected.add(k) : selected.delete(k); safeSet("sel", JSON.stringify([...selected]))}
+function selAll(){const all = selected.size < topics.length; topics.forEach(t=>all?selected.add(t.key):selected.delete(t.key)); safeSet("sel", JSON.stringify([...selected])); loadTopics()}
+document.querySelectorAll("#mode button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#mode button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); mode = b.dataset.m});
+
+function openUpload(){$("upModal").classList.add("on")}
+function closeUpload(){$("upModal").classList.remove("on")}
+const readFile = f => new Promise((ok, no) => {const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsText(f, "utf-8")});
+async function doUpload(){
+  const raw = $("upRaw").files[0], q = $("upQ").files[0];
+  if (!raw || !q) return toast("请选择两个文件");
+  try{
+    const r = await api("/api/upload", {name: $("upName").value || raw.name.replace(/\.json$/,""), raw_documents: await readFile(raw), questions: await readFile(q)});
+    selected.add(r.key); togSel(r.key, true); closeUpload(); await loadTopics(); toast("已上传");
+  }catch(e){toast("上传失败："+e.message)}
+}
+
+// ---------- 状态
+async function loadStatus(){
+  const s = await api("/api/status");
+  $("model").textContent = "模型 " + (s.key.model || "按角色配置");
+  const ok = s.key.default || s.key.roles.length || s.key.fake;
+  $("keyst").className = "tag " + (ok ? "ok" : "bad"); $("keyst").textContent = ok ? "API Key 已配置" : "未配置 API Key（点击设置）";
+  $("keyst").style.cursor = "pointer"; $("keyst").onclick = () => $("keyModal").classList.add("on");
+  $("period").className = "tag " + (s.period === "闲时" ? "ok" : "warn");
+  $("period").textContent = `${s.period} · 输入 ¥${s.price[0]} / 输出 ¥${s.price[1]} 每百万 token`;
+  if (s.job && !job){ job = s.job; since = 0; resetFeed(); startPoll(); }
+}
+async function saveKey(){
+  try{await api("/api/key", {key:$("kKey").value, base_url:$("kUrl").value, model:$("kModel").value}); $("keyModal").classList.remove("on"); loadStatus(); toast("已设置")}
+  catch(e){toast(e.message)}
+}
+
+// ---------- 运行
+async function startRun(){
+  if (!selected.size) return toast("请先勾选专题");
+  try{
+    await api("/api/run", {topics:[...selected], mode});
+    job = {}; since = 0; resetFeed(); resetLanes(); $("res").innerHTML = ""; $("acts").style.display = "none";
+    $("resTitle").textContent = "研判结论"; startPoll();
+  }catch(e){toast(e.message)}
+}
+async function startScore(){
+  if (!curRun) return;
+  try{ await api("/api/score", {run: curRun}); job = {}; since = 0; resetFeed(); startPoll(); toast("开始评分（会调用评测模型）") }
+  catch(e){toast(e.message)}
+}
+async function stopJob(){await api("/api/stop", {}); toast("正在停止…")}
+function resetFeed(){$("feed").innerHTML = ""}
+function startPoll(){clearInterval(poll); poll = setInterval(tick, 800); tick()}
+
+function fmtN(n){return n >= 1e6 ? (n/1e6).toFixed(2)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"k" : n}
+async function tick(){
+  let s; try{ s = await api("/api/job?since=" + since) }catch(e){ return }
+  if (!s) return;
+  job = s; since += s.events.length;
+  const running = s.status === "running";
+  $("runBtn").disabled = running; $("stopBtn").disabled = !running; $("scoreBtn").disabled = running;
+  $("s_status").innerHTML = {running:'<span class="tag acc">运行中</span>', done:'<span class="tag ok">完成</span>', stopped:'<span class="tag warn">已停止</span>', error:'<span class="tag bad">出错</span>'}[s.status] + (s.kind==="score"?" 评分":"");
+  $("s_where").textContent = s.topic ? `${s.topic.slice(0,12)}${s.question ? " / " + s.question : ""}` : "—";
+  $("s_time").textContent = s.elapsed >= 60 ? `${Math.floor(s.elapsed/60)}m${s.elapsed%60}s` : s.elapsed + "s";
+  $("s_calls").textContent = `${s.stats.calls}（${s.stats.cached}）`;
+  $("s_tok").textContent = `${fmtN(s.stats.prompt_tokens)} / ${fmtN(s.stats.completion_tokens)}`;
+  $("s_cost").textContent = "¥" + s.stats.cost.toFixed(2);
+  s.events.forEach(addEvent);
+  $("cur").textContent = running && s.stage ? `正在：${s.topic} · ${s.stage}${s.question ? " · " + s.question : ""}` : "";
+  if (!running){
+    clearInterval(poll); poll = null;
+    document.querySelectorAll(".node").forEach(n=>n.classList.remove("active"));
+    Object.keys(counts).forEach(r => $("n_"+r) && $("n_"+r).classList.add("done"));
+    await loadRuns();
+    if (s.status === "done") await showRun(s.run, s.kind === "score");
+  }
+}
+function addEvent(e){
+  const f = $("feed"), stick = f.scrollTop + f.clientHeight >= f.scrollHeight - 30;
+  let h = "";
+  const tm = `<div class="tm">${e.t}s</div>`;
+  if (e.type === "call"){
+    const r = (e.role || "default").toUpperCase();
+    counts[r] = (counts[r] || 0) + 1; lastRole = r;
+    const c = $("c_"+r); if (c) c.textContent = counts[r] + " 次"; setRole(r);
+    h = `<div class="ev call" onclick="openCall(${e.n})">${tm}<div class="who">${ROLE[r]||r}${e.question?` <span class="faint">${esc(e.question)}</span>`:""}</div>
+      <div class="tx">${e.cached?'<span class="tag">缓存</span> ':`<span class="tag acc">${e.secs}s</span> `}${esc(e.summary)}</div></div>`;
+  } else if (e.type === "topic"){
+    h = `<div class="ev topic">${tm}<div class="who">专题</div><div class="tx">${esc(e.topic)}</div></div>`;
+  } else if (e.type === "stage"){
+    if (e.stage === "研判") return;
+    h = `<div class="ev stage">${tm}<div class="who">阶段</div><div class="tx">${esc(e.stage)}</div></div>`;
+  } else if (e.type === "question"){
+    PRE.forEach(x=>$("n_"+x)&&$("n_"+x).classList.add("done"));
+    h = `<div class="ev stage">${tm}<div class="who">${esc(e.question)}</div><div class="tx">${esc(e.text)}<div class="faint" style="font-weight:400">${e.claims.map(esc).join("<br>")}</div></div></div>`;
+  } else if (e.type === "info"){
+    h = `<div class="ev">${tm}<div class="who faint">信息</div><div class="tx muted">${esc(e.text)}</div></div>`;
+  } else if (e.type === "conclusion"){
+    const c = $("c_OUT"); c.textContent = (parseInt(c.textContent)||0) + 1 + " 题"; $("n_OUT").classList.add("done");
+    addConclusion(e);
+    h = `<div class="ev">${tm}<div class="who" style="color:var(--ok)">结论 ${esc(e.question)}</div><div class="tx">置信度 ${e.score} <span class="tier ${e.tier}">${e.tier}</span> · 支撑 ${e.sup} · 冲突 ${e.conf}</div></div>`;
+  } else if (e.type === "log"){
+    if (e.level !== "WARNING" && !$("showlog").checked) return;
+    h = `<div class="ev ${e.level==="WARNING"?"warn":""}">${tm}<div class="who faint">日志</div><div class="tx">${esc(e.text)}</div></div>`;
+  } else if (e.type === "error"){
+    h = `<div class="ev err">${tm}<div class="who">出错</div><div class="tx">${esc(e.text)}</div></div>`;
+  } else if (e.type === "done" || e.type === "stopped"){
+    h = `<div class="ev stage">${tm}<div class="who">${e.type==="done"?"完成":"停止"}</div><div class="tx"></div></div>`;
+  } else return;
+  f.insertAdjacentHTML("beforeend", h);
+  if (stick) f.scrollTop = f.scrollHeight;
+}
+function qCard(q, topic){
+  return `<div class="q"><div class="qh"><span class="tag">${esc(q.question_id)}</span><span class="qq">${esc(q.question||"")}</span>
+    ${q.tier?`<span class="tier ${q.tier}">${q.tier} ${q.score ?? ""}</span>`:""}</div>
+    <div class="cl">${esc(q.conclusion||q.text||"")}</div>
+    <div class="faint" style="font-size:12px;margin-top:6px">支撑证据 ${q.sup} 条 · 冲突证据 ${q.conf} 条${topic?` · ${esc(topic)}`:""}</div>
+    ${q.calc?`<div class="calc">${esc(q.calc)}</div>`:""}</div>`;
+}
+function addConclusion(e){
+  const r = $("res"); if (r.querySelector(".empty")) r.innerHTML = "";
+  const t = topics.find(x=>x.name===job.topic);
+  const qq = t ? (t.questions.find(x=>x.question_id===e.question)||{}).question : "";
+  r.insertAdjacentHTML("beforeend", qCard({...e, question_id:e.question, question:qq}, job.topic));
+}
+
+// ---------- 结果与历史
+async function loadRuns(){
+  const rs = await api("/api/runs");
+  $("runs").innerHTML = rs.length ? rs.map(r => {
+    const sc = r.score ? Object.values(r.score) : [];
+    const avg = sc.length ? (sc.reduce((a,b)=>a+(b.objective||0),0)/sc.length).toFixed(1) : null;
+    return `<div class="run ${r.run===curRun?"on":""}" onclick="showRun('${esc(r.run)}')"><div class="t">${esc(r.run)}</div>
+      <div class="faint" style="font-size:12px">${r.time} · ${r.topics.length} 个专题${avg?` · 客观分 ${avg}/32`:""}</div></div>`}).join("")
+    : `<div class="faint">暂无</div>`;
+}
+async function showRun(run, scored){
+  curRun = run;
+  const d = await api("/api/run/" + encodeURIComponent(run));
+  $("resRun").textContent = run;
+  $("resTitle").textContent = "研判结论";
+  curHasGold = d.topics.some(t => (topics.find(x=>x.key===t.key)||{}).has_gold);
+  let h = "";
+  if (d.score) h += scoreTable(d.score);
+  h += d.topics.map(t => `<div class="group" style="font-weight:700;color:var(--ink)">${esc(t.name)}</div>` + t.questions.map(q=>qCard(q)).join("")).join("");
+  $("res").innerHTML = h || `<div class="empty">无结果</div>`;
+  $("acts").style.display = "flex"; $("scoreBtn").style.display = curHasGold ? "" : "none";
+  if (scored) $("res").scrollTop = 0;
+  loadRuns();
+}
+function scoreTable(sc){
+  const L = {"一致":"ok","部分一致":"warn","不一致":"bad"};
+  const rows = Object.entries(sc);
+  const pts = {"一致":1,"部分一致":.5};
+  let tot = 0, n = 0;
+  rows.forEach(([_,s]) => s.labels.forEach(l => {tot += pts[l.label]||0; n++}));
+  return `<div class="q" style="background:var(--soft)"><div class="qh"><span class="qq">评分（对照样例标准答案）</span>
+    <span class="tag">结论一致率 ${n?Math.round(tot/n*100):0}%</span></div>
+    <table><tr><th>专题</th><th>客观分/32</th><th>证据 P / R</th><th>结论</th></tr>
+    ${rows.map(([k,s])=>`<tr><td>${esc(k.slice(0,14))}</td><td class="num">${s.objective}</td>
+      <td class="num">${s.evidence?`${s.evidence.P} / ${s.evidence.R}`:"—"}</td>
+      <td>${s.labels.map(l=>`<span class="tag ${L[l.label]||""}" title="${esc(l.why)}">${esc(l.question_id)} ${esc(l.label)}</span>`).join(" ")}</td></tr>`).join("")}
+    </table><div class="faint" style="font-size:12px;margin-top:6px">鼠标停在结论标签上可看评测理由。客观分为自评估算，与主办方正式评分可能不同。</div></div>`;
+}
+function openPanel(){ if (curRun) window.open("/panel/" + encodeURIComponent(curRun), "_blank") }
+async function downloadZip(){
+  if (!curRun) return;
+  const rep = await api("/zip/" + encodeURIComponent(curRun) + "?check=1");
+  const errs = rep.flatMap(r => r.errors.map(e => `${r.topic}：${e}`));
+  if (errs.length && !confirm("自检发现问题：\n" + errs.slice(0,8).join("\n") + "\n\n仍然下载？")) return;
+  location.href = "/zip/" + encodeURIComponent(curRun);
+}
+
+// ---------- 抽屉：完整输入输出
+let dData = null, dTab = "output";
+async function openCall(n){
+  dData = await api("/api/call/" + n);
+  $("dTitle").textContent = `${ROLE[(dData.role||"").toUpperCase()]||dData.role} · ${dData.task}${dData.question?" · "+dData.question:""} · ${dData.cached?"缓存":dData.secs+"s"}`;
+  $("dTabs").innerHTML = [["output","输出 JSON"],["user","输入（材料）"],["system","输入（提示词）"]].map(([k,v]) =>
+    `<button class="${k===dTab?"on":""}" onclick="setTab('${k}')">${v}${k==="user"?` <span class="faint">${(dData.user||"").length} 字</span>`:""}</button>`).join("");
+  setTab(dTab); $("drawer").classList.add("on");
+}
+function setTab(k){
+  dTab = k;
+  document.querySelectorAll("#dTabs button").forEach((b,i)=>b.classList.toggle("on", ["output","user","system"][i]===k));
+  $("dBody").textContent = k === "output" ? JSON.stringify(dData.output, null, 2) : dData[k];
+  $("dBody").scrollTop = 0;
+}
+function closeD(){$("drawer").classList.remove("on")}
+function copyD(){navigator.clipboard && navigator.clipboard.writeText($("dBody").textContent).then(()=>toast("已复制"))}
+document.addEventListener("keydown", e => {if (e.key === "Escape"){closeD(); closeUpload(); $("keyModal").classList.remove("on")}});
+
+drawLanes();
+loadTopics().then(loadStatus);
+loadRuns();
+setInterval(loadStatus, 60000);
+</script>
+</body>
+</html>

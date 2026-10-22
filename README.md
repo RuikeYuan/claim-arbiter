@@ -46,6 +46,17 @@ DUOZHI_LLM_FAKE=1 python -m duozhi.run_all ...             # 离线管道自测
 
 正式测试集：`python -m duozhi.pipeline <专题目录> <输出目录> --questions questions.json`
 
+## 演示操作台
+
+双击 `console.bat`（或 `python -m duozhi.console`），浏览器自动打开 http://127.0.0.1:8765 。
+
+- 左侧勾选专题（自动列出 `../data` 下所有含 raw_documents.json 的目录），也可直接上传 raw_documents.json + 问题文件
+- 选「多智能体协同」或「单智能体基线」，点开始研判
+- 中间是智能体流程图与事件流：每次模型调用实时出现，点开看完整输入（提示词、材料）与输出 JSON
+- 右侧逐题出现结论、置信度与计算式；完成后可打开研判面板、下载提交包（自动自检）、对照标准答案评分
+- 顶部显示调用次数、缓存命中、token 与按当前时段估算的费用；相同输入命中缓存，重跑不计费
+- 参数：`--data <数据目录>`、`--port 8765`、`--host 0.0.0.0`（局域网内其他电脑访问）
+
 ## 可视化面板
 
 ```bash

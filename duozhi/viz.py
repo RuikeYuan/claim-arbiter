@@ -74,19 +74,23 @@ def topic_data(topic_dir: Path, out_dir: Path) -> dict:
             "usage": trace.get("llm_usage", {})}
 
 
+def render(topics: list, run_name: str, dest: Path) -> Path:
+    """把若干专题的面板数据写成单文件 HTML"""
+    data = {"topics": topics, "run": run_name,
+            "params": {"LEVEL_WEIGHT": LEVEL_WEIGHT, "STRENGTH_WEIGHT": STRENGTH_WEIGHT, "RISK_FACTOR": RISK_FACTOR, "W": W}}
+    html = TEMPLATE.read_text(encoding="utf-8").replace(
+        "/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+    dest.write_text(html, encoding="utf-8")
+    return dest
+
+
 def build(root: str, out: str, html_path: str | None = None) -> Path:
     topics = []
     for td in sorted(Path(root).iterdir()):
         od = Path(out) / td.name
         if (od / "conclusions.json").exists() and (td / "raw_documents.json").exists():
             topics.append(topic_data(td, od))
-    data = {"topics": topics, "run": Path(out).name,
-            "params": {"LEVEL_WEIGHT": LEVEL_WEIGHT, "STRENGTH_WEIGHT": STRENGTH_WEIGHT, "RISK_FACTOR": RISK_FACTOR, "W": W}}
-    html = TEMPLATE.read_text(encoding="utf-8").replace(
-        "/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
-    dest = Path(html_path) if html_path else Path(out) / "panel.html"
-    dest.write_text(html, encoding="utf-8")
-    return dest
+    return render(topics, Path(out).name, Path(html_path) if html_path else Path(out) / "panel.html")
 
 
 if __name__ == "__main__":
