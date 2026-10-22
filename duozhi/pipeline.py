@@ -23,7 +23,7 @@ from loguru import logger
 
 from duozhi import prompts as P
 from duozhi.corpus import TopicCorpus
-from duozhi.deterministic import (claim_confidence, evidence_confidence, same_source_clusters,
+from duozhi.deterministic import (claim_confidence, evidence_confidence, normalize_dates, same_source_clusters,
                                   unsupported_numbers)
 from duozhi.llm import get_llm, pmap
 
@@ -39,6 +39,16 @@ def _fmt_questions(parsed: List[Dict]) -> str:
         for c in q["claims"]:
             lines.append(f"  说法 {c['claim_id']}: {c['text']}")
     return "\n".join(lines)
+
+
+def _norm_arg(arg, publish_time: str) -> Dict:
+    """argument 字段规范化：时间统一为 YYYY-MM-DD，字段值统一为字符串"""
+    arg = dict(arg) if isinstance(arg, dict) else {}
+    for k, v in list(arg.items()):
+        arg[k] = "；".join(map(str, v)) if isinstance(v, list) else ("" if v is None else str(v))
+    if arg.get("时间"):
+        arg["时间"] = normalize_dates(arg["时间"], publish_time or "")
+    return arg
 
 
 def _fmt_para(p, limit: int, with_src: bool = False) -> str:
@@ -184,7 +194,7 @@ class TopicRun:
             self.evidence[qid].append({
                 "fact_id": f"fact_{n:03d}", "doc_id": p.doc_id, "para_id": pid,
                 "quote": p.text, "char_start": p.char_start, "char_end": p.char_end,
-                "fact_des": f.get("fact_des", ""), "argument": f.get("argument", {}),
+                "fact_des": f.get("fact_des", ""), "argument": _norm_arg(f.get("argument", {}), p.publish_time),
                 "entities": f.get("entities", []), "source_level": f.get("source_level", ""),
                 "reported_via": f.get("reported_via", ""), "publish_time": p.publish_time,
                 "source_credibility": p.source_credibility, "cluster": clusters[pid],
@@ -454,12 +464,19 @@ class TopicRun:
         # 提交的证据 = 各题被选入支撑或冲突的证据（评分按此比对）
         chosen = {(o["conclusion"]["question_id"], f["para_id"]) for o in outs
                   for f in o["conclusion"]["supporting_facts"] + o["conclusion"]["conflicting_facts"]}
-        evidence = [keep(e) | {"question_id": qid} for qid, evs in self.evidence.items() for e in evs
-                    if (qid, e["para_id"]) in chosen]
+        evidence = [keep(e) for qid, evs in self.evidence.items() for e in evs if (qid, e["para_id"]) in chosen]
+        # 提交格式与样例集一致：argument 中原文没有的字段不输出；结论条目只保留样例中的字段
+        for e in evidence:
+            e["argument"] = {k: v for k, v in e["argument"].items() if v or k in ("主体", "内容", "影响")}
+        fact_keys = ("fact_id", "doc_id", "quote", "fact_des", "verdict_label", "resolution_type")
+        conclusions = [{**o["conclusion"],
+                        "supporting_facts": [{k: f[k] for k in fact_keys if k in f} for f in o["conclusion"]["supporting_facts"]],
+                        "conflicting_facts": [{k: f[k] for k in fact_keys if k in f} for f in o["conclusion"]["conflicting_facts"]]}
+                       for o in outs]
         files = {
             "evidence.json": evidence,
             "evidence_candidates.json": candidates,
-            "conclusions.json": [o["conclusion"] for o in outs],
+            "conclusions.json": conclusions,
             "confidence.json": [o["confidence"] for o in outs],
             "resolution.json": [r for o in outs for r in o["resolution"]],
             "causal.json": [c for o in outs for c in o["causal"]],

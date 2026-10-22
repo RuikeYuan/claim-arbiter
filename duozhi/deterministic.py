@@ -117,3 +117,37 @@ def unsupported_numbers(conclusion: str, evidence_texts: Iterable[str], question
         if n not in pool_nums and n not in bad:
             bad.append(n)
     return bad
+
+
+# ---------- 时间字段规范化 ----------
+
+_DATE_PATTERNS = [
+    (re.compile(r"(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?"), lambda m, y, mo: (m[1], m[2], m[3])),
+    (re.compile(r"(\d{4})[-/.年](\d{1,2})月?(?![\d日])"), lambda m, y, mo: (m[1], m[2], None)),
+    (re.compile(r"(?<![\d年])(\d{1,2})月(\d{1,2})日"), lambda m, y, mo: (y, m[1], m[2])),
+    (re.compile(r"(?<!\d)(\d{4})年?(?![\d月/.-])"), lambda m, y, mo: (m[1], "", None)),
+    (re.compile(r"(?<![\d月年])(\d{1,2})日"), lambda m, y, mo: (y, mo, m[1])),
+]
+
+
+def normalize_dates(value: str, publish_time: str = "") -> str:
+    """把抽取出的时间统一成 YYYY-MM-DD（或 YYYY-MM），多个用"；"连接，去掉说明文字；省略的年月按发布时间补全"""
+    if not value:
+        return ""
+    pm = re.match(r"(\d{4})\D(\d{1,2})", publish_time or "")
+    y, mo = (pm[1], pm[2]) if pm else (None, None)
+    out, taken = [], []
+    for pat, conv in _DATE_PATTERNS:
+        for m in pat.finditer(value):
+            if any(s <= m.start() < e for s, e in taken):
+                continue
+            yy, mm, dd = conv(m, y, mo)
+            if not yy or mm is None:
+                continue
+            if not all(str(x).isdigit() for x in (yy, mm or "0", dd or "0")):
+                continue
+            taken.append((m.start(), m.end()))
+            d = f"{int(yy):04d}" + (f"-{int(mm):02d}" if mm else "") + (f"-{int(dd):02d}" if dd else "")
+            out.append((m.start(), d))
+    dates = list(dict.fromkeys(d for _, d in sorted(out)))
+    return "；".join(dates) if dates else value.strip()
