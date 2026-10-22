@@ -208,8 +208,8 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ROLE = {PARSE:"问题解析",SCREEN:"初筛",EXTRACT:"事实抽取",ADVOCATE:"辩护人",CHECKER:"核查员",ARBITER:"仲裁者",SELECTOR:"证据挑选员",REVIEWER:"审校员",JUDGE:"评测员",DEFAULT:"模型"};
-const PRE = ["PARSE","SCREEN","EXTRACT"], DELIB = ["ADVOCATE","CHECKER","ARBITER","SELECTOR","REVIEWER"];
+const ROLE = {PARSE:"问题解析",SCREEN:"初筛",EXTRACT:"事实抽取",ADVOCATE:"辩护人",CHECKER:"核查员",ARBITER:"仲裁者",SELECTOR:"证据挑选员",RANKER:"证据精选员",REVIEWER:"审校员",JUDGE:"评测员",DEFAULT:"模型"};
+const PRE = ["PARSE","SCREEN","EXTRACT"], DELIB = ["ADVOCATE","CHECKER","ARBITER","SELECTOR","RANKER","REVIEWER"];
 let topics = [], mode = "multi", job = null, since = 0, poll = null, counts = {}, lastRole = "", curRun = null, curHasGold = false;
 let selected = new Set(JSON.parse(safeGet("sel") || "[]"));
 function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}

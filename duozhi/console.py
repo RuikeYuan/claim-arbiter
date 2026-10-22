@@ -105,6 +105,8 @@ def summarize(rec: dict) -> str:
             items = o.get("items", []) if isinstance(o, dict) else o
             lab = [i.get("label") for i in items if isinstance(i, dict)]
             return f"判定 {len(lab)} 条：支撑 {lab.count('support')}、冲突 {lab.count('conflict')}、无关 {lab.count('none')}"
+        if t == "ranker":
+            return f"精选 支撑 {len(o.get('support') or [])} 条、冲突 {len(o.get('conflict') or [])} 条：{(o.get('why') or '')[:60]}"
         if t == "reviewer":
             rs = o.get("risks", []) if isinstance(o, dict) else o
             return "无风险" if not rs else "风险 " + "、".join(f"{r.get('code')}({r.get('severity')})" for r in rs if isinstance(r, dict))

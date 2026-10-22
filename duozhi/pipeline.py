@@ -363,10 +363,13 @@ class TopicRun:
                 rc = [p for p in dict.fromkeys(r.get("conflict") or []) if p in conf_pool and p not in rs][:conf_max]
                 arbiter["ranker"] = {"support": rs, "conflict": rc, "why": r.get("why", ""),
                                      "pool": {"support": len(sup_pool), "conflict": len(conf_pool)}}
-                if rs:
+                # v16 评测：精选员挑冲突证据更准（精确率 6 个专题中 4 个上升），挑支撑证据反而不如启发式排序，
+                # 因此默认只用于冲突一侧（DUOZHI_RANKER_SIDES=support,conflict 可两侧都用）
+                sides = os.getenv("DUOZHI_RANKER_SIDES", "conflict")
+                if rs and "support" in sides:
                     sup_sel = rs
-                if rc or not conf_pool:
-                    conf_ids = rc
+                if (rc or not conf_pool) and "conflict" in sides:
+                    conf_ids = [p for p in rc if p not in sup_sel]
             except Exception as e:  # noqa: BLE001
                 logger.warning(f"[{qid}] 证据精选失败，沿用启发式排序：{str(e)[:120]}")
         conf_sel = [items[p] for p in conf_ids]
