@@ -29,6 +29,7 @@
 
 Windows：把 `duozhi/env.local.example` 复制为仓库根目录下的 `.env.local` 并填入 key，然后双击 `run.bat`（样例集放在 `../data/样例集*`）。
 同步：双击 `sync.bat`（拉取 → 提交本地改动 → 推送）。
+交卷：跑完测试集后双击 `pack.bat`，自检最近一次运行结果（文件齐全、字段与样例一致、quote 可定位、每题有支撑证据）并生成提交压缩包（含 `字段说明.docx`）。
 
 命令行：
 
