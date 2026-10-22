@@ -39,7 +39,7 @@ def same_source_clusters(paras: Dict[str, str], threshold: float = 0.45) -> Dict
 
 # ---------- 来源等级 ----------
 
-LEVEL_WEIGHT = {"官方程序记录": 1.0, "官方表态": 0.9, "权威媒体": 0.8, "主流媒体": 0.65,
+LEVEL_WEIGHT = {"官方程序记录": 1.0, "官方表态": 0.9, "权威媒体": 0.8, "主流媒体": 0.65, "当事人自述": 0.55,
                 "匿名信源": 0.4, "自媒体转述": 0.3}
 STRENGTH_WEIGHT = {"full": 1.0, "partial": 0.6}
 

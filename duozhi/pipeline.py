@@ -434,9 +434,30 @@ class TopicRun:
                            "evidence": [{"fact_id": e["fact_id"], "para_id": e["para_id"], **e["confidence"]}
                                         for e in self.evidence[qid]]},
             "resolution": records,
-            "causal": [{"question_id": qid, **c} for c in arb.get("causal", [])],
+            "causal": [self._causal(qid, c) for c in arb.get("causal", []) if isinstance(c, dict)],
             "graph": self._graph(q, decisions, claim_text, support, conflict, arb.get("conclusion", ""), conf),
         }
+
+    def _causal(self, qid: str, c: Dict) -> Dict:
+        """因果关系条目：补充所引证据的来源等级与置信度，并给出证据等级（强/中/弱）"""
+        by_pid = {e["para_id"]: e for e in self.evidence[qid]}
+        evs = [by_pid[p] for p in c.get("evidence", []) if p in by_pid]
+        details = [{"para_id": e["para_id"], "fact_des": e["fact_des"], "source_level": e["source_level"],
+                    "confidence": e["confidence"]["score"]} for e in evs]
+        n_indep = len({e["cluster"] for e in evs})
+        best = max((e["confidence"]["score"] for e in evs), default=0)
+        if c.get("type") == "仅相关" or not evs:
+            grade = "弱"
+        elif best >= 0.8 and n_indep >= 2:
+            grade = "强"
+        elif best >= 0.65:
+            grade = "中"
+        else:
+            grade = "弱"
+        return {"question_id": qid, "cause": c.get("cause", ""), "effect": c.get("effect", ""), "type": c.get("type", ""),
+                "why": c.get("why", ""), "evidence": [e["para_id"] for e in evs], "evidence_detail": details,
+                "independent_sources": n_indep, "evidence_grade": grade,
+                "grade_rule": "强：最高证据置信度≥0.8 且独立来源≥2；中：最高证据置信度≥0.65；弱：其余或类型为仅相关"}
 
     def _graph(self, q, decisions, claim_text, support, conflict, conclusion="", conf=None) -> Dict:
         qid = q["question_id"]
