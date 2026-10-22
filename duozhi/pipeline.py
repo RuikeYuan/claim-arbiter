@@ -41,6 +41,24 @@ def _fmt_questions(parsed: List[Dict]) -> str:
     return "\n".join(lines)
 
 
+def _norm_decisions(decisions) -> List[Dict]:
+    """仲裁输出容错：adopted/parallel 统一为说法编号列表，rejected 统一为对象列表"""
+    cid = lambda x: x.get("claim_id") or x.get("id") if isinstance(x, dict) else x  # noqa: E731
+    out = []
+    for d in decisions if isinstance(decisions, list) else []:
+        if not isinstance(d, dict):
+            continue
+        d = dict(d)
+        for k in ("adopted", "parallel"):
+            v = d.get(k) or []
+            d[k] = [c for c in (cid(x) for x in (v if isinstance(v, list) else [v])) if isinstance(c, str)]
+        rj = d.get("rejected") or []
+        d["rejected"] = [r if isinstance(r, dict) else {"claim_id": r} for r in (rj if isinstance(rj, list) else [rj])
+                         if (r.get("claim_id") if isinstance(r, dict) else r)]
+        out.append(d)
+    return out
+
+
 def _norm_arg(arg, publish_time: str) -> Dict:
     """argument 字段规范化：时间统一为 YYYY-MM-DD，字段值统一为字符串"""
     arg = dict(arg) if isinstance(arg, dict) else {}
@@ -335,7 +353,8 @@ class TopicRun:
     def assemble(self, q: Dict, delib: Dict) -> Dict:
         qid = q["question_id"]
         arb = delib["arbiter"]
-        decisions = arb.get("decisions", [])
+        decisions = _norm_decisions(arb.get("decisions", []))
+        arb["decisions"] = decisions
         accepted, rejected = set(), {}
         for d in decisions:
             accepted |= set(d.get("adopted", [])) | set(d.get("parallel", []))
