@@ -118,7 +118,7 @@ class TopicRun:
         self.questions = questions
         self.screen_mode = screen_mode
         # 每个角色可配置不同模型（见 llm.get_llm），未单独配置的角色共用默认模型
-        self.llms = {r: get_llm(r) for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector", "reviewer")}
+        self.llms = {r: get_llm(r) for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector", "ranker", "reviewer")}
         self.pmap = {p.para_id: p for p in self.corpus.paragraphs}
         self.trace: Dict = {"topic": topic_dir.name}
 
@@ -338,10 +338,37 @@ class TopicRun:
                     continue
                 seen[cl] = seen.get(cl, 0) + 1; out.append(p)
             return out[:cap]
-        sup_sel = pick(sup, int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7")))
+        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7"))
+        conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
+        conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
+        sup_sel = pick(sup, sup_max)
         # 冲突一侧：同一冲突说法常被多家媒体分别报道，参考答案会分别列出，所以同源簇允许多留一条、上限放宽
-        conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8")),
-                        int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2")))
+        conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], conf_max, conf_pc)
+        # 证据精选员：挑选员判出的相关证据往往有几十条，按启发式排序取前几条丢掉了很多关键证据；
+        # 改由精选员按"每个事实点一条最权威出处、每种冲突说法一条代表来源"挑选，启发式结果作兜底
+        if os.getenv("DUOZHI_RANKER", "1") != "0" and (len(sup) > sup_max or len(conf) > conf_max):
+            pool_n = int(os.getenv("DUOZHI_RANKER_POOL", "45"))
+            sup_pool = pick(sup, pool_n)
+            conf_pool = pick([c["para_id"] for c in conf if c["para_id"] not in sup_pool[:sup_max]], pool_n, conf_pc)
+
+            def fmt_r(tag, pids):
+                return "\n".join(f"{tag}【{p}】{by_pid[p]['publish_time'][:10]} 等级{by_pid[p]['source_level']}"
+                                 f" 同源簇{by_pid[p]['cluster']}：{by_pid[p]['fact_des']}" for p in pids) or "（无）"
+            try:
+                r = self.llms["ranker"].json(
+                    "ranker", P.RANKER.replace("{sup_max}", str(sup_max)).replace("{conf_max}", str(conf_max)),
+                    f"{head}\n\n===最终结论===\n{concl}\n\n===各口径组裁决===\n{dec}\n\n"
+                    f"===支撑证据候选===\n{fmt_r('S', sup_pool)}\n\n===冲突证据候选===\n{fmt_r('C', conf_pool)}")
+                rs = [p for p in dict.fromkeys(r.get("support") or []) if p in sup_pool][:sup_max]
+                rc = [p for p in dict.fromkeys(r.get("conflict") or []) if p in conf_pool and p not in rs][:conf_max]
+                arbiter["ranker"] = {"support": rs, "conflict": rc, "why": r.get("why", ""),
+                                     "pool": {"support": len(sup_pool), "conflict": len(conf_pool)}}
+                if rs:
+                    sup_sel = rs
+                if rc or not conf_pool:
+                    conf_ids = rc
+            except Exception as e:  # noqa: BLE001
+                logger.warning(f"[{qid}] 证据精选失败，沿用启发式排序：{str(e)[:120]}")
         conf_sel = [items[p] for p in conf_ids]
         arbiter["arbiter_selected"] = {"supporting_evidence": arbiter.get("supporting_evidence"),
                                        "conflicting_evidence": arbiter.get("conflicting_evidence")}
