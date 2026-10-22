@@ -329,17 +329,19 @@ class TopicRun:
             return (1.0 if items[p].get("weight") == "core" else 0.0) + prior * (1 - doc_q.get(e["doc_id"], 1.0)) \
                 + 0.5 * e["confidence"]["score"]
 
-        def pick(pids, cap):
+        def pick(pids, cap, per_cluster=1):
             pids = sorted(pids, key=lambda p: -rank_score(p))
-            out, seen = [], set()
+            out, seen = [], {}
             for p in pids:
                 cl = by_pid[p]["cluster"]
-                if cl in seen:
+                if seen.get(cl, 0) >= per_cluster:
                     continue
-                seen.add(cl); out.append(p)
+                seen[cl] = seen.get(cl, 0) + 1; out.append(p)
             return out[:cap]
         sup_sel = pick(sup, int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7")))
-        conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], int(os.getenv("DUOZHI_SELECT_CONF_MAX", "5")))
+        # 冲突一侧：同一冲突说法常被多家媒体分别报道，参考答案会分别列出，所以同源簇允许多留一条、上限放宽
+        conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8")),
+                        int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2")))
         conf_sel = [items[p] for p in conf_ids]
         arbiter["arbiter_selected"] = {"supporting_evidence": arbiter.get("supporting_evidence"),
                                        "conflicting_evidence": arbiter.get("conflicting_evidence")}
