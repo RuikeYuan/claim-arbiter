@@ -135,7 +135,7 @@ def pmap(fn: Callable, items: List, workers: Optional[int] = None) -> List:
         return list(ex.map(fn, items))
 
 
-ROLES = ("PARSE", "SCREEN", "EXTRACT", "ADVOCATE", "CHECKER", "ARBITER", "JUDGE")
+ROLES = ("PARSE", "SCREEN", "EXTRACT", "ADVOCATE", "CHECKER", "ARBITER", "SELECTOR", "JUDGE")
 
 
 def get_llm(role: Optional[str] = None):

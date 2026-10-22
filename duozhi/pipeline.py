@@ -86,7 +86,7 @@ class TopicRun:
         self.questions = questions
         self.screen_mode = screen_mode
         # 每个角色可配置不同模型（见 llm.get_llm），未单独配置的角色共用默认模型
-        self.llms = {r: get_llm(r) for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter")}
+        self.llms = {r: get_llm(r) for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector")}
         self.pmap = {p.para_id: p for p in self.corpus.paragraphs}
         self.trace: Dict = {"topic": topic_dir.name}
 
@@ -232,7 +232,58 @@ class TopicRun:
             arbiter["conclusion"] = fix.get("conclusion", arbiter["conclusion"])
             arbiter["number_check"] = {"unsupported": bad,
                                        "after_rewrite": unsupported_numbers(arbiter["conclusion"], texts, q["question"])}
+        if os.getenv("DUOZHI_SELECTOR", "1") != "0":
+            self.select_evidence(q, head, arbiter)
         return {"advocates": advocates, "checker": checker, "arbiter": arbiter}
+
+    def select_evidence(self, q: Dict, head: str, arbiter: Dict) -> None:
+        """证据挑选员：结论定下后逐条判定候选证据为 支撑/冲突/无关，替换仲裁者顺手挑选的证据"""
+        qid = q["question_id"]
+        cands = self.evidence[qid]
+        if not cands:
+            return
+        concl = arbiter.get("conclusion", "")
+        dec = json.dumps([{k: d.get(k) for k in ("adopted", "rejected", "parallel", "intermediate_conclusion")}
+                          for d in arbiter.get("decisions", [])], ensure_ascii=False)
+        size = int(os.getenv("DUOZHI_SELECT_BATCH", "20"))
+        chunks = [cands[i:i + size] for i in range(0, len(cands), size)]
+
+        def fmt(es):
+            return "\n".join(f"【{e['para_id']}】时间{e['publish_time'][:16]} 等级{e['source_level']} 同源簇{e['cluster']}\n"
+                             f"  事实：{e['fact_des']}\n  原文：{e['quote'][:EVID_SHOW_MAX]}" for e in es)
+        outs = pmap(lambda es: self.llms["selector"].json(
+            "selector", P.SELECTOR, f"{head}\n\n===最终结论===\n{concl}\n\n===各口径组裁决===\n{dec}\n\n===候选证据===\n{fmt(es)}"),
+            chunks)
+        items = {}
+        for o in outs:
+            for it in (o.get("items", []) if isinstance(o, dict) else o):
+                if isinstance(it, dict) and it.get("para_id"):
+                    items[it["para_id"]] = it
+        valid = {e["para_id"] for e in cands}
+        sup = [p for p, it in items.items() if p in valid and it.get("label") == "support"]
+        conf = [it for p, it in items.items() if p in valid and it.get("label") == "conflict"]
+        # 排序：core 优先，其次证据置信度；同源簇只留一条；每题设上限
+        by_pid = {e["para_id"]: e for e in cands}
+
+        def pick(pids, cap):
+            pids = sorted(pids, key=lambda p: (items[p].get("weight") != "core", -by_pid[p]["confidence"]["score"]))
+            out, seen = [], set()
+            for p in pids:
+                cl = by_pid[p]["cluster"]
+                if cl in seen:
+                    continue
+                seen.add(cl); out.append(p)
+            return out[:cap]
+        sup_sel = pick(sup, int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7")))
+        conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], int(os.getenv("DUOZHI_SELECT_CONF_MAX", "5")))
+        conf_sel = [items[p] for p in conf_ids]
+        arbiter["arbiter_selected"] = {"supporting_evidence": arbiter.get("supporting_evidence"),
+                                       "conflicting_evidence": arbiter.get("conflicting_evidence")}
+        arbiter["selector_items"] = list(items.values())
+        if sup_sel or conf_sel:
+            arbiter["supporting_evidence"] = sup_sel
+            arbiter["conflicting_evidence"] = [{"para_id": c["para_id"], "resolution_type": c.get("resolution_type", "Other"),
+                                                "why": c.get("why", "")} for c in conf_sel]
 
     # 5. 说法 → 支撑/冲突 映射 + 各类输出
     def assemble(self, q: Dict, delib: Dict) -> Dict:

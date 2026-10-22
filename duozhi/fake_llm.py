@@ -69,6 +69,12 @@ class FakeLLM:
         return {"groups": [{"group_id": "G1", "caliber": "fake", "claims": cs, "is_real_conflict": True, "note": ""}],
                 "timeliness": [], "source_issues": [], "overreach": []}
 
+    def _selector(self, system, user):
+        pids = re.findall(r"【([^】]+)】", user.split("===候选证据===")[-1])
+        labs = ["support", "conflict", "none"]
+        return {"items": [{"para_id": p, "label": labs[i % 3], "weight": "core", "resolution_type": "Credibility", "why": "fake"}
+                          for i, p in enumerate(pids)]}
+
     def _arbiter(self, system, user):
         cs = self._claims(user)
         return {"decisions": [{"group_id": "G1", "adopted": cs[:1],
