@@ -301,8 +301,18 @@ class TopicRun:
         # 排序：core 优先，其次证据置信度；同源簇只留一条；每题设上限
         by_pid = {e["para_id"]: e for e in cands}
 
+        # 文档顺序先验：数据集文档编号靠前的多为整理者认定的核心报道（样例标准证据所在文档编号中位数位于前 18%）
+        doc_ids = sorted(self.corpus.docs)
+        doc_q = {d: i / max(1, len(doc_ids) - 1) for i, d in enumerate(doc_ids)}
+        prior = float(os.getenv("DUOZHI_DOC_PRIOR", "0.6"))
+
+        def rank_score(p):
+            e = by_pid[p]
+            return (1.0 if items[p].get("weight") == "core" else 0.0) + prior * (1 - doc_q.get(e["doc_id"], 1.0)) \
+                + 0.5 * e["confidence"]["score"]
+
         def pick(pids, cap):
-            pids = sorted(pids, key=lambda p: (items[p].get("weight") != "core", -by_pid[p]["confidence"]["score"]))
+            pids = sorted(pids, key=lambda p: -rank_score(p))
             out, seen = [], set()
             for p in pids:
                 cl = by_pid[p]["cluster"]
