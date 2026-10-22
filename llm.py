@@ -51,16 +51,32 @@ def parse_json(text: str) -> Any:
     raise ValueError(f"无法解析为 JSON：{t[:200]}")
 
 
+def _load_env_file(path: Path = Path(".env.local")) -> None:
+    """读取本地 .env.local（KEY=VALUE 每行一条），不覆盖已设置的环境变量；该文件不应提交到仓库"""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_env_file()
+
+
 class LLM:
     def __init__(self, api_key: Optional[str] = None, base_url: Optional[str] = None,
-                 model: Optional[str] = None, temperature: float = 0.0):
+                 model: Optional[str] = None, temperature: float = 0.0,
+                 extra_body: Optional[dict] = None, role: str = "default"):
         from openai import OpenAI
+        self.role = role
         self.model = model or os.environ["DUOZHI_LLM_MODEL"]
         self.client = OpenAI(api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
                              base_url=base_url or os.getenv("DUOZHI_LLM_BASE_URL"), max_retries=0)
         self.temperature = temperature
         # 厂商专有参数，例：智谱 '{"thinking":{"type":"enabled","effort":"low"}}'
-        self.extra_body = json.loads(os.getenv("DUOZHI_LLM_EXTRA", "{}") or "{}")
+        self.extra_body = extra_body if extra_body is not None else json.loads(os.getenv("DUOZHI_LLM_EXTRA", "{}") or "{}")
         self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0, "errors": 0}
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -115,8 +131,19 @@ def pmap(fn: Callable, items: List, workers: Optional[int] = None) -> List:
         return list(ex.map(fn, items))
 
 
-def get_llm():
+ROLES = ("PARSE", "SCREEN", "EXTRACT", "ADVOCATE", "CHECKER", "ARBITER", "JUDGE")
+
+
+def get_llm(role: Optional[str] = None):
+    """按角色取模型：优先 DUOZHI_<ROLE>_MODEL / _API_KEY / _BASE_URL / _EXTRA，缺省回落到 DUOZHI_LLM_*。
+    例：初筛走 DeepSeek，其余走智谱
+      DUOZHI_SCREEN_MODEL=deepseek-flash  DUOZHI_SCREEN_BASE_URL=https://api.deepseek.com  DUOZHI_SCREEN_API_KEY=sk-...
+    """
     if os.getenv("DUOZHI_LLM_FAKE") == "1":
         from duozhi.fake_llm import FakeLLM
         return FakeLLM()
-    return LLM()
+    r = (role or "").upper()
+    g = lambda k: os.getenv(f"DUOZHI_{r}_{k}") if r else None  # noqa: E731
+    extra = g("EXTRA")
+    return LLM(api_key=g("API_KEY"), base_url=g("BASE_URL"), model=g("MODEL"),
+               extra_body=json.loads(extra) if extra else None, role=r or "default")

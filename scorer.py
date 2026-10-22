@@ -172,5 +172,5 @@ if __name__ == "__main__":
     judge = None
     if use_sem:
         from duozhi.llm import get_llm
-        judge = get_llm()
+        judge = get_llm("judge")
     print(json.dumps(score(Path(args[0]), Path(args[1]), judge), ensure_ascii=False, indent=2))

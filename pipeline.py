@@ -50,14 +50,15 @@ class TopicRun:
         self.corpus = TopicCorpus.load(topic_dir)
         self.questions = questions
         self.screen_mode = screen_mode
-        self.llm = get_llm()
+        # 每个角色可配置不同模型（见 llm.get_llm），未单独配置的角色共用默认模型
+        self.llms = {r: get_llm(r) for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter")}
         self.pmap = {p.para_id: p for p in self.corpus.paragraphs}
         self.trace: Dict = {"topic": topic_dir.name}
 
     # 1. 问题解析
     def parse(self):
         user = f"专题：{self.corpus.name}\n" + "\n".join(f"{q['question_id']}: {q['question']}" for q in self.questions)
-        out = self.llm.json("parse", P.PARSE_QUESTION, user)
+        out = self.llms["parse"].json("parse", P.PARSE_QUESTION, user)
         by_id = {q["question_id"]: q for q in out.get("questions", [])}
         self.parsed = []
         for q in self.questions:
@@ -88,7 +89,7 @@ class TopicRun:
         # 初筛只给问题、不给说法：说法拆分改动时初筛缓存仍可复用
         qtext = "\n".join(f"Q {q['question_id']}: {q['question']}" for q in self.questions)
         logger.info(f"[{self.corpus.name}] 初筛 {len(paras)} 段，{len(batches)} 批")
-        results = pmap(lambda b: self.llm.json("screen", P.SCREEN, f"{qtext}\n\n===段落===\n" + "\n\n".join(b)), batches)
+        results = pmap(lambda b: self.llms["screen"].json("screen", P.SCREEN, f"{qtext}\n\n===段落===\n" + "\n\n".join(b)), batches)
         valid_q = {q["question_id"] for q in self.parsed}
         self.hits = {}  # (qid, para_id) -> {strength, why}
         for r in results:
@@ -115,7 +116,7 @@ class TopicRun:
             q, pids = job
             claims = "\n".join(f"  说法 {c['claim_id']}: {c['text']}" for c in q["claims"])
             user = f"问题：{q['question']}\n候选说法：\n{claims}\n\n" + "\n\n".join(_fmt_para(self.pmap[p], 3000) for p in pids)
-            return q["question_id"], self.llm.json("extract", P.EXTRACT, user).get("facts", [])
+            return q["question_id"], self.llms["extract"].json("extract", P.EXTRACT, user).get("facts", [])
 
         valid_c = {q["question_id"]: {c["claim_id"] for c in q["claims"]} for q in self.parsed}
         facts = {}
@@ -150,6 +151,13 @@ class TopicRun:
                 "confidence": evidence_confidence(p.source_credibility, f.get("source_level", ""), strength),
             })
 
+    def usage(self) -> Dict:
+        """按角色汇总调用量与 token（同一模型实例被多个角色共用时只计一次）"""
+        out = {}
+        for role, l in self.llms.items():
+            out[role] = {"model": getattr(l, "model", "fake"), **l.usage}
+        return out
+
     def _fmt_evidence(self, qid: str) -> str:
         rows = []
         for e in self.evidence[qid]:
@@ -164,12 +172,12 @@ class TopicRun:
         qid = q["question_id"]
         head = f"问题：{q['question']}\n说法：\n" + "\n".join(f"  {c['claim_id']}: {c['text']}" for c in q["claims"])
         ev = self._fmt_evidence(qid)
-        advocates = pmap(lambda c: self.llm.json(
+        advocates = pmap(lambda c: self.llms["advocate"].json(
             "advocate", P.ADVOCATE.replace("{claim_id}", c["claim_id"]).replace("{claim_text}", c["text"]),
             f"{head}\n\n===证据===\n{ev}"), q["claims"])
         adv_txt = json.dumps(advocates, ensure_ascii=False)
-        checker = self.llm.json("checker", P.CHECKER, f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}")
-        arbiter = self.llm.json("arbiter", P.ARBITER,
+        checker = self.llms["checker"].json("checker", P.CHECKER, f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}")
+        arbiter = self.llms["arbiter"].json("arbiter", P.ARBITER,
                                 f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}\n\n===核查报告===\n"
                                 f"{json.dumps(checker, ensure_ascii=False)}")
         # 数字回查：结论中的数字必须出自证据原文
@@ -177,7 +185,7 @@ class TopicRun:
         bad = unsupported_numbers(arbiter.get("conclusion", ""), texts, q["question"])
         if bad:
             logger.warning(f"[{qid}] 结论含原文不存在的数字 {bad}，要求重写")
-            fix = self.llm.json("rewrite", P.REWRITE_NUMBERS.replace("{bad}", "、".join(bad)),
+            fix = self.llms["arbiter"].json("rewrite", P.REWRITE_NUMBERS.replace("{bad}", "、".join(bad)),
                                 f"原结论：{arbiter.get('conclusion', '')}\n\n===证据===\n{ev}")
             arbiter["conclusion_before_number_check"] = arbiter.get("conclusion", "")
             arbiter["conclusion"] = fix.get("conclusion", arbiter["conclusion"])
@@ -338,7 +346,7 @@ class TopicRun:
             "resolution.json": [r for o in outs for r in o["resolution"]],
             "causal.json": [c for o in outs for c in o["causal"]],
             "graph.json": [o["graph"] for o in outs],
-            "trace.json": self.trace | {"llm_usage": self.llm.usage},
+            "trace.json": self.trace | {"llm_usage": self.usage()},
         }
         for name, data in files.items():
             (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -346,7 +354,7 @@ class TopicRun:
         bad = [e["fact_id"] for e in evidence
                if self.corpus.docs[e["doc_id"]]["content"][e["char_start"]:e["char_end"]] != e["quote"]]
         logger.info(f"[{self.corpus.name}] 完成：证据 {len(evidence)} 条，quote 不可定位 {len(bad)} 条，"
-                    f"LLM 调用 {self.llm.usage}")
+                    f"LLM 调用 {self.usage()}")
         return files
 
 
