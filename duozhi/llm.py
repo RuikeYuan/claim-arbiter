@@ -83,7 +83,9 @@ class LLM:
     def _cache_path(self, task: str, system: str, user: str) -> Path:
         # 厂商参数（如思考模式开关）会改变输出，必须计入缓存键
         extra = json.dumps(self.extra_body, sort_keys=True) if self.extra_body else ""
-        h = hashlib.sha256(f"{self.model}\n{extra}\n{task}\n{system}\n{user}".encode()).hexdigest()[:24]
+        # DUOZHI_CACHE_SALT_<TASK>：给某类调用换一个缓存键，用于重复采样、测量随机波动
+        salt = os.getenv(f"DUOZHI_CACHE_SALT_{task.split('-')[0].upper()}", "")
+        h = hashlib.sha256(f"{self.model}\n{extra}\n{salt}{task}\n{system}\n{user}".encode()).hexdigest()[:24]
         return CACHE_DIR / f"{task}-{h}.json"
 
     def json(self, task: str, system: str, user: str, retries: int = 6,
