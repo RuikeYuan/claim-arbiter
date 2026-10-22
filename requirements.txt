@@ -1,0 +1,5 @@
+openai>=1.40
+loguru
+rank_bm25
+jieba
+json-repair
