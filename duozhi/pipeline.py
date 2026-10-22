@@ -16,6 +16,7 @@ import json
 import os
 from collections import Counter, defaultdict
 from pathlib import Path
+from urllib.parse import urlparse
 from typing import Dict, List
 
 from loguru import logger
@@ -40,9 +41,12 @@ def _fmt_questions(parsed: List[Dict]) -> str:
     return "\n".join(lines)
 
 
-def _fmt_para(p, limit: int) -> str:
+def _fmt_para(p, limit: int, with_src: bool = False) -> str:
     t = p.text if len(p.text) <= limit else p.text[:limit] + "……(截断)"
-    return f"【{p.para_id}】({p.publish_time[:16]} | {p.title[:40]})\n{t}"
+    src = ""
+    if with_src and p.url:
+        src = " | 来源网站 " + urlparse(p.url).netloc.removeprefix("www.")
+    return f"【{p.para_id}】({p.publish_time[:16]} | {p.title[:40]}{src})\n{t}"
 
 
 def vote_arbiters(samples: List[Dict]) -> Dict:
@@ -86,7 +90,7 @@ class TopicRun:
         self.questions = questions
         self.screen_mode = screen_mode
         # 每个角色可配置不同模型（见 llm.get_llm），未单独配置的角色共用默认模型
-        self.llms = {r: get_llm(r) for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector")}
+        self.llms = {r: get_llm(r) for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector", "reviewer")}
         self.pmap = {p.para_id: p for p in self.corpus.paragraphs}
         self.trace: Dict = {"topic": topic_dir.name}
 
@@ -151,7 +155,7 @@ class TopicRun:
         def run(job):
             q, pids = job
             claims = "\n".join(f"  说法 {c['claim_id']}: {c['text']}" for c in q["claims"])
-            user = f"问题：{q['question']}\n候选说法：\n{claims}\n\n" + "\n\n".join(_fmt_para(self.pmap[p], 3000) for p in pids)
+            user = f"问题：{q['question']}\n候选说法：\n{claims}\n\n" + "\n\n".join(_fmt_para(self.pmap[p], 3000, with_src=True) for p in pids)
             r = self.llms["extract"].json("extract", P.EXTRACT, user)
             return q["question_id"], (r if isinstance(r, list) else r.get("facts", []))  # 模型偶尔直接输出数组
 
@@ -209,6 +213,10 @@ class TopicRun:
         qid = q["question_id"]
         head = f"问题：{q['question']}\n说法：\n" + "\n".join(f"  {c['claim_id']}: {c['text']}" for c in q["claims"])
         ev = self._fmt_evidence(qid)
+        if os.getenv("DUOZHI_MODE") == "single":
+            # 单智能体基线：一个智能体一次完成结论与证据挑选，用于和多智能体协同对比
+            arbiter = self.llms["arbiter"].json("single", P.SINGLE_AGENT, f"{head}\n\n===证据===\n{ev}")
+            return {"advocates": [], "checker": {}, "arbiter": arbiter if isinstance(arbiter, dict) else {}}
         advocates = pmap(lambda c: self.llms["advocate"].json(
             "advocate", P.ADVOCATE.replace("{claim_id}", c["claim_id"]).replace("{claim_text}", c["text"]),
             f"{head}\n\n===证据===\n{ev}"), q["claims"])
@@ -234,7 +242,25 @@ class TopicRun:
                                        "after_rewrite": unsupported_numbers(arbiter["conclusion"], texts, q["question"])}
         if os.getenv("DUOZHI_SELECTOR", "1") != "0":
             self.select_evidence(q, head, arbiter)
+        arbiter["review"] = self.review(q, head, arbiter)
         return {"advocates": advocates, "checker": checker, "arbiter": arbiter}
+
+    def review(self, q: Dict, head: str, arbiter: Dict) -> Dict:
+        """审校员：检查结论的风险项，结果用于置信度的风险系数"""
+        by_pid = {e["para_id"]: e for e in self.evidence[q["question_id"]]}
+        sup = [by_pid[p] for p in arbiter.get("supporting_evidence") or [] if p in by_pid]
+        conf = [by_pid[c["para_id"]] for c in arbiter.get("conflicting_evidence") or []
+                if isinstance(c, dict) and c.get("para_id") in by_pid]
+        chosen = {e["para_id"] for e in sup + conf}
+        rest = [e for e in self.evidence[q["question_id"]] if e["para_id"] not in chosen]
+        fmt = lambda es: "\n".join(f"【{e['para_id']}】等级{e['source_level']} 时间{e['publish_time'][:10]} {e['fact_des']}" for e in es) or "（无）"  # noqa: E731
+        dec = json.dumps([{k: d.get(k) for k in ("adopted", "rejected", "parallel", "why_adopted")}
+                          for d in arbiter.get("decisions", [])], ensure_ascii=False)
+        r = self.llms["reviewer"].json("reviewer", P.REVIEWER,
+                                       f"{head}\n\n===结论===\n{arbiter.get('conclusion', '')}\n\n===裁决===\n{dec}\n\n"
+                                       f"===支撑证据===\n{fmt(sup)}\n\n===冲突证据===\n{fmt(conf)}\n\n"
+                                       f"===其他候选证据（结论中的事实可能出自这里）===\n{fmt(rest)}")
+        return r if isinstance(r, dict) else {"risks": r if isinstance(r, list) else []}
 
     def select_evidence(self, q: Dict, head: str, arbiter: Dict) -> None:
         """证据挑选员：结论定下后逐条判定候选证据为 支撑/冲突/无关，替换仲裁者顺手挑选的证据"""
@@ -348,7 +374,7 @@ class TopicRun:
                 groups_with_ev += 1
         steps = len(decisions) + 1
         with_ev = groups_with_ev + (1 if sup_ev else 0)
-        conf = claim_confidence(sup_ev, unresolved, steps, with_ev)
+        conf = claim_confidence(sup_ev, unresolved, steps, with_ev, arb.get("review"))
 
         # 冲突消解记录
         ev_by_claim = defaultdict(list)

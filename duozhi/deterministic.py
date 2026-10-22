@@ -57,33 +57,50 @@ def evidence_confidence(source_credibility: float | None, source_level: str, str
             "calc": f"0.4×{c} + 0.4×{lw} + 0.2×{sw} = {score:.3f}"}
 
 
-def claim_confidence(support: List[Dict], conflict_unresolved: int, chain_steps: int, chain_steps_with_evidence: int) -> Dict:
+RISK_FACTOR = {"high": 0.6, "medium": 0.85, "low": 0.95}
+W = {"S_src": 0.35, "S_indep": 0.25, "S_consist": 0.20, "S_chain": 0.20}
+
+
+def claim_confidence(support: List[Dict], conflict_unresolved: int, chain_steps: int, chain_steps_with_evidence: int,
+                     review: Dict | None = None) -> Dict:
     """
-    结论/说法置信度 = S_src × S_indep × S_consist × S_chain
-      S_src     信源可信度：支撑证据置信度均值
-      S_indep   证据数量：1 - 0.5^n，n 为独立来源（同源簇）数
-      S_consist 一致性：1 / (1 + 未消解冲突簇数)
-      S_chain   推理链完整度：有证据支撑的推理环节 / 推理环节总数
+    结论置信度 C = B × R
+      B（证据基础分）= 0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain
+        S_src     信源可信度：支撑证据置信度最高的 5 条取均值
+        S_indep   证据数量：1 - 0.5^n，n 为支撑证据的独立来源（同源簇）数
+        S_consist 一致性：1 / (1 + 未消解冲突口径组数)
+        S_chain   推理链完整度：有证据支撑的推理环节 / 推理环节总数
+      R（审校风险系数）= 审校员指出的每项风险相乘：高风险 ×0.6，中风险 ×0.85，低风险 ×0.95；无风险为 1
+    分档：高 ≥0.8，中 0.5–0.8，低 <0.5。没有任何风险、且证据充分的结论才可能进入"高"。
     """
     if not support:
         return {"score": 0.0, "tier": "低", "formula": "无支撑证据", "terms": {}, "calc": "0"}
-    s_src = sum(e["confidence"]["score"] for e in support) / len(support)
+    top = sorted((e["confidence"]["score"] for e in support), reverse=True)[:5]
+    s_src = sum(top) / len(top)
     n_indep = len({e["cluster"] for e in support})
     s_indep = 1 - 0.5 ** n_indep
     s_cons = 1 / (1 + conflict_unresolved)
     s_chain = chain_steps_with_evidence / chain_steps if chain_steps else 0.0
-    score = s_src * s_indep * s_cons * s_chain
+    base = W["S_src"] * s_src + W["S_indep"] * s_indep + W["S_consist"] * s_cons + W["S_chain"] * s_chain
+    risks = [r for r in (review or {}).get("risks", []) if isinstance(r, dict)]
+    r_factor = 1.0
+    for r in risks:
+        r_factor *= RISK_FACTOR.get(r.get("severity"), 0.85)
+    score = base * r_factor
     return {"score": round(score, 3), "tier": tier(score),
-            "formula": "S_src × S_indep × S_consist × S_chain",
+            "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R",
             "terms": {"S_src": round(s_src, 3), "S_indep": round(s_indep, 3), "n_independent_sources": n_indep,
-                      "S_consist": round(s_cons, 3), "unresolved_conflict_clusters": conflict_unresolved,
+                      "S_consist": round(s_cons, 3), "unresolved_conflict_groups": conflict_unresolved,
                       "S_chain": round(s_chain, 3), "chain_steps": chain_steps,
-                      "chain_steps_with_evidence": chain_steps_with_evidence},
-            "calc": f"{s_src:.3f} × {s_indep:.3f} × {s_cons:.3f} × {s_chain:.3f} = {score:.3f}"}
+                      "chain_steps_with_evidence": chain_steps_with_evidence,
+                      "B": round(base, 3), "R": round(r_factor, 3),
+                      "risks": [{k: r.get(k) for k in ("code", "severity", "why")} for r in risks]},
+            "calc": (f"(0.35×{s_src:.3f} + 0.25×{s_indep:.3f} + 0.20×{s_cons:.3f} + 0.20×{s_chain:.3f}) × {r_factor:.3f}"
+                     f" = {base:.3f} × {r_factor:.3f} = {score:.3f}")}
 
 
 def tier(score: float) -> str:
-    return "高" if score >= 0.7 else ("中" if score >= 0.45 else "低")
+    return "高" if score >= 0.8 else ("中" if score >= 0.5 else "低")
 
 
 # ---------- 结论数字回查 ----------

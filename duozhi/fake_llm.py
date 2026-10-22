@@ -69,6 +69,12 @@ class FakeLLM:
         return {"groups": [{"group_id": "G1", "caliber": "fake", "claims": cs, "is_real_conflict": True, "note": ""}],
                 "timeliness": [], "source_issues": [], "overreach": []}
 
+    def _single(self, system, user):
+        return self._arbiter(system, user)
+
+    def _reviewer(self, system, user):
+        return {"risks": []}
+
     def _selector(self, system, user):
         pids = re.findall(r"【([^】]+)】", user.split("===候选证据===")[-1])
         labs = ["support", "conflict", "none"]
