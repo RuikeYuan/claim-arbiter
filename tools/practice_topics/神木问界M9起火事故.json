@@ -1,0 +1,38 @@
+{
+  "topic": "练习-神木问界M9撞灯柱起火（2026.10）",
+  "note": "自建练习专题：只标参考结论，不标证据；参考结论由 Claude 依据公开报道摘要拟定，用于检验结论判断的泛化，使用前请人工核对。",
+  "urls": [
+    "https://www.sina.cn/weibo/detail/5356497284369445.html",
+    "https://www.sina.cn/weibo/detail/5356503361391374.html",
+    "https://www.sina.cn/weibo/detail/5356522527786715.html",
+    "https://www.sina.cn/weibo/detail/5356588531713756.html",
+    "https://www.sina.cn/weibo/detail/5356592920790572.html",
+    "https://www.sina.cn/weibo/detail/5356708244750691.html",
+    "https://www.sina.cn/weibo/detail/5356732785103472.html",
+    "https://www.sina.cn/weibo/detail/5356585043889325.html",
+    "https://www.sina.cn/weibo/detail/5356741208312409.html",
+    "https://sina.cn/weibo/detail/5356743701823534.html",
+    "https://www.sina.cn/weibo/detail/5356745761228557.html",
+    "https://www.sina.cn/weibo/detail/5356497090383961.html",
+    "https://www.sina.cn/weibo/detail/5356743443088434.html",
+    "https://www.sina.cn/weibo/detail/5356609046054048.html",
+    "https://www.sina.cn/weibo/detail/5356871563087029.html",
+    "https://www.sina.cn/weibo/detail/5356518602968295.html",
+    "https://www.sina.cn/weibo/detail/5356851740803895.html",
+    "https://www.sina.cn/weibo/detail/5356561352361304.html",
+    "https://post.smzdm.com/p/a26xk8oq/",
+    "https://news.qq.com/rain/a/20260603A06KI500",
+    "https://finance.sina.com.cn/wm/2026-06-03/doc-iniacaes2523941.shtml"
+  ],
+  "questions": [
+    {"question_id": "q_001",
+     "question": "神木问界M9事故起火，是电池爆燃或智驾失控所致，还是高速撞击后机舱线路短路、油液泄漏所致？",
+     "conclusion": "“电池爆燃”“智驾失控”均无证据支撑；“高速撞击导致机舱线路短路及油液泄漏起火”是车企（问界用户服务）的初步分析，警方仅确认系单方事故、调查仍在进行，尚未公布起火原因。起火原因以车企初步分析为现有唯一具体说法，官方结论待交警调查。"},
+    {"question_id": "q_002",
+     "question": "“事发时车速139.1km/h、处于人工驾驶状态”是警方的认定，还是车企的说法？",
+     "conclusion": "是车企的单方说法：139.1km/h车速、限速50km/h、人工驾驶状态均出自问界10月21日的说明，警方说明只确认单方事故、司机一人遇难、调查进行中，未提及车速与驾驶状态。部分媒体标题称“警方通报139码”属于转述错误；车速数据来源（后台数据或EDR）车企未说明，尚无独立核实。"},
+    {"question_id": "q_003",
+     "question": "事故现场视频被下架，是否说明有人在掩盖事故真相？",
+     "conclusion": "不能认定：素材中没有说明视频由谁、因何下架，也没有任何证据显示其与掩盖事故原因有关；“掩盖真相”属于网友推测。警方与车企均已公开说明并表示以最终调查结论为准，是否存在不当删帖公开信息层面不可判定。"}
+  ]
+}
