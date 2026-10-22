@@ -14,7 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, List
 
@@ -43,6 +43,41 @@ def _fmt_questions(parsed: List[Dict]) -> str:
 def _fmt_para(p, limit: int) -> str:
     t = p.text if len(p.text) <= limit else p.text[:limit] + "……(截断)"
     return f"【{p.para_id}】({p.publish_time[:16]} | {p.title[:40]})\n{t}"
+
+
+def vote_arbiters(samples: List[Dict]) -> Dict:
+    """多次仲裁结果投票：支撑/冲突证据保留过半数样本选中的段落；结论、裁决取证据选择与投票结果最接近的那一次"""
+    if len(samples) == 1:
+        return samples[0]
+    need = len(samples) // 2 + 1
+    sup_cnt, conf_cnt, conf_first = Counter(), Counter(), {}
+    for s in samples:
+        for pid in dict.fromkeys(p for p in s.get("supporting_evidence") or [] if isinstance(p, str)):
+            sup_cnt[pid] += 1
+        for c in s.get("conflicting_evidence") or []:
+            if isinstance(c, dict) and c.get("para_id") and c["para_id"] not in conf_first:
+                conf_first[c["para_id"]] = c
+        for pid in {c.get("para_id") for c in s.get("conflicting_evidence") or [] if isinstance(c, dict)} - {None}:
+            conf_cnt[pid] += 1
+    sup = [p for p, k in sup_cnt.items() if k >= need]
+    conf = [p for p, k in conf_cnt.items() if k >= need and p not in sup]
+
+    def jac(a, b):
+        a, b = set(a), set(b)
+        return len(a & b) / len(a | b) if a | b else 1.0
+
+    def agree(s):
+        ss = [p for p in s.get("supporting_evidence") or [] if isinstance(p, str)]
+        cc = [c.get("para_id") for c in s.get("conflicting_evidence") or [] if isinstance(c, dict)]
+        return jac(ss, sup) + jac(cc, conf)
+
+    best = dict(max(samples, key=agree))
+    if sup or conf:
+        best["supporting_evidence"] = sup
+        best["conflicting_evidence"] = [conf_first[p] for p in conf]
+    best["votes"] = {"n": len(samples), "support": dict(sup_cnt), "conflict": dict(conf_cnt),
+                     "conclusions": [s.get("conclusion", "") for s in samples]}
+    return best
 
 
 class TopicRun:
@@ -100,6 +135,7 @@ class TopicRun:
                     if not prev or h.get("strength") == "full":
                         self.hits[(qid, pid)] = {"strength": h.get("strength", "partial"), "why": h.get("why", "")}
         logger.info(f"[{self.corpus.name}] 初筛命中 {len(self.hits)} 个(问题,段落)对")
+        self.trace["screen_hits"] = [{"question_id": q, "para_id": p, **v} for (q, p), v in self.hits.items()]
 
     # 3. 结构化抽取
     def extract(self):
@@ -116,7 +152,8 @@ class TopicRun:
             q, pids = job
             claims = "\n".join(f"  说法 {c['claim_id']}: {c['text']}" for c in q["claims"])
             user = f"问题：{q['question']}\n候选说法：\n{claims}\n\n" + "\n\n".join(_fmt_para(self.pmap[p], 3000) for p in pids)
-            return q["question_id"], self.llms["extract"].json("extract", P.EXTRACT, user).get("facts", [])
+            r = self.llms["extract"].json("extract", P.EXTRACT, user)
+            return q["question_id"], (r if isinstance(r, list) else r.get("facts", []))  # 模型偶尔直接输出数组
 
         valid_c = {q["question_id"]: {c["claim_id"] for c in q["claims"]} for q in self.parsed}
         facts = {}
@@ -177,9 +214,13 @@ class TopicRun:
             f"{head}\n\n===证据===\n{ev}"), q["claims"])
         adv_txt = json.dumps(advocates, ensure_ascii=False)
         checker = self.llms["checker"].json("checker", P.CHECKER, f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}")
-        arbiter = self.llms["arbiter"].json("arbiter", P.ARBITER,
-                                f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}\n\n===核查报告===\n"
-                                f"{json.dumps(checker, ensure_ascii=False)}")
+        arb_user = (f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}\n\n===核查报告===\n"
+                    f"{json.dumps(checker, ensure_ascii=False)}")
+        # 仲裁者独立裁决 N 次（DUOZHI_ARBITER_VOTES，默认 1，实验性），证据按多数票保留，结论取与投票结果最一致的一次
+        n = max(1, int(os.getenv("DUOZHI_ARBITER_VOTES", "1")))
+        samples = pmap(lambda i: self.llms["arbiter"].json("arbiter" if i == 0 else f"arbiter-v{i}", P.ARBITER, arb_user),
+                       list(range(n)), workers=n)
+        arbiter = vote_arbiters(samples)
         # 数字回查：结论中的数字必须出自证据原文
         texts = [e["quote"] for e in self.evidence[qid]]
         bad = unsupported_numbers(arbiter.get("conclusion", ""), texts, q["question"])
