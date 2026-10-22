@@ -80,6 +80,16 @@ class LLM:
         self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0, "errors": 0}
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
+    def _dump(self, task: str, system: str, user: str, output, cached: bool) -> None:
+        """DUOZHI_IO_DUMP=<文件>：把每次调用的完整输入输出追加写入 jsonl，便于审阅与演示"""
+        path = os.getenv("DUOZHI_IO_DUMP")
+        if not path:
+            return
+        rec = {"role": self.role, "task": task, "model": self.model, "cached": cached,
+               "system": system, "user": user, "output": output}
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
     def _cache_path(self, task: str, system: str, user: str) -> Path:
         # 厂商参数（如思考模式开关）会改变输出，必须计入缓存键
         extra = json.dumps(self.extra_body, sort_keys=True) if self.extra_body else ""
@@ -93,7 +103,9 @@ class LLM:
         cp = self._cache_path(task, system, user)
         if cp.exists():
             self.usage["cached"] += 1
-            return json.loads(cp.read_text(encoding="utf-8"))
+            data = json.loads(cp.read_text(encoding="utf-8"))
+            self._dump(task, system, user, data, True)
+            return data
         last_err = None
         for attempt in range(retries):
             try:
@@ -120,6 +132,7 @@ class LLM:
                     raise ValueError("输出被截断（思考过程占满 max_tokens），请调小批量或调大 DUOZHI_LLM_MAX_TOKENS")
                 data = parse_json(content)
                 cp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+                self._dump(task, system, user, data, False)
                 return data
             except Exception as e:  # noqa: BLE001
                 last_err = e
