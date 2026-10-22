@@ -81,7 +81,9 @@ class LLM:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     def _cache_path(self, task: str, system: str, user: str) -> Path:
-        h = hashlib.sha256(f"{self.model}\n{task}\n{system}\n{user}".encode()).hexdigest()[:24]
+        # 厂商参数（如思考模式开关）会改变输出，必须计入缓存键
+        extra = json.dumps(self.extra_body, sort_keys=True) if self.extra_body else ""
+        h = hashlib.sha256(f"{self.model}\n{extra}\n{task}\n{system}\n{user}".encode()).hexdigest()[:24]
         return CACHE_DIR / f"{task}-{h}.json"
 
     def json(self, task: str, system: str, user: str, retries: int = 6,
