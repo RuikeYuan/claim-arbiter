@@ -128,10 +128,13 @@ SELECTOR = """你是"证据挑选员"。结论已经由仲裁者确定，你的�
   判断时问自己：如果只读这一段，读者会得出和结论不同的判断吗？会，就是 conflict。
 - none：只提供背景、只与话题相关、或与结论无直接关系
 再给出 weight：core=结论离不开这条；minor=有关但可有可无。
+support 还要给出 directness（评价的是这条原文对**最终结论**的支持方式）：
+- direct：原文直接说出了结论中的事实或判断，读者不需要推理就能拿它当依据（例：结论说"该款为自主择业补偿金"，原文写"按规定给予自主择业经济补偿金"）
+- inferred：原文本身没有说出结论，要经过推理、换算、对比或与其他证据结合，才能支撑结论（例：结论说"当事人未被安置"，原文只写"本人称从未接到任何岗位通知"；或原文证明"官方曾采用另一口径"，由此推出两种口径并存）
 同一事实被多篇报道重复时，只把最权威、最完整的一条标 core，其余标 minor。
 冲突证据还要给出 resolution_type（Most_Recent / Source_Priority / Majority_Vote / Credibility / Other），表示它为何被排除。
 必须对每一条候选证据都给出判断，不得遗漏。
-输出 {"items":[{"para_id":"…","label":"support|conflict|none","weight":"core|minor","resolution_type":"…","why":"一句话"}]}"""
+输出 {"items":[{"para_id":"…","label":"support|conflict|none","weight":"core|minor","directness":"direct|inferred","resolution_type":"…","why":"一句话"}]}"""
 
 SINGLE_AGENT = """你是情报分析员（单智能体基线：独自完成全部研判，没有辩护人、核查员、仲裁者的协作）。
 根据给出的问题、候选说法和证据，直接给出结论，并挑选支撑证据与冲突证据。

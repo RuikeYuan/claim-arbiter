@@ -365,11 +365,21 @@ class TopicRun:
         sel_sup = [p for p in arb.get("supporting_evidence") or [] if p in by_pid]
         sel_conf = [c for c in arb.get("conflicting_evidence") or []
                     if isinstance(c, dict) and c.get("para_id") in by_pid and c["para_id"] not in sel_sup]
+        # verdict_label 评价证据对最终结论的支持方式（主办方口径）：原文直出 = full_support；
+        # 需要推理转化 = partial_support。由证据挑选员在结论定下后逐条判断；没有判断时退回抽取时的陈述完整度。
+        directness = {it.get("para_id"): it.get("directness") for it in arb.get("selector_items") or []
+                      if isinstance(it, dict)}
+
+        def sup_label(e):
+            d = directness.get(e["para_id"])
+            if d in ("direct", "inferred"):
+                return "full_support" if d == "direct" else "partial_support"
+            return "full_support" if e["strength"] == "full" else "partial_support"
         if sel_sup or sel_conf:
             # 仲裁者亲自挑选的证据优先（只选直接陈述结论断言的段落）
             for pid in dict.fromkeys(sel_sup):
                 e = by_pid[pid]
-                label = "full_support" if e["strength"] == "full" else "partial_support"
+                label = sup_label(e)
                 support.append({k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")} | {"verdict_label": label})
             seen = set()
             for c in sel_conf:
@@ -377,7 +387,7 @@ class TopicRun:
                     continue
                 seen.add(c["para_id"])
                 e = by_pid[c["para_id"]]
-                label = "full_support" if e["strength"] == "full" else "partial_support"
+                label = "partial_support"  # 冲突证据与结论相左，只能经推理（说明为何被排除）与结论发生关系
                 conflict.append({k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")}
                                 | {"verdict_label": label, "resolution_type": c.get("resolution_type", "Other"),
                                    "why": c.get("why", "")})
@@ -395,12 +405,11 @@ class TopicRun:
                     c_score += w; c_type = rejected[cid].get("resolution_type", "Other")
                 elif cid in accepted and rel == "refutes":
                     c_score += w; c_type = c_type or "Other"
-            label = "full_support" if e["strength"] == "full" else "partial_support"
-            item = {k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")} | {"verdict_label": label}
+            item = {k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")}
             if s_score and s_score >= c_score:      # 同一证据不同时进入两侧
-                support.append(item)
+                support.append(item | {"verdict_label": sup_label(e)})
             elif c_score:
-                conflict.append(item | {"resolution_type": c_type})
+                conflict.append(item | {"verdict_label": "partial_support", "resolution_type": c_type})
 
         # 置信度
         sup_ids = {s["para_id"] for s in support}
