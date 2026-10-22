@@ -16,25 +16,25 @@ def _shingles(text: str, n: int = 5) -> Set[str]:
 
 
 def same_source_clusters(paras: Dict[str, str], threshold: float = 0.45) -> Dict[str, str]:
-    """返回 para_id -> cluster_id。转载通稿的段落文本高度重合，归为同一独立来源"""
-    ids = list(paras)
-    sh = {i: _shingles(paras[i]) for i in ids}
-    parent = {i: i for i in ids}
-
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-
-    for a_i, a in enumerate(ids):
-        for b in ids[a_i + 1:]:
-            sa, sb = sh[a], sh[b]
+    """返回 para_id -> cluster_id。转载通稿的段落文本高度重合，归为同一独立来源。
+    每个段落只和各簇的代表段落（簇内第一段）比较，不做传递合并：
+    旧版并查集会因"A 转载了 B 的一部分、C 又转载了 A 的另一部分"把不同事实串成一大簇
+    （如刘翔专题体育局通报的各段与刘翔自述被并成一簇），导致每簇只留一条时丢掉独立事实。"""
+    reps: List[tuple] = []  # (cluster_id, shingles)
+    out = {}
+    for pid, text in paras.items():
+        sa = _shingles(text)
+        best, best_sim = None, 0.0
+        for cid, sb in reps:
             small = min(len(sa), len(sb)) or 1
-            if len(sa & sb) / small >= threshold:  # 以较短者为分母，捕捉"节选转载"
-                parent[find(a)] = find(b)
-    roots = {}
-    return {i: roots.setdefault(find(i), f"S{len(roots) + 1}") for i in ids}
+            sim = len(sa & sb) / small  # 以较短者为分母，捕捉"节选转载"
+            if sim >= threshold and sim > best_sim:
+                best, best_sim = cid, sim
+        if best is None:
+            best = f"S{len(reps) + 1}"
+            reps.append((best, sa))
+        out[pid] = best
+    return out
 
 
 # ---------- 来源等级 ----------
