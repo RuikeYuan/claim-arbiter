@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>证据链研判面板</title>
+<style>
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d1d1b; --muted:#6b6a66; --line:#e3e1db;
+  --accent:#1f5d8c; --accent-soft:#e6eef5;
+  --sup:#2f7d4f; --sup-soft:#e5f2ea; --conf:#b3462f; --conf-soft:#f8e7e2; --none:#8a877f;
+  --hi:#fff2b3; --warn:#9a6a00; --warn-soft:#fbf1d6;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:16px;margin:0;font-weight:600;letter-spacing:.02em}
+header .run{color:var(--muted);font-size:12px}
+header select{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;max-width:340px}
+header .sp{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;color:var(--ink)}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.primary:hover{color:#fff;opacity:.9}
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:calc(100vh - 53px)}
+nav{border-right:1px solid var(--line);background:var(--panel);padding:12px;overflow:auto}
+nav .q{padding:10px;border-radius:8px;cursor:pointer;margin-bottom:6px;border:1px solid transparent}
+nav .q:hover{background:var(--bg)}
+nav .q.active{background:var(--accent-soft);border-color:#c9d9e6}
+nav .q .id{font-family:var(--mono);font-size:12px;color:var(--muted)}
+nav .q .t{font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+main{padding:18px 24px 60px;overflow:auto;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.qtext{font-size:15px;font-weight:600;margin:0 0 10px}
+.concl{font-size:14px;line-height:1.75}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid}
+.tier-高{color:var(--sup);border-color:#b7dcc4;background:var(--sup-soft)}
+.tier-中{color:var(--warn);border-color:#ecd59a;background:var(--warn-soft)}
+.tier-低{color:var(--conf);border-color:#e8b8ab;background:var(--conf-soft)}
+.calc{font-family:var(--mono);font-size:12px;color:var(--muted);word-break:break-all}
+.edited{color:var(--accent);font-size:12px;font-weight:600}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:4px 0 14px}
+.tabs button{border:none;border-bottom:2px solid transparent;border-radius:0;background:none;padding:8px 14px;color:var(--muted)}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+h3{font-size:13px;margin:18px 0 8px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.ev{border:1px solid var(--line);border-left:4px solid var(--none);border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.ev.sup{border-left-color:var(--sup)} .ev.conf{border-left-color:var(--conf)}
+.ev .des{cursor:pointer}
+.ev .des:hover{color:var(--accent)}
+.meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;align-items:center}
+.meta select{font:inherit;font-size:12px;padding:1px 4px;border:1px solid var(--line);border-radius:4px}
+.pid{font-family:var(--mono);font-size:12px}
+.chip{display:inline-block;font-family:var(--mono);font-size:11px;padding:0 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);cursor:pointer;margin:2px 3px 2px 0}
+.chip:hover{text-decoration:underline}
+.acts{display:flex;gap:6px;margin-top:6px}
+.acts button{font-size:12px;padding:2px 8px}
+.acts button.on-sup{background:var(--sup);color:#fff;border-color:var(--sup)}
+.acts button.on-conf{background:var(--conf);color:#fff;border-color:var(--conf)}
+details{margin-bottom:8px}
+summary{cursor:pointer;color:var(--muted);font-size:13px}
+.step{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--line);margin-left:8px}
+.step:last-child{border-left-color:transparent}
+.step::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--panel);border:2px solid var(--accent)}
+.step .who{font-weight:600}
+.step .body{margin-top:4px}
+.sub{background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13px}
+.k{color:var(--muted)}
+.risk{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px dashed var(--line)}
+.risk:first-child{border-top:none}
+.risk.off{opacity:.45;text-decoration:line-through}
+.sev{font-size:11px;font-weight:700;border-radius:4px;padding:0 6px}
+.sev-high{background:var(--conf-soft);color:var(--conf)} .sev-medium{background:var(--warn-soft);color:var(--warn)} .sev-low{background:var(--bg);color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.diff{color:var(--accent);font-weight:600}
+aside{position:fixed;top:0;right:0;width:min(560px,100vw);height:100vh;background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.08);transform:translateX(100%);transition:transform .2s;z-index:10;display:flex;flex-direction:column}
+aside.open{transform:none}
+aside .hd{padding:14px 16px;border-bottom:1px solid var(--line)}
+aside .hd .t{font-weight:600}
+aside .doc{padding:12px 16px 40px;overflow:auto;flex:1;font-size:14px;line-height:1.8}
+aside .doc p{margin:0 0 10px;padding:4px 6px;border-radius:4px}
+aside .doc p.hl{background:var(--hi);outline:2px solid #e7c94a}
+.empty{color:var(--muted);font-style:italic}
+.small{font-size:12px;color:var(--muted)}
+@media (max-width: 860px){.layout{grid-template-columns:1fr} nav{border-right:none;border-bottom:1px solid var(--line);max-height:220px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>证据链研判面板</h1>
+  <span class="run" id="run"></span>
+  <select id="topic"></select>
+  <span class="sp"></span>
+  <span class="edited" id="editcount"></span>
+  <button id="reset">撤销全部修改</button>
+  <button class="primary" id="export">导出修改后的 JSON</button>
+</header>
+<div class="layout">
+  <nav id="qlist"></nav>
+  <main id="main"></main>
+</div>
+<aside id="drawer"><div class="hd"><div class="row"><div class="t" id="dtitle"></div><span class="sp" style="flex:1"></span><button id="dclose">关闭</button></div><div class="small" id="dmeta"></div></div><div class="doc" id="dbody"></div></aside>
+<script>
+const DATA = /*__DATA__*/null;
+const P = DATA.params;
+let T = 0, Q = 0, TAB = 'ev';
+const edits = {};   // key `${t}/${qid}` -> {support:Set, conflict:Map pid->rt, level:{pid:lvl}, strength:{pid:s}, dismissed:Set(idx), log:[]}
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const r3 = x => Number(x.toFixed(3));   // 与 Python round() 一致的十进制舍入
+const tierOf = s => s >= 0.8 ? '高' : (s >= 0.5 ? '中' : '低');
+const topic = () => DATA.topics[T];
+const quest = () => topic().questions[Q];
+const key = () => `${T}/${quest().qid}`;
+
+function st(q = quest(), k = key()) {
+  if (!edits[k]) edits[k] = {support: new Set(q.support), conflict: new Map(q.conflict.map(c => [c.para_id, c.resolution_type])),
+                             level: {}, strength: {}, dismissed: new Set(), log: []};
+  return edits[k];
+}
+function isEdited(k) { return edits[k] && edits[k].log.length > 0; }
+function evOf(q, pid) { return q.cands.find(c => c.para_id === pid); }
+function levelOf(e, s) { return s.level[e.para_id] ?? e.source_level; }
+function strengthOf(e, s) { return s.strength[e.para_id] ?? e.strength; }
+
+// 与 duozhi/deterministic.py 完全一致的计算
+function evConf(e, s) {
+  const c = e.source_credibility == null || e.source_credibility === '' ? 0.5 : parseFloat(e.source_credibility);
+  const lw = P.LEVEL_WEIGHT[levelOf(e, s)] ?? 0.5;
+  const sw = P.STRENGTH_WEIGHT[strengthOf(e, s)] ?? 0.6;
+  return {score: r3(0.4 * c + 0.4 * lw + 0.2 * sw), c, lw, sw};
+}
+function conclConf(q, s) {
+  const sup = [...s.support].map(p => evOf(q, p)).filter(Boolean);
+  if (!sup.length) return {score: 0, tier: '低', terms: {}, calc: '无支撑证据'};
+  const top = sup.map(e => evConf(e, s).score).sort((a, b) => b - a).slice(0, 5);
+  const s_src = top.reduce((a, b) => a + b, 0) / top.length;
+  const n = new Set(sup.map(e => e.cluster)).size;
+  const s_indep = 1 - Math.pow(0.5, n);
+  const unresolved = q.decisions.reduce((a, d) => a + Math.max(0, (d.parallel || []).length - 1), 0);
+  const s_cons = 1 / (1 + unresolved);
+  let gwe = 0;
+  for (const d of q.decisions) {
+    const cl = new Set([...(d.adopted || []), ...(d.parallel || [])]);
+    if (sup.some(e => (e.links || []).some(l => cl.has(l.claim_id)))) gwe++;
+  }
+  const steps = q.decisions.length + 1, withEv = gwe + (sup.length ? 1 : 0);
+  const s_chain = steps ? withEv / steps : 0;
+  const B = P.W.S_src * s_src + P.W.S_indep * s_indep + P.W.S_consist * s_cons + P.W.S_chain * s_chain;
+  const risks = (q.review?.risks || []).filter((r, i) => !s.dismissed.has(i));
+  const R = risks.reduce((a, r) => a * (P.RISK_FACTOR[r.severity] ?? 0.85), 1);
+  const score = r3(B * R);
+  return {score, tier: tierOf(score),
+    terms: {S_src: r3(s_src), S_indep: r3(s_indep), n_independent_sources: n, S_consist: r3(s_cons), unresolved_conflict_groups: unresolved,
+            S_chain: r3(s_chain), chain_steps: steps, chain_steps_with_evidence: withEv, B: r3(B), R: r3(R), risks},
+    calc: `(0.35×${s_src.toFixed(3)} + 0.25×${s_indep.toFixed(3)} + 0.20×${s_cons.toFixed(3)} + 0.20×${s_chain.toFixed(3)}) × ${R.toFixed(3)} = ${B.toFixed(3)} × ${R.toFixed(3)} = ${score.toFixed(3)}`};
+}
+
+function renderTopics() {
+  const sel = document.getElementById('topic');
+  sel.innerHTML = DATA.topics.map((t, i) => `<option value="${i}">${esc(t.name)}</option>`).join('');
+  sel.value = T;
+  sel.onchange = () => { T = +sel.value; Q = 0; render(); };
+  document.getElementById('run').textContent = `运行：${DATA.run}`;
+}
+function renderNav() {
+  document.getElementById('qlist').innerHTML = topic().questions.map((q, i) => {
+    const k = `${T}/${q.qid}`, c = edits[k] ? conclConf(q, edits[k]) : {score: q.conf.score, tier: q.conf.tier};
+    return `<div class="q ${i === Q ? 'active' : ''}" data-i="${i}"><div class="row"><span class="id">${esc(q.qid)}</span>
+      <span class="badge tier-${c.tier}">${c.tier} ${(+c.score).toFixed(2)}</span>${isEdited(k) ? '<span class="edited">已修改</span>' : ''}</div>
+      <div class="t">${esc(q.question)}</div></div>`;
+  }).join('');
+  document.querySelectorAll('nav .q').forEach(el => el.onclick = () => { Q = +el.dataset.i; render(); });
+}
+
+function evCard(q, e, s, side) {
+  const c = evConf(e, s);
+  const levels = Object.keys(P.LEVEL_WEIGHT);
+  return `<div class="ev ${side}">
+    <div class="des" data-open="${esc(e.para_id)}">${esc(e.fact_des)}</div>
+    <div class="meta"><span class="pid">${esc(e.para_id)}</span><span>${esc((e.publish_time || '').slice(0, 10))}</span>
+      <select data-level="${esc(e.para_id)}">${levels.map(l => `<option ${l === levelOf(e, s) ? 'selected' : ''}>${l}</option>`).join('')}</select>
+      <select data-strength="${esc(e.para_id)}"><option value="full" ${strengthOf(e, s) === 'full' ? 'selected' : ''}>完整陈述</option><option value="partial" ${strengthOf(e, s) !== 'full' ? 'selected' : ''}>部分陈述</option></select>
+      <span>信源 ${esc(e.source_credibility ?? '–')}</span><span>同源簇 ${esc(e.cluster)}</span>
+      <span>置信度 <b>${c.score.toFixed(2)}</b></span>
+      ${side === 'conf' ? `<span>消解类型 ${esc(s.conflict.get(e.para_id))}</span>` : ''}
+      <span>说法 ${(e.links || []).map(l => `${esc(l.claim_id)}:${l.relation === 'asserts' ? '主张' : l.relation === 'refutes' ? '否定' : '限定'}`).join(' ')}</span></div>
+    <div class="acts">
+      <button data-set="sup" data-pid="${esc(e.para_id)}" class="${side === 'sup' ? 'on-sup' : ''}">支撑</button>
+      <button data-set="conf" data-pid="${esc(e.para_id)}" class="${side === 'conf' ? 'on-conf' : ''}">冲突</button>
+      <button data-set="none" data-pid="${esc(e.para_id)}">剔除</button>
+      <button data-open="${esc(e.para_id)}">查看原文</button></div></div>`;
+}
+
+function tabEvidence(q, s) {
+  const sup = [...s.support].map(p => evOf(q, p)).filter(Boolean);
+  const conf = [...s.conflict.keys()].map(p => evOf(q, p)).filter(Boolean);
+  const used = new Set([...s.support, ...s.conflict.keys()]);
+  const rest = q.cands.filter(e => !used.has(e.para_id));
+  return `<h3>支撑证据（${sup.length}）</h3>${sup.map(e => evCard(q, e, s, 'sup')).join('') || '<div class="empty">无</div>'}
+    <h3>冲突证据（${conf.length}）</h3>${conf.map(e => evCard(q, e, s, 'conf')).join('') || '<div class="empty">无</div>'}
+    <details><summary>其他候选证据（${rest.length}）——可人工设为支撑或冲突</summary>${rest.map(e => evCard(q, e, s, '')).join('')}</details>`;
+}
+
+const chips = arr => (arr || []).map(p => `<span class="chip" data-open="${esc(p)}">${esc(p)}</span>`).join('');
+function tabTrace(q, s) {
+  const claims = q.claims.map(c => `<div><b>${esc(c.claim_id)}</b>　${esc(c.text)}</div>`).join('');
+  const adv = q.advocates.map(a => `<div class="sub"><b>辩护人 ${esc(a.claim_id)}</b> <span class="small">自评 ${esc(a.self_assessment)}</span>
+      <div>${esc(a.case)}</div>${a.valid_under ? `<div><span class="k">成立条件：</span>${esc(a.valid_under)}</div>` : ''}
+      <div><span class="k">最大弱点：</span>${esc(a.weaknesses)}</div><div><span class="k">关键证据：</span>${chips(a.key_evidence)}</div></div>`).join('');
+  const ck = q.checker || {};
+  const groups = (ck.groups || []).map(g => `<div class="sub"><b>${esc(g.group_id)}</b> 说法 ${esc((g.claims || []).join('、'))}　${esc(g.basis || g.why || '')}</div>`).join('');
+  const ckOther = Object.entries(ck).filter(([k]) => k !== 'groups').map(([k, v]) => `<div class="sub"><span class="k">${esc(k)}：</span>${esc(typeof v === 'string' ? v : JSON.stringify(v, null, 0))}</div>`).join('');
+  const dec = q.decisions.map(d => `<div class="sub"><b>${esc(d.group_id)}</b>　采信 ${esc((d.adopted || []).join('、') || '—')}　并列 ${esc((d.parallel || []).join('、') || '—')}
+      <div>${esc(d.intermediate_conclusion)}</div><div><span class="k">依据：</span>${esc(d.why_adopted)}</div>
+      ${(d.rejected || []).map(r => `<div><span class="k">排除 ${esc(r.claim_id)}（${esc(r.resolution_type)}）：</span>${esc(r.why_rejected)}</div>`).join('')}
+      ${d.minority_opinion ? `<div><span class="k">少数意见：</span>${esc(d.minority_opinion)}</div>` : ''}${d.reopen_if ? `<div><span class="k">重启条件：</span>${esc(d.reopen_if)}</div>` : ''}</div>`).join('');
+  const selCount = l => (q.selector || []).filter(i => i.label === l).length;
+  const risks = (q.review?.risks || []).map((r, i) => `<div class="risk ${s.dismissed.has(i) ? 'off' : ''}"><span class="sev sev-${esc(r.severity)}">${esc(r.code)} ${esc(r.severity)}</span>
+      <span style="flex:1">${esc(r.why)}</span><button data-risk="${i}" style="font-size:12px;padding:1px 8px">${s.dismissed.has(i) ? '恢复' : '驳回此风险'}</button></div>`).join('') || '<div class="empty">审校员未发现风险</div>';
+  const nc = q.number_check ? `<div class="sub"><span class="k">数字回查：</span>结论中 ${esc(q.number_check.unsupported.join('、'))} 在证据原文中找不到，已要求仲裁者重写</div>` : '';
+  return `<div class="step"><div class="who">问题解析</div><div class="body">${claims}</div></div>
+    <div class="step"><div class="who">辩护人（每个说法一位，独立论证）</div><div class="body">${adv || '<div class="empty">单智能体模式无辩护环节</div>'}</div></div>
+    <div class="step"><div class="who">核查员（口径分组、时效与来源核查）</div><div class="body">${groups}${ckOther}</div></div>
+    <div class="step"><div class="who">仲裁者（逐组裁决、给出结论）</div><div class="body">${dec}${nc}</div></div>
+    <div class="step"><div class="who">证据挑选员（逐条判定候选证据）</div><div class="body small">候选 ${q.cands.length} 条：支撑 ${selCount('support')}、冲突 ${selCount('conflict')}、无关 ${selCount('none')}；按核心度、置信度排序并同源去重后入选。</div></div>
+    <div class="step"><div class="who">审校员（风险检查 → 置信度风险系数）</div><div class="body">${risks}</div></div>
+    <div class="step"><div class="who">结论</div><div class="body">${esc(q.conclusion)}</div></div>`;
+}
+
+function tabResolution(q) {
+  if (!q.resolution.length) return '<div class="empty">本题无冲突消解记录</div>';
+  return q.resolution.map(r => `<div class="card" style="margin-bottom:10px"><div class="row"><b>${esc(r.group_id)}</b>
+      <span class="badge" style="color:var(--accent);border-color:#c9d9e6">${esc(r.resolution_type)}</span><span class="small">${r.record_type === 'parallel' ? '并列（不可判定）' : '排除'}</span></div>
+      <div style="margin:6px 0"><b>冲突点</b>　${esc(r.conflict_point)}</div>
+      ${r.record_type === 'parallel' ? (r.parallel_claims || []).map(c => `<div><span class="k">${esc(c.claim_id)}：</span>${esc(c.text)} ${chips(c.key_evidence)}</div>`).join('') + `<div><span class="k">判为并列的理由：</span>${esc(r.why_parallel)}</div>`
+        : `<div><span class="k">采信：</span>${esc((r.adopted_claims || []).map(c => c.text).join('；'))} ${chips(r.adopted_key_evidence)}</div>
+           <div><span class="k">排除：</span>${esc(r.rejected_claim?.text)} ${chips(r.rejected_key_evidence)}</div>
+           <div><span class="k">采信理由：</span>${esc(r.why_adopted)}</div><div><span class="k">排除理由：</span>${esc(r.why_rejected)}</div>`}
+      ${r.minority_opinion ? `<div><span class="k">少数意见：</span>${esc(r.minority_opinion)}</div>` : ''}
+      ${r.reopen_if ? `<div><span class="k">重启条件：</span>${esc(r.reopen_if)}</div>` : ''}</div>`).join('');
+}
+
+function tabCausal(q) {
+  if (!q.causal.length) return '<div class="empty">本题未识别出因果关系</div>';
+  return `<table><tr><th>原因</th><th>结果</th><th>类型</th><th>证据等级</th><th>依据</th><th>证据</th></tr>${q.causal.map(c => `<tr>
+    <td>${esc(c.cause)}</td><td>${esc(c.effect)}</td><td>${esc(c.type)}</td><td>${esc(c.evidence_grade ?? '')}</td><td>${esc(c.why)}</td><td>${chips(c.evidence)}</td></tr>`).join('')}</table>`;
+}
+
+function tabConfidence(q, s) {
+  const now = conclConf(q, s), orig = q.conf || {}, ot = orig.terms || {};
+  const rows = [['S_src 信源可信度', 'S_src'], ['S_indep 证据数量', 'S_indep'], ['独立来源数', 'n_independent_sources'], ['S_consist 一致性', 'S_consist'],
+    ['未消解冲突口径组', 'unresolved_conflict_groups'], ['S_chain 推理链完整性', 'S_chain'], ['B 证据基础分', 'B'], ['R 审校风险系数', 'R']];
+  const cell = (a, b) => `<td class="num ${a !== b && b !== undefined ? 'diff' : ''}">${a ?? '–'}</td>`;
+  const same = Math.abs((orig.score ?? 0) - now.score) < 0.0015 && !isEdited(key());
+  return `<p class="small">C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R；分档：高 ≥0.8，中 0.5–0.8，低 &lt;0.5。修改证据归属、来源等级、陈述完整度或驳回审校风险后，按同一公式即时重算。</p>
+    <table><tr><th>分项</th><th style="text-align:right">系统输出</th><th style="text-align:right">当前（含人工修改）</th></tr>
+    ${rows.map(([n, k]) => `<tr><td>${n}</td><td class="num">${ot[k] ?? '–'}</td>${cell(now.terms[k], ot[k])}</tr>`).join('')}
+    <tr><td><b>结论置信度 C</b></td><td class="num"><b>${orig.score ?? '–'}</b> ${esc(orig.tier ?? '')}</td>${cell(now.score.toFixed(3) + ' ' + now.tier, (orig.score ?? 0).toFixed(3) + ' ' + (orig.tier ?? ''))}</tr></table>
+    <p class="calc">当前：${esc(now.calc)}</p>
+    ${same ? '<p class="small">✓ 面板复算结果与系统输出一致</p>' : ''}
+    <h3>修改记录</h3>${st().log.map(l => `<div class="small">· ${esc(l)}</div>`).join('') || '<div class="empty">暂无</div>'}`;
+}
+
+function render() {
+  renderNav();
+  const q = quest(), s = st(), c = conclConf(q, s);
+  const tabs = [['ev', '证据链'], ['trace', '推理轨迹'], ['res', '冲突消解'], ['causal', '因果'], ['conf', '置信度计算']];
+  const body = TAB === 'ev' ? tabEvidence(q, s) : TAB === 'trace' ? tabTrace(q, s) : TAB === 'res' ? tabResolution(q) : TAB === 'causal' ? tabCausal(q) : tabConfidence(q, s);
+  document.getElementById('main').innerHTML = `<div class="card"><p class="qtext">${esc(q.qid)}　${esc(q.question)}</p>
+      <div class="concl">${esc(q.conclusion)}</div>
+      <div class="row" style="margin-top:10px"><span class="badge tier-${c.tier}">置信度 ${c.tier} ${c.score.toFixed(3)}</span>
+        ${isEdited(key()) ? `<span class="small">系统输出 ${q.conf.score}（${esc(q.conf.tier)}）</span>` : ''}
+        <span class="small">支撑 ${s.support.size} · 冲突 ${s.conflict.size} · 候选 ${q.cands.length}</span></div>
+      <div class="calc" style="margin-top:6px">${esc(c.calc)}</div></div>
+    <div class="tabs">${tabs.map(([k, n]) => `<button data-tab="${k}" class="${TAB === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+    <div>${body}</div>`;
+  const total = Object.values(edits).reduce((a, e) => a + e.log.length, 0);
+  document.getElementById('editcount').textContent = total ? `${total} 处人工修改` : '';
+  bind();
+}
+
+function bind() {
+  const q = quest(), s = st();
+  document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { TAB = b.dataset.tab; render(); });
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openDoc(b.dataset.open));
+  document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => {
+    const pid = b.dataset.pid, to = b.dataset.set;
+    const was = s.support.has(pid) ? '支撑' : s.conflict.has(pid) ? '冲突' : '候选';
+    s.support.delete(pid); s.conflict.delete(pid);
+    if (to === 'sup') s.support.add(pid);
+    if (to === 'conf') s.conflict.set(pid, 'Other');
+    const now = to === 'sup' ? '支撑' : to === 'conf' ? '冲突' : '候选';
+    if (was !== now) s.log.push(`${pid}：${was} → ${now}`);
+    render();
+  });
+  document.querySelectorAll('[data-level]').forEach(el => el.onchange = () => {
+    const pid = el.dataset.level, e = evOf(q, pid); s.log.push(`${pid} 来源等级：${levelOf(e, s)} → ${el.value}`); s.level[pid] = el.value; render();
+  });
+  document.querySelectorAll('[data-strength]').forEach(el => el.onchange = () => {
+    const pid = el.dataset.strength, e = evOf(q, pid); s.log.push(`${pid} 陈述完整度：${strengthOf(e, s)} → ${el.value}`); s.strength[pid] = el.value; render();
+  });
+  document.querySelectorAll('[data-risk]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.risk, r = q.review.risks[i];
+    if (s.dismissed.has(i)) { s.dismissed.delete(i); s.log.push(`恢复审校风险 ${r.code}`); } else { s.dismissed.add(i); s.log.push(`驳回审校风险 ${r.code}`); }
+    render();
+  });
+}
+
+function openDoc(pid) {
+  const did = pid.split('#')[0], d = topic().docs[did];
+  if (!d) return;
+  document.getElementById('dtitle').textContent = d.title || did;
+  document.getElementById('dmeta').innerHTML = `${esc(did)} · ${esc(d.publish_time)} · 信源可信度 ${esc(d.cred ?? '–')}${d.url ? ` · <a href="${esc(d.url)}" target="_blank" rel="noopener">原始链接</a>` : ''}`;
+  const html = (d.paras.length ? d.paras : [[did + '#all', 0, d.content.length]]).map(([p, a, b]) =>
+    `<p id="para-${esc(p)}" class="${p === pid ? 'hl' : ''}"><span class="pid small">${esc(p.split('#')[1] || '')}</span> ${esc(d.content.slice(a, b))}</p>`).join('');
+  const body = document.getElementById('dbody'); body.innerHTML = html;
+  document.getElementById('drawer').classList.add('open');
+  const el = document.getElementById('para-' + pid); if (el) el.scrollIntoView({block: 'center'});
+}
+document.getElementById('dclose').onclick = () => document.getElementById('drawer').classList.remove('open');
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('drawer').classList.remove('open'); });
+document.getElementById('reset').onclick = () => { for (const k in edits) delete edits[k]; render(); };
+document.getElementById('export').onclick = () => {
+  const out = DATA.topics.map((t, ti) => ({topic: t.name, questions: t.questions.map(q => {
+    const k = `${ti}/${q.qid}`, s = edits[k] || st(q, k), c = conclConf(q, s);
+    const fact = p => q.cands.find(e => e.para_id === p) || {};
+    return {question_id: q.qid, question: q.question, conclusion: q.conclusion,
+      supporting_facts: [...s.support].map(p => ({fact_id: fact(p).fact_id, doc_id: fact(p).doc_id, quote: fact(p).quote, fact_des: fact(p).fact_des,
+        verdict_label: (s.strength[p] ?? fact(p).strength) === 'full' ? 'full_support' : 'partial_support'})),
+      conflicting_facts: [...s.conflict].map(([p, rt]) => ({fact_id: fact(p).fact_id, doc_id: fact(p).doc_id, quote: fact(p).quote, fact_des: fact(p).fact_des,
+        verdict_label: 'partial_support', resolution_type: rt})),
+      conclusion_confidence: c, manual_edits: s.log};
+  })}));
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `人工修改结果-${DATA.run}.json`; a.click();
+};
+renderTopics(); render();
+</script>
+</body>
+</html>

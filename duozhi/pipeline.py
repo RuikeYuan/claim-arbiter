@@ -173,7 +173,7 @@ class TopicRun:
         facts = {}
         for qid, fs in pmap(run, jobs):
             for f in fs:
-                if (qid, f.get("para_id")) not in self.hits:
+                if not isinstance(f, dict) or (qid, f.get("para_id")) not in self.hits:
                     continue
                 links = [l for l in f.get("links") or []
                          if l.get("claim_id") in valid_c[qid] and l.get("relation") in ("asserts", "refutes", "context")]
@@ -497,7 +497,9 @@ class TopicRun:
             outs.append(self.assemble(q, d))
         keep = lambda e: {k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "char_start", "char_end",
                                              "fact_des", "argument", "entities")}
-        candidates = [keep(e) | {"question_id": qid, "links": e["links"], "source_level": e["source_level"]}
+        candidates = [keep(e) | {"question_id": qid, "links": e["links"], "source_level": e["source_level"],
+                                 "strength": e["strength"], "cluster": e["cluster"], "publish_time": e["publish_time"],
+                                 "source_credibility": e["source_credibility"], "confidence": e["confidence"]["score"]}
                       for qid, evs in self.evidence.items() for e in evs]
         # 提交的证据 = 各题被选入支撑或冲突的证据（评分按此比对）
         chosen = {(o["conclusion"]["question_id"], f["para_id"]) for o in outs

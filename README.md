@@ -45,7 +45,27 @@ DUOZHI_LLM_FAKE=1 python -m duozhi.run_all ...             # 离线管道自测
 
 正式测试集：`python -m duozhi.pipeline <专题目录> <输出目录> --questions questions.json`
 
+## 可视化面板
+
+```bash
+python -m duozhi.viz <样例集或测试集根目录> <运行输出根目录>    # 生成 <运行输出根目录>/panel.html，浏览器直接打开
+```
+
+结论 → 证据 → 原文高亮下钻；完整推理轨迹（辩护人、核查员、仲裁者、证据挑选员、审校员）；冲突消解与因果；
+人工调整证据归属、来源等级、陈述完整度或驳回审校风险后，置信度按与系统相同的公式即时重算，可导出修改结果。
+
+## 自评工具
+
+```bash
+python -m duozhi.scorer <专题目录> <输出目录> --semantic        # 证据、支撑、冲突（评分标准 2.2.1 / 2.4 / 2.5）
+python -m duozhi.concl_judge <根目录> <输出根目录>               # 结论一致性（2.3）
+python -m duozhi.eval_extra <根目录> <输出根目录>                # 字段准确率、证据确实支撑率、高置信结论正确率
+DUOZHI_MODE=single python -m duozhi.run_all ...                  # 单智能体基线
+```
+
 ## 输出（每个专题）
+
+字段含义见 `docs/字段说明.md`。
 
 `evidence.json` `conclusions.json`（与样例同构）、`confidence.json`、`resolution.json`、`causal.json`、`graph.json`（推理图，供可视化）、`trace.json`（各智能体完整发言，可追溯）。
 
