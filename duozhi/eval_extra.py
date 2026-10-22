@@ -1,0 +1,101 @@
+"""
+补充自评（样例集）：评分标准 2.2.2 字段准确率、需求书"证据确实支撑率"、"高置信结论正确率"。
+用法：python -m duozhi.eval_extra <样例集根目录> <运行输出根目录>
+需先对该输出跑过 duozhi.concl_judge（高置信正确率要用其结论判定）。
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from duozhi.llm import get_llm, pmap
+
+FIELD_JUDGE = """你是评测员，按评分标准逐字段判断"提交值"是否与"标准值"一致（语义一致即可，不要求文字相同）：
+- 时间：与标准值一致；标准值为空（原文无明确时间）而提交填了，判错
+- 主体：主体正确，发布方与当事方不可混淆
+- 地点：地点层级正确（国别/省份/具体点位不失真）；标准值为空时提交也应为空或无实质地点
+- 数值口径：统计型事实必须写明统计主体与范围；标准值为空且提交为空判对；该填未填或填错判错
+输出 {"时间":true/false,"主体":true/false,"地点":true/false,"数值口径":true/false,"why":"一句话"}"""
+
+SUPPORT_JUDGE = """你是情报分析师。判断给出的证据段落是否"确实支撑"结论中的断言：
+- yes：段落内容直接支持结论的某个核心断言或其依据
+- partial：只支撑结论的次要部分，或需要结合其他材料
+- no：与结论无关，或与结论相矛盾
+输出 {"label":"yes|partial|no","why":"一句话"}"""
+
+
+def _ent_ok(sub, gold) -> bool:
+    """实体集合比对：准确率与召回率均 ≥0.8（包含关系视为同一实体）"""
+    s, g = [x for x in sub if x], [x for x in gold if x]
+    if not g:
+        return not s
+    if not s:
+        return False
+    same = lambda a, b: a == b or a in b or b in a  # noqa: E731
+    p = sum(any(same(a, b) for b in g) for a in s) / len(s)
+    r = sum(any(same(b, a) for a in s) for b in g) / len(g)
+    return p >= 0.8 and r >= 0.8
+
+
+def main(root: str, out: str):
+    judge = get_llm("judge")
+    concl = {(r["topic"], r["question_id"]): r for r in json.loads((Path(out) / "conclusion_judge.json").read_text(encoding="utf-8"))}
+    report = {"fields": {}, "support": {}, "confidence": []}
+    f_tot = {k: [0, 0] for k in ("时间", "主体", "地点", "数值口径", "entities")}
+    s_tot = {"yes": 0, "partial": 0, "no": 0}
+    for td in sorted(Path(root).iterdir()):
+        od = Path(out) / td.name
+        if not (od / "evidence.json").exists():
+            continue
+        gold = {(e["doc_id"], e["para_id"]): e for e in json.loads((td / "evidence_samples.json").read_text(encoding="utf-8"))}
+        sub = json.loads((od / "evidence.json").read_text(encoding="utf-8"))
+        # 1) 字段准确率：在精确命中的证据上逐字段比对
+        pairs = [(s, gold[(s["doc_id"], s["para_id"])]) for s in sub if (s["doc_id"], s["para_id"]) in gold]
+
+        def jf(pr):
+            s, g = pr
+            ga, sa = g.get("argument", {}), s.get("argument", {})
+            u = "\n".join(f"{k}：标准值「{ga.get(k, '')}」 提交值「{sa.get(k, '')}」" for k in ("时间", "主体", "地点", "数值口径"))
+            return judge.json("fieldjudge", FIELD_JUDGE, f"证据：{g.get('fact_des', '')}\n{u}")
+        res = pmap(jf, pairs)
+        for (s, g), r in zip(pairs, res):
+            for k in ("时间", "主体", "地点", "数值口径"):
+                f_tot[k][0] += bool(r.get(k)); f_tot[k][1] += 1
+            f_tot["entities"][0] += _ent_ok(s.get("entities", []), g.get("entities", [])); f_tot["entities"][1] += 1
+        # 2) 证据确实支撑率：结论 × 每条支撑证据
+        conc = json.loads((od / "conclusions.json").read_text(encoding="utf-8"))
+        by_key = {(e["doc_id"], e["para_id"]): e for e in sub}
+        jobs = []
+        for q in conc:
+            for f in q.get("supporting_facts", []):
+                e = by_key.get((f["doc_id"], f.get("para_id") or f.get("_para_id")), f)
+                jobs.append((q, e))
+        sres = pmap(lambda j: judge.json("supjudge", SUPPORT_JUDGE,
+                                         f"问题：{j[0]['question']}\n结论：{j[0]['conclusion']}\n\n证据段落：{(j[1].get('quote') or '')[:600]}"), jobs)
+        for r in sres:
+            s_tot[r.get("label", "no")] = s_tot.get(r.get("label", "no"), 0) + 1
+        # 3) 高置信结论正确率
+        confs = json.loads((od / "confidence.json").read_text(encoding="utf-8"))
+        for c in confs:
+            lab = concl.get((td.name, c["question_id"]), {}).get("label")
+            report["confidence"].append({"topic": td.name, "question_id": c["question_id"],
+                                         "score": c["conclusion_confidence"]["score"], "label": lab})
+    n_sup = sum(s_tot.values())
+    report["fields"] = {k: round(a / b, 3) if b else None for k, (a, b) in f_tot.items()}
+    report["fields"]["n_matched"] = f_tot["时间"][1]
+    report["fields"]["Field_acc"] = round(sum(a / b for a, b in f_tot.values() if b) / len(f_tot), 3)
+    report["support"] = {**s_tot, "yes_rate": round(s_tot["yes"] / n_sup, 3) if n_sup else None,
+                         "yes_or_partial_rate": round((s_tot["yes"] + s_tot["partial"]) / n_sup, 3) if n_sup else None}
+    for th in (0.8, 0.7):
+        hi = [c for c in report["confidence"] if c["score"] >= th]
+        lo = [c for c in report["confidence"] if c["score"] < th]
+        acc = lambda xs: round(sum(c["label"] == "一致" for c in xs) / len(xs), 3) if xs else None  # noqa: E731
+        report[f"conf_ge_{th}"] = {"n_high": len(hi), "acc_high": acc(hi), "n_low": len(lo), "acc_low": acc(lo)}
+    print(json.dumps({k: v for k, v in report.items() if k != "confidence"}, ensure_ascii=False, indent=1))
+    print("各题置信度：", [(c["topic"][:4], c["question_id"], c["score"], c["label"]) for c in report["confidence"]])
+    (Path(out) / "eval_extra.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
