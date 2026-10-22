@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 from loguru import logger
 
 from duozhi import llm as llm_mod
-from duozhi import package, viz
+from duozhi import model_config, package, viz
 from duozhi.pipeline import TopicRun, load_questions
 
 HERE = Path(__file__).resolve().parent
@@ -207,6 +207,10 @@ def run_job(job: Job):
             os.environ.pop("DUOZHI_MODE", None)
         if job.kind == "run":
             Run = make_run_class(job)
+            job.run_dir.mkdir(parents=True, exist_ok=True)
+            (job.run_dir / "console_models.json").write_text(
+                json.dumps(model_config.snapshot(), ensure_ascii=False, indent=1), encoding="utf-8")
+            job.emit("models", models=model_config.snapshot())
             for key in job.topics:
                 td = job.data_root / key
                 job.topic, job.question = td.name, ""
@@ -287,7 +291,9 @@ def list_runs(data_root: Path) -> list:
             dirs.append((max((t / "conclusions.json").stat().st_mtime for t in tops), d, tops))
     for mt, d, tops in sorted(dirs, key=lambda x: x[0], reverse=True):
         sc = d / "console_score.json"
-        runs.append({"run": d.name, "topics": [t.name for t in tops],
+        mf = d / "console_models.json"
+        models = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else None
+        runs.append({"run": d.name, "topics": [t.name for t in tops], "models": models,
                      "time": datetime.fromtimestamp(mt, BJ).strftime("%m-%d %H:%M"),
                      "score": json.loads(sc.read_text(encoding="utf-8")) if sc.exists() else None})
     return runs[:40]
@@ -379,6 +385,8 @@ class Handler(BaseHTTPRequestHandler):
                 j = State.job
                 return self._json({"key": api_key_status(), "period": period(), "price": PRICE[period()],
                                    "data_root": str(State.data_root), "job": j.snapshot(len(j.events)) if j else None})
+            if u.path == "/api/models":
+                return self._json(model_config.current())
             if u.path == "/api/topics":
                 return self._json(list_topics(State.data_root))
             if u.path == "/api/runs":
@@ -422,9 +430,18 @@ class Handler(BaseHTTPRequestHandler):
                     os.environ.setdefault("DUOZHI_LLM_BASE_URL", body.get("base_url") or "https://api.deepseek.com")
                     os.environ.setdefault("DUOZHI_LLM_MODEL", body.get("model") or "deepseek-flash")
                 return self._json(api_key_status())
+            if u.path == "/api/models":
+                if State.job and State.job.status == "running":
+                    return self._json({"error": "运行中不能改模型配置，请先停止或等待完成"}, 409)
+                return self._json(model_config.apply(body))
+            if u.path == "/api/models/test":
+                return self._json(model_config.test(body.get("provider"), body.get("model"), body.get("key")))
             if u.path in ("/api/run", "/api/score"):
                 if State.job and State.job.status == "running":
                     return self._json({"error": "已有任务在运行"}, 409)
+                miss = model_config.problems()
+                if miss:
+                    return self._json({"error": "以下智能体所选厂商还没有 API Key：" + "、".join(miss)}, 400)
                 if u.path == "/api/run":
                     topics = body.get("topics") or []
                     if not topics:
@@ -454,6 +471,7 @@ def main():
     a = ap.parse_args()
     State.data_root = Path(a.data).resolve()
     State.data_root.mkdir(parents=True, exist_ok=True)
+    model_config.init_keys()
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
     url = f"http://127.0.0.1:{a.port}"
     print(f"演示操作台已启动：{url}    数据目录：{State.data_root}    关闭此窗口即停止")
