@@ -386,30 +386,46 @@ class TopicRun:
         with_ev = groups_with_ev + (1 if sup_ev else 0)
         conf = claim_confidence(sup_ev, unresolved, steps, with_ev, arb.get("review"))
 
-        # 冲突消解记录
+        # 冲突消解记录：每条记录对应一个被排除的说法或一组并列说法
+        claim_text = {c["claim_id"]: c["text"] for c in q["claims"]}
         ev_by_claim = defaultdict(list)
         for e in self.evidence[qid]:
             for l in e["links"]:
-                ev_by_claim[l["claim_id"]].append(e["para_id"])
+                if l.get("relation") == "asserts":
+                    ev_by_claim[l["claim_id"]].append(e["para_id"])
+        chosen_sup = [s["para_id"] for s in support]
+        chosen_conf = {c["para_id"]: c for c in conflict}
+
+        def key_ev(cids, pool):
+            linked = {p for c in cids for p in ev_by_claim[c]}
+            return [p for p in pool if p in linked], len(linked)
         records = []
         for d in decisions:
+            kept = d.get("adopted", []) + d.get("parallel", [])
             for r in d.get("rejected", []):
+                a_ev, a_n = key_ev(kept, chosen_sup)
+                r_ev, r_n = key_ev([r["claim_id"]], list(chosen_conf))
                 records.append({
-                    "question_id": qid, "group_id": d.get("group_id"),
-                    "adopted_claims": d.get("adopted", []) + d.get("parallel", []),
-                    "adopted_evidence": sorted({p for c in d.get("adopted", []) + d.get("parallel", []) for p in ev_by_claim[c]}),
-                    "rejected_claim": r["claim_id"], "rejected_evidence": sorted(set(ev_by_claim[r["claim_id"]])),
+                    "question_id": qid, "group_id": d.get("group_id"), "record_type": "rejected",
+                    "conflict_point": f"{'、'.join(claim_text.get(c, c) for c in kept)} ⟷ {claim_text.get(r['claim_id'], r['claim_id'])}",
+                    "adopted_claims": [{"claim_id": c, "text": claim_text.get(c, c)} for c in kept],
+                    "rejected_claim": {"claim_id": r["claim_id"], "text": claim_text.get(r["claim_id"], r["claim_id"])},
                     "resolution_type": r.get("resolution_type", "Other"),
                     "why_adopted": d.get("why_adopted", ""), "why_rejected": r.get("why_rejected", ""),
+                    "adopted_key_evidence": a_ev, "rejected_key_evidence": r_ev,
+                    "evidence_count": {"adopted_linked": a_n, "rejected_linked": r_n},
+                    "intermediate_conclusion": d.get("intermediate_conclusion", ""),
                     "minority_opinion": d.get("minority_opinion", ""), "reopen_if": d.get("reopen_if", "")})
             if len(d.get("parallel", [])) > 1:
                 records.append({
-                    "question_id": qid, "group_id": d.get("group_id"), "parallel_claims": d["parallel"],
-                    "parallel_evidence": {c: sorted(set(ev_by_claim[c])) for c in d["parallel"]},
+                    "question_id": qid, "group_id": d.get("group_id"), "record_type": "parallel",
+                    "conflict_point": " ⟷ ".join(claim_text.get(c, c) for c in d["parallel"]),
+                    "parallel_claims": [{"claim_id": c, "text": claim_text.get(c, c),
+                                         "key_evidence": key_ev([c], chosen_sup + list(chosen_conf))[0]} for c in d["parallel"]],
                     "resolution_type": "Other", "why_parallel": d.get("why_adopted", ""),
+                    "intermediate_conclusion": d.get("intermediate_conclusion", ""),
                     "minority_opinion": d.get("minority_opinion", ""), "reopen_if": d.get("reopen_if", "")})
 
-        claim_text = {c["claim_id"]: c["text"] for c in q["claims"]}
         return {
             "conclusion": {"question_id": qid, "question": q["question"], "conclusion_id": f"CL{qid[-1]}",
                            "conclusion": arb.get("conclusion", ""), "supporting_facts": support,
@@ -419,13 +435,14 @@ class TopicRun:
                                         for e in self.evidence[qid]]},
             "resolution": records,
             "causal": [{"question_id": qid, **c} for c in arb.get("causal", [])],
-            "graph": self._graph(q, decisions, claim_text, support, conflict),
+            "graph": self._graph(q, decisions, claim_text, support, conflict, arb.get("conclusion", ""), conf),
         }
 
-    def _graph(self, q, decisions, claim_text, support, conflict) -> Dict:
+    def _graph(self, q, decisions, claim_text, support, conflict, conclusion="", conf=None) -> Dict:
         qid = q["question_id"]
         nodes = [{"id": qid, "type": "question", "label": q["question"]},
-                 {"id": f"{qid}/C", "type": "conclusion", "label": ""}]
+                 {"id": f"{qid}/C", "type": "conclusion", "label": conclusion,
+                  "confidence": (conf or {}).get("score"), "tier": (conf or {}).get("tier")}]
         edges = [{"from": f"{qid}/C", "to": qid, "type": "answers"}]
         for d in decisions:
             gid = f"{qid}/{d.get('group_id')}"
