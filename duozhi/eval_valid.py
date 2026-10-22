@@ -1,0 +1,118 @@
+"""
+可靠自评：样例只是参考答案（发榜方确认），所以证据不再只看"和样例对没对上"，而是三把尺子一起量：
+  1. 有效率：系统挑出的每条支撑/冲突证据，按原文判断是否真的成立（大模型判定 + 生成人工抽查表）
+  2. 召回：对修订版参考答案（tools/revise_samples.py 生成）做精确 + 语义匹配，看找回了多少
+  3. 结论一致性：与修订版参考结论比对
+
+用法：python -m duozhi.eval_valid <修订版样例根目录> <运行输出根目录>
+输出：<运行输出根目录>/eval_valid.json、抽查表.csv（"人工判定"一列留给团队抽查填写）
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+from duozhi.concl_judge import PROMPT as CONCL_PROMPT
+from duozhi.llm import get_llm, pmap
+from duozhi.scorer import score
+
+VALID_JUDGE = """你是评审专家。系统针对一个问题给出了结论，并列出了它认为的支撑证据（S）和冲突证据（C）。请只依据每条证据的原文，判断系统的归类是否成立：
+- 支撑证据成立：原文陈述的事实与结论一致，且确实是结论的依据（直接说出结论中的事实，或经合理推理能支撑结论）
+- 冲突证据成立：原文陈述的内容与结论不一致或相悖（主张了被结论排除的说法、给出了不同的数字/时点/口径、或对结论判为不可判定的事项作了确定断言）
+对每条给出 verdict：
+- valid：归类成立
+- partial：有关但较弱（只涉及结论的次要部分，或关系牵强）
+- invalid：归类不成立（与结论无关、站错了边、或原文并未陈述该内容）
+必须对每一条都给出判断。输出 {"items":[{"id":"S1","verdict":"valid|partial|invalid","why":"一句话"}]}"""
+
+
+def _quote(ev_by_fid: dict, f: dict) -> str:
+    e = ev_by_fid.get(f["fact_id"], f)
+    return (e.get("quote") or f.get("quote") or "")[:500]
+
+
+def main(root: str, out: str):
+    root, out = Path(root), Path(out)
+    judge = get_llm("judge")
+    report, rows = {"topics": {}}, []
+    tot = {"valid": 0, "partial": 0, "invalid": 0}
+    tot_side = {s: {"valid": 0, "partial": 0, "invalid": 0} for s in ("支撑", "冲突")}
+    concl_pts, concl_n = 0.0, 0
+    for td in sorted(p for p in root.iterdir() if (p / "evidence_samples.json").exists()):
+        od = out / td.name
+        if not (od / "conclusions.json").exists():
+            continue
+        # 召回 / 匹配（修订版参考答案，精确 + 语义）
+        s = score(td, od, judge)
+        ev = {e["fact_id"]: e for e in json.loads((od / "evidence.json").read_text(encoding="utf-8"))}
+        mine = json.loads((od / "conclusions.json").read_text(encoding="utf-8"))
+        gold = {q["question_id"]: q for q in json.loads((td / "conclusions.json").read_text(encoding="utf-8"))}
+
+        # 有效率：每题一次判定
+        def judge_q(q):
+            items = [("S", f) for f in q.get("supporting_facts", [])] + [("C", f) for f in q.get("conflicting_facts", [])]
+            ids, lines, n = [], [], {"S": 0, "C": 0}
+            for side, f in items:
+                n[side] += 1
+                iid = f"{side}{n[side]}"
+                ids.append((iid, side, f))
+                lines.append(f"{iid}【{f['fact_id']}】{_quote(ev, f)}")
+            if not ids:
+                return []
+            r = judge.json("validjudge", VALID_JUDGE, f"问题：{q['question']}\n结论：{q['conclusion']}\n\n" + "\n\n".join(lines))
+            got = {it.get("id"): it for it in (r.get("items", []) if isinstance(r, dict) else r) if isinstance(it, dict)}
+            return [(iid, side, f, got.get(iid, {"verdict": "invalid", "why": "评测未给出判断"})) for iid, side, f in ids]
+        judged = pmap(judge_q, mine)
+        t_valid = {"valid": 0, "partial": 0, "invalid": 0}
+        for q, res in zip(mine, judged):
+            for iid, side, f, v in res:
+                vd = v.get("verdict") if v.get("verdict") in t_valid else "invalid"
+                sd = "支撑" if side == "S" else "冲突"
+                t_valid[vd] += 1; tot[vd] += 1; tot_side[sd][vd] += 1
+                rows.append({"专题": td.name, "题号": q["question_id"], "类别": sd, "fact_id": f["fact_id"],
+                             "原文": _quote(ev, f).replace("\n", " ")[:300], "模型判定": vd, "理由": v.get("why", ""), "人工判定": ""})
+        # 结论一致性（修订版参考结论）
+        labels = []
+        for q in mine:
+            g = gold.get(q["question_id"])
+            if not g:
+                continue
+            r = judge.json("concljudge", CONCL_PROMPT,
+                           f"问题：{g['question']}\n\n标准结论：{g['conclusion']}\n\n系统结论：{q.get('conclusion', '')}")
+            labels.append({"question_id": q["question_id"], "label": r.get("label"), "why": r.get("why")})
+            concl_pts += {"一致": 1.0, "部分一致": 0.5}.get(r.get("label"), 0.0); concl_n += 1
+        n_items = sum(t_valid.values())
+        report["topics"][td.name] = {
+            "match_points_of_32": s.get("exact_match_points_of_32"), "matching": s.get("matching"),
+            "evidence": s["evidence"], "supporting": {k: s["supporting"][k] for k in ("P", "R")},
+            "conflicting": {k: s["conflicting"][k] for k in ("P", "R")},
+            "validity": t_valid, "valid_rate": round(t_valid["valid"] / n_items, 3) if n_items else None,
+            "conclusions": labels}
+    n_all = sum(tot.values())
+    tp = report["topics"].values()
+    avg = lambda f: round(sum(f(t) for t in tp) / len(tp), 3) if tp else None  # noqa: E731
+    report["summary"] = {
+        "有效率": round(tot["valid"] / n_all, 3) if n_all else None,
+        "有效率_含较弱": round((tot["valid"] + tot["partial"]) / n_all, 3) if n_all else None,
+        "支撑有效率": round(tot_side["支撑"]["valid"] / max(1, sum(tot_side["支撑"].values())), 3),
+        "冲突有效率": round(tot_side["冲突"]["valid"] / max(1, sum(tot_side["冲突"].values())), 3),
+        "支撑召回": avg(lambda t: t["supporting"]["R"]), "冲突召回": avg(lambda t: t["conflicting"]["R"]),
+        "证据召回": avg(lambda t: t["evidence"]["R"]),
+        "匹配分_修订版_语义": avg(lambda t: t["match_points_of_32"] or 0),
+        "结论一致率_修订版": round(concl_pts / concl_n, 3) if concl_n else None,
+    }
+    (out / "eval_valid.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    with open(out / "抽查表.csv", "w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()) if rows else ["专题"])
+        w.writeheader(); w.writerows(rows)
+    print(f"{'专题':<14}{'匹配分':>7}{'证据R':>7}{'支撑R':>7}{'冲突R':>7}{'有效率':>7}  结论")
+    for name, t in report["topics"].items():
+        print(f"{name[:12]:<14}{t['match_points_of_32']:>7}{t['evidence']['R']:>7}{t['supporting']['R']:>7}"
+              f"{t['conflicting']['R']:>7}{t['valid_rate']:>7}  " + " ".join(f"{c['question_id'][-1]}{c['label']}" for c in t["conclusions"]))
+    print(json.dumps(report["summary"], ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])

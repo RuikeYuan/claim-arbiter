@@ -75,6 +75,14 @@ python -m duozhi.eval_extra <根目录> <输出根目录>                # 字�
 DUOZHI_MODE=single python -m duozhi.run_all ...                  # 单智能体基线
 ```
 
+### 可靠自评（样例只是参考答案）
+
+```
+python tools/revise_samples.py ../data/样例集-拓尔思-20261012 ../data/样例集-修订   # 修正引文/文档编号、按原文改结论，附修订记录
+python -m duozhi.eval_valid ../data/样例集-修订 runs/<运行>                         # 有效率 + 召回 + 结论一致性，并生成 抽查表.csv
+```
+有效率：系统挑出的证据按原文判断是否真的成立（不要求出现在样例里）；抽查表的「人工判定」列留给团队抽查。
+
 ## 输出（每个专题）
 
 字段含义见 `docs/字段说明.md`。
