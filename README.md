@@ -1,6 +1,7 @@
-# duozhi：多智能体可信研判与证据链溯源（揭榜赛题）
+# claim-arbiter：多智能体可信研判与证据链溯源
 
-基于 BettaFish 改造。QueryEngine 改为检索本地赛题语料（`DUOZHI_TOPIC_DIR`），研判流水线位于本目录。
+在封闭语料内对争议说法做多智能体研判，输出段落级可溯源的证据链、结论、置信度、冲突消解与因果解释。
+多智能体协作思路参考开源项目 BettaFish（论坛式交叉讨论），代码为独立实现。代码包名为 `duozhi`。
 
 ## 流水线
 
@@ -9,6 +10,8 @@
   → 辩护人(每个说法一个) → 核查员 → 仲裁者 → 结论数字回查
   → 说法映射为支撑/冲突 → 置信度 / 冲突消解 / 因果 / 推理图
 ```
+
+代码位于 `duozhi/`：
 
 | 文件 | 作用 |
 |---|---|
@@ -24,8 +27,13 @@
 
 ## 运行
 
+Windows：把 `duozhi/env.local.example` 复制为仓库根目录下的 `.env.local` 并填入 key，然后双击 `run.bat`（样例集放在 `../data/样例集*`）。
+同步：双击 `sync.bat`（拉取 → 提交本地改动 → 推送）。
+
+命令行：
+
 ```bash
-pip install openai loguru rank_bm25 jieba
+pip install -r requirements.txt
 export DUOZHI_LLM_API_KEY=sk-...
 export DUOZHI_LLM_BASE_URL=https://api.deepseek.com      # 或其他 OpenAI 兼容端点
 export DUOZHI_LLM_MODEL=deepseek-flash
