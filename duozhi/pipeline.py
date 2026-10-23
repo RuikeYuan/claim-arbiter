@@ -126,7 +126,8 @@ class TopicRun:
     def parse(self):
         user = f"专题：{self.corpus.name}\n" + "\n".join(f"{q['question_id']}: {q['question']}" for q in self.questions)
         out = self.llms["parse"].json("parse", P.PARSE_QUESTION, user)
-        by_id = {q["question_id"]: q for q in out.get("questions", [])}
+        qs = out.get("questions", []) if isinstance(out, dict) else out if isinstance(out, list) else []
+        by_id = {q["question_id"]: q for q in qs if isinstance(q, dict) and q.get("question_id")}
         self.parsed = []
         for q in self.questions:
             pq = by_id.get(q["question_id"], {})
@@ -160,7 +161,9 @@ class TopicRun:
         valid_q = {q["question_id"] for q in self.parsed}
         self.hits = {}  # (qid, para_id) -> {strength, why}
         for r in results:
-            for h in r.get("hits", []):
+            for h in (r.get("hits", []) if isinstance(r, dict) else r if isinstance(r, list) else []):
+                if not isinstance(h, dict):
+                    continue
                 qid, pid = h.get("question_id"), h.get("para_id")
                 if pid in self.pmap and qid in valid_q:
                     prev = self.hits.get((qid, pid))
