@@ -342,7 +342,7 @@ def submission_zip(run_dir: Path, data_root: Path) -> tuple[bytes, list]:
 # ---------------------------------------------------------------- 网页服务
 class State:
     job: Job | None = None
-    data_root: Path = CODE.parent / "data"
+    data_root: Path = CODE / "data" if (CODE / "data").exists() else CODE.parent / "data"
 
 
 def api_key_status() -> dict:
@@ -464,7 +464,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--data", default=str(CODE.parent / "data"))
+    ap.add_argument("--data", default=str(State.data_root))
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--no-browser", action="store_true")

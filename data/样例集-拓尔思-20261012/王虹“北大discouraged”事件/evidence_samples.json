@@ -1,0 +1,791 @@
+[
+  {
+    "fact_id": "fact_001",
+    "doc_id": "doc_001",
+    "para_id": "doc_001#p1",
+    "quote": "国际数学联盟发布的王虹获奖官方视频访谈。视频中王虹用英语分享了自己的研究历程和心路历程，其中包含她在早期求学阶段面对困难时的真实感受，是“discouraged”言论的原始出处之一。\nIMU官方发布访谈视频；王虹亲口陈述求学心境；一手信源佐证事件起因",
+    "char_start": 0,
+    "char_end": 125,
+    "fact_des": "2026年7月，国际数学联盟发布王虹获奖官方视频访谈，王虹用英语讲述研究历程与早期求学阶段面对困难的真实感受。",
+    "argument": {
+      "时间": "2026-07-XX",
+      "主体": "国际数学联盟（IMU）",
+      "内容": "IMU官方发布的对2026年菲尔兹奖得主王虹的英语访谈视频，其中王虹亲口陈述早期求学阶段遇到困难时的感受，是“discouraged”言论的原始出处之一。",
+      "影响": "以一手信源佐证“discouraged”言论的起因与语境，可用于核验相关转述是否偏离原意，并与二手报道形成口径比对。"
+    },
+    "entities": [
+      "国际数学联盟（IMU",
+      "王虹",
+      "Fields Medal 2026",
+      "官方视频访谈",
+      "英语",
+      "discouraged言论"
+    ]
+  },
+  {
+    "fact_id": "fact_002",
+    "doc_id": "doc_003",
+    "para_id": "doc_003#p3",
+    "quote": "接着，王虹谈到求学期间的经历，她说道：“我是转系来到北大数院的，转系的时候得到了数学学院师兄和老师的支持和鼓励。特别是宋春伟老师,他教我们大一的高等代数课，那时候我作为外系学生来数院听课，他注意到并鼓励我说那么认真努力可以学好的，为我后来转入数院增加了信心。”",
+    "char_start": 281,
+    "char_end": 411,
+    "fact_des": "王虹自述转系进入北大数院时获师兄与老师支持，宋春伟老师在其外系听课期间给予鼓励。",
+    "argument": {
+      "主体": "王虹",
+      "地点": "北京大学数学科学学院",
+      "内容": "她作为外系学生听大一高等代数课，宋春伟老师注意到并鼓励她，为其转入数院增加信心。",
+      "影响": "补充王虹本科转系经历与校内师承关系，为梳理其国内培养路径提供细节证据。"
+    },
+    "entities": [
+      "王虹",
+      "北京大学数学科学学院",
+      "宋春伟",
+      "高等代数",
+      "转系"
+    ]
+  },
+  {
+    "fact_id": "fact_003",
+    "doc_id": "doc_003",
+    "para_id": "doc_003#p4",
+    "quote": "王虹表示，在北大数院的时候，她就觉得07级的学习氛围特别好，感觉想做数学做科研的人特别多，大家有时候也会互相讨论，比如看什么课本比较好，课外再读一些什么书，有时候也会组织讨论班。当时大家互相帮助得比较多。她以前也经过唐云清同学的推荐，去了本阅（北大数院本科生阅览室），在本阅里也认识很多一起学习的人（笑）。",
+    "char_start": 412,
+    "char_end": 565,
+    "fact_des": "王虹回忆北大数院07级学习氛围浓厚，同学互帮互助，并因唐云清推荐常去本阅学习。",
+    "argument": {
+      "主体": "王虹",
+      "地点": "北京大学数学科学学院本科生阅览室",
+      "内容": "07级想做数学科研的人多，会互相讨论课本与课外书、组织讨论班；她经唐云清推荐去本阅并结识同学。",
+      "影响": "给出其本科同窗网络与自主学习组织形式，可用于印证该年级群体的学术聚集现象。"
+    },
+    "entities": [
+      "王虹",
+      "北大数院07级",
+      "唐云清",
+      "本阅",
+      "讨论班"
+    ]
+  },
+  {
+    "fact_id": "fact_004",
+    "doc_id": "doc_003",
+    "para_id": "doc_003#p5",
+    "quote": "在北大数院接受的训练让她有了扎实的基本功并且养成了一些好的学习习惯，这让她在之后的课程学习中有了底气。\n王虹（图源：北京大学数学科学学院）\n此次获奖会对未来的研究工作产生哪些影响？王虹回应称，她觉得获奖对未来的研究工作可能没有什么影响。",
+    "char_start": 565,
+    "char_end": 683,
+    "fact_des": "王虹称北大数院的训练让她有了扎实基本功和良好学习习惯，并认为获奖对日后研究可能没有影响。",
+    "argument": {
+      "主体": "王虹",
+      "内容": "她表示北大数院训练使其在后续课程学习中有底气，同时判断此次获奖对未来研究工作可能没有影响。",
+      "影响": "澄清获奖者本人对奖项与研究产出关系的判断，可作为评估获奖效应时的当事人口径。"
+    },
+    "entities": [
+      "王虹",
+      "北京大学数学科学学院",
+      "菲尔兹奖"
+    ]
+  },
+  {
+    "fact_id": "fact_005",
+    "doc_id": "doc_003",
+    "para_id": "doc_003#p7",
+    "quote": "谈到国内学生是否要出国深造、什么时候出国以及未来是否要回国发展时，王虹结合自己的经历向学生提出建议：“首先国内现在也有很多非常厉害的老师，其实科研环境也非常好。我的工作经历都在国外。在国外的时候，我印象中几乎所有的学校都希望学生或者年轻的数学工作者能在不同的学校都有历练。",
+    "char_start": 785,
+    "char_end": 921,
+    "fact_des": "就出国深造与回国发展，王虹建议学生看自身机会与环境，并称国内科研环境也非常好。",
+    "argument": {
+      "主体": "王虹",
+      "内容": "她提出国内有很厉害的老师、科研环境好，国外学校普遍希望年轻数学工作者在不同学校历练。",
+      "影响": "构成海外任教者对国内科研环境与人才流动的正面表态，可与国内引才政策口径相互印证。"
+    },
+    "entities": [
+      "王虹",
+      "国内科研环境",
+      "出国深造",
+      "人才历练"
+    ]
+  },
+  {
+    "fact_id": "fact_006",
+    "doc_id": "doc_004",
+    "para_id": "doc_004#p4",
+    "quote": "01 数学背后的全球教育系统\n邓乔尹：这句话最开始的语境是国际数学联盟介绍菲尔兹奖得主的系列视频，王虹在视频里说，最初感兴趣的数学问题出现在她五、六岁的时候，得出答案时，她感到非常开心。",
+    "char_start": 458,
+    "char_end": 551,
+    "fact_des": "邓乔尹指出，王虹在国际数学联盟介绍菲尔兹奖得主视频中称，五六岁时对数学问题产生兴趣并因得出答案而开心。",
+    "argument": {
+      "主体": "王虹",
+      "内容": "王虹称最初感兴趣的数学问题出现在五六岁，得出答案时非常开心；该视频属国际数学联盟介绍菲尔兹奖得主系列。",
+      "影响": "还原discouraged表述的原始视频语境，区别于社媒后续解读。"
+    },
+    "entities": [
+      "国际数学联盟",
+      "菲尔兹奖",
+      "王虹",
+      "邓乔尹"
+    ]
+  },
+  {
+    "fact_id": "fact_007",
+    "doc_id": "doc_004",
+    "para_id": "doc_004#p5",
+    "quote": "等到她上大学本科的时候，突然间数学变难了，需要付出努力和自律才能地真正学会它，这个过程花费了很多时间，同时也让她felt a little discouraged。后续很多媒体都引用了这句话，用于说明和大多数人一样，王虹在数学研究的过程中也会感到沮丧。\n随后这个词在社交媒体上发酵成了另一个意思。",
+    "char_start": 551,
+    "char_end": 699,
+    "fact_des": "王虹称本科阶段数学变难，需付出努力和自律，过程耗时并让她感到有些discouraged，该词随后在社交媒体发酵出另一含义。",
+    "argument": {
+      "主体": "王虹",
+      "内容": "王虹称大学本科数学突然变难，需努力和自律才能真正学会，耗时很长且feltalittlediscouraged；媒体引用后社媒发酵。",
+      "影响": "说明词义从个人学习体验转向公共情绪符号。"
+    },
+    "entities": [
+      "王虹",
+      "discouraged",
+      "社交媒体",
+      "数学"
+    ]
+  },
+  {
+    "fact_id": "fact_008",
+    "doc_id": "doc_004",
+    "para_id": "doc_004#p7",
+    "quote": "注意，这里她强调了“第一次”，同时人们又联想到她之前说在大学时感到discouraged。于是在新的语境里面，人们推测，王虹的话是不是暗示了，她在本科时期的discouraged不仅仅是源于数学研究本身的难度，也源于她所处的学习环境。新的解读也引发了更多的讨论，大家开始试图对这种discouraged进行归因。",
+    "char_start": 841,
+    "char_end": 997,
+    "fact_des": "网友将王虹强调的“第一次”与本科discouraged相联，推测其挫败不只在数学难度，也源于学习环境，引发归因讨论。",
+    "argument": {
+      "主体": "网友",
+      "内容": "因王虹强调“第一次”，人们推测本科discouraged既源于数学研究难度，也源于所处学习环境，并开始归因。",
+      "影响": "显示舆论从引用原话转向对教育环境的结构性归因。"
+    },
+    "entities": [
+      "王虹",
+      "discouraged",
+      "第一次",
+      "学习环境"
+    ]
+  },
+  {
+    "fact_id": "fact_009",
+    "doc_id": "doc_007",
+    "para_id": "doc_007#p1",
+    "quote": "北大数院发布王虹专访，回应北大求学等多个问题\n王虹谈北大求学往事。\n8月17日，北京大学数学科学学院发表了对菲尔兹奖得主王虹的专访。\n专访中，王虹回忆了自己在北大求学的往事。她表示：在北大数院接受的训练让我有了扎实的基本功并且养成了一些好的学习习惯，这让我在之后的课程学习中有了底气。",
+    "char_start": 0,
+    "char_end": 142,
+    "fact_des": "2026年8月17日，北京大学数学科学学院发布对菲尔兹奖得主王虹的专访，王虹回忆在北大数院的求学往事。",
+    "argument": {
+      "时间": "2026-08-17",
+      "主体": "北京大学数学科学学院",
+      "地点": "北京",
+      "内容": "北大数院发布王虹专访，王虹称在北大数院接受的训练使其有了扎实基本功和好的学习习惯，为后续课程学习提供底气。",
+      "影响": "确认专访为北大数院官方发布、时间为8月17日，可作为王虹求学经历与培养成效的一手自述证据。"
+    },
+    "entities": [
+      "北京大学数学科学学院",
+      "王虹",
+      "菲尔兹奖",
+      "专访",
+      "北大数院"
+    ]
+  },
+  {
+    "fact_id": "fact_010",
+    "doc_id": "doc_007",
+    "para_id": "doc_007#p2",
+    "quote": "对未来希望从事基础数学研究的同学，她还建议“希望大家按照自己的节奏去做自己喜欢的问题”。\n王虹谈北大求学往事\n在专访中，王虹首先用相对通俗的方式介绍了三维挂谷猜想的核心难点。另外，还回忆了自己在北京大学数学科学学院的学习往事。\n她表示，自己通过转系进入北大数院，转系的时候得到了数学学院师兄和老师的支持和鼓励。",
+    "char_start": 142,
+    "char_end": 297,
+    "fact_des": "王虹在专访中建议基础数学研究方向的同学按自己节奏做喜欢的问题，并通俗介绍三维挂谷猜想核心难点、回忆转系经历。",
+    "argument": {
+      "主体": "王虹",
+      "地点": "北京",
+      "内容": "王虹以通俗方式讲解三维挂谷猜想核心难点，并称自己通过转系进入北大数院，转系时获数学学院师兄和老师支持鼓励。",
+      "影响": "提供王虹学术研究方向（三维挂谷猜想）与转系经历的表述，可用于刻画其学术路径与非科班转入背景。"
+    },
+    "entities": [
+      "王虹",
+      "三维挂谷猜想",
+      "北京大学数学科学学院",
+      "转系",
+      "基础数学"
+    ]
+  },
+  {
+    "fact_id": "fact_011",
+    "doc_id": "doc_007",
+    "para_id": "doc_007#p3",
+    "quote": "“特别是宋春伟老师，他教我们大一的高等代数课，那时候我作为外系学生来数院听课，他注意到并鼓励我说那么认真努力可以学好的，为我后来转入数院增加了信心。\n“在北大数院的时候，我就觉得我们级的学习氛围特别好，感觉想做数学做科研的人特别多，大家有时候也会互相讨论，比如看什么课本比较好，课外再读一些什么书，有时候也会组织讨论班。",
+    "char_start": 297,
+    "char_end": 457,
+    "fact_des": "王虹在专访中提到宋春伟老师在大一高等代数课上鼓励她，并称在北大数院时本级学习氛围好、讨论与讨论班频繁。",
+    "argument": {
+      "主体": "王虹",
+      "地点": "北京",
+      "内容": "王虹称作为外系学生到数院听课，宋春伟老师注意到并鼓励她，为其转系增加信心；并称所在年级想做数学科研的人多，常互相讨论课本、课外书并组织讨论班。",
+      "影响": "点名具体教师与课程，印证其转系受师长影响，同时反映北大数院当时的学术氛围与生源结构。"
+    },
+    "entities": [
+      "宋春伟",
+      "王虹",
+      "高等代数",
+      "北京大学数学科学学院",
+      "讨论班",
+      "外系学生"
+    ]
+  },
+  {
+    "fact_id": "fact_012",
+    "doc_id": "doc_008",
+    "para_id": "doc_008#p12",
+    "quote": "Wang is currently Silver Professor of Mathematics at New York University's Courant Institute and, since September 2025, a permanent professor at France's Institut des Hautes Études Scientifiques. She is the first NYU faculty member to win the Fields Medal, the university said.\nFrom 'sanctuary' to struggle\nIn a profile published by Guangxi Daily after her Fields Medal win was announced, Wang recalled that mathematics had been her \"inner sanctuary\" during secondary school.\n\"It is so pure, so abstract – far from everyday clamor – an inner sanctuary for the mind; yet never mere talk of the void or the ungraspable,\" she was quoted as saying in the article, which called her \"the queen of mathematics.\"\nChinese mathematician Hong Wang. Photo courtesy of New York University\nHowever, after enrolling at Peking University, Wang shared that she found the subject unexpectedly challenging.\n\"When I went to college, suddenly mathematics became difficult.\"\n\"It took effort and discipline to actually learn it, and it took me many years,\" she said in an interview with the Simons Foundation, adding that she felt \"a little discouraged\" during those college years.\nAfter graduating from Peking University with a degree in mathematics, she moved to France through a postbaccalaureate program at École Polytechnique. However, she still had her doubts.\n\"I don't know if I have enough talent,\" she recalled thinking, speaking to The New York Times.\nImposter syndrome and intense doubts about her own mathematical talent caused her to avoid math classes entirely for an entire semester. During this half-year hiatus, she immersed herself in art and painting, even completing a one-month internship at an architecture firm in Paris.\nDuring her studies at École Polytechnique, Wang worked with mathematician Yvan Martel on an advanced coursework project. She later recalled that the supportive professor, who took the time to listen to her questions, helped her realize she did not have to rely solely on herself.\nEventually, she returned to mathematics.\n\"I stopped worrying about whether I'm good at math or not,\" she told the Simons Foundation.\nIn an interview with the Institut des Hautes Études Scientifiques, a French research institute supporting advanced research in mathematics and theoretical physics, Martel recalled first meeting Wang in October 2012, when she was a third-year mathematics student.\n\"In addition to a course on partial differential equations, she asked me to supervise her advanced coursework during the first semester, a kind of mini-project conducted alongside her other classes. During our discussions, I was struck by the depth and speed of her mathematical thinking, as well as her unwavering determination, qualities complemented by a lively and enthusiastic temperament,\" he said.\nMartel later connected Wang with a colleague at the Massachusetts Institute of Technology (MIT), who invited her to spend several months there. She subsequently joined Larry Guth’s research group and completed her PhD under his supervision.\n\"I am honored to have, modestly, contributed to the early stages of this exceptional journey,\" said Martel, a Professor of Mathematics at Université de Versailles Saint-Quentin and the Institut Universitaire de France.\nA spark for systemic debate\nWang's struggles with mathematics during her college years have struck a chord with young Chinese, with \"discouraged\" becoming a trending term on social media.\nMany users shared that they had experienced similar self-doubt despite years of hard work in an education system where academic performance and measurable results are often seen as the primary indicators of success.\nOn platforms like Weibo and WeChat, Wang's admission that she lost her confidence at Peking University resonated powerfully with a generation of exhausted students, according to the South China Morning Post.\nSome netizens argued that if a future Fields Medalist can be made to feel inadequate by a university's standards, then the standards themselves may be flawed.\nAccording to a report by the French newspaper Le Monde, critics argue that China's reliance on rigid performance metrics stifles the creative freedom necessary for top-tier research, prompting calls to foster a more open, international research culture.\nThe French newspaper cited an article from Sina Finance in which the writer stated: \"We [China] are content to select talent without nurturing it. We spot geniuses, but we are not very good at supporting those who are still struggling.\"\nIn China, criteria for securing a teaching and research position have long relied on quantitative indicators, such as the number of scientific publications and awards earned early in one's career, creating enormous pressure across the academic sector, according to the article.\nSong Chunwei, a professor at Peking University’s School of Mathematical Sciences who taught Wang as an undergraduate, said young academics face pressure to progress by \"climbing step by step\" through multiple evaluations, many of which are not directly tied to their research.\nSong told the state-run newspaper The Beijing News that young researchers often come under significant pressure to pass these assessments, as failure could put their academic positions at risk.\nHe noted this pressure could lead them to pursue \"short-term and easily measurable\" work, potentially at the expense of their long-term academic development.",
+    "char_start": 1693,
+    "char_end": 7123,
+    "fact_des": "王虹现为纽约大学柯朗所银教授、2025年9月起任法国高等科学研究所终身教授；她自述中学视数学为避难所，入北大后觉得吃力",
+    "argument": {
+      "时间": "2025-09",
+      "主体": "王虹",
+      "地点": "美国纽约、法国",
+      "内容": "王虹为纽约大学首位菲尔兹奖得主，2025年9月起任法国高等科学研究所终身教授；据广西日报与西蒙斯基金会访谈，她称中学数学是“内心的避难所”，大学后数学变难、自己“有点气馁”，曾在巴黎综合理工学院师从YvanMartel，后经引荐进入MIT拉里·格思团队完成博士",
+      "影响": "提供其学术履历与心态自述的一手引语，为后续体制批评段落提供人物与出处支撑，并显示其成长路径高度依赖国际学术网络"
+    },
+    "entities": [
+      "王虹",
+      "纽约大学柯朗数学科学研究所",
+      "法国高等科学研究所",
+      "广西日报",
+      "西蒙斯基金会",
+      "巴黎综合理工学院",
+      "Yvan Martel",
+      "麻省理工学院"
+    ]
+  },
+  {
+    "fact_id": "fact_013",
+    "doc_id": "doc_010",
+    "para_id": "doc_010#p3",
+    "quote": "其中一项依据，是王虹获奖后接受《中国科学报》采访时，谈到了在北大求学时面对的挑战。她透露，自己原本就读于地球与空间科学学院，2008年好不容易转入数学科学学院，学习过程“一直在挣扎，能生存下来就不错了”。\n另一被广泛传播的素材，则是王虹近日接受的一段英语访谈。",
+    "char_start": 310,
+    "char_end": 440,
+    "fact_des": "王虹受访《中国科学报》称，她原读地球与空间科学学院，2008年转入数学科学学院，学习‘一直在挣扎’。",
+    "argument": {
+      "主体": "王虹",
+      "内容": "王虹获奖后接受《中国科学报》采访，称本科原就读地球与空间科学学院，2008年好不容易转入数学科学学院，学习过程‘一直在挣扎，能生存下来就不错了’。",
+      "影响": "这是网民推断其北大求学不顺的第一项直接依据，也是后续澄清与反驳需要回应的原始口径。"
+    },
+    "entities": [
+      "王虹",
+      "中国科学报",
+      "北京大学地球与空间科学学院",
+      "北京大学数学科学学院",
+      "2008年"
+    ]
+  },
+  {
+    "fact_id": "fact_014",
+    "doc_id": "doc_010",
+    "para_id": "doc_010#p4",
+    "quote": "她回忆，自己上了大学后发现数学突然变难，必须投入更大的努力和自律，当时“感到有点气馁（discouraged）”。“王虹形容北大discourage”的话题随即登上微博热搜。\n网上也开始流传各种关于王虹和北大之间存在嫌隙的传闻。",
+    "char_start": 440,
+    "char_end": 554,
+    "fact_des": "王虹在英语访谈中称上大学后数学变难、感到气馁，‘北大discourage’话题随之登上微博热搜。",
+    "argument": {
+      "主体": "王虹",
+      "内容": "王虹在英语访谈中回忆上大学后数学突然变难，须投入更大努力与自律，当时‘感到有点气馁（discouraged）’，相关话题登上微博热搜。",
+      "影响": "该表述被网络放大为‘北大让她气馁’的情绪化标签，是舆论情绪升温、传闻扩散的传播节点。"
+    },
+    "entities": [
+      "王虹",
+      "微博热搜",
+      "discouraged",
+      "北京大学"
+    ]
+  },
+  {
+    "fact_id": "fact_015",
+    "doc_id": "doc_010",
+    "para_id": "doc_010#p5",
+    "quote": "有消息称，王虹在北大数学科学学院遭冷落，“无人肯写推荐信”，走投无路之下才找到地球与空间科学学院的大一班主任跨院相助。\n其他传闻还包括她缺席北大本科毕业合照、因绩点不足未能取得保研（保送研究生）资格，以及获奖感言中没有感谢北大等。这些真假难辨的消息不断叠加，逐渐拼凑出一套“北大错过天才”“北大未能识才”的叙事。",
+    "char_start": 554,
+    "char_end": 710,
+    "fact_des": "网传王虹在北大数院遭冷落、无人写推荐信，还缺席毕业合照、未获保研，拼出‘北大错过天才’叙事。",
+    "argument": {
+      "主体": "中国网民",
+      "地点": "北京",
+      "内容": "网传王虹在北大数学科学学院遭冷落、‘无人肯写推荐信’，须由地球与空间科学学院大一班主任跨院相助；另传她缺席本科毕业合照、因绩点不足未获保研、获奖感言未谢北大。",
+      "影响": "这些真假难辨的传闻构成‘北大错过天才’叙事的核心论据，是后续校方与官媒集中澄清的靶点。"
+    },
+    "entities": [
+      "王虹",
+      "北京大学数学科学学院",
+      "地球与空间科学学院",
+      "推荐信",
+      "保研",
+      "本科毕业合照",
+      "绩点"
+    ]
+  },
+  {
+    "fact_id": "fact_016",
+    "doc_id": "doc_010",
+    "para_id": "doc_010#p7",
+    "quote": "《光明日报》引述北大知情者说，王虹当年赴法留学时，实际上获得了数学科学学院至少三名教师的推荐信，并非“无人肯写推荐信”。\n至于网传王虹因成绩不佳而未获保研的说法，北大数学科学学院原院长陈大岳回应说，本科生毕业后若继续升学，一般会在保研和出国留学之间选一；王虹的成绩符合保研，只是她当时决定出国深造。",
+    "char_start": 868,
+    "char_end": 1017,
+    "fact_des": "《光明日报》引北大知情者称王虹获数院至少三名教师推荐信；原院长陈大岳称其成绩符合保研，是她自己决定出国。",
+    "argument": {
+      "主体": "北京大学",
+      "地点": "北京",
+      "内容": "《光明日报》引北大知情者称王虹赴法留学时实获数学科学学院至少三名教师推荐信，并非无人肯写；数院原院长陈大岳称她成绩符合保研，只是选择出国深造。",
+      "影响": "以校方与知情者口径直接否证‘无人写推荐信’和‘成绩不足未保研’两项网传说法，与传闻构成明确对冲。"
+    },
+    "entities": [
+      "光明日报",
+      "北京大学",
+      "陈大岳",
+      "数学科学学院",
+      "推荐信",
+      "保研"
+    ]
+  },
+  {
+    "fact_id": "fact_017",
+    "doc_id": "doc_011",
+    "para_id": "doc_011#p1",
+    "quote": "扫一扫\n下载观察者APP\n关于王虹留学推荐信、保研等传闻，北大数院原院长澄清\n张雅琦\n近日，网络上出现关于菲尔兹奖得主王虹在北京大学数学科学学院求学经历的不实传言。对此，北京大学数学科学学院原院长、教授陈大岳接受了光明日报专访。据了解，北京大学数学科学学院2011届本硕博共269名毕业生，王虹是49名学院优秀毕业生之一。",
+    "char_start": 0,
+    "char_end": 161,
+    "fact_des": "网络出现王虹北大数院求学经历不实传言，北大数院原院长陈大岳受访澄清，该院2011届269名毕业生中王虹为49名优秀毕业生之一。",
+    "argument": {
+      "主体": "陈大岳",
+      "地点": "北京",
+      "内容": "陈大岳接受光明日报专访澄清不实传言，并给出王虹为2011届269名毕业生中49名学院优秀毕业生之一的口径。",
+      "影响": "提供官方澄清口径，可用于反驳“成绩并不突出”一类传言。"
+    },
+    "entities": [
+      "王虹",
+      "陈大岳",
+      "北京大学数学科学学院",
+      "光明日报",
+      "菲尔兹奖",
+      "269名毕业生",
+      "49名学院优秀毕业生"
+    ]
+  },
+  {
+    "fact_id": "fact_018",
+    "doc_id": "doc_011",
+    "para_id": "doc_011#p2",
+    "quote": "关于推荐信与出国深造方面，王虹赴法留学得到了数学科学学院教师王福正、田青春、王立中等的推荐信。王虹曾跟随王立中进行过一段时间的本科生科研。之后，王虹还告知王立中老师，她已收到巴黎综合理工学院的录取通知并确认前往。\n据了解，王虹申请出国时也得到了北大其他老师的推荐信。陈大岳说：“学生申请出国学习，一般都是自行联系老师获得推荐信。",
+    "char_start": 162,
+    "char_end": 326,
+    "fact_des": "陈大岳澄清王虹赴法留学获王福正、田青春、王立中等数院教师推荐信，她曾随王立中做本科生科研并获巴黎综合理工学院录取。",
+    "argument": {
+      "主体": "陈大岳",
+      "地点": "北京",
+      "内容": "王虹赴法推荐信来自数学科学学院教师王福正、田青春、王立中等及北大其他老师，学生申请出国一般自行联系老师获取推荐信。",
+      "影响": "直接否定“数学系不给写推荐信”的传言，说明推荐信主要来源即数学科学学院教师。"
+    },
+    "entities": [
+      "王虹",
+      "陈大岳",
+      "王福正",
+      "田青春",
+      "王立中",
+      "巴黎综合理工学院",
+      "北京大学数学科学学院"
+    ]
+  },
+  {
+    "fact_id": "fact_019",
+    "doc_id": "doc_011",
+    "para_id": "doc_011#p3",
+    "quote": "这几位老师们对王虹均有比较充分的了解与认可。”\n关于保研资格方面，陈大岳介绍：“学生即将完成本科阶段学习时，如果选择升学，学生大多会从保研、出国学习中择一。计划出国学习的学生，一般就不参加保研了，王虹就是这种情况。以她的成绩，是具备保研资格的。”\n王虹，1991年生于广西桂林，16岁考入北京大学地球与空间科学学院，一年后转入数学科学学院。",
+    "char_start": 326,
+    "char_end": 496,
+    "fact_des": "陈大岳称王虹因计划出国未参加保研但具备保研资格；王虹1991年生于广西桂林，16岁考入北大地空学院，一年后转入数学科学学院。",
+    "argument": {
+      "主体": "陈大岳",
+      "地点": "北京",
+      "内容": "计划出国学习的学生一般不参加保研，王虹即属此类且成绩具备保研资格；其1991年生于广西桂林，16岁考入北大地空学院。",
+      "影响": "澄清保研资格争议，排除“无资格保研”的推测。"
+    },
+    "entities": [
+      "王虹",
+      "陈大岳",
+      "广西桂林",
+      "北京大学地球与空间科学学院",
+      "北京大学数学科学学院"
+    ]
+  },
+  {
+    "fact_id": "fact_020",
+    "doc_id": "doc_011",
+    "para_id": "doc_011#p5",
+    "quote": "在王虹因为获得菲尔兹奖得到大众关注的同时，也有出现了一些不实传言。\n此前，有网友发帖称，王虹在北大求学时成绩并不突出；也有网友表示王虹是绩点末位勉强毕业，留学要写推荐信但数学系不给写，连毕业合照都没参加，最后还是地空系老师写了推荐信才得以去了法国。这些言论引发了争议。",
+    "char_start": 643,
+    "char_end": 777,
+    "fact_des": "网友发帖称王虹北大成绩不突出、绩点末位勉强毕业、数学系不给写推荐信，靠地空系老师推荐信赴法，引发争议。",
+    "argument": {
+      "主体": "网络用户",
+      "内容": "传言包括成绩并不突出、绩点末位勉强毕业、数学系不给写推荐信、未参加毕业合照、靠地空系老师推荐信才赴法等说法。",
+      "影响": "明确待澄清的谣言清单，与陈大岳、北大地空学院的说法构成正反对照。"
+    },
+    "entities": [
+      "王虹",
+      "菲尔兹奖",
+      "北京大学数学科学学院",
+      "北京大学地球与空间科学学院"
+    ]
+  },
+  {
+    "fact_id": "fact_021",
+    "doc_id": "doc_011",
+    "para_id": "doc_011#p6",
+    "quote": "7月28日，菲尔兹奖得主王虹的赴法留学推荐信引发热议，相关话题一度冲上热搜榜前二。\n北京大学地球与空间科学学院（以下简称“北大地空学院”）近期发文披露王虹在校经历，王虹就读该院时期的班主任雷军不仅曾帮助她协调跨院选课，还在她本科毕业前为其撰写赴法国留学的推荐信。王虹在法国取得硕士学位后，曾专门回校看望雷军老师，告知将赴美读博。",
+    "char_start": 778,
+    "char_end": 942,
+    "fact_des": "7月28日王虹赴法留学推荐信话题冲上热搜前二，北大地空学院披露班主任雷军曾帮其协调跨院选课并为其撰写赴法推荐信。",
+    "argument": {
+      "时间": "2025-07-28",
+      "主体": "北京大学地球与空间科学学院",
+      "地点": "北京",
+      "内容": "北大地空学院发文披露班主任雷军曾帮王虹协调跨院选课并在其本科毕业前撰写赴法留学推荐信；王虹在法获硕士后回校告知将赴美读博。",
+      "影响": "与“数学系不给写推荐信”形成口径分歧，显示数院与地空学院教师均曾为其出具推荐信。"
+    },
+    "entities": [
+      "王虹",
+      "北京大学地球与空间科学学院",
+      "雷军",
+      "热搜榜前二"
+    ]
+  },
+  {
+    "fact_id": "fact_022",
+    "doc_id": "doc_012",
+    "para_id": "doc_012#p7",
+    "quote": "在国外的时候，我印象中几乎所有的学校都希望学生或者年轻的数学工作者能在不同的学校都有历练。比如我非常喜欢我的博士生涯，非常想留在麻省理工或波士顿，但他们都把我拒绝了。\n我想说的是，其实去不同的城市，去不同的学校历练是非常普遍的一个行为，大家也觉得这样对人的成长会比较好。",
+    "char_start": 930,
+    "char_end": 1065,
+    "fact_des": "王虹称几乎所有国外学校都希望年轻数学工作者在不同学校历练，并提及自己曾被麻省理工、波士顿拒绝。",
+    "argument": {
+      "主体": "王虹",
+      "内容": "王虹称印象中几乎国外所有学校都希望学生或年轻数学工作者在不同学校历练，她虽喜欢博士生涯并想留在麻省理工或波士顿但均被拒绝。",
+      "影响": "以个人经历佐证学术机构流动性偏好，可支撑人才流动与海外任职议题。"
+    },
+    "entities": [
+      "王虹",
+      "麻省理工",
+      "波士顿"
+    ]
+  },
+  {
+    "fact_id": "fact_023",
+    "doc_id": "doc_015",
+    "para_id": "doc_015#p7",
+    "quote": "注意，这里她强调了“第一次”，同时人们又联想到她之前说在大学时感到discouraged。于是在新的语境里面，人们推测，王虹的话是不是暗示了，她在本科时期的discouraged不仅仅是源于数学研究本身的难度，也源于她所处的学习环境。新的解读也引发了更多的讨论，大家开始试图对这种discouraged进行归因。",
+    "char_start": 884,
+    "char_end": 1040,
+    "fact_des": "注意，这里她强调了“第一次”，同时人们又联想到她之前说在大学时感到discouraged",
+    "argument": {
+      "时间": "2026-08-09",
+      "主体": "界面新闻",
+      "内容": "注意，这里她强调了“第一次”，同时人们又联想到她之前说在大学时感到discouraged",
+      "影响": "王虹所说discouraged的原意是本科阶段数学突然变难、需长期投入努力和自律所带来的轻度个人挫败感（原文仅为felt…"
+    },
+    "entities": [
+      "界面新闻",
+      "第一次",
+      "们又联想到她之前说在大学"
+    ]
+  },
+  {
+    "fact_id": "fact_024",
+    "doc_id": "doc_017",
+    "para_id": "doc_017#p1",
+    "quote": "报道王虹在获奖采访及短片中提及在北京大学求学期间曾“felt a little discouraged”（感到有点受挫）。这一表述与国内部分舆论对北大的庆祝形成反差，引发对中国高等教育环境及“唯成绩论”的讨论。\n王虹自述在北大感到discouraged；言论引发中国教育体制反思；与北大官方宣传叙事存在张力",
+    "char_start": 0,
+    "char_end": 153,
+    "fact_des": "法广报道称数学家王虹在获奖采访及短片中自述在北大求学期间感到有点受挫，引发中国高等教育环境与唯成绩论讨论。",
+    "argument": {
+      "时间": "2026-08-08",
+      "主体": "王虹",
+      "地点": "北京大学",
+      "内容": "王虹在获奖采访及短片中称在北大求学期间感到受挫，该表述与国内部分舆论对北大的庆祝形成反差，引发对中国高等教育环境及唯成绩论的讨论。",
+      "影响": "该素材提供了当事人在海外采访中的自述口径，与北大官方宣传叙事及国内庆祝舆论形成张力，可用于研判中国高等教育环境评价的分歧。"
+    },
+    "entities": [
+      "王虹",
+      "北京大学",
+      "菲尔兹奖",
+      "法广中文部",
+      "唯成绩论"
+    ]
+  },
+  {
+    "fact_id": "fact_025",
+    "doc_id": "doc_023",
+    "para_id": "doc_023#p2",
+    "quote": "菲尔兹奖获得者 王虹：我觉得我们同一级学习的同学们，有很多人都非常地想做数学、做学术，然后互相鼓舞，我觉得是非常好的。我主要是参加同学们的讨论班，大家互相提问题，加深对内容的理解。老师、同学们都非常有数学品味，从他们身上学到什么是好的数学。\n菲尔兹奖获得者 邓煜：我觉得在北大期间，从学术上来讲的话，就是同学，包括当时风气都是相当学术的。",
+    "char_start": 116,
+    "char_end": 285,
+    "fact_des": "王虹、邓煜受访回顾北大学习经历，称同级同学热衷学术、讨论班互提问题、师生数学品味高、学术风气浓厚。",
+    "argument": {
+      "主体": "王虹、邓煜",
+      "地点": "北京大学",
+      "内容": "王虹称同级同学多人想做数学、互相鼓舞，主要通过讨论班互提问题加深理解；邓煜称北大同学与当时风气相当学术。",
+      "影响": "提供北大基础学科培养环境对顶尖数学人才成长正面作用的当事人证言，但属主观评价、无量化指标。"
+    },
+    "entities": [
+      "王虹",
+      "邓煜",
+      "北京大学",
+      "讨论班",
+      "菲尔兹奖"
+    ]
+  },
+  {
+    "fact_id": "fact_026",
+    "doc_id": "doc_004",
+    "para_id": "doc_004#p10",
+    "quote": "而且discouraged这个词本身就很值得玩味。它是一个动词，又是被动语态，不同于我们通常会使用的像sad（伤心、难过）这样的形容词。discouraged的语境是关系性的，它很自然会让我们联想到，谁在discourage你，是某个特定的人，还是某个制度、环境？这可能是引起大家讨论的触发点。",
+    "char_start": 1246,
+    "char_end": 1393,
+    "fact_des": "界面新闻编辑部讨论指出，discouraged是动词被动语态、语境是关系性的，自然让人联想到“谁在discourage你——某个特定的人，还是某个制度、环境”",
+    "argument": {
+      "主体": "界面新闻（编辑部聊天室）",
+      "内容": "讨论认为discouraged一词为动词被动语态，不同于sad等形容词，其语境是关系性的，会让人联想到谁在discourage你——是某个特定的人，还是某个制度、环境，这可能是引发讨论的触发点",
+      "影响": "从语言学角度将discouraged归因指向特定的人或制度环境，与CL1“仅指数学变难的个人挫败感”冲突"
+    },
+    "entities": [
+      "discouraged",
+      "被动语态",
+      "制度",
+      "环境"
+    ]
+  },
+  {
+    "fact_id": "fact_028",
+    "doc_id": "doc_010",
+    "para_id": "doc_010#p12",
+    "quote": "例如，王虹提到在北大时“一直在挣扎”，一些网民据此描绘的“怀才不遇”叙事固然有些夸张，但这或许仍反映一个现实：在人才济济的顶尖学府中，像王虹这类慢热型学生所承受的压力也不容忽视。\n又如，“北大是只筛选，不培养”的质疑之所以引发共鸣，也反映外界对中国顶尖高校能否孕育世界级研究成果的焦虑。毕竟，随着中国科技实力跃升，公众对高校的期待，已不再限于培养优秀人才而已。\n尤其当下留学、人才流动和中西科技竞争轻易牵动民族情绪的时局中，王虹的人生轨迹更难免被赋予超出个人的时代意义。\n然而，若放回2011年王虹北大本科毕业的时代背景来看，一名在数学领域展露天赋的中国学生，选择前往欧美顶尖学府深造，也称得上顺理成章、符合学术规律的路径。此时将一位菲尔兹奖得主的求学生涯诠释为“北大错过天才”，未免也是过度简化的解读。\n有舆论为此呼吁更理性看待人才课题——在王虹案例中，中国高校为她奠定了扎实的数理基础，让她之后能在国际顶尖研究机构深耕，与世界一流数学家交流合作，最终取得突破。王虹与北大之间或许并无对抗；她的故事，是不同教育体系与学术环境接力成就的结果。\n况且，即使求学时历经一些磨难又如何？有网民如此调侃：“我特别喜欢王虹形容北大的环境让她discouraged……因为当世界听到强者都在抱怨环境，那我们普通人终于可以放松（了）。”",
+    "char_start": 1532,
+    "char_end": 2093,
+    "fact_des": "联合早报评论称，王虹“一直在挣扎”的表述虽被夸张为“怀才不遇”叙事，但反映慢热型学生在顶尖学府承受的压力；“北大是只筛选，不培养”的质疑引发共鸣",
+    "argument": {
+      "主体": "联合早报（下午察）",
+      "内容": "评论称王虹提到在北大时“一直在挣扎”，网民据此描绘的“怀才不遇”叙事虽有夸张，但反映了顶尖学府中慢热型学生承受的压力；“北大是只筛选，不培养”的质疑引发共鸣，反映外界对中国顶尖高校的焦虑",
+      "影响": "将王虹的负面表述与北大培养方式挂钩，与CL1“无王虹原话支撑环境归因”冲突"
+    },
+    "entities": [
+      "王虹",
+      "一直在挣扎",
+      "只筛选不培养",
+      "北大"
+    ]
+  },
+  {
+    "fact_id": "fact_030",
+    "doc_id": "doc_056",
+    "para_id": "doc_056#p1",
+    "quote": "报道王虹关于大学时期感到气馁的言论在中国社交媒体上引发了关于精英教育和心理健康的广泛辩论，尽管官方试图淡化冲突。\n英文原话“I felt a little discouraged”成为舆论焦点；分析亚洲学生在海外（如法国、美国）重拾自信的现象；记录了官方媒体与民间舆论对此事的不同叙事角度",
+    "char_start": 0,
+    "char_end": 144,
+    "fact_des": "英文报道称王虹大学时期感到气馁的言论在中国社交媒体上引发关于精英教育和心理健康的广泛辩论",
+    "argument": {
+      "主体": "英文媒体（'Discouraged' at university报道）",
+      "内容": "报道王虹关于大学时期感到气馁的言论在中国社交媒体引发关于精英教育和心理健康的广泛辩论，“I felt a little discouraged”成为舆论焦点，并分析亚洲学生在海外重拾自信的现象",
+      "影响": "将discouraged与精英教育制度讨论绑定，与CL1“仅为个人轻度挫败感”冲突"
+    },
+    "entities": [
+      "discouraged",
+      "精英教育",
+      "心理健康",
+      "王虹"
+    ]
+  },
+  {
+    "fact_id": "fact_031",
+    "doc_id": "doc_048",
+    "para_id": "doc_048#p3",
+    "quote": "此前，有网友发帖称，王虹在北大求学时成绩并不突出；也有网友表示王虹是绩点末位勉强毕业，留学要写推荐信但数学系不给写，连毕业合照都没参加，最后还是地空系老师写了推荐信才得以去了法国。这些言论引发了争议。",
+    "char_start": 316,
+    "char_end": 416,
+    "fact_des": "新京报报道中记录网友发帖传闻：王虹在北大求学时成绩并不突出、绩点末位勉强毕业、数学系不给写推荐信、连毕业合照都没参加",
+    "argument": {
+      "时间": "2026-07-28",
+      "主体": "新京报",
+      "内容": "报道记录有网友发帖称王虹在北大求学时成绩并不突出，也有网友表示她是绩点末位勉强毕业，留学要写推荐信但数学系不给写，连毕业合照都没参加，最后是地空系老师写推荐信才得以去法国，这些言论引发争议",
+      "影响": "与CL2“传闻不属实”同维度冲突；该传闻已被北大数院原院长陈大岳受访澄清消解"
+    },
+    "entities": [
+      "王虹",
+      "推荐信",
+      "绩点",
+      "毕业合照",
+      "保研"
+    ]
+  },
+  {
+    "fact_id": "fact_032",
+    "doc_id": "doc_030",
+    "para_id": "doc_030#p2",
+    "quote": "也有网友表示王虹是绩点末位勉强毕业，留学要写推荐信但数学系不给写，连毕业合照都没参加，最后还是地空系老师写了推荐信才得以去了法国。这些言论引发了争议。\n此前报道：\n7月28日，菲尔兹奖得主王虹的赴法留学推荐信引发热议，相关话题一度冲上热搜榜前二。",
+    "char_start": 112,
+    "char_end": 235,
+    "fact_des": "羊城晚报报道中记录网友传闻：王虹绩点末位勉强毕业、数学系不给写推荐信、未参加毕业合照，靠地空系老师推荐信赴法",
+    "argument": {
+      "时间": "2026-07-28",
+      "主体": "羊城晚报",
+      "内容": "报道记录有网友表示王虹是绩点末位勉强毕业，留学要写推荐信但数学系不给写，连毕业合照都没参加，最后还是地空系老师写了推荐信才得以去法国，这些言论引发争议",
+      "影响": "与CL2“传闻不属实”同维度冲突；已被北大数院澄清消解"
+    },
+    "entities": [
+      "王虹",
+      "绩点",
+      "推荐信",
+      "毕业合照",
+      "地空系"
+    ]
+  },
+  {
+    "fact_id": "fact_033",
+    "doc_id": "doc_046",
+    "para_id": "doc_046#p3",
+    "quote": "先是各种传言甚嚣尘上。有人说王虹在北大数院“成绩平平，备受冷遇”；有人说她申请出国时“数学系老师都不愿写推荐信”，最后靠地空学院老师“同情救场”；有人说她连毕业合照都没参加，心怀怨愤远走海外。一个“天才被名校埋没、负气出走、最终扬眉吐气”的爽文剧本，在社交媒体上迅速传播。有人逐字分析她的获奖感言，认定她“未专门致谢北大”。还有人抛出“宽容王虹”的论调，表面是包容，骨子里却预设了一个需要被“宽容”的对象。",
+    "char_start": 230,
+    "char_end": 433,
+    "fact_des": "风向标工作室文章记录网传“爽文剧本”：王虹在北大数院成绩平平备受冷遇、数学系老师都不愿写推荐信、连毕业合照都没参加、心怀怨愤远走海外",
+    "argument": {
+      "主体": "风向标工作室（“猜想”退场，真实为“王”）",
+      "内容": "文章记录传言：有人说王虹在北大数院“成绩平平，备受冷遇”，申请出国时“数学系老师都不愿写推荐信”，最后靠地空学院老师“同情救场”，连毕业合照都没参加、心怀怨愤远走海外，形成“天才被名校埋没”的爽文剧本并迅速传播",
+      "影响": "与CL2同维度冲突；属被文章本身驳斥的网络传言"
+    },
+    "entities": [
+      "王虹",
+      "备受冷遇",
+      "推荐信",
+      "毕业合照",
+      "爽文剧本"
+    ]
+  },
+  {
+    "fact_id": "fact_034",
+    "doc_id": "doc_071",
+    "para_id": "doc_071#p2",
+    "quote": "也有网友表示王虹是绩点末位勉强毕业，留学要写推荐信但数学系不给写，连毕业合照都没参加，最后还是地空系老师写了推荐信才得以去了法国。\n这些谣言不知从何而起、因何而生，却有鼻子有眼，也如同其他的阴谋论一样颇有传播市场。由此，引得多个方面不得不出面辟谣。",
+    "char_start": 115,
+    "char_end": 239,
+    "fact_des": "潮新闻评论记录网友传闻：王虹绩点末位勉强毕业、数学系不给写推荐信、连毕业合照都没参加，靠地空系老师推荐信赴法",
+    "argument": {
+      "主体": "潮新闻（潮评）",
+      "内容": "评论记录有网友表示王虹是绩点末位勉强毕业，留学要写推荐信但数学系不给写，连毕业合照都没参加，最后还是地空系老师写了推荐信才得以去法国；并称这些谣言不知从何而起却颇有传播市场",
+      "影响": "与CL2同维度冲突；已被多方辟谣消解"
+    },
+    "entities": [
+      "王虹",
+      "绩点末位",
+      "推荐信",
+      "毕业合照"
+    ]
+  },
+  {
+    "fact_id": "fact_035",
+    "doc_id": "doc_073",
+    "para_id": "doc_073#p2",
+    "quote": "“王虹在北大数院成绩平平，备受冷遇，申请出国时，数院老师都不愿为她写推荐信，最后一名地空学院老师出于同情才‘救场’写了推荐信，犹如雪中送炭，彻底改写了王虹的人生……”很可惜，这样典型的“天才受挫逆风翻盘”的爽文剧本并没有在现实生活中发生，由此所推导出来的“北大没有给王虹足够的成长空间”“明珠投暗”等谣言也就不攻自破。",
+    "char_start": 116,
+    "char_end": 275,
+    "fact_des": "评论记录网传版本：王虹在北大数院成绩平平备受冷遇，申请出国时数院老师都不愿写推荐信，最后地空学院老师出于同情“救场”",
+    "argument": {
+      "主体": "评论（王虹求学谣言被澄清）",
+      "内容": "文章记录网传版本称王虹在北大数院成绩平平、备受冷遇，申请出国时数院老师都不愿为她写推荐信，最后一名地空学院老师出于同情“救场”写了推荐信；并指出由此推导的“北大没有给王虹足够成长空间”“明珠投暗”等说法随澄清不攻自破",
+      "影响": "与CL2同维度冲突；已被北大数院澄清消解"
+    },
+    "entities": [
+      "王虹",
+      "备受冷遇",
+      "推荐信",
+      "地空学院",
+      "明珠投暗"
+    ]
+  },
+  {
+    "fact_id": "fact_037",
+    "doc_id": "doc_063",
+    "para_id": "doc_063#p4",
+    "quote": "客观来看，这些传言可能是对王虹之前的一些言论的过度解读。比如，她说“一直在挣扎，能生存下来就不错了”，不过这倒更像是一种对北大“大神云集”的调侃。就像她说“因为同学们都很厉害，他们是非常有数学品味的”……可以想象，王虹当年所面对的同辈压力。",
+    "char_start": 444,
+    "char_end": 564,
+    "fact_des": "澎湃新闻评论引用王虹“一直在挣扎，能生存下来就不错了”的表述，认为更像是对北大“大神云集”的调侃",
+    "argument": {
+      "主体": "澎湃新闻（马上评）",
+      "内容": "评论称相关传言可能是对王虹言论的过度解读，如她说“一直在挣扎，能生存下来就不错了”，不过更像是对北大“大神云集”的调侃，可以想象她当年面对的同辈压力",
+      "影响": "王虹负面表述被媒体引用传播，与CL3同维度冲突；该文将其语境化为调侃"
+    },
+    "entities": [
+      "王虹",
+      "一直在挣扎",
+      "调侃",
+      "同辈压力"
+    ]
+  },
+  {
+    "fact_id": "fact_038",
+    "doc_id": "doc_029",
+    "para_id": "doc_029#p3",
+    "quote": "有人逐字分析她的获奖感言，认定她“未专门致谢北大”。还有人抛出“宽容王虹”的论调，表面是包容，骨子里却预设了一个需要被“宽容”的对象。\n紧接着，风向开始发生变化。\n7月25日，《广西日报》在头版头条刊发特稿《王的猜想》。",
+    "char_start": 312,
+    "char_end": 422,
+    "fact_des": "风向标工作室文章记录：有人逐字分析王虹获奖感言，认定她“未专门致谢北大”，还有人抛出“宽容王虹”论调",
+    "argument": {
+      "主体": "风向标工作室（“猜想”退场，真实为“王”）",
+      "内容": "文章记录有人逐字分析王虹的获奖感言，认定她“未专门致谢北大”；还有人抛出“宽容王虹”的论调，表面包容，实则预设了需要被宽容的对象",
+      "影响": "“未致谢北大”指控暗示王虹对北大持负面态度，与CL3“评价以正面为主”冲突；已被澄清（颁奖礼无获奖感言环节）"
+    },
+    "entities": [
+      "王虹",
+      "获奖感言",
+      "未专门致谢北大"
+    ]
+  },
+  {
+    "fact_id": "fact_039",
+    "doc_id": "doc_034",
+    "para_id": "doc_034#p2",
+    "quote": "近期有很多调侃北大的文章比如《全网如今最尴尬的是北大，王虹坦言在校只求勉强生存 》，主要讲的故事是，王虹在北大过得不好，“整个班级大半都是从小浸泡在奥赛体系里的金牌选手，讨论班解题快准狠，一道难题别人十几分钟理顺思路，她可能要苦熬好几天慢慢推导。长期身处这种全方位碾压的环境里，她陷入严重自我怀疑”。因此本科毕业后逃离北大远赴国外。",
+    "char_start": 80,
+    "char_end": 246,
+    "fact_des": "风闻用户文章记录网传调侃文章称王虹在北大过得不好、在奥赛金牌选手环境中陷入严重自我怀疑，本科毕业后“逃离”北大远赴国外",
+    "argument": {
+      "主体": "风闻（不可思议在此）",
+      "内容": "文章记录近期调侃北大的网文称王虹在北大过得不好，班级大半是奥赛金牌选手，她一道难题要苦熬好几天，长期身处全方位碾压环境陷入严重自我怀疑，因此本科毕业后逃离北大远赴国外",
+      "影响": "“逃离北大”叙事属对王虹态度的负面演绎，与CL3冲突；无王虹原话支撑"
+    },
+    "entities": [
+      "王虹",
+      "勉强生存",
+      "自我怀疑",
+      "逃离北大"
+    ]
+  },
+  {
+    "fact_id": "fact_040",
+    "doc_id": "doc_051",
+    "para_id": "doc_051#p2",
+    "quote": "在外人看来，她终于回到了正确的道路。但进入北大数院后，王虹却开始变得边缘，她曾在采访中坦言，她长期觉得自己“能生存下来就不错了”。",
+    "char_start": 5170,
+    "char_end": 5235,
+    "fact_des": "文章称进入北大数院后王虹开始变得边缘，她曾在采访中坦言长期觉得自己“能生存下来就不错了”",
+    "argument": {
+      "主体": "媒体评论（走红100小时，王虹需要保护）",
+      "内容": "文章称进入北大数院后王虹开始变得边缘，身边聚集着多年专业训练的竞赛生，她曾在采访中坦言长期觉得自己“能生存下来就不错了”，自认是班里的“小透明”",
+      "影响": "以“边缘化”框架转述王虹的负面自述，与CL3同维度冲突"
+    },
+    "entities": [
+      "王虹",
+      "边缘",
+      "能生存下来就不错了",
+      "小透明"
+    ]
+  }
+]

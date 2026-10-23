@@ -1,0 +1,76 @@
+
+刘翔编制"二选一"事件：
+============================================================
+
+针对同一 fact 同时出现在supporting_facts与conflicting_facts的情况：
+
+q_001（CL1）
+  支撑侧移除 3 条：fact_005, fact_006, fact_010
+  冲突侧：无变化
+
+q_002（CL2）
+  支撑侧移除 1 条：fact_001
+  冲突侧：无变化
+
+q_003（CL3）
+  支撑侧移除 1 条：fact_009
+  冲突侧移除 1 条：fact_004
+
+============================================================
+针对 q_001 冲突侧证据扩充（搜索引擎搜集新闻，新增 raw_documents）：
+
+q_001 冲突侧新增 3 条（同时在 raw_documents.json 新增 doc_051/052/053、
+在 evidence_samples.json 新增对应 fact）：
+  fact_030（doc_051#p1，partial_support / Source_Priority）
+  fact_031（doc_052#p1，partial_support / Source_Priority）
+  fact_032（doc_053#p2，partial_support / Source_Priority）
+
+针对新增文档 doc_051/053 的跨问题复用：
+
+q_002 支撑侧新增 1 条（同时在 evidence_samples.json 新增对应 fact）：
+  fact_033（doc_051#p3，partial_support）
+
+q_002 冲突侧新增 1 条（同时在 evidence_samples.json 新增对应 fact）：
+  fact_034（doc_053#p4，partial_support / Other）
+
+============================================================
+
+针对 q_002 冲突侧证据扩充（新提取自 raw_documents.json）：
+
+q_002 冲突侧新增 5 条（同时在 evidence_samples.json 新增对应 fact）：
+  fact_019（doc_026#p5，partial_support / Source_Priority）
+  fact_020（doc_026#p6，partial_support / Source_Priority）
+  fact_021（doc_026#p7，partial_support / Source_Priority）
+  fact_022（doc_011#p7，partial_support / Other）
+  fact_023（doc_025#p4，partial_support / Other）
+
+============================================================
+
+针对 q_003 冲突侧证据扩充（新提取自 raw_documents.json）：
+
+q_003 冲突侧新增 6 条（同时在 evidence_samples.json 新增对应 fact）：
+  fact_024（doc_027#p4，partial_support / Other）
+  fact_025（doc_045#p6，partial_support / Other）
+  fact_026（doc_050#p10，partial_support / Other）
+  fact_027（doc_046#p3，partial_support / Other）
+  fact_028（doc_028#p3，partial_support / Other）
+  fact_029（doc_026#p2，partial_support / Source_Priority）
+
+============================================================
+
+【修改后证据归属】
+
+q_001
+  支撑侧（4 条）：fact_002, fact_012, fact_011, fact_018
+  冲突侧（7 条）：fact_003, fact_010, fact_006, fact_005,
+                  fact_030, fact_031, fact_032
+
+q_002
+  支撑侧（5 条）：fact_007, fact_014, fact_002, fact_015, fact_033
+  冲突侧（7 条）：fact_001, fact_019, fact_020, fact_021,
+                  fact_022, fact_023, fact_034
+
+q_003
+  支撑侧（5 条）：fact_008, fact_017, fact_004, fact_016, fact_002
+  冲突侧（8 条）：fact_009, fact_013, fact_024, fact_025,
+                  fact_026, fact_027, fact_028, fact_029

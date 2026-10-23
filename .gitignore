@@ -5,3 +5,6 @@ runs/
 .env.local
 *.log
 samples_rev
+
+# 自建练习专题是下载的新闻原文，不入库
+data/练习集*/

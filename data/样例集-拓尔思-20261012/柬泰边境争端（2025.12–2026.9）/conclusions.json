@@ -1,0 +1,239 @@
+[
+ {
+  "question_id": "q_001",
+  "question": "泰方称两次出动F-16打击柬军事目标，柬方称境内军事设施未遭空袭，哪一方有可核查证据支持？",
+  "conclusion_id": "CL1",
+  "conclusion": "关于两次出动F-16打击柬军事目标，素材中只有泰国军方单方宣布、经媒体转述的记录，柬方公开文件只述及泰军坦克射击而未出现对空袭的独立核查或否认证据，因此该分歧双方均无可核查证据支撑，泰方说法停留于单方声明、柬方否认亦无从证伪。",
+  "supporting_facts": [
+   {
+    "fact_id": "fact_017",
+    "doc_id": "doc_027",
+    "quote": "当地时间24日上午10时58分，泰国军方宣布出动空军F-16战机，摧毁柬方两处军事设施。\n边界与领土争端一直是柬泰关系中的难愈伤口。《纽约时报》称，这两个东南亚邻国数百年来不时发生军事冲突和民族主义对抗。彭博社说，柬泰近期的边境冲突始于5月底，起因是争议地区发生交火，导致一名柬埔寨士兵死亡。",
+    "fact_des": "24日10时58分泰国军方出动F-16战机摧毁柬方两处军事设施，近期冲突始于5月底致一名柬士兵死亡。",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_006",
+    "doc_id": "doc_009",
+    "quote": "On the morning of December 8, 2025, around 05:04 AM, the Thai military forces launched an attack on the Cambodian forces in An Ses area, Preah Vihear province. Subsequently, they continued firing multiple shots with tanks at Tamone Thom temple, 5 Makara in the vicinity of Preah Vihear temple and Chomka Chek area. It should be noted that t",
+    "fact_des": "2025年12月8日约05:04，泰军攻击柏威夏省安塞地区柬军，并以坦克射击塔莫敦寺等地",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_007",
+    "doc_id": "doc_009",
+    "quote": "his attack occurred after the Thai forces engaged in numerous provocative actions for many days, especially the incident yesterday at Prorlean Thmar area, with the objective of instigating confrontations.",
+    "fact_des": "柬方称泰军连日多次挑衅，尤其12月7日ProrleanThmar地区事件意在挑起冲突",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_005",
+    "doc_id": "doc_008",
+    "quote": "Prior to the ICC session, Cambodia invited a joint technical advisory mission from UNESCO and International Council on Monuments and Sites (ICOMOS) during the first week of March, in line with the Operational Guidelines for the Implementation of the World Heritage Convention. The mission assessed the conservation status of the World Herit",
+    "fact_des": "Prior to the ICC session, Cambodia invited a joint technical advisory mission from UNESCO and ICOMOS in the first week of March to assess world‑heritage conservation status",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_008",
+    "doc_id": "doc_009",
+    "quote": "Standing on the spirit of respecting all previous agreements and resolving conflicts peacefully according to international law, Cambodia did not retaliate at all during the two assaults and continues to monitor the situation vigilantly and with utmost caution. Additionally, Cambodia, for the second time, has informed the ASEAN Observer Team (AOT) about this incident and plans to request the AOT to conduct an investigation into the matter to ensure transparency, justice, and impartiality.\nThe Ministry of National Defence of the Kingdom of Cambodia condemns in the strongest possible terms the inhumane and brutal acts undertaken by the Thai side. Such action is a grave violation of the Joint Declaration between Cambodia and Thailand, signed by Prime Ministers of both countries on October 26, 2025, with the auspicious witness of the U.S. President Donald J. Trump and Malaysian Prime Minister, H.E. Anwar Ibrahim, in his capacity as the ASEAN rotating Chair.\nIn this sense, Cambodia calls on the international community to strongly condemn Thailand’s violations of the Joint Declaration and its repeated unlawful activities, as well as demands that Thailand take full responsibility for such brazen acts of aggression. Cambodia urges that Thailand immediately stop all hostile activities that threaten peace and stability in the region. At the same time, we call on the Thai side to turn to firmly honour the Ceasefire Agreement, the Joint Declaration, as well as the obligations under international law with sincerity, in good faith and goodwill.\nCambodia is firmly committed to respecting and implementing the terms of the Ceasefire Agreement, the Joint Declaration between Cambodia and Thailand, as well as all agreements previously reached by both parties with the highest sense of responsibility and goodwill.\nRather than resorting to acts of aggression or the use of force, Cambodia firmly adheres to resolving disputes through peaceful means in accordance with international law, the existing treaties, conventions and agreements, so as to seek solution that is just, fair, long-lasting, and in compliance with the international law.\nBased on the above information, the public, both national and international media outlets, are advised to be informed accordingly.\nDecember 08, 2025\n#CambodiaWantsPeace\n#JusticeForCambodia\nពត៌មានជាប់ទាក់ទង\nAOT Conducts Field Visit ...\nNew New Zealand Ambassado...\nStatement by His Excellen...\nEditorial 61 – Deco...\nPress OCM - អង្គភាពព័ត៌មាន និងប្រតិកម្មរហ័ស\nពត៌មានផ្សេងៗ\nNew New Zealand Ambassador Committed to Promoting and Strengthening New Zealand–...\nStatement by His Excellency PRAK Sokhonn Deputy Pr...\nEditorial 61 – Decomposers Return What Life ...\nEditorial 60 – Consumers: Energy on the Move...\nអង្គភាពពត៌មាន និងប្រតិកម្មរហ័ស\nPRESS AND QUICK REACTION UNIT\nPhone/Fax: (855) 23 212 490\nE-Mail: info@pressocm.gov.kh, pressocm@gmail.com\nAddress: OCM, Friendship Building, 41 Russian Federation Blvd Phnom Penh, Cambodia.\n© 2023 | អង្គភាព​ព័ត៌មាន​ និងប្រតិកម្មរហ័ស",
+    "fact_des": "柬方称两次攻击中未还击，第二次通报东盟观察员小组并要求调查，谴责泰方违反10月26日联合声明",
+    "verdict_label": "partial_support"
+   }
+  ],
+  "conflicting_facts": [
+    {
+      "fact_id": "fact_018",
+      "doc_id": "doc_008",
+      "quote": "The Royal Government of Cambodia on Monday detailed the extensive damage inflicted on the Preah Vihear Temple by Thai military attacks, presenting a preliminary assessment that identified 562 distinct points of damage at the UNESCO World Heritage site.",
+      "fact_des": "The Royal Government of Cambodia detailed extensive damage inflicted on Preah Vihear Temple by Thai military attacks and identified 562 damage points on this UNESCO world‑heritage site",
+      "verdict_label": "partial_support",
+      "resolution_type": "Credibility"
+    },
+   {
+    "fact_id": "fact_004",
+    "doc_id": "doc_008",
+    "quote": "The Royal Government of Cambodia on Monday detailed the extensive damage inflicted on the Preah Vihear Temple by Thai military attacks, presenting a preliminary assessment that identified 562 distinct points of damage at the UNESCO World Heritage site.",
+    "fact_des": "TheRoyalGovernmentofCambodiaonMondaydetailedtheextensivedamageinflictedonthePreahVihearTem…",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+      "fact_id": "fact_019",
+      "doc_id": "doc_027",
+      "quote": "当地时间24日上午10时58分，泰国军方宣布出动空军F-16战机，摧毁柬方两处军事设施。\n边界与领土争端一直是柬泰关系中的难愈伤口。《纽约时报》称，这两个东南亚邻国数百年来不时发生军事冲突和民族主义对抗。彭博社说，柬泰近期的边境冲突始于5月底，起因是争议地区发生交火，导致一名柬埔寨士兵死亡。",
+      "fact_des": "当地时间24日上午10时58分，泰国军方对外宣布出动F‑16战机摧毁柬埔寨两处军事设施，该宣告未附带物证、第三方核查材料",
+      "verdict_label": "partial_support",
+      "resolution_type": "Credibility"
+    },
+    {
+      "fact_id": "fact_020",
+      "doc_id": "doc_009",
+      "quote": "Standing on the spirit of respecting all previous agreements and resolving conflicts peacefully according to international law, Cambodia did not retaliate at all during the two assaults and continues to monitor the situation vigilantly and with utmost caution. Additionally, Cambodia, for the second time, has informed the ASEAN Observer Team (AOT) about this incident and plans to request the AOT to conduct an investigation into the matter to ensure transparency, justice, and impartiality.\nThe Ministry of National Defence of the Kingdom of Cambodia condemns in the strongest possible terms the inhumane and brutal acts undertaken by the Thai side. Such action is a grave violation of the Joint Declaration between Cambodia and Thailand, signed by Prime Ministers of both countries on October 26, 2025, with the auspicious witness of the U.S. President Donald J. Trump and Malaysian Prime Minister, H.E. Anwar Ibrahim, in his capacity as the ASEAN rotating Chair.\nIn this sense, Cambodia calls on the international community to strongly condemn Thailand’s violations of the Joint Declaration and its repeated unlawful activities, as well as demands that Thailand take full responsibility for such brazen acts of aggression. Cambodia urges that Thailand immediately stop all hostile activities that threaten peace and stability in the region. At the same time, we call on the Thai side to turn to firmly honour the Ceasefire Agreement, the Joint Declaration, as well as the obligations under international law with sincerity, in good faith and goodwill.\nCambodia is firmly committed to respecting and implementing the terms of the Ceasefire Agreement, the Joint Declaration between Cambodia and Thailand, as well as all agreements previously reached by both parties with the highest sense of responsibility and goodwill.\nRather than resorting to acts of aggression or the use of force, Cambodia firmly adheres to resolving disputes through peaceful means in accordance with international law, the existing treaties, conventions and agreements, so as to seek solution that is just, fair, long‑lasting, and in compliance with the international law.\nBased on the above information, the public, both national and international media outlets, are advised to be informed accordingly.\nDecember 08, 2025\n#CambodiaWantsPeace\n#JusticeForCambodia\nពត៌មានជាប់ទាក់ទង\nAOT Conducts Field Visit ...\nNew New Zealand Ambassado...\nStatement by His Excellen...\nEditorial 61 – Deco...\nPress OCM - អង្គភាពព័ត៌មាន និងប្រតិកម្មរហ័ស\nពត៌មានផ្សេងៗ\nNew New Zealand Ambassador Committed to Promoting and Strengthening New Zealand–...\nStatement by His Excellency PRAK Sokhonn Deputy Pr...\nEditorial 61 – Decomposers Return What Life ...\nEditorial 60 – Consumers: Energy on the Move...\nអង្គភាពពត៌មាន និងប្រតិកម្មរហ័ស\nPRESS AND QUICK REACTION UNIT\nPhone/Fax: (855) 23 212 490\nE‑Mail: info@pressocm.gov.kh, pressocm@gmail.com\nAddress: OCM, Friendship Building, 41 Russian Federation Blvd Phnom Penh, Cambodia.\n© 2023 | អង្គភាព​ព័ត៌មាន​ និងប្រតិកម្មរហ័ស",
+      "fact_des": "Cambodian defence ministry official statement condemns Thai tank‑based attacks, with no mention of F‑16 air‑strike incidents",
+      "verdict_label": "partial_support",
+      "resolution_type": "Credibility"
+    }
+  ]
+ },
+ {
+  "question_id": "q_002",
+  "question": "泰方称柬方率先开火、柬方称泰军率先开火，现有记录能否判定2025年12月边境冲突谁先动武？",
+  "conclusion_id": "CL2",
+  "conclusion": "现有记录无法判定2025年12月边境冲突谁先动武：泰方称柬方8日晨发动攻击、柬方称泰军5时04分率先开火，两份文件均为高可信度官方单方声明且相互对称对立，素材中无东盟观察团调查结论等第三方核查材料，故任何一方率先开火的说法都证不实。",
+  "supporting_facts": [
+   {
+    "fact_id": "fact_001",
+    "doc_id": "doc_006",
+    "quote": "This morning (8 December 2025), Cambodia launched a military attack after the Ministry of Foreign Affairs presented clear evidence of Cambodia’s violations (of the use of anti-personnel landmines) at the 22nd Meeting of States Parties to the Anti-Personnel Mine Ban Convention (Ottawa Convention). Cambodia took advantage of Thailand’s cris",
+    "fact_des": "泰方在官方文件中主张柬方于2025年12月8日晨率先发动攻击",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_006",
+    "doc_id": "doc_009",
+    "quote": "On the morning of December 8, 2025, around 05:04 AM, the Thai military forces launched an attack on the Cambodian forces in An Ses area, Preah Vihear province. Subsequently, they continued firing multiple shots with tanks at Tamone Thom temple, 5 Makara in the vicinity of Preah Vihear temple and Chomka Chek area. It should be noted that t",
+    "fact_des": "2025年12月8日约05:04，泰军攻击柏威夏省安塞地区柬军，并以坦克射击塔莫敦寺等地",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_012",
+    "doc_id": "doc_021",
+    "quote": "泰国和柬埔寨边境地区7日爆发激烈冲突，多地响起密集炮火。双方均指责对方“先开火”。\n泰国陆军第二军区11日在社交媒体上说，冲突仍在继续，柬军向泰方乌汶府和四色菊府多地开火。\n柬埔寨内政部10日晚间发布的新闻稿说，超过5.6万个家庭、共计19万人已逃离家园前往安全避难所。\n泰国国防部发言人苏拉讪说，近20万名泰国民众入住难民营，其中3名难民死亡。",
+    "fact_des": "柬泰边境7日爆发激烈冲突，双方互指对方先开火；截至10日至11日，柬方19万人、泰方近20万人逃离家园，3名难民死亡。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_008",
+    "doc_id": "doc_009",
+    "quote": "Standing on the spirit of respecting all previous agreements and resolving conflicts peacefully according to international law, Cambodia did not retaliate at all during the two assaults and continues to monitor the situation vigilantly and with utmost caution. Additionally, Cambodia, for the second time, has informed the ASEAN Observer Team (AOT) about this incident and plans to request the AOT to conduct an investigation into the matter to ensure transparency, justice, and impartiality.\nThe Ministry of National Defence of the Kingdom of Cambodia condemns in the strongest possible terms the inhumane and brutal acts undertaken by the Thai side. Such action is a grave violation of the Joint Declaration between Cambodia and Thailand, signed by Prime Ministers of both countries on October 26, 2025, with the auspicious witness of the U.S. President Donald J. Trump and Malaysian Prime Minister, H.E. Anwar Ibrahim, in his capacity as the ASEAN rotating Chair.\nIn this sense, Cambodia calls on the international community to strongly condemn Thailand’s violations of the Joint Declaration and its repeated unlawful activities, as well as demands that Thailand take full responsibility for such brazen acts of aggression. Cambodia urges that Thailand immediately stop all hostile activities that threaten peace and stability in the region. At the same time, we call on the Thai side to turn to firmly honour the Ceasefire Agreement, the Joint Declaration, as well as the obligations under international law with sincerity, in good faith and goodwill.\nCambodia is firmly committed to respecting and implementing the terms of the Ceasefire Agreement, the Joint Declaration between Cambodia and Thailand, as well as all agreements previously reached by both parties with the highest sense of responsibility and goodwill.\nRather than resorting to acts of aggression or the use of force, Cambodia firmly adheres to resolving disputes through peaceful means in accordance with international law, the existing treaties, conventions and agreements, so as to seek solution that is just, fair, long-lasting, and in compliance with the international law.\nBased on the above information, the public, both national and international media outlets, are advised to be informed accordingly.\nDecember 08, 2025\n#CambodiaWantsPeace\n#JusticeForCambodia\nពត៌មានជាប់ទាក់ទង\nAOT Conducts Field Visit ...\nNew New Zealand Ambassado...\nStatement by His Excellen...\nEditorial 61 – Deco...\nPress OCM - អង្គភាពព័ត៌មាន និងប្រតិកម្មរហ័ស\nពត៌មានផ្សេងៗ\nNew New Zealand Ambassador Committed to Promoting and Strengthening New Zealand–...\nStatement by His Excellency PRAK Sokhonn Deputy Pr...\nEditorial 61 – Decomposers Return What Life ...\nEditorial 60 – Consumers: Energy on the Move...\nអង្គភាពពត៌មាន និងប្រតិកម្មរហ័ស\nPRESS AND QUICK REACTION UNIT\nPhone/Fax: (855) 23 212 490\nE-Mail: info@pressocm.gov.kh, pressocm@gmail.com\nAddress: OCM, Friendship Building, 41 Russian Federation Blvd Phnom Penh, Cambodia.\n© 2023 | អង្គភាព​ព័ត៌មាន​ និងប្រតិកម្មរហ័ស",
+    "fact_des": "柬方称两次攻击中未还击，第二次通报东盟观察员小组并要求调查，谴责泰方违反10月26日联合声明",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_010",
+    "doc_id": "doc_017",
+    "quote": "thaburi Province, with the participation of the ASEAN Observer Team (AOT) as observers.",
+    "fact_des": "东盟观察员团队以观察员身份参加泰柬GBC第三次特别会议，会议地点为尖竹汶府。",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_009",
+    "doc_id": "doc_014",
+    "quote": "The ICRC urgently calls for restraint and de-escalation. All parties must uphold their obligations under international humanitarian law, which are intended to limit harm to the population, especially loss of civilian life and damage to civilian objects including essential infrastructure. Those who are wounded must be allowed to get the ca",
+	"fact_des": "The ICRC urgently calls for restraint and de‑escalation and urges parties to respect international humanitarian law to protect civilians and civilian‑related infrastructure",    "verdict_label": "partial_support"
+   }
+  ],
+  "conflicting_facts": [
+   {
+    "fact_id": "fact_002",
+    "doc_id": "doc_006",
+    "quote": "oyed the peace that Thailand has worked to build and preserve. Therefore, Thailand is compelled to fully exercise its right of self-defense under international law to protect Thai territory and the lives of Thai soldiers and all Thai citizens.”",
+    "fact_des": "oyedthepeacethatThailandhasworkedtobuildandpreserve.Therefore,Thailandiscompelledtofullyex…",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+    "fact_id": "fact_007",
+    "doc_id": "doc_009",
+    "quote": "his attack occurred after the Thai forces engaged in numerous provocative actions for many days, especially the incident yesterday at Prorlean Thmar area, with the objective of instigating confrontations.",
+    "fact_des": "柬方称泰军连日多次挑衅，尤其12月7日ProrleanThmar地区事件意在挑起冲突",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+      "fact_id": "fact_023",
+      "doc_id": "doc_006",
+      "quote": "This morning (8 December 2025), Cambodia launched a military attack after the Ministry of Foreign Affairs presented clear evidence of Cambodia’s violations (of the use of anti‑personnel landmines) at the 22nd Meeting of States Parties to the Anti‑Personnel Mine Ban Convention (Ottawa Convention). Cambodia took advantage of Thailand’s cris",
+      "fact_des": "Thai official document states that Cambodia launched a military attack on the morning of 8 December 2025",
+      "verdict_label": "partial_support",
+      "resolution_type": "Credibility"
+    },
+    {
+      "fact_id": "fact_024",
+      "doc_id": "doc_021",
+      "quote": "泰国和柬埔寨边境地区7日爆发激烈冲突，多地响起密集炮火。双方均指责对方“先开火”。\n泰国陆军第二军区11日在社交媒体上说，冲突仍在继续，柬军向泰方乌汶府和四色菊府多地开火。\n柬埔寨内政部10日晚间发布的新闻稿说，超过5.6万个家庭、共计19万人已逃离家园前往安全避难所。\n泰国国防部发言人苏拉讪说，近20万名泰国民众入住难民营，其中3名难民死亡。",
+      "fact_des": "Fierce border clashes erupted on the 7th, while official statements from Thailand and Cambodia focus on events of early morning December 8",
+      "verdict_label": "partial_support",
+      "resolution_type": "Credibility"
+    }
+  ]
+ },
+ {
+  "question_id": "q_003",
+  "question": "西方媒体称中国向柬埔寨提供大量武器援助偏帮一方，这一说法是否有可证实的证据支撑？",
+  "conclusion_id": "CL3",
+  "conclusion": "西方媒体所称中国向柬埔寨提供大量武器援助偏帮一方，在素材中只有该媒体自身的转述而无数量、批次、时间或来源等可查证要素，中方则以中方与柬泰双方均开展正常军备合作、不针对第三方、与冲突无关作答，该指控缺乏可证实证据，且其把正常军备合作替换为定向援助的因果对象未获支撑。",
+  "supporting_facts": [
+   {
+    "fact_id": "fact_013",
+    "doc_id": "doc_023",
+    "quote": "会上有记者提问称：近期有西方媒体报道中国向柬埔寨提供大量武器援助，质疑中方在柬泰边境冲突问题上偏帮其中一方，曲解中方同有关国家的防务合作，引发关注。请问中方对此有何评论？",
+    "fact_des": "记者会上有记者提问称，近期西方媒体报道中国向柬埔寨提供大量武器援助，质疑中方偏帮柬泰冲突一方并曲解其防务合作。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_003",
+    "doc_id": "doc_007",
+    "quote": "郭嘉昆：中方多次重申，中国与柬埔寨、泰国都是友好邻邦，都开展正常军备合作。中方与柬泰双方的合作都不针对第三方，更与柬泰边境冲突无关。中方就此同柬泰双方都保持着坦诚沟通，柬泰双方对此也都是清楚的。\n柬泰两国是搬不走的邻居，尽快妥善处理边境争端符合柬泰两国人民共同和长远利益。",
+    "fact_des": "中方否认该指控，称与柬泰双方的合作均不针对第三方且与边境冲突无关",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_014",
+    "doc_id": "doc_023",
+    "quote": "郭嘉昆表示，中方支持柬泰双方通过对话协商化解争端，支持马来西亚发挥东盟轮值主席国作用，以“东盟方式”推动政治解决。中方愿根据柬泰双方的意愿，继续以自己的方式劝和促谈，为巩固停火共识、和平解决争端发挥建设性作用。中国同包括柬、泰在内的东盟国家都在开展正常防务合作。个别西方媒体企图借此挑拨中国同有关国家的友好关系，注定不会得逞。\nVIP课程推荐",
+    "fact_des": "郭嘉昆表示中方支持柬泰对话协商解决争端、支持马来西亚以东盟方式推动政治解决，称中国与东盟国家防务合作正常，西方媒体挑拨不会得逞。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_015",
+    "doc_id": "doc_024",
+    "quote": "关于柬泰边境争端，有媒体关注中柬军事装备合作，外交部：中方与柬泰双方的合作都不针对第三方，更与柬泰边境冲突无关\n上观新闻\n8月12日，据外交部网站：\n总台CGTN记者：关于柬泰边境争端，近来有媒体关注中柬军事装备合作，中方对此有何回应？中方对柬泰边境争端有何立场？\n郭嘉昆：中方多次重申，中国与柬埔寨、泰国都是友好邻邦，都开展正常军备合作。",
+    "fact_des": "8月12日，外交部发言人郭嘉昆回应CGTN记者关于柬泰边境争端及中柬军事装备合作的提问，称中柬泰都开展正常军备合作。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_016",
+    "doc_id": "doc_024",
+    "quote": "中方与柬泰双方的合作都不针对第三方，更与柬泰边境冲突无关。中方就此同柬泰双方都保持着坦诚沟通，柬泰双方对此也都是清楚的。\n柬泰两国是搬不走的邻居，尽快妥善处理边境争端符合柬泰两国人民共同和长远利益。作为柬泰双方的好朋友，中方始终以自己的方式积极劝和促谈，推动两国尽快实现停火、恢复双边接触。希望柬泰双方相向而行，通过友好协商和平解决边境争端。",
+    "fact_des": "郭嘉昆表示中方与柬泰合作不针对第三方、与边境冲突无关，并称中方积极劝和促谈，推动两国停火和恢复接触。",
+    "verdict_label": "full_support"
+   }
+  ],
+  "conflicting_facts": [
+   {
+    "fact_id": "fact_011",
+    "doc_id": "doc_020",
+    "quote": "#柬泰边境冲突\n卡片\n列表\n快评｜冲突再次爆发20天后柬泰停火，东盟主导+中国协力调停模式发挥作用\n大国外交2025-12-28\n31\n泰国军队在柬军阵地缴获中国武器，外交部回应\nWorld湃2025-12-17\n有媒体称或有中国公民在柬泰边境冲突中受伤，外交部回应\nWorld湃2025-12-11\n柬泰边境冲突：至少10名柬埔寨平民丧生，9名泰国士兵死亡",
+    "fact_des": "#柬泰边境冲突卡片列表快评｜冲突再次爆发20天后柬泰停火，东盟主导+中国协力调停模式发挥作用大国外交2025-12-2831泰国军队在柬军阵地缴获中国武器，外交部回应World湃2…",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+      "fact_id": "fact_021",
+      "doc_id": "doc_023",
+      "quote": "会上有记者提问称：近期有西方媒体报道中国向柬埔寨提供大量武器援助，质疑中方在柬泰边境冲突问题上偏帮其中一方，曲解中方同有关国家的防务合作，引发关注。请问中方对此有何评论？",
+      "fact_des": "会上有记者引述西方媒体报道，提出指控：中国向柬埔寨提供大量武器援助，中方在柬泰边境冲突中偏帮柬埔寨一方",
+      "verdict_label": "partial_support",
+      "resolution_type": "Credibility"
+    },
+    {
+      "fact_id": "fact_025",
+      "doc_id": "doc_020",
+      "quote": "#柬泰边境冲突\n卡片\n列表\n快评｜冲突再次爆发20天后柬泰停火，东盟主导+中国协力调停模式发挥作用\n大国外交2025-12-28\n31\n泰国军队在柬军阵地缴获中国武器，外交部回应\nWorld湃2025-12-17\n有媒体称或有中国公民在柬泰边境冲突中受伤，外交部回应\nWorld湃2025-12-11\n柬泰边境冲突：至少10名柬埔寨平民丧生，9名泰国士兵死亡",
+      "fact_des": "Media headline states Thai troops seized Chinese‑origin weapons at Cambodian military positions, without supporting physical evidence, model or batch information",
+      "verdict_label": "partial_support",
+      "resolution_type": "Credibility"
+    },
+    {
+      "fact_id": "fact_026",
+      "doc_id": "doc_020",
+      "quote": "#柬泰边境冲突\n卡片\n列表\n快评｜冲突再次爆发20天后柬泰停火，东盟主导+中国协力调停模式发挥作用\n大国外交2025-12-28\n31\n泰国军队在柬军阵地缴获中国武器，外交部回应\nWorld湃2025-12-17\n有媒体称或有中国公民在柬泰边境冲突中受伤，外交部回应\nWorld湃2025-12-11\n柬泰边境冲突：至少10名柬埔寨平民丧生，9名泰国士兵死亡",
+      "fact_des": "Media headline about seized Chinese‑origin weapons does not clarify whether these weapons were delivered prior to this border conflict or supplied during the conflict",
+      "verdict_label": "partial_support",
+      "resolution_type": "Credibility"
+    }
+  ]
+ }
+]

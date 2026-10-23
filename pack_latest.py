@@ -9,7 +9,8 @@ here = Path(__file__).resolve().parent
 if len(sys.argv) > 1:
     root = Path(sys.argv[1])
 else:
-    cands = sorted((here.parent / "data").glob("测试集*")) or sorted((here.parent / "data").glob("样例集*"))
+    roots = [here / "data", here.parent / "data"]
+    cands = [p for r in roots for p in sorted(r.glob("测试集*"))] or [p for r in roots for p in sorted(r.glob("样例集*"))]
     if not cands:
         sys.exit("找不到 ../data/测试集* 或 样例集* 目录，请在命令后写上数据目录")
     root = cands[-1]

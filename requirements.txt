@@ -3,4 +3,3 @@ loguru
 rank_bm25
 jieba
 json-repair
-pyzipper

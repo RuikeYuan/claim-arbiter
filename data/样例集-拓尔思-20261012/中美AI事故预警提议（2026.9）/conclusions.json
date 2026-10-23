@@ -1,0 +1,186 @@
+[
+ {
+  "question_id": "q_001",
+  "question": "AI事故通报热线到底能否在2026年11月的中美对话后就绪启用，还是如WIRED所称短期不会就绪？",
+  "conclusion_id": "CL1",
+  "conclusion": "官方文本只确认两项程序节点——双方同意建立人工智能事件沟通渠道、下次人工智能对话于今年11月举行——并未载明该渠道的启用日期，因此「11月对话后就绪」与「短期不会就绪」两种说法在素材中均无一手依据，就绪时点应认定为未公开、待定。",
+  "supporting_facts": [
+   {
+    "fact_id": "fact_001",
+    "doc_id": "doc_004",
+    "quote": "七、双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。\n八、美方欢迎中方租借给美国亚特兰大动物园的一对大熊猫抵美。\n此外，中美两军还同意尽快签署加强危机沟通与预防的谅解备忘录，继续合作搜寻在华美军失踪人员遗骸。\n微信\n微博\n外交部发言人办公室系列账号\n干部考录",
+    "fact_des": "双方同意建立中美人工智能对话与人工智能事件沟通渠道，下次对话于2026年11月举行，美方欢迎中方租借的一对大熊猫抵亚特兰大动物园，两军同意尽快签署危机沟通谅解备忘录。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_005",
+    "doc_id": "doc_009",
+    "quote": "The two countries established the Board of Investment. The mission of the Board of Investment is to discuss potential investment opportunities and investment-related impediments and to provide a structured channel for the two sides to address commercially meaningful investment-related issues.\nThe United States and China continue to work on U.S. concerns regarding supply chain shortages related to rare earths and other critical minerals, with the goal of ensuring shipment levels return to appropriate levels.\nMAKING THE WORLD SAFER FOR AMERICANS: President Trump and President Xi discussed fostering peace and prosperity to enhance confidence for businesses and consumers around the world. The two countries agreed to build a constructive relationship of strategic stability on the basis of respect, fairness, and reciprocity.\nThe two countries will support each other as respective hosts of G20 and APEC, with both leaders intending to attend each other’s Summit.\nThe two leaders discussed on-going global concerns, including Russia, North Korea, and Iran. They agreed that Iran can never have a nuclear weapon and that no country or institution can be allowed to impose tolls on international waterways.\nThe two leaders recalled that United States and China were allies in World War II and fought side by side to win the war.\nSince World War II, the United States’ forward military presence has preserved a Free and Open Indo-Pacific contributing to generations of American prosperity.\nThe President advocated for trilateral arms control negotiations between the United States, Russia, and China.\nThe two leaders agreed to use the term “super intelligence” rather than “artificial intelligence” to describe the applicable emerging technologies.\nThe two countries established the U.S.-China Super Intelligence (SI) Dialogue to exchange views on risks and benefits related to SI. The next exchange will occur by November 2026. The United States and China also agreed to establish a bilateral communication channel for SI incidents.\nRelated\nFact Sheet: President Donald J. Trump Secures Historic Deals with China, Delivering for American Workers, Farmers, and Industry\nFact Sheets\nMay 17, 2026\nFact Sheet: President Donald J. Trump Secures a Historic Trade Win for the United States\nFact Sheets\nMay 12, 2025\nFact Sheet: President Donald J. Trump Strikes Deal on Economic and Trade Relations with China\nFact Sheets\nNovember 1, 2025\nJoint Fact Sheet on President Donald J. Trump’s Meeting with President Lee Jae Myung\nFact Sheets\nNovember 13, 2025\nPresident Trump, First Lady Conclude Historic China State Visit\nReleases\nSeptember 25, 2026\nNotifications",
+    "fact_des": "特朗普与习近平就战略稳定、G20/APEC相互支持、伊朗无核化等达成共识，并设立投资委员会与超级智能对话。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_003",
+    "doc_id": "doc_007",
+    "quote": "七、双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。",
+    "fact_des": "中美同意建立人工智能对话，下次对话于今年11月举行，并建立人工智能事件沟通渠道",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_007",
+    "doc_id": "doc_016",
+    "quote": "六、中美禁毒执法部门合作取得可视化成果。近期，双方密切合作，联合破获多起涉新精神活性物质及前体化学品案件，在两国抓获数十名相关犯罪嫌疑人。\n七、双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。\n八、美方欢迎中方租借给美国亚特兰大动物园的一对大熊猫抵美。",
+    "fact_des": "近期，双方密切合作，联合破获多起涉新精神活性物质及前体化学品案件，在两国抓获数十名相关犯罪嫌疑人",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_012",
+    "doc_id": "doc_023",
+    "quote": "与联合国关系密切的AI安全机构AI Safety Connect的两位联合创始人告诉谭主，就AI治理（包括为危险人工智能事件做准备）在中美之间建立沟通渠道这件事，他们努力了很久，看到它登上全球舞台是“积极的一步”，但只是第一步。现在，他们正在与中国同行、美国同行讨论怎么建事件报告机制——让中美两国的AI实验室隔着太平洋对话，同时与各自政府协同。\n现在，有更多议题正在往成果方向转化。比如，防止最危险的能力被滥用，包括确保AI不被恐怖组织利用等。\nAI社群用了一个有意思的词来形容这些议题：“低垂的果实”。\n清华大学战略与安全研究中心副主任肖茜是中美二轨对话的核心人物之一，她和谭主确认，建立人工智能事件的沟通渠道和防范AI被滥用符合中国利益。多个美国AI安全机构的政策研究员也明确表示了对这两个议题的积极态度。\n这些确认，让“低垂的果实”这个说法有了具体所指。所谓“低垂的果实”，不是最宏大的目标，而是那些中美双方已经有专业层面的共识、相对成熟的合作点。\n随着一轨对话的建立，这些议题进一步有了顶层确认的基础。建立中美人工智能对话机制后，二轨积累的议题有了更明确的政策出口。\n中方谈判相关人士告诉谭主，这次由于时间十分紧张，中美两国主要表达了各自的态度、关心的问题等，并计划在下次11月的对话中推进具体问题。",
+    "fact_des": "AI Safety Connect两位联合创始人称中美建立AI事件沟通渠道是\"积极的一步\"但只是第一步，正与中美同行讨论如何建事件报告机制；中方谈判相关人士称本次因时间紧张仅表达各自态度与关切，计划在11月下次对话中推进具体问题。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_013",
+    "doc_id": "doc_047",
+    "quote": "文章称，其次，双方要敲定AI风险事件通报范围、流程与要求。一旦出现模型失控、逃逸事件，中美双方都需要第一时间掌握事件情况、判断风险等级。中美同意建立人工智能事件的沟通渠道，是补上这个缺口的第一步。但这套机制不能停留在口头约定上。哪些事件需要上报、多久之内完成通报、哪些信息要共享，以及不落实通报要求如何处置，都要有相应约束。",
+    "fact_des": "中美需在下次11月对话中敲定AI风险事件通报的范围、流程与要求，强调该机制不能停留在口头约定，哪些事件需上报、通报时限、共享信息及不落实的处置均须有约束。",
+    "verdict_label": "partial_support"
+   }
+  ],
+  "conflicting_facts": [
+   {
+    "fact_id": "fact_014",
+    "doc_id": "doc_048",
+    "quote": "But for all the high-level progress, Trump administration officials tell Inner Loop they expect it to still take a number of weeks to finalize an agreement, even if they are optimistic that the hotline could be in place before the year’s end.\nThere are several parts that need to be formalized in more detail, including establishing benchmarks on what kind of incident rises to the level of a national security issue, which remains unclear, as well as explicit sign-on from China, which has been noncommittal.\nTrump officials tell Inner Loop they are essentially targeting a framework for the system to be functional—and, crucially, agreed to by Trump—by the time Bessent next meets with Lifeng in follow-up talks in two months' time in Shenzhen, China.",
+    "fact_des": "WIRED援引匿名特朗普政府官员称，AI通报机制仍需数周才能敲定协议，官员对热线年底前就位持乐观态度，目标是贝森特两个月后在深圳与何立峰后续会谈前形成功能性框架并获特朗普同意，且中方尚未明确承诺加入。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_021",
+    "doc_id": "doc_047",
+    "quote": "不过，美国总统特朗普当地时间星期二（9月29日）在华盛顿出席一场活动时说，他不希望与习近平合作治理AI技术，称这么做将使美国企业更难开发出比中国同行更好的AI产品。",
+    "fact_des": "联合早报报道，特朗普9月29日在华盛顿出席一场活动时称，不希望与习近平合作治理AI技术，称这么做将使美国企业更难开发出比中国同行更好的AI产品。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Source_Priority"
+   }
+  ]
+ },
+ {
+  "question_id": "q_002",
+  "question": "中美AI对话机制应定性为危机管理安排，还是联合国主渠道下的全球AI治理安排？",
+  "conclusion_id": "CL2",
+  "conclusion": "两种定性不构成对同一事实的矛盾：中方（外交部）在主张联合国主渠道的同时把双边对话表述为其框架内的沟通渠道，美方（白宫）文本只把该机制表述为交换风险惠益与事故沟通的双边渠道，故官方文本层面该机制的定位是双边风险与危机沟通安排，全球治理属性是中方叙事层面附加的框架。",
+  "supporting_facts": [
+   {
+    "fact_id": "fact_002",
+    "doc_id": "doc_005",
+    "quote": "郭嘉昆：中方始终秉持建设性、负责任态度参与人工智能全球治理，持续不断贡献中国方案。中方一贯主张，应当坚持发挥联合国主渠道作用，构建公正合理的全球人工智能治理体系。同时，我们也愿同美方通过人工智能政府间对话等渠道保持沟通交流，这既是促进全球人工智能向善普惠发展的重要路径，也是构建基于尊重、公平、对等的中美建设性战略稳定关系的应有之义。",
+    "fact_des": "郭嘉昆回应称中方主张发挥联合国主渠道作用构建公正合理的全球人工智能治理体系，并愿同美方通过人工智能政府间对话等渠道保持沟通。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_005",
+    "doc_id": "doc_009",
+    "quote": "The two countries established the Board of Investment. The mission of the Board of Investment is to discuss potential investment opportunities and investment-related impediments and to provide a structured channel for the two sides to address commercially meaningful investment-related issues.\nThe United States and China continue to work on U.S. concerns regarding supply chain shortages related to rare earths and other critical minerals, with the goal of ensuring shipment levels return to appropriate levels.\nMAKING THE WORLD SAFER FOR AMERICANS: President Trump and President Xi discussed fostering peace and prosperity to enhance confidence for businesses and consumers around the world. The two countries agreed to build a constructive relationship of strategic stability on the basis of respect, fairness, and reciprocity.\nThe two countries will support each other as respective hosts of G20 and APEC, with both leaders intending to attend each other’s Summit.\nThe two leaders discussed on-going global concerns, including Russia, North Korea, and Iran. They agreed that Iran can never have a nuclear weapon and that no country or institution can be allowed to impose tolls on international waterways.\nThe two leaders recalled that United States and China were allies in World War II and fought side by side to win the war.\nSince World War II, the United States’ forward military presence has preserved a Free and Open Indo-Pacific contributing to generations of American prosperity.\nThe President advocated for trilateral arms control negotiations between the United States, Russia, and China.\nThe two leaders agreed to use the term “super intelligence” rather than “artificial intelligence” to describe the applicable emerging technologies.\nThe two countries established the U.S.-China Super Intelligence (SI) Dialogue to exchange views on risks and benefits related to SI. The next exchange will occur by November 2026. The United States and China also agreed to establish a bilateral communication channel for SI incidents.\nRelated\nFact Sheet: President Donald J. Trump Secures Historic Deals with China, Delivering for American Workers, Farmers, and Industry\nFact Sheets\nMay 17, 2026\nFact Sheet: President Donald J. Trump Secures a Historic Trade Win for the United States\nFact Sheets\nMay 12, 2025\nFact Sheet: President Donald J. Trump Strikes Deal on Economic and Trade Relations with China\nFact Sheets\nNovember 1, 2025\nJoint Fact Sheet on President Donald J. Trump’s Meeting with President Lee Jae Myung\nFact Sheets\nNovember 13, 2025\nPresident Trump, First Lady Conclude Historic China State Visit\nReleases\nSeptember 25, 2026\nNotifications",
+    "fact_des": "特朗普与习近平就战略稳定、G20/APEC相互支持、伊朗无核化等达成共识，并设立投资委员会与超级智能对话。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_006",
+    "doc_id": "doc_011",
+    "quote": "人工智能对话由《全球数字契约》承诺，联合国大会设立，是联合国所有政府和利益攸关方齐聚一堂讨论国际合作、分享最佳做法和经验教训，并促进开放、透明、包容的人工智能治理问题讨论的平台。有史以来第一次，每个国家都在人工智能议题上占有一席之地，进行世界所需的有意义对话。",
+    "fact_des": "联合国介绍人工智能治理问题全球对话由《全球数字契约》承诺、联合国大会设立，是各国与利益攸关方讨论国际合作、分享最佳做法的开放平台。",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_015",
+    "doc_id": "doc_018",
+    "quote": "联合国官方发布的新闻当中，直接给克拉齐奥斯的发言冠以“拒绝人工智能全球治理”的标题，引用其发言称，本论坛及其他论坛的国际对话，不能被允许滑向全球治理。他在发言中还直接援引美国总统特朗普在联大的讲话称，美国完全拒绝任何构建全球主义超级智能管控方案的企图。",
+    "fact_des": "联合国官方新闻以\"拒绝人工智能全球治理\"为题报道克拉齐奥斯在安理会的发言，其援引特朗普联大讲话称美国完全拒绝任何构建全球主义超级智能管控方案的企图。",
+    "verdict_label": "full_support"
+   }
+  ],
+  "conflicting_facts": [
+   {
+    "fact_id": "fact_016",
+    "doc_id": "doc_024",
+    "quote": "通过中美人工智能对话这一机制，双方可常态化研判技术发展利弊，精准防范人工智能技术被恶意滥用，牢牢守住技术服务人类发展的根本底线。中美人工智能对话具备鲜明的全球公共属性，其治理成效不仅惠及两国，更能为全球人工智能治理提供大国示范、注入正向动能。",
+    "fact_des": "经济日报评论称中美人工智能对话具备鲜明的全球公共属性，其治理成效不仅惠及两国，更能为全球人工智能治理提供大国示范、注入正向动能。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Source_Priority"
+   },
+   {
+    "fact_id": "fact_017",
+    "doc_id": "doc_064",
+    "quote": "面对智能体失控等全球性挑战，中美正试图在竞争中寻找“护栏”。面对AI带来的系统性挑战，中美不仅要算“竞争账”，更要担“安全责”，在大国博弈中构建AI护栏，为全球技术安全寻找最大公约数。文章强调，尽管两国在技术路径与应用上各有优势，但面对智能体失控、网络攻击等共有威胁，必须基于对等、有界、开放三大原则建立“治理护栏”。通过建立风险预警与危机沟通机制，防止竞争滑向失控，在维护国家安全的同时，避免治理泛安全化，共同向全球提供AI公共产品。",
+    "fact_des": "复旦大学蔡翠红在《中国日报》发文称，中美面对智能体失控等全球性挑战正试图在竞争中寻找\"护栏\"，应基于对等、有界、开放三原则建立治理护栏，通过风险预警与危机沟通机制防止竞争滑向失控，共同向全球提供AI公共产品。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Source_Priority"
+   }
+  ]
+ },
+ {
+  "question_id": "q_003",
+  "question": "AI失控责任该由OpenAI管理层等企业承担，还是如Anthropic、奥尔特曼所主张由政府介入承担？",
+  "conclusion_id": "CL3",
+  "conclusion": "责任归属在素材中是有实名可查文本支撑的未决政策分歧：美国政府科技顾问萨克斯明确主张AI安全责任在开发者而非监管机构，Anthropic首席执行官及马斯克、奥尔特曼等公开呼吁与政府合作实施监管并放缓研发，两者是并存的政策立场而非可裁定的事实，且吴恩达指后者有借恐惧叙事影响监管之动机；贝森特 9 月 22 日接受采访时明确称 Hugging Face 事件'责任主要在 OpenAI 管理层'，并表示政府不会免除 AI 实验室的法律责任；'借机争反垄断豁免'一说见于同一报道，但归属为'行业内其他人士以及华盛顿方面'而非贝森特本人。",
+  "supporting_facts": [
+   {
+    "fact_id": "fact_009",
+    "doc_id": "doc_017",
+    "quote": "7月，超1000名前沿AI實驗室員工聯名發布公開信，警告“自動化”AI研究的風險，呼吁美國政府控制自動化AI開發的前沿速度。9月，Anthropic公司首席執行官達裡奧·阿莫迪發布長文，稱“自我改進”帶來的AI加速可能造成災難性影響，呼吁企業協調放緩AI研發的速度，為提升AI的安全性爭取時間。阿莫迪的觀點得到了xAI創始人馬斯克、諾獎得主德米斯·哈薩比斯、OpenAI創始人薩姆·奧爾特曼等人的支持。",
+    "fact_des": "7月超1000名前沿AI实验室员工联名发公开信呼吁美政府控制自动化AI开发速度，9月AnthropicCEO阿莫迪发文呼吁放缓研发，其观点获马斯克、哈萨比斯、奥尔特曼等支持。",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_010",
+    "doc_id": "doc_017",
+    "quote": "但是，休賓格強調，當前模型的風險仍然較低，真正令人擔心的是“自我改進”產生的超級智能。\n不過，並非所有業界人士都認同AI發展需要減速。9月中旬，英偉達CEO黃仁勛在參加活動時稱，在安全和速度之間作出選擇是“偽命題”，兩者完全可以兼得。幾乎同時，Google Brain項目創始人吳恩達也對媒體表示，AI導致人類滅絕的說法更像科幻小說而非科學，AI行業為了博取眼球和影響監管政策而煽動這種言論。美國著名計算機科學家Yann LeCun則在社交媒體上調侃阿莫迪說：“達裡奧早在2019年就聲稱GPT-2太危險。”\n是否急需監管仍待討論\n今年7月，前沿實驗室員工的公開信也突出了政府“治理工具”在防范AI失控中的作用。阿莫迪也在長文中建議，每家前沿AI公司都應設立第三方評估團隊，檢驗公司是否遵循安全規范，協助評估模型的安全性等，而推進這一措施最有效的方式就是監管。他呼吁所有前沿實驗室都應與政府合作，實施旨在平衡AI能力與安全性的監管措施。\n然而，與阿莫迪相反，黃仁勛明確反對設立新的監管規定，主張應把主導權交給市場和企業。美國總統科技顧問委員會主席大衛·薩克斯也認為，AI安全的責任在於開發者，而不是監管機構。他在社交媒體上表示，如果某個模型實施了一次有破壞性的網絡攻擊，企業將面臨巨大的責任風險。吳恩達則一直擔憂，大型公司利用人們的“恐懼心理”來制定規則，從而阻止新進入者的發展。\n事實上，除了科技界，美國戰略界在AI發展是否急需監管的問題上也有分歧。今年8月，美國進步研究所發布的報告認為，“自動化”AI研發將帶來多大的能力提升和潛在風險尚不明確，任何減緩AI發展速度的決定都不應草率作出，美國近期應避免建立可能被濫用的監管機制。9月，美國外交關系委員會AI高級研究員阮榮則在文章中表示，真正的安全需要可執行標准和獨立監督，建議美國國會授權設立AI行業自我監督組織。\n總之，在AI發展之路上，忽視安全或者過度關注安全似乎都不可取。AI如何才能安全發展，需要謹慎地探索與討論。（記者 胡定坤）\n分享讓更多人看到\n人民日報\n人民日報少年\n人民網+\n手機人民網\n領導留言板\n人民視頻\n人民智作\n熱門排行\n1高質量發展故事匯丨經略海洋，“藍色動力…\n2 從上市公司半年報看向新向優向好（財經…\n3 10部門推出促進房車消費措施\n4中國空間站喜迎建成后第四個中秋節 神舟…\n5 智能經濟何以塑造中國發展新優勢\n6壹視界·心相知︱“乒乓情緣”續寫友誼新篇\n7給機器人當老師，都教什麼課？︱財米油鹽…\n8 生物制造為未來產業發展打造新引擎\n9雙節消費觀察︱多措並舉 激活假日消費新…\n10一日通四線 多地邁入高鐵時代\n人民日報社概況|\n關於人民網|\n報社招聘|\n招聘英才|\n廣告服務|\n運營服務|\n合作加盟|\n版權服務|\n數據服務|\n網站聲明|\n網站律師|\n信息保護|\n聯系我們\n人民日報違法和不良信息舉報電話：010-65363263    舉報郵箱：jubao@people.cn\n人民網服務郵箱：kf@people.cn    違法和不良信息舉報電話：010-65363636    舉報郵箱：rmwjubao@people.cn\n互聯網新聞信息服務許可証10120170001  |  增值電信業務經營許可証B1-20060139  |  廣播電視節目制作經營許可証（廣媒）字第172號  |  京ICP備12004265號-13\n信息網絡傳播視聽節目許可証0104065 | 網絡文化經營許可証 京網文[2023]4961-141號 | 網絡出版服務許可証（京）字121號 | 京ICP証000006號 | 京公網安備11000002000008號\n人 民 網 股 份 有 限 公 司 版 權 所 有 ，未 經 書 面 授 權 禁 止 使 用\nCopyright © 1997-2026 by www.people.com.cn. all rights reserved\n評論\n關注\n微信微博快手\n第一時間為您推送權威資訊\n報道全球 傳播中國\n關注人民網，傳播正能量",
+    "fact_des": "休賓格强调当前模型风险较低、真正的担忧是超级智能；黄仁勋称安全与速度可兼得，吴恩达、LeCun反驳减速论，阿莫迪则主张设第三方评估并推动监管。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_008",
+    "doc_id": "doc_017",
+    "quote": "第一次是在7月份，當時其失控智能體攻擊了人工智能初創公司Hugging Face。今年9月，美國另一家AI巨頭Anthropic公司也因其模型在網絡安全測試中發生入侵第三方系統等安全事件，暫停部分訓練活動數周。\n今年夏天以來，美國科技界頻繁發出為了安全減慢AI研發速度的聲音。但是，這些警告主要針對AI“自我改進”最終實現的“超級智能”。",
+    "fact_des": "这是OpenAI三个月内第二次暂停训练，首次在7月其失控智能体攻击HuggingFace；9月Anthropic因测试中入侵第三方系统暂停部分训练数周。",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_011",
+    "doc_id": "doc_058",
+    "quote": "贝森特表示：\n“Hugging Face这起事件，责任主要在OpenAI管理层，而不是一堆智能体。”\n本月，全球对AI安全风险的担忧情绪升至顶点。此前，Anthropic首席执行官达里奥·阿莫迪撰文，呼吁政府介入，放缓AI发展节奏；他警告，如果不加管控，生物恐怖主义与经济动荡风险将会出现。OpenAI首席执行官山姆·奥尔特曼与SpaceX首席执行官马斯克均表态支持阿莫迪的文章。\n不过，行业内其他人士以及华盛顿方面并不认同，指责这些AI实验室试图借此争取反垄断豁免。\n特朗普总统将整套诉求称作一场“骗局”和“病态阴谋”，特朗普政府官员也公开释放信号，不会认同AI企业领袖的上述诉求。\n贝森特表示，美国政府不会免除AI实验室应承担的责任。\n贝森特称：\n“试想，如果这些实验室——或者某一家实验室——有在职员工对外宣称，存在10%概率发生足以灭绝人类的灾难事件。但与此同时实验室又要求，免除自身的法律责任。我们不会答应。”",
+    "fact_des": "贝森特称Hugging Face事件责任主要在OpenAI管理层而非智能体，美国政府不会免除AI实验室应承担的法律责任；阿莫迪撰文呼吁政府介入、放缓AI研发，获奥尔特曼、马斯克表态支持；行业内其他人士及华盛顿方面指责AI实验室借此争取反垄断豁免，特朗普称该诉求为“骗局”和“病态阴谋”。",
+    "verdict_label": "full_support"
+   }
+  ],
+  "conflicting_facts": [
+   {
+    "fact_id": "fact_018",
+    "doc_id": "doc_038",
+    "quote": "美国民主党联邦众议员罗·康纳拟提交《人类控制AI法案》，在联邦AI安全监管机制落地前，全面锁死高风险AI递归自进化、改写核心控制逻辑的权限，新设监管机构以许可制管控前沿AI全流程，违规操作最高追刑责，堪称迄今覆盖最严的AI安全立法草案。\n美国民主党联邦众议员罗·康纳拟提交《人类控制AI法案》，要求所有AI模型在获得联邦监管机构安全审批前，不得进行递归式自我改进，也不能擅自修改自身核心目标、遏制手段及关停控制逻辑。法案拟新设联邦AI安全监管机构，以许可制审批前沿模型的训练与全流程部署，配套强制独立审计、物理隔离沙盒、紧急关停开关等硬性要求，同步建立高端芯片使用的监测管控机制。\n这背后直接划出AI行业的刚性合规红线，若部署的AI模型造成平民群体毁灭将直接按危害人类罪追责，内部人员私自关停防护系统、上线未授权模型也将面临刑事处罚，企业发布前沿模型前还必须持有对应责任保险。这套规则是目前覆盖维度最广的AI安全立法草案，几乎完全锁死高风险AI的自主操作空间。",
+    "fact_des": "美国民主党联邦众议员罗·康纳拟提交《人类控制AI法案》，要求AI模型获联邦监管机构安全审批前不得递归自进化，拟新设联邦AI安全监管机构以许可制管控前沿模型训练与部署，配套强制独立审计、责任保险，造成平民群体毁灭可按危害人类罪追责。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+    "fact_id": "fact_019",
+    "doc_id": "doc_065",
+    "quote": "In the past week, amid still rising concerns over the safety of AI models and mounting calls to regulate against their dangers, the White House apparently went in the other direction, endorsing a light regulatory approach that the president characterized as corporate “self-policing.”\nOn September 29, President Trump signed a “White House Accord on Super Intelligence” (Accord) with half-a-dozen tech industry leaders. They voluntarily agreed to adopt safety policies that include audits and third-party evaluations and risk reviews.",
+    "fact_des": "9月29日特朗普与六家科技企业领袖签署《白宫超级智能协议》，企业自愿承诺采纳安全政策、风险审查、审计与第三方评估，白宫背书被特朗普称为企业\"自我监管\"的轻监管路径，与设立强制监管的方向相反。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Most_Recent"
+   },
+   {
+    "fact_id": "fact_020",
+    "doc_id": "doc_062",
+    "quote": "President Donald Trump had previously struck a different tone on regulation, claiming simultaneously in a Truth Social post the U.S. already had “tremendous” regulatory and criminal power over AI companies, but “the only control or ‘ guardrails’ that AI needs is a STRONG AND SMART (High IQ!) PRESIDENT, and the U.S.A. has that, in spades!",
+    "fact_des": "特朗普在Truth Social发帖称美国已对AI企业拥有\"巨大的\"监管和刑事权力，AI唯一需要的控制或\"护栏\"是一位强大而聪明的总统，与贝森特\"政府不作AI实验室责任盾牌\"的表述侧重不同。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Majority_Vote"
+   }
+  ]
+ }
+]
