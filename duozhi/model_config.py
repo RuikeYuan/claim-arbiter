@@ -13,7 +13,7 @@ PROVIDERS = {
                  "models": ["deepseek-flash"],
                  "think_on": {"thinking": {"type": "enabled"}}, "think_off": {"thinking": {"type": "disabled"}}},
     "zhipu": {"name": "智谱", "base_url": "https://open.bigmodel.cn/api/paas/v4/",
-              "models": ["glm-5.3-flash", "glm-4-flash"],
+              "models": ["glm-4.5-flash", "glm-4-flash", "glm-5.3-flash"],
               "think_on": {"thinking": {"type": "enabled", "effort": "low"}}, "think_off": {"thinking": {"type": "disabled"}}},
     "google": {"name": "Google", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
                "models": ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.1-pro-preview"],
