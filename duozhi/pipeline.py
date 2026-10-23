@@ -157,7 +157,14 @@ class TopicRun:
         # 初筛只给问题、不给说法：说法拆分改动时初筛缓存仍可复用
         qtext = "\n".join(f"Q {q['question_id']}: {q['question']}" for q in self.questions)
         logger.info(f"[{self.corpus.name}] 初筛 {len(paras)} 段，{len(batches)} 批")
-        results = pmap(lambda b: self.llms["screen"].json("screen", P.SCREEN, f"{qtext}\n\n===段落===\n" + "\n\n".join(b)), batches)
+        def screen_batch(b):
+            try:
+                return self.llms["screen"].json("screen", P.SCREEN, f"{qtext}\n\n===段落===\n" + "\n\n".join(b))
+            except RuntimeError as e:  # 同上：单批失败跳过
+                logger.error(f"[{self.corpus.name}] 初筛失败，跳过一批 {len(b)} 段：{str(e)[:120]}")
+                self.trace.setdefault("skipped_batches", []).append({"task": "screen", "n": len(b)})
+                return {"hits": []}
+        results = pmap(screen_batch, batches)
         valid_q = {q["question_id"] for q in self.parsed}
         self.hits = {}  # (qid, para_id) -> {strength, why}
         for r in results:
@@ -187,8 +194,13 @@ class TopicRun:
             q, pids = job
             claims = "\n".join(f"  说法 {c['claim_id']}: {c['text']}" for c in q["claims"])
             user = f"问题：{q['question']}\n候选说法：\n{claims}\n\n" + "\n\n".join(_fmt_para(self.pmap[p], 3000, with_src=True) for p in pids)
-            r = self.llms["extract"].json("extract", P.EXTRACT, user)
-            return q["question_id"], (r if isinstance(r, list) else r.get("facts", []))  # 模型偶尔直接输出数组
+            try:
+                r = self.llms["extract"].json("extract", P.EXTRACT, user)
+            except RuntimeError as e:  # 单批重试仍失败（模型持续返回空/坏 JSON）：跳过这一批，不让整个专题中断
+                logger.error(f"[{self.corpus.name}] 抽取失败，跳过 {len(pids)} 段（{pids[0]} 起）：{str(e)[:120]}")
+                self.trace.setdefault("skipped_batches", []).append({"task": "extract", "paras": pids})
+                return q["question_id"], []
+            return q["question_id"], (r if isinstance(r, list) else r.get("facts", []) if isinstance(r, dict) else [])  # 模型偶尔直接输出数组
 
         valid_c = {q["question_id"]: {c["claim_id"] for c in q["claims"]} for q in self.parsed}
         facts = {}
