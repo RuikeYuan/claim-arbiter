@@ -9,3 +9,6 @@ data
 **/__pycache__
 *.log
 *.bat
+.venv
+.pytest_cache
+.vscode
