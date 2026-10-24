@@ -1,5 +1,5 @@
 {
-  "python.defaultInterpreterPath": "python",
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
   "python.testing.unittestEnabled": true,
   "python.testing.unittestArgs": ["-v", "-s", "tests", "-p", "test_*.py"],
   "[python]": {
@@ -10,6 +10,11 @@
   "files.encoding": "utf8",
   "files.eol": "\n",
   "files.exclude": { "**/__pycache__": true, "cache": true, "duozhi/.cache": true },
-  "search.exclude": { "runs": true, "data": true, "cache": true, "duozhi/.cache": true },
-  "files.watcherExclude": { "**/runs/**": true, "**/cache/**": true, "**/duozhi/.cache/**": true }
+  "search.exclude": { "runs": true, "data": true, "cache": true, "duozhi/.cache": true, ".venv": true },
+  "files.watcherExclude": {
+    "**/runs/**": true,
+    "**/cache/**": true,
+    "**/duozhi/.cache/**": true,
+    "**/.venv/**": true
+  }
 }
