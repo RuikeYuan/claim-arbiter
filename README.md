@@ -57,6 +57,10 @@ DUOZHI_LLM_FAKE=1 python -m duozhi.run_all ...             # 离线管道自测
 - 顶部显示调用次数、缓存命中、token 与按当前时段估算的费用；相同输入命中缓存，重跑不计费
 - 参数：`--data <数据目录>`、`--port 8765`、`--host 0.0.0.0`（局域网内其他电脑访问）
 
+## 部署
+
+见 [docs/部署说明.md](docs/部署说明.md)：现场演示用 Windows 原生（`console.bat`），服务器部署用 Docker（`docker compose up -d --build`，必须设置访问密码 `DUOZHI_CONSOLE_PASSWORD`）。
+
 ## 可视化面板
 
 ```bash

@@ -1,0 +1,11 @@
+.git
+.env.local
+runs
+cache
+duozhi/.cache
+duozhi/samples
+duozhi/samples_rev
+data
+**/__pycache__
+*.log
+*.bat

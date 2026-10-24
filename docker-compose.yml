@@ -1,0 +1,17 @@
+# 用法：
+#   1. 在本目录放好 .env.local（模型 Key 等），并在其中加一行 DUOZHI_CONSOLE_PASSWORD=你的访问密码
+#   2. docker compose up -d --build
+#   3. 浏览器打开 http://服务器IP:8765 ，输入密码（用户名随便填）
+services:
+  console:
+    build: .
+    image: claim-arbiter:latest
+    container_name: claim-arbiter
+    restart: unless-stopped
+    env_file: .env.local
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./data:/app/data
+      - ./runs:/app/runs
+      - ./cache:/app/cache

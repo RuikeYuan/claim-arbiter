@@ -8,9 +8,12 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import hmac
 import io
 import json
 import os
+import sys
 import threading
 import time
 import traceback
@@ -375,7 +378,28 @@ class Handler(BaseHTTPRequestHandler):
             raise FileNotFoundError(name)
         return p
 
+    def _authed(self) -> bool:
+        """设置了 DUOZHI_CONSOLE_PASSWORD 时要求 HTTP Basic 认证（用户名任意）；部署到服务器时必须设置"""
+        pw = os.getenv("DUOZHI_CONSOLE_PASSWORD", "")
+        if not pw:
+            return True
+        h = self.headers.get("Authorization", "")
+        if h.startswith("Basic "):
+            try:
+                given = base64.b64decode(h[6:]).decode("utf-8").split(":", 1)[1]
+                if hmac.compare_digest(given.encode(), pw.encode()):
+                    return True
+            except Exception:  # noqa: BLE001
+                pass
+        self.send_response(401)
+        self.send_header("WWW-Authenticate", 'Basic realm="duozhi", charset="UTF-8"')
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return False
+
     def do_GET(self):
+        if not self._authed():
+            return
         u = urlparse(self.path)
         q = parse_qs(u.query)
         try:
@@ -417,6 +441,8 @@ class Handler(BaseHTTPRequestHandler):
             self._json({"error": f"{e.__class__.__name__}: {e}"}, 500)
 
     def do_POST(self):
+        if not self._authed():
+            return
         u = urlparse(self.path)
         n = int(self.headers.get("Content-Length") or 0)
         body = json.loads(self.rfile.read(n) or b"{}")
@@ -472,6 +498,8 @@ def main():
     State.data_root = Path(a.data).resolve()
     State.data_root.mkdir(parents=True, exist_ok=True)
     model_config.init_keys()
+    if a.host not in ("127.0.0.1", "localhost") and not os.getenv("DUOZHI_CONSOLE_PASSWORD"):
+        sys.exit("对外监听（--host 非 127.0.0.1）时必须设置访问密码：环境变量 DUOZHI_CONSOLE_PASSWORD")
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
     url = f"http://127.0.0.1:{a.port}"
     print(f"演示操作台已启动：{url}    数据目录：{State.data_root}    关闭此窗口即停止")
