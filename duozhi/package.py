@@ -14,6 +14,7 @@
   4. 结论覆盖测试集的全部问题，每题至少一条支撑证据
   5. 结论引用的 fact_id 都能在 evidence.json 中找到
 """
+
 from __future__ import annotations
 
 import json
@@ -46,11 +47,13 @@ def check_topic(topic_dir: Path, out_dir: Path):
     ev, cl = data["evidence.json"], data["conclusions.json"]
     for e in ev:
         if set(e) != EVIDENCE_KEYS:
-            errors.append(f"证据 {e.get('fact_id')} 字段不一致：多 {sorted(set(e) - EVIDENCE_KEYS)} 少 {sorted(EVIDENCE_KEYS - set(e))}")
+            errors.append(
+                f"证据 {e.get('fact_id')} 字段不一致：多 {sorted(set(e) - EVIDENCE_KEYS)} 少 {sorted(EVIDENCE_KEYS - set(e))}"
+            )
             break
     raw = json.loads((topic_dir / "raw_documents.json").read_text(encoding="utf-8"))
     docs = {d["doc_id"]: d.get("content", "") for d in raw}
-    bad = [e["fact_id"] for e in ev if docs.get(e["doc_id"], "")[e["char_start"]:e["char_end"]] != e["quote"]]
+    bad = [e["fact_id"] for e in ev if docs.get(e["doc_id"], "")[e["char_start"] : e["char_end"]] != e["quote"]]
     if bad:
         errors.append(f"{len(bad)} 条证据的 quote 无法在原文定位：{bad[:5]}")
     ids = {e["fact_id"] for e in ev}
@@ -61,7 +64,9 @@ def check_topic(topic_dir: Path, out_dir: Path):
         errors.append(f"缺少问题的结论：{sorted(want - got)}")
     for q in cl:
         if set(q) != CONCL_KEYS:
-            errors.append(f"结论 {q.get('question_id')} 字段不一致：多 {sorted(set(q) - CONCL_KEYS)} 少 {sorted(CONCL_KEYS - set(q))}")
+            errors.append(
+                f"结论 {q.get('question_id')} 字段不一致：多 {sorted(set(q) - CONCL_KEYS)} 少 {sorted(CONCL_KEYS - set(q))}"
+            )
         if not q.get("supporting_facts"):
             errors.append(f"结论 {q.get('question_id')} 没有支撑证据")
         if not (q.get("conclusion") or "").strip():
@@ -91,10 +96,15 @@ def main(root: str, out: str, dest: str | None = None) -> int:
     for td in topics:
         od = out / td.name
         if not od.exists():
-            print(f"✗ {td.name}：没有运行输出"); all_err += 1; continue
+            print(f"✗ {td.name}：没有运行输出")
+            all_err += 1
+            continue
         errs, warns = check_topic(td, od)
         mark = "✗" if errs else ("!" if warns else "✓")
-        print(f"{mark} {td.name}：{'通过' if not errs else f'{len(errs)} 个问题'}" + (f"，{len(warns)} 个提醒" if warns else ""))
+        print(
+            f"{mark} {td.name}：{'通过' if not errs else f'{len(errs)} 个问题'}"
+            + (f"，{len(warns)} 个提醒" if warns else "")
+        )
         for e in errs:
             print(f"    问题：{e}")
         for w in warns:

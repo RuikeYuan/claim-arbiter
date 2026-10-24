@@ -2,6 +2,7 @@
 按智能体配置模型（操作台用）：每个角色选 DeepSeek / 智谱 / Google、模型名、是否开思考。
 配置写入本进程的环境变量 DUOZHI_<ROLE>_*，下次运行生效；API Key 只存在内存里，不写盘。
 """
+
 from __future__ import annotations
 
 import json
@@ -9,15 +10,27 @@ import os
 import time
 
 PROVIDERS = {
-    "deepseek": {"name": "DeepSeek", "base_url": "https://api.deepseek.com",
-                 "models": ["deepseek-flash"],
-                 "think_on": {"thinking": {"type": "enabled"}}, "think_off": {"thinking": {"type": "disabled"}}},
-    "zhipu": {"name": "智谱", "base_url": "https://open.bigmodel.cn/api/paas/v4/",
-              "models": ["glm-4.5-flash", "glm-4-flash", "glm-5.3-flash"],
-              "think_on": {"thinking": {"type": "enabled", "effort": "low"}}, "think_off": {"thinking": {"type": "disabled"}}},
-    "google": {"name": "Google", "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-               "models": ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.1-pro-preview"],
-               "think_on": {"reasoning_effort": "medium"}, "think_off": {"reasoning_effort": "low"}},
+    "deepseek": {
+        "name": "DeepSeek",
+        "base_url": "https://api.deepseek.com",
+        "models": ["deepseek-flash"],
+        "think_on": {"thinking": {"type": "enabled"}},
+        "think_off": {"thinking": {"type": "disabled"}},
+    },
+    "zhipu": {
+        "name": "智谱",
+        "base_url": "https://open.bigmodel.cn/api/paas/v4/",
+        "models": ["glm-4.5-flash", "glm-4-flash", "glm-5.3-flash"],
+        "think_on": {"thinking": {"type": "enabled", "effort": "low"}},
+        "think_off": {"thinking": {"type": "disabled"}},
+    },
+    "google": {
+        "name": "Google",
+        "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+        "models": ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.1-pro-preview"],
+        "think_on": {"reasoning_effort": "medium"},
+        "think_off": {"reasoning_effort": "low"},
+    },
 }
 
 # 角色、中文名、职责、推荐是否思考（v18 配置）
@@ -75,11 +88,23 @@ def current() -> dict:
     roles = []
     for r, label, desc, rec in ROLES:
         pid = provider_of(_env(r, "BASE_URL")) or "deepseek"
-        roles.append({"role": r, "label": label, "desc": desc, "recommend_thinking": rec, "provider": pid,
-                      "model": _env(r, "MODEL") or PROVIDERS[pid]["models"][0], "thinking": _thinking(_env(r, "EXTRA"))})
-    return {"providers": {pid: {"name": p["name"], "models": p["models"], "key_set": pid in KEYS}
-                          for pid, p in PROVIDERS.items()},
-            "roles": roles}
+        roles.append(
+            {
+                "role": r,
+                "label": label,
+                "desc": desc,
+                "recommend_thinking": rec,
+                "provider": pid,
+                "model": _env(r, "MODEL") or PROVIDERS[pid]["models"][0],
+                "thinking": _thinking(_env(r, "EXTRA")),
+            }
+        )
+    return {
+        "providers": {
+            pid: {"name": p["name"], "models": p["models"], "key_set": pid in KEYS} for pid, p in PROVIDERS.items()
+        },
+        "roles": roles,
+    }
 
 
 def apply(body: dict) -> dict:
@@ -109,8 +134,11 @@ def problems() -> list:
     """缺 Key 的角色（运行前检查，避免把一家的 Key 发给另一家）"""
     out = []
     for r in current()["roles"]:
-        if r["provider"] not in KEYS and not os.getenv(f"DUOZHI_{r['role']}_API_KEY") and not (
-                provider_of(os.getenv("DUOZHI_LLM_BASE_URL")) == r["provider"] and os.getenv("DUOZHI_LLM_API_KEY")):
+        if (
+            r["provider"] not in KEYS
+            and not os.getenv(f"DUOZHI_{r['role']}_API_KEY")
+            and not (provider_of(os.getenv("DUOZHI_LLM_BASE_URL")) == r["provider"] and os.getenv("DUOZHI_LLM_API_KEY"))
+        ):
             out.append(f"{r['label']}（{PROVIDERS[r['provider']]['name']}）")
     return out
 
@@ -123,6 +151,7 @@ def snapshot() -> list:
 def test(pid: str, model: str, key: str | None = None) -> dict:
     """发一个极小的请求，检查 Key、网络和模型名是否可用（不走缓存）"""
     from openai import OpenAI
+
     p = PROVIDERS.get(pid)
     if not p:
         return {"ok": False, "error": "未知厂商"}
@@ -132,8 +161,9 @@ def test(pid: str, model: str, key: str | None = None) -> dict:
     t0 = time.time()
     try:
         c = OpenAI(api_key=k, base_url=p["base_url"], max_retries=0, timeout=30)
-        r = c.chat.completions.create(model=model or p["models"][0], max_tokens=16,
-                                      messages=[{"role": "user", "content": "回复：好"}])
+        r = c.chat.completions.create(
+            model=model or p["models"][0], max_tokens=16, messages=[{"role": "user", "content": "回复：好"}]
+        )
         if key:
             KEYS[pid] = k
         return {"ok": True, "ms": int((time.time() - t0) * 1000), "reply": (r.choices[0].message.content or "")[:20]}

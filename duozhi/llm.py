@@ -8,6 +8,7 @@
   DUOZHI_LLM_CONCURRENCY 并发数，默认 4
 特性：强制 JSON 输出与解析修复、失败重试、磁盘缓存（相同输入不重复计费，结果可复现）
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -38,13 +39,14 @@ def parse_json(text: str) -> Any:
         s, e = t.find(open_c), t.rfind(close_c)
         if s != -1 and e > s:
             try:
-                return json.loads(t[s:e + 1])
+                return json.loads(t[s : e + 1])
             except json.JSONDecodeError:
                 continue
     # 兜底修复：字符串内未转义的英文引号（如 "买断"）、尾逗号、截断等
     if t.lstrip()[:1] in "{[":
         try:
             import json_repair
+
             fixed = json_repair.loads(t)
             if isinstance(fixed, (dict, list)) and fixed:
                 return fixed
@@ -68,25 +70,45 @@ _load_env_file()
 
 
 class LLM:
-    def __init__(self, api_key: Optional[str] = None, base_url: Optional[str] = None,
-                 model: Optional[str] = None, temperature: float = 0.0,
-                 extra_body: Optional[dict] = None, role: str = "default"):
+    def __init__(
+        self,
+        api_key: Optional[str] = None,
+        base_url: Optional[str] = None,
+        model: Optional[str] = None,
+        temperature: float = 0.0,
+        extra_body: Optional[dict] = None,
+        role: str = "default",
+    ):
         from openai import OpenAI
+
         self.role = role
         self.model = model or os.environ["DUOZHI_LLM_MODEL"]
-        self.client = OpenAI(api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
-                             base_url=base_url or os.getenv("DUOZHI_LLM_BASE_URL"), max_retries=0)
+        self.client = OpenAI(
+            api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
+            base_url=base_url or os.getenv("DUOZHI_LLM_BASE_URL"),
+            max_retries=0,
+        )
         self.temperature = temperature
         # 厂商专有参数，例：智谱 '{"thinking":{"type":"enabled","effort":"low"}}'
-        self.extra_body = extra_body if extra_body is not None else json.loads(os.getenv("DUOZHI_LLM_EXTRA", "{}") or "{}")
+        self.extra_body = (
+            extra_body if extra_body is not None else json.loads(os.getenv("DUOZHI_LLM_EXTRA", "{}") or "{}")
+        )
         self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0, "errors": 0}
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-    def _dump(self, task: str, system: str, user: str, output, cached: bool,
-              secs: float = 0.0, tokens: tuple = (0, 0)) -> None:
+    def _dump(
+        self, task: str, system: str, user: str, output, cached: bool, secs: float = 0.0, tokens: tuple = (0, 0)
+    ) -> None:
         """DUOZHI_IO_DUMP=<文件>：把每次调用的完整输入输出追加写入 jsonl，便于审阅与演示；并通知 HOOKS"""
-        rec = {"role": self.role, "task": task, "model": self.model, "cached": cached,
-               "system": system, "user": user, "output": output}
+        rec = {
+            "role": self.role,
+            "task": task,
+            "model": self.model,
+            "cached": cached,
+            "system": system,
+            "user": user,
+            "output": output,
+        }
         for h in HOOKS:
             h({**rec, "secs": round(secs, 1), "prompt_tokens": tokens[0], "completion_tokens": tokens[1]})
         path = os.getenv("DUOZHI_IO_DUMP")
@@ -103,8 +125,14 @@ class LLM:
         h = hashlib.sha256(f"{self.model}\n{extra}\n{salt}{task}\n{system}\n{user}".encode()).hexdigest()[:24]
         return CACHE_DIR / f"{task}-{h}.json"
 
-    def json(self, task: str, system: str, user: str, retries: int = 6,
-             max_tokens: int = int(os.getenv("DUOZHI_LLM_MAX_TOKENS", "32000"))) -> Any:
+    def json(
+        self,
+        task: str,
+        system: str,
+        user: str,
+        retries: int = 6,
+        max_tokens: int = int(os.getenv("DUOZHI_LLM_MAX_TOKENS", "32000")),
+    ) -> Any:
         cp = self._cache_path(task, system, user)
         t0 = time.time()
         if cp.exists():
@@ -117,11 +145,17 @@ class LLM:
             try:
                 # 流式接收：思考模型单次请求可能超过 5 分钟，非流式长连接会被网络中间层切断
                 stream = self.client.chat.completions.create(
-                    model=self.model, temperature=self.temperature, max_tokens=max_tokens,
-                    extra_body=self.extra_body or None, stream=True,
+                    model=self.model,
+                    temperature=self.temperature,
+                    max_tokens=max_tokens,
+                    extra_body=self.extra_body or None,
+                    stream=True,
                     stream_options={"include_usage": True},
-                    messages=[{"role": "system", "content": system + "\n\n只输出 JSON，不要输出任何其他文字。"},
-                              {"role": "user", "content": user}])
+                    messages=[
+                        {"role": "system", "content": system + "\n\n只输出 JSON，不要输出任何其他文字。"},
+                        {"role": "user", "content": user},
+                    ],
+                )
                 parts, finish, pt, ct = [], None, 0, 0
                 for chunk in stream:
                     if getattr(chunk, "usage", None):
@@ -145,7 +179,7 @@ class LLM:
                 last_err = e
                 self.usage["errors"] += 1
                 logger.warning(f"[{task}] 第 {attempt + 1} 次调用失败：{str(e)[:200]}")
-                time.sleep(min(60, 3 * 2 ** attempt))  # 限流/过载时退避
+                time.sleep(min(60, 3 * 2**attempt))  # 限流/过载时退避
         raise RuntimeError(f"[{task}] 调用失败：{last_err}")
 
 
@@ -165,9 +199,15 @@ def get_llm(role: Optional[str] = None):
     """
     if os.getenv("DUOZHI_LLM_FAKE") == "1":
         from duozhi.fake_llm import FakeLLM
+
         return FakeLLM()
     r = (role or "").upper()
     g = lambda k: os.getenv(f"DUOZHI_{r}_{k}") if r else None  # noqa: E731
     extra = g("EXTRA")
-    return LLM(api_key=g("API_KEY"), base_url=g("BASE_URL"), model=g("MODEL"),
-               extra_body=json.loads(extra) if extra else None, role=r or "default")
+    return LLM(
+        api_key=g("API_KEY"),
+        base_url=g("BASE_URL"),
+        model=g("MODEL"),
+        extra_body=json.loads(extra) if extra else None,
+        role=r or "default",
+    )

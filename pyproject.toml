@@ -1,0 +1,17 @@
+[project]
+name = "claim-arbiter"
+version = "0.19.0"
+description = "多智能体可信研判与证据链溯源系统"
+requires-python = ">=3.10"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["runs", "data", "cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E501"]  # 提示词等中文长字符串不强行折行
+
+[tool.ruff.format]
+quote-style = "double"

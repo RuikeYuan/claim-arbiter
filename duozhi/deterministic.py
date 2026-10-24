@@ -2,17 +2,18 @@
 不依赖大模型的确定性模块：同源检测、来源等级权重、置信度公式、结论数字回查。
 全部可由评委按公式复算。
 """
+
 from __future__ import annotations
 
-import math
 import re
 from typing import Dict, Iterable, List, Set
 
 # ---------- 同源检测：字符 5-gram Jaccard，超过阈值并查集合并 ----------
 
+
 def _shingles(text: str, n: int = 5) -> Set[str]:
     t = re.sub(r"\s+|\[\d+\]", "", text)
-    return {t[i:i + n] for i in range(max(1, len(t) - n + 1))}
+    return {t[i : i + n] for i in range(max(1, len(t) - n + 1))}
 
 
 def same_source_clusters(paras: Dict[str, str], threshold: float = 0.45) -> Dict[str, str]:
@@ -39,8 +40,15 @@ def same_source_clusters(paras: Dict[str, str], threshold: float = 0.45) -> Dict
 
 # ---------- 来源等级 ----------
 
-LEVEL_WEIGHT = {"官方程序记录": 1.0, "官方表态": 0.9, "权威媒体": 0.8, "主流媒体": 0.65, "当事人自述": 0.55,
-                "匿名信源": 0.4, "自媒体转述": 0.3}
+LEVEL_WEIGHT = {
+    "官方程序记录": 1.0,
+    "官方表态": 0.9,
+    "权威媒体": 0.8,
+    "主流媒体": 0.65,
+    "当事人自述": 0.55,
+    "匿名信源": 0.4,
+    "自媒体转述": 0.3,
+}
 STRENGTH_WEIGHT = {"full": 1.0, "partial": 0.6}
 
 
@@ -50,19 +58,32 @@ def evidence_confidence(source_credibility: float | None, source_level: str, str
     lw = LEVEL_WEIGHT.get(source_level, 0.5)
     sw = STRENGTH_WEIGHT.get(strength, 0.6)
     score = 0.4 * c + 0.4 * lw + 0.2 * sw
-    return {"score": round(score, 3), "tier": tier(score),
-            "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
-            "terms": {"source_credibility": c, "level_weight": lw, "source_level": source_level,
-                      "strength_weight": sw, "strength": strength},
-            "calc": f"0.4×{c} + 0.4×{lw} + 0.2×{sw} = {score:.3f}"}
+    return {
+        "score": round(score, 3),
+        "tier": tier(score),
+        "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+        "terms": {
+            "source_credibility": c,
+            "level_weight": lw,
+            "source_level": source_level,
+            "strength_weight": sw,
+            "strength": strength,
+        },
+        "calc": f"0.4×{c} + 0.4×{lw} + 0.2×{sw} = {score:.3f}",
+    }
 
 
 RISK_FACTOR = {"high": 0.6, "medium": 0.85, "low": 0.95}
 W = {"S_src": 0.35, "S_indep": 0.25, "S_consist": 0.20, "S_chain": 0.20}
 
 
-def claim_confidence(support: List[Dict], conflict_unresolved: int, chain_steps: int, chain_steps_with_evidence: int,
-                     review: Dict | None = None) -> Dict:
+def claim_confidence(
+    support: List[Dict],
+    conflict_unresolved: int,
+    chain_steps: int,
+    chain_steps_with_evidence: int,
+    review: Dict | None = None,
+) -> Dict:
     """
     结论置信度 C = B × R
       B（证据基础分）= 0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain
@@ -78,7 +99,7 @@ def claim_confidence(support: List[Dict], conflict_unresolved: int, chain_steps:
     top = sorted((e["confidence"]["score"] for e in support), reverse=True)[:5]
     s_src = sum(top) / len(top)
     n_indep = len({e["cluster"] for e in support})
-    s_indep = 1 - 0.5 ** n_indep
+    s_indep = 1 - 0.5**n_indep
     s_cons = 1 / (1 + conflict_unresolved)
     s_chain = chain_steps_with_evidence / chain_steps if chain_steps else 0.0
     base = W["S_src"] * s_src + W["S_indep"] * s_indep + W["S_consist"] * s_cons + W["S_chain"] * s_chain
@@ -87,16 +108,28 @@ def claim_confidence(support: List[Dict], conflict_unresolved: int, chain_steps:
     for r in risks:
         r_factor *= RISK_FACTOR.get(r.get("severity"), 0.85)
     score = base * r_factor
-    return {"score": round(score, 3), "tier": tier(score),
-            "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R",
-            "terms": {"S_src": round(s_src, 3), "S_indep": round(s_indep, 3), "n_independent_sources": n_indep,
-                      "S_consist": round(s_cons, 3), "unresolved_conflict_groups": conflict_unresolved,
-                      "S_chain": round(s_chain, 3), "chain_steps": chain_steps,
-                      "chain_steps_with_evidence": chain_steps_with_evidence,
-                      "B": round(base, 3), "R": round(r_factor, 3),
-                      "risks": [{k: r.get(k) for k in ("code", "severity", "why")} for r in risks]},
-            "calc": (f"(0.35×{s_src:.3f} + 0.25×{s_indep:.3f} + 0.20×{s_cons:.3f} + 0.20×{s_chain:.3f}) × {r_factor:.3f}"
-                     f" = {base:.3f} × {r_factor:.3f} = {score:.3f}")}
+    return {
+        "score": round(score, 3),
+        "tier": tier(score),
+        "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R",
+        "terms": {
+            "S_src": round(s_src, 3),
+            "S_indep": round(s_indep, 3),
+            "n_independent_sources": n_indep,
+            "S_consist": round(s_cons, 3),
+            "unresolved_conflict_groups": conflict_unresolved,
+            "S_chain": round(s_chain, 3),
+            "chain_steps": chain_steps,
+            "chain_steps_with_evidence": chain_steps_with_evidence,
+            "B": round(base, 3),
+            "R": round(r_factor, 3),
+            "risks": [{k: r.get(k) for k in ("code", "severity", "why")} for r in risks],
+        },
+        "calc": (
+            f"(0.35×{s_src:.3f} + 0.25×{s_indep:.3f} + 0.20×{s_cons:.3f} + 0.20×{s_chain:.3f}) × {r_factor:.3f}"
+            f" = {base:.3f} × {r_factor:.3f} = {score:.3f}"
+        ),
+    }
 
 
 def tier(score: float) -> str:

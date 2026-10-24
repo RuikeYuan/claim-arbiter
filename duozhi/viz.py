@@ -8,6 +8,7 @@
 
 用法：python -m duozhi.viz <样例集或测试集根目录> <运行输出根目录> [输出html路径]
 """
+
 from __future__ import annotations
 
 import json
@@ -17,7 +18,7 @@ from pathlib import Path
 from duozhi.corpus import TopicCorpus
 from duozhi.deterministic import LEVEL_WEIGHT, RISK_FACTOR, STRENGTH_WEIGHT, W
 
-TEMPLATE = Path(__file__).with_name("viz_template.html")
+TEMPLATE = Path(__file__).parent / "web" / "panel_template.html"
 
 
 def _load(p: Path, default):
@@ -42,44 +43,87 @@ def topic_data(topic_dir: Path, out_dir: Path) -> dict:
         arb = d.get("arbiter", {})
         qc = [c for c in cands if c.get("question_id") == qid]
         used_docs |= {c["doc_id"] for c in qc}
-        questions.append({
-            "qid": qid, "question": q["question"], "conclusion": q["conclusion"],
-            "claims": parsed.get(qid, {}).get("claims", []),
-            "conf": confs.get(qid, {}).get("conclusion_confidence", {}),
-            "support": [fid2pid.get(f["fact_id"]) for f in q.get("supporting_facts", []) if fid2pid.get(f["fact_id"])],
-            "conflict": [{"para_id": fid2pid.get(f["fact_id"]), "resolution_type": f.get("resolution_type", "Other")}
-                         for f in q.get("conflicting_facts", []) if fid2pid.get(f["fact_id"])],
-            "decisions": arb.get("decisions", []), "advocates": d.get("advocates", []), "checker": d.get("checker", {}),
-            "review": arb.get("review", {}), "selector": arb.get("selector_items", []),
-            "number_check": arb.get("number_check"), "votes": arb.get("votes"),
-            "resolution": [r for r in res if r.get("question_id") == qid],
-            "causal": [c for c in causal if c.get("question_id") == qid],
-            "cands": [{k: c.get(k) for k in ("fact_id", "para_id", "doc_id", "fact_des", "quote", "source_level",
-                                              "source_credibility", "strength", "cluster", "links", "publish_time",
-                                              "argument", "entities")} for c in qc],
-        })
+        questions.append(
+            {
+                "qid": qid,
+                "question": q["question"],
+                "conclusion": q["conclusion"],
+                "claims": parsed.get(qid, {}).get("claims", []),
+                "conf": confs.get(qid, {}).get("conclusion_confidence", {}),
+                "support": [
+                    fid2pid.get(f["fact_id"]) for f in q.get("supporting_facts", []) if fid2pid.get(f["fact_id"])
+                ],
+                "conflict": [
+                    {"para_id": fid2pid.get(f["fact_id"]), "resolution_type": f.get("resolution_type", "Other")}
+                    for f in q.get("conflicting_facts", [])
+                    if fid2pid.get(f["fact_id"])
+                ],
+                "decisions": arb.get("decisions", []),
+                "advocates": d.get("advocates", []),
+                "checker": d.get("checker", {}),
+                "review": arb.get("review", {}),
+                "selector": arb.get("selector_items", []),
+                "number_check": arb.get("number_check"),
+                "votes": arb.get("votes"),
+                "resolution": [r for r in res if r.get("question_id") == qid],
+                "causal": [c for c in causal if c.get("question_id") == qid],
+                "cands": [
+                    {
+                        k: c.get(k)
+                        for k in (
+                            "fact_id",
+                            "para_id",
+                            "doc_id",
+                            "fact_des",
+                            "quote",
+                            "source_level",
+                            "source_credibility",
+                            "strength",
+                            "cluster",
+                            "links",
+                            "publish_time",
+                            "argument",
+                            "entities",
+                        )
+                    }
+                    for c in qc
+                ],
+            }
+        )
     docs = {}
     for did in used_docs:
         dd = corpus.docs.get(did, {})
-        docs[did] = {"title": dd.get("title", ""), "publish_time": dd.get("publish_time", ""),
-                     "url": dd.get("content_url", ""), "cred": dd.get("source_credibility"),
-                     "content": dd.get("content", "")}
+        docs[did] = {
+            "title": dd.get("title", ""),
+            "publish_time": dd.get("publish_time", ""),
+            "url": dd.get("content_url", ""),
+            "cred": dd.get("source_credibility"),
+            "content": dd.get("content", ""),
+        }
     paras = {}
     for p in corpus.paragraphs:
         if p.doc_id in used_docs:
             paras.setdefault(p.doc_id, []).append([p.para_id, p.char_start, p.char_end])
     for did in docs:
         docs[did]["paras"] = paras.get(did, [])
-    return {"name": topic_dir.name, "questions": questions, "docs": docs,
-            "usage": trace.get("llm_usage", {})}
+    return {"name": topic_dir.name, "questions": questions, "docs": docs, "usage": trace.get("llm_usage", {})}
 
 
 def render(topics: list, run_name: str, dest: Path) -> Path:
     """把若干专题的面板数据写成单文件 HTML"""
-    data = {"topics": topics, "run": run_name,
-            "params": {"LEVEL_WEIGHT": LEVEL_WEIGHT, "STRENGTH_WEIGHT": STRENGTH_WEIGHT, "RISK_FACTOR": RISK_FACTOR, "W": W}}
+    data = {
+        "topics": topics,
+        "run": run_name,
+        "params": {
+            "LEVEL_WEIGHT": LEVEL_WEIGHT,
+            "STRENGTH_WEIGHT": STRENGTH_WEIGHT,
+            "RISK_FACTOR": RISK_FACTOR,
+            "W": W,
+        },
+    }
     html = TEMPLATE.read_text(encoding="utf-8").replace(
-        "/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+        "/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    )
     dest.write_text(html, encoding="utf-8")
     return dest
 

@@ -3,8 +3,12 @@
       python run_samples.py --only 刘翔  （单个专题，先小规模试跑）
 数据目录自动定位为 ./data/样例集*（没有再找 ../data）；结果写入 ./runs/<时间>/
 """
-import runpy, sys, time
+
+import runpy
+import sys
+import time
 from pathlib import Path
+
 here = Path(__file__).resolve().parent
 roots = sorted((here / "data").glob("样例集*")) or sorted((here.parent / "data").glob("样例集*"))
 if not roots:

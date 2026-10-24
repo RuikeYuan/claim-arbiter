@@ -11,6 +11,7 @@
 
 依赖：pip install trafilatura requests
 """
+
 from __future__ import annotations
 
 import json
@@ -23,11 +24,14 @@ from urllib.parse import urlparse
 import requests
 import trafilatura
 
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"}
+UA = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+}
 
 # 来源可信度（样例集 source_credibility 的取值习惯：0.5–0.95），按域名粗分
 CRED = [
-    (r"\.gov\.cn$", 0.95), (r"(news\.cn|xinhuanet\.com|cctv\.(cn|com)|people\.com\.cn)$", 0.9),
+    (r"\.gov\.cn$", 0.95),
+    (r"(news\.cn|xinhuanet\.com|cctv\.(cn|com)|people\.com\.cn)$", 0.9),
     (r"(chinadaily\.com\.cn|chinanews\.com\.cn|thepaper\.cn|stdaily\.com|yicai\.com|jiemian\.com)$", 0.8),
     (r"(sina\.(cn|com\.cn)|qq\.com|ifeng\.com|163\.com|jstv\.com|yzwb\.net)$", 0.7),
     (r"(rfa\.org|renminbao\.com|chinadigitaltimes\.net|hk01\.com)$", 0.55),
@@ -57,8 +61,15 @@ def to_doc(doc_id: str, html: str, url: str) -> dict | None:
         pos = end
         if line.strip():
             paras.append({"para_id": f"{doc_id}#p{len(paras) + 1}", "char_start": start, "char_end": end})
-    return {"doc_id": doc_id, "title": title, "publish_time": date, "content": text, "paragraphs": paras,
-            "source_credibility": str(credibility(url)), "content_url": url}
+    return {
+        "doc_id": doc_id,
+        "title": title,
+        "publish_time": date,
+        "content": text,
+        "paragraphs": paras,
+        "source_credibility": str(credibility(url)),
+        "content_url": url,
+    }
 
 
 def main(spec_path: str, out_root: str):
@@ -89,9 +100,17 @@ def main(spec_path: str, out_root: str):
                 docs.append(d)
                 print(f"  ✓ {d['doc_id']}（手动保存）{d['title'][:40]}")
     (out / "raw_documents.json").write_text(json.dumps(docs, ensure_ascii=False, indent=1), encoding="utf-8")
-    concl = [{"question_id": q["question_id"], "question": q["question"], "conclusion_id": f"CL{i + 1}",
-              "conclusion": q.get("conclusion", ""), "supporting_facts": [], "conflicting_facts": []}
-             for i, q in enumerate(spec["questions"])]
+    concl = [
+        {
+            "question_id": q["question_id"],
+            "question": q["question"],
+            "conclusion_id": f"CL{i + 1}",
+            "conclusion": q.get("conclusion", ""),
+            "supporting_facts": [],
+            "conflicting_facts": [],
+        }
+        for i, q in enumerate(spec["questions"])
+    ]
     (out / "conclusions.json").write_text(json.dumps(concl, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / "README.txt").write_text(spec.get("note", "") + "\n", encoding="utf-8")
     print(f"\n{spec['topic']}：成功 {len(docs)} 篇，失败 {len(failed)} 篇 → {out}")

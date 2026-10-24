@@ -1,7 +1,8 @@
 """
 结论一致性自评：用大模型把系统结论与标准结论逐题比对，标注 一致 / 部分一致 / 不一致（对应评分标准 2.3 结论一致性）。
-用法：python -m duozhi.concl_judge <样例集根目录> <运行输出根目录>
+用法：python -m duozhi.eval.conclusion <样例集根目录> <运行输出根目录>
 """
+
 from __future__ import annotations
 
 import json
@@ -29,8 +30,11 @@ def main(root: str, out: str):
         mine = {q["question_id"]: q for q in json.loads(sub.read_text(encoding="utf-8"))}
         for g in gold:
             m = mine.get(g["question_id"], {})
-            r = judge.json("concljudge", PROMPT,
-                           f"问题：{g['question']}\n\n标准结论：{g['conclusion']}\n\n系统结论：{m.get('conclusion', '')}")
+            r = judge.json(
+                "concljudge",
+                PROMPT,
+                f"问题：{g['question']}\n\n标准结论：{g['conclusion']}\n\n系统结论：{m.get('conclusion', '')}",
+            )
             rows.append({"topic": td.name, "question_id": g["question_id"], **r})
     pts = {"一致": 1.0, "部分一致": 0.5}
     s = sum(pts.get(r.get("label"), 0) for r in rows)

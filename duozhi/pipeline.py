@@ -9,6 +9,7 @@
   python -m duozhi.pipeline <专题目录> <输出目录> [--questions questions.json] [--screen all|topk]
 专题目录需含 raw_documents.json；问题取自 --questions，缺省时取专题目录下 conclusions.json 中的 question 字段（样例集自测用）。
 """
+
 from __future__ import annotations
 
 import argparse
@@ -16,20 +17,25 @@ import json
 import os
 from collections import Counter, defaultdict
 from pathlib import Path
-from urllib.parse import urlparse
 from typing import Dict, List
+from urllib.parse import urlparse
 
 from loguru import logger
 
 from duozhi import prompts as P
 from duozhi.corpus import TopicCorpus
-from duozhi.deterministic import (claim_confidence, evidence_confidence, normalize_dates, same_source_clusters,
-                                  unsupported_numbers)
+from duozhi.deterministic import (
+    claim_confidence,
+    evidence_confidence,
+    normalize_dates,
+    same_source_clusters,
+    unsupported_numbers,
+)
 from duozhi.llm import get_llm, pmap
 
 SCREEN_BATCH_CHARS = int(os.getenv("DUOZHI_SCREEN_BATCH_CHARS", "12000"))
-SCREEN_PARA_MAX = 1500      # 初筛时单段展示上限（quote 仍取整段原文）
-EVID_SHOW_MAX = 400         # 智能体阅读证据时的原文展示上限
+SCREEN_PARA_MAX = 1500  # 初筛时单段展示上限（quote 仍取整段原文）
+EVID_SHOW_MAX = 400  # 智能体阅读证据时的原文展示上限
 
 
 def _fmt_questions(parsed: List[Dict]) -> str:
@@ -53,8 +59,11 @@ def _norm_decisions(decisions) -> List[Dict]:
             v = d.get(k) or []
             d[k] = [c for c in (cid(x) for x in (v if isinstance(v, list) else [v])) if isinstance(c, str)]
         rj = d.get("rejected") or []
-        d["rejected"] = [r if isinstance(r, dict) else {"claim_id": r} for r in (rj if isinstance(rj, list) else [rj])
-                         if (r.get("claim_id") if isinstance(r, dict) else r)]
+        d["rejected"] = [
+            r if isinstance(r, dict) else {"claim_id": r}
+            for r in (rj if isinstance(rj, list) else [rj])
+            if (r.get("claim_id") if isinstance(r, dict) else r)
+        ]
         out.append(d)
     return out
 
@@ -107,8 +116,12 @@ def vote_arbiters(samples: List[Dict]) -> Dict:
     if sup or conf:
         best["supporting_evidence"] = sup
         best["conflicting_evidence"] = [conf_first[p] for p in conf]
-    best["votes"] = {"n": len(samples), "support": dict(sup_cnt), "conflict": dict(conf_cnt),
-                     "conclusions": [s.get("conclusion", "") for s in samples]}
+    best["votes"] = {
+        "n": len(samples),
+        "support": dict(sup_cnt),
+        "conflict": dict(conf_cnt),
+        "conclusions": [s.get("conclusion", "") for s in samples],
+    }
     return best
 
 
@@ -118,7 +131,10 @@ class TopicRun:
         self.questions = questions
         self.screen_mode = screen_mode
         # 每个角色可配置不同模型（见 llm.get_llm），未单独配置的角色共用默认模型
-        self.llms = {r: get_llm(r) for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector", "ranker", "reviewer")}
+        self.llms = {
+            r: get_llm(r)
+            for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector", "ranker", "reviewer")
+        }
         self.pmap = {p.para_id: p for p in self.corpus.paragraphs}
         self.trace: Dict = {"topic": topic_dir.name}
 
@@ -150,13 +166,16 @@ class TopicRun:
         for p in paras:
             block = _fmt_para(p, SCREEN_PARA_MAX)
             if cur and size + len(block) > SCREEN_BATCH_CHARS:
-                batches.append(cur); cur, size = [], 0
-            cur.append(block); size += len(block)
+                batches.append(cur)
+                cur, size = [], 0
+            cur.append(block)
+            size += len(block)
         if cur:
             batches.append(cur)
         # 初筛只给问题、不给说法：说法拆分改动时初筛缓存仍可复用
         qtext = "\n".join(f"Q {q['question_id']}: {q['question']}" for q in self.questions)
         logger.info(f"[{self.corpus.name}] 初筛 {len(paras)} 段，{len(batches)} 批")
+
         def screen_batch(b):
             try:
                 return self.llms["screen"].json("screen", P.SCREEN, f"{qtext}\n\n===段落===\n" + "\n\n".join(b))
@@ -164,11 +183,12 @@ class TopicRun:
                 logger.error(f"[{self.corpus.name}] 初筛失败，跳过一批 {len(b)} 段：{str(e)[:120]}")
                 self.trace.setdefault("skipped_batches", []).append({"task": "screen", "n": len(b)})
                 return {"hits": []}
+
         results = pmap(screen_batch, batches)
         valid_q = {q["question_id"] for q in self.parsed}
         self.hits = {}  # (qid, para_id) -> {strength, why}
         for r in results:
-            for h in (r.get("hits", []) if isinstance(r, dict) else r if isinstance(r, list) else []):
+            for h in r.get("hits", []) if isinstance(r, dict) else r if isinstance(r, list) else []:
                 if not isinstance(h, dict):
                     continue
                 qid, pid = h.get("question_id"), h.get("para_id")
@@ -182,25 +202,29 @@ class TopicRun:
     # 3. 结构化抽取
     def extract(self):
         by_q = defaultdict(list)
-        for (qid, pid) in self.hits:
+        for qid, pid in self.hits:
             by_q[qid].append(pid)
         jobs = []
         for q in self.parsed:
             pids = by_q.get(q["question_id"], [])
             for i in range(0, len(pids), 6):
-                jobs.append((q, pids[i:i + 6]))
+                jobs.append((q, pids[i : i + 6]))
 
         def run(job):
             q, pids = job
             claims = "\n".join(f"  说法 {c['claim_id']}: {c['text']}" for c in q["claims"])
-            user = f"问题：{q['question']}\n候选说法：\n{claims}\n\n" + "\n\n".join(_fmt_para(self.pmap[p], 3000, with_src=True) for p in pids)
+            user = f"问题：{q['question']}\n候选说法：\n{claims}\n\n" + "\n\n".join(
+                _fmt_para(self.pmap[p], 3000, with_src=True) for p in pids
+            )
             try:
                 r = self.llms["extract"].json("extract", P.EXTRACT, user)
             except RuntimeError as e:  # 单批重试仍失败（模型持续返回空/坏 JSON）：跳过这一批，不让整个专题中断
                 logger.error(f"[{self.corpus.name}] 抽取失败，跳过 {len(pids)} 段（{pids[0]} 起）：{str(e)[:120]}")
                 self.trace.setdefault("skipped_batches", []).append({"task": "extract", "paras": pids})
                 return q["question_id"], []
-            return q["question_id"], (r if isinstance(r, list) else r.get("facts", []) if isinstance(r, dict) else [])  # 模型偶尔直接输出数组
+            return q["question_id"], (
+                r if isinstance(r, list) else r.get("facts", []) if isinstance(r, dict) else []
+            )  # 模型偶尔直接输出数组
 
         valid_c = {q["question_id"]: {c["claim_id"] for c in q["claims"]} for q in self.parsed}
         facts = {}
@@ -208,8 +232,11 @@ class TopicRun:
             for f in fs:
                 if not isinstance(f, dict) or (qid, f.get("para_id")) not in self.hits:
                     continue
-                links = [l for l in f.get("links") or []
-                         if l.get("claim_id") in valid_c[qid] and l.get("relation") in ("asserts", "refutes", "context")]
+                links = [
+                    lk
+                    for lk in f.get("links") or []
+                    if lk.get("claim_id") in valid_c[qid] and lk.get("relation") in ("asserts", "refutes", "context")
+                ]
                 if links:  # 与任何说法都无关的段落在此丢弃（第二道精度过滤）
                     facts[(qid, f["para_id"])] = f | {"links": links}
         dropped = len(self.hits) - len(facts)
@@ -222,33 +249,46 @@ class TopicRun:
         for (qid, pid), f in sorted(facts.items()):
             p = self.pmap[pid]
             links = f["links"]
-            strength = "full" if any(l.get("strength") == "full" for l in links) else "partial"
+            strength = "full" if any(lk.get("strength") == "full" for lk in links) else "partial"
             n += 1
-            self.evidence[qid].append({
-                "fact_id": f"fact_{n:03d}", "doc_id": p.doc_id, "para_id": pid,
-                "quote": p.text, "char_start": p.char_start, "char_end": p.char_end,
-                "fact_des": f.get("fact_des", ""), "argument": _norm_arg(f.get("argument", {}), p.publish_time),
-                "entities": f.get("entities", []), "source_level": f.get("source_level", ""),
-                "reported_via": f.get("reported_via", ""), "publish_time": p.publish_time,
-                "source_credibility": p.source_credibility, "cluster": clusters[pid],
-                "links": links, "strength": strength,
-                "confidence": evidence_confidence(p.source_credibility, f.get("source_level", ""), strength),
-            })
+            self.evidence[qid].append(
+                {
+                    "fact_id": f"fact_{n:03d}",
+                    "doc_id": p.doc_id,
+                    "para_id": pid,
+                    "quote": p.text,
+                    "char_start": p.char_start,
+                    "char_end": p.char_end,
+                    "fact_des": f.get("fact_des", ""),
+                    "argument": _norm_arg(f.get("argument", {}), p.publish_time),
+                    "entities": f.get("entities", []),
+                    "source_level": f.get("source_level", ""),
+                    "reported_via": f.get("reported_via", ""),
+                    "publish_time": p.publish_time,
+                    "source_credibility": p.source_credibility,
+                    "cluster": clusters[pid],
+                    "links": links,
+                    "strength": strength,
+                    "confidence": evidence_confidence(p.source_credibility, f.get("source_level", ""), strength),
+                }
+            )
 
     def usage(self) -> Dict:
         """按角色汇总调用量与 token（同一模型实例被多个角色共用时只计一次）"""
         out = {}
-        for role, l in self.llms.items():
-            out[role] = {"model": getattr(l, "model", "fake"), **l.usage}
+        for role, llm in self.llms.items():
+            out[role] = {"model": getattr(llm, "model", "fake"), **llm.usage}
         return out
 
     def _fmt_evidence(self, qid: str) -> str:
         rows = []
         for e in self.evidence[qid]:
-            links = "; ".join(f"{l['claim_id']}:{l['relation']}/{l['strength']}" for l in e["links"])
-            rows.append(f"【{e['para_id']}】时间{e['publish_time'][:16]} 可信度{e['source_credibility']} "
-                        f"等级{e['source_level']} 同源簇{e['cluster']} 口径{e['argument'].get('数值口径', '')}\n"
-                        f"  关联说法 {links}\n  事实：{e['fact_des']}\n  原文：{e['quote'][:EVID_SHOW_MAX]}")
+            links = "; ".join(f"{lk['claim_id']}:{lk['relation']}/{lk['strength']}" for lk in e["links"])
+            rows.append(
+                f"【{e['para_id']}】时间{e['publish_time'][:16]} 可信度{e['source_credibility']} "
+                f"等级{e['source_level']} 同源簇{e['cluster']} 口径{e['argument'].get('数值口径', '')}\n"
+                f"  关联说法 {links}\n  事实：{e['fact_des']}\n  原文：{e['quote'][:EVID_SHOW_MAX]}"
+            )
         return "\n".join(rows) or "（无证据）"
 
     # 4. 多智能体研判
@@ -260,29 +300,46 @@ class TopicRun:
             # 单智能体基线：一个智能体一次完成结论与证据挑选，用于和多智能体协同对比
             arbiter = self.llms["arbiter"].json("single", P.SINGLE_AGENT, f"{head}\n\n===证据===\n{ev}")
             return {"advocates": [], "checker": {}, "arbiter": arbiter if isinstance(arbiter, dict) else {}}
-        advocates = pmap(lambda c: self.llms["advocate"].json(
-            "advocate", P.ADVOCATE.replace("{claim_id}", c["claim_id"]).replace("{claim_text}", c["text"]),
-            f"{head}\n\n===证据===\n{ev}"), q["claims"])
+        advocates = pmap(
+            lambda c: self.llms["advocate"].json(
+                "advocate",
+                P.ADVOCATE.replace("{claim_id}", c["claim_id"]).replace("{claim_text}", c["text"]),
+                f"{head}\n\n===证据===\n{ev}",
+            ),
+            q["claims"],
+        )
         adv_txt = json.dumps(advocates, ensure_ascii=False)
-        checker = self.llms["checker"].json("checker", P.CHECKER, f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}")
-        arb_user = (f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}\n\n===核查报告===\n"
-                    f"{json.dumps(checker, ensure_ascii=False)}")
+        checker = self.llms["checker"].json(
+            "checker", P.CHECKER, f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}"
+        )
+        arb_user = (
+            f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}\n\n===核查报告===\n"
+            f"{json.dumps(checker, ensure_ascii=False)}"
+        )
         # 仲裁者独立裁决 N 次（DUOZHI_ARBITER_VOTES，默认 1，实验性），证据按多数票保留，结论取与投票结果最一致的一次
         n = max(1, int(os.getenv("DUOZHI_ARBITER_VOTES", "1")))
-        samples = pmap(lambda i: self.llms["arbiter"].json("arbiter" if i == 0 else f"arbiter-v{i}", P.ARBITER, arb_user),
-                       list(range(n)), workers=n)
+        samples = pmap(
+            lambda i: self.llms["arbiter"].json("arbiter" if i == 0 else f"arbiter-v{i}", P.ARBITER, arb_user),
+            list(range(n)),
+            workers=n,
+        )
         arbiter = vote_arbiters(samples)
         # 数字回查：结论中的数字必须出自证据原文
         texts = [e["quote"] for e in self.evidence[qid]]
         bad = unsupported_numbers(arbiter.get("conclusion", ""), texts, q["question"])
         if bad:
             logger.warning(f"[{qid}] 结论含原文不存在的数字 {bad}，要求重写")
-            fix = self.llms["arbiter"].json("rewrite", P.REWRITE_NUMBERS.replace("{bad}", "、".join(bad)),
-                                f"原结论：{arbiter.get('conclusion', '')}\n\n===证据===\n{ev}")
+            fix = self.llms["arbiter"].json(
+                "rewrite",
+                P.REWRITE_NUMBERS.replace("{bad}", "、".join(bad)),
+                f"原结论：{arbiter.get('conclusion', '')}\n\n===证据===\n{ev}",
+            )
             arbiter["conclusion_before_number_check"] = arbiter.get("conclusion", "")
             arbiter["conclusion"] = fix.get("conclusion", arbiter["conclusion"])
-            arbiter["number_check"] = {"unsupported": bad,
-                                       "after_rewrite": unsupported_numbers(arbiter["conclusion"], texts, q["question"])}
+            arbiter["number_check"] = {
+                "unsupported": bad,
+                "after_rewrite": unsupported_numbers(arbiter["conclusion"], texts, q["question"]),
+            }
         if os.getenv("DUOZHI_SELECTOR", "1") != "0":
             self.select_evidence(q, head, arbiter)
         arbiter["review"] = self.review(q, head, arbiter)
@@ -292,17 +349,37 @@ class TopicRun:
         """审校员：检查结论的风险项，结果用于置信度的风险系数"""
         by_pid = {e["para_id"]: e for e in self.evidence[q["question_id"]]}
         sup = [by_pid[p] for p in arbiter.get("supporting_evidence") or [] if p in by_pid]
-        conf = [by_pid[c["para_id"]] for c in arbiter.get("conflicting_evidence") or []
-                if isinstance(c, dict) and c.get("para_id") in by_pid]
+        conf = [
+            by_pid[c["para_id"]]
+            for c in arbiter.get("conflicting_evidence") or []
+            if isinstance(c, dict) and c.get("para_id") in by_pid
+        ]
         chosen = {e["para_id"] for e in sup + conf}
         rest = [e for e in self.evidence[q["question_id"]] if e["para_id"] not in chosen]
-        fmt = lambda es: "\n".join(f"【{e['para_id']}】等级{e['source_level']} 时间{e['publish_time'][:10]} {e['fact_des']}" for e in es) or "（无）"  # noqa: E731
-        dec = json.dumps([{k: d.get(k) for k in ("adopted", "rejected", "parallel", "why_adopted")}
-                          for d in arbiter.get("decisions", [])], ensure_ascii=False)
-        r = self.llms["reviewer"].json("reviewer", P.REVIEWER,
-                                       f"{head}\n\n===结论===\n{arbiter.get('conclusion', '')}\n\n===裁决===\n{dec}\n\n"
-                                       f"===支撑证据===\n{fmt(sup)}\n\n===冲突证据===\n{fmt(conf)}\n\n"
-                                       f"===其他候选证据（结论中的事实可能出自这里）===\n{fmt(rest)}")
+
+        def fmt(es):
+            return (
+                "\n".join(
+                    f"【{e['para_id']}】等级{e['source_level']} 时间{e['publish_time'][:10]} {e['fact_des']}"
+                    for e in es
+                )
+                or "（无）"
+            )
+
+        dec = json.dumps(
+            [
+                {k: d.get(k) for k in ("adopted", "rejected", "parallel", "why_adopted")}
+                for d in arbiter.get("decisions", [])
+            ],
+            ensure_ascii=False,
+        )
+        r = self.llms["reviewer"].json(
+            "reviewer",
+            P.REVIEWER,
+            f"{head}\n\n===结论===\n{arbiter.get('conclusion', '')}\n\n===裁决===\n{dec}\n\n"
+            f"===支撑证据===\n{fmt(sup)}\n\n===冲突证据===\n{fmt(conf)}\n\n"
+            f"===其他候选证据（结论中的事实可能出自这里）===\n{fmt(rest)}",
+        )
         return r if isinstance(r, dict) else {"risks": r if isinstance(r, list) else []}
 
     def select_evidence(self, q: Dict, head: str, arbiter: Dict) -> None:
@@ -312,20 +389,34 @@ class TopicRun:
         if not cands:
             return
         concl = arbiter.get("conclusion", "")
-        dec = json.dumps([{k: d.get(k) for k in ("adopted", "rejected", "parallel", "intermediate_conclusion")}
-                          for d in arbiter.get("decisions", [])], ensure_ascii=False)
+        dec = json.dumps(
+            [
+                {k: d.get(k) for k in ("adopted", "rejected", "parallel", "intermediate_conclusion")}
+                for d in arbiter.get("decisions", [])
+            ],
+            ensure_ascii=False,
+        )
         size = int(os.getenv("DUOZHI_SELECT_BATCH", "20"))
-        chunks = [cands[i:i + size] for i in range(0, len(cands), size)]
+        chunks = [cands[i : i + size] for i in range(0, len(cands), size)]
 
         def fmt(es):
-            return "\n".join(f"【{e['para_id']}】时间{e['publish_time'][:16]} 等级{e['source_level']} 同源簇{e['cluster']}\n"
-                             f"  事实：{e['fact_des']}\n  原文：{e['quote'][:EVID_SHOW_MAX]}" for e in es)
-        outs = pmap(lambda es: self.llms["selector"].json(
-            "selector", P.SELECTOR, f"{head}\n\n===最终结论===\n{concl}\n\n===各口径组裁决===\n{dec}\n\n===候选证据===\n{fmt(es)}"),
-            chunks)
+            return "\n".join(
+                f"【{e['para_id']}】时间{e['publish_time'][:16]} 等级{e['source_level']} 同源簇{e['cluster']}\n"
+                f"  事实：{e['fact_des']}\n  原文：{e['quote'][:EVID_SHOW_MAX]}"
+                for e in es
+            )
+
+        outs = pmap(
+            lambda es: self.llms["selector"].json(
+                "selector",
+                P.SELECTOR,
+                f"{head}\n\n===最终结论===\n{concl}\n\n===各口径组裁决===\n{dec}\n\n===候选证据===\n{fmt(es)}",
+            ),
+            chunks,
+        )
         items = {}
         for o in outs:
-            for it in (o.get("items", []) if isinstance(o, dict) else o):
+            for it in o.get("items", []) if isinstance(o, dict) else o:
                 if isinstance(it, dict) and it.get("para_id"):
                     items[it["para_id"]] = it
         valid = {e["para_id"] for e in cands}
@@ -341,8 +432,11 @@ class TopicRun:
 
         def rank_score(p):
             e = by_pid[p]
-            return (1.0 if items[p].get("weight") == "core" else 0.0) + prior * (1 - doc_q.get(e["doc_id"], 1.0)) \
+            return (
+                (1.0 if items[p].get("weight") == "core" else 0.0)
+                + prior * (1 - doc_q.get(e["doc_id"], 1.0))
                 + 0.5 * e["confidence"]["score"]
+            )
 
         def pick(pids, cap, per_cluster=1):
             pids = sorted(pids, key=lambda p: -rank_score(p))
@@ -351,8 +445,10 @@ class TopicRun:
                 cl = by_pid[p]["cluster"]
                 if seen.get(cl, 0) >= per_cluster:
                     continue
-                seen[cl] = seen.get(cl, 0) + 1; out.append(p)
+                seen[cl] = seen.get(cl, 0) + 1
+                out.append(p)
             return out[:cap]
+
         sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7"))
         conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
         conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
@@ -367,17 +463,30 @@ class TopicRun:
             conf_pool = pick([c["para_id"] for c in conf if c["para_id"] not in sup_pool[:sup_max]], pool_n, conf_pc)
 
             def fmt_r(tag, pids):
-                return "\n".join(f"{tag}【{p}】{by_pid[p]['publish_time'][:10]} 等级{by_pid[p]['source_level']}"
-                                 f" 同源簇{by_pid[p]['cluster']}：{by_pid[p]['fact_des']}" for p in pids) or "（无）"
+                return (
+                    "\n".join(
+                        f"{tag}【{p}】{by_pid[p]['publish_time'][:10]} 等级{by_pid[p]['source_level']}"
+                        f" 同源簇{by_pid[p]['cluster']}：{by_pid[p]['fact_des']}"
+                        for p in pids
+                    )
+                    or "（无）"
+                )
+
             try:
                 r = self.llms["ranker"].json(
-                    "ranker", P.RANKER.replace("{sup_max}", str(sup_max)).replace("{conf_max}", str(conf_max)),
+                    "ranker",
+                    P.RANKER.replace("{sup_max}", str(sup_max)).replace("{conf_max}", str(conf_max)),
                     f"{head}\n\n===最终结论===\n{concl}\n\n===各口径组裁决===\n{dec}\n\n"
-                    f"===支撑证据候选===\n{fmt_r('S', sup_pool)}\n\n===冲突证据候选===\n{fmt_r('C', conf_pool)}")
+                    f"===支撑证据候选===\n{fmt_r('S', sup_pool)}\n\n===冲突证据候选===\n{fmt_r('C', conf_pool)}",
+                )
                 rs = [p for p in dict.fromkeys(r.get("support") or []) if p in sup_pool][:sup_max]
                 rc = [p for p in dict.fromkeys(r.get("conflict") or []) if p in conf_pool and p not in rs][:conf_max]
-                arbiter["ranker"] = {"support": rs, "conflict": rc, "why": r.get("why", ""),
-                                     "pool": {"support": len(sup_pool), "conflict": len(conf_pool)}}
+                arbiter["ranker"] = {
+                    "support": rs,
+                    "conflict": rc,
+                    "why": r.get("why", ""),
+                    "pool": {"support": len(sup_pool), "conflict": len(conf_pool)},
+                }
                 # v16 评测：精选员挑冲突证据更准（精确率 6 个专题中 4 个上升），挑支撑证据反而不如启发式排序，
                 # 因此默认只用于冲突一侧（DUOZHI_RANKER_SIDES=support,conflict 可两侧都用）
                 sides = os.getenv("DUOZHI_RANKER_SIDES", "conflict")
@@ -388,13 +497,17 @@ class TopicRun:
             except Exception as e:  # noqa: BLE001
                 logger.warning(f"[{qid}] 证据精选失败，沿用启发式排序：{str(e)[:120]}")
         conf_sel = [items[p] for p in conf_ids]
-        arbiter["arbiter_selected"] = {"supporting_evidence": arbiter.get("supporting_evidence"),
-                                       "conflicting_evidence": arbiter.get("conflicting_evidence")}
+        arbiter["arbiter_selected"] = {
+            "supporting_evidence": arbiter.get("supporting_evidence"),
+            "conflicting_evidence": arbiter.get("conflicting_evidence"),
+        }
         arbiter["selector_items"] = list(items.values())
         if sup_sel or conf_sel:
             arbiter["supporting_evidence"] = sup_sel
-            arbiter["conflicting_evidence"] = [{"para_id": c["para_id"], "resolution_type": c.get("resolution_type", "Other"),
-                                                "why": c.get("why", "")} for c in conf_sel]
+            arbiter["conflicting_evidence"] = [
+                {"para_id": c["para_id"], "resolution_type": c.get("resolution_type", "Other"), "why": c.get("why", "")}
+                for c in conf_sel
+            ]
 
     # 5. 说法 → 支撑/冲突 映射 + 各类输出
     def assemble(self, q: Dict, delib: Dict) -> Dict:
@@ -410,24 +523,31 @@ class TopicRun:
         support, conflict = [], []
         by_pid = {e["para_id"]: e for e in self.evidence[qid]}
         sel_sup = [p for p in arb.get("supporting_evidence") or [] if p in by_pid]
-        sel_conf = [c for c in arb.get("conflicting_evidence") or []
-                    if isinstance(c, dict) and c.get("para_id") in by_pid and c["para_id"] not in sel_sup]
+        sel_conf = [
+            c
+            for c in arb.get("conflicting_evidence") or []
+            if isinstance(c, dict) and c.get("para_id") in by_pid and c["para_id"] not in sel_sup
+        ]
         # verdict_label 评价证据对最终结论的支持方式（主办方口径）：原文直出 = full_support；
         # 需要推理转化 = partial_support。由证据挑选员在结论定下后逐条判断；没有判断时退回抽取时的陈述完整度。
-        directness = {it.get("para_id"): it.get("directness") for it in arb.get("selector_items") or []
-                      if isinstance(it, dict)}
+        directness = {
+            it.get("para_id"): it.get("directness") for it in arb.get("selector_items") or [] if isinstance(it, dict)
+        }
 
         def sup_label(e):
             d = directness.get(e["para_id"])
             if d in ("direct", "inferred"):
                 return "full_support" if d == "direct" else "partial_support"
             return "full_support" if e["strength"] == "full" else "partial_support"
+
         if sel_sup or sel_conf:
             # 仲裁者亲自挑选的证据优先（只选直接陈述结论断言的段落）
             for pid in dict.fromkeys(sel_sup):
                 e = by_pid[pid]
                 label = sup_label(e)
-                support.append({k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")} | {"verdict_label": label})
+                support.append(
+                    {k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")} | {"verdict_label": label}
+                )
             seen = set()
             for c in sel_conf:
                 if c["para_id"] in seen:
@@ -435,25 +555,32 @@ class TopicRun:
                 seen.add(c["para_id"])
                 e = by_pid[c["para_id"]]
                 label = "partial_support"  # 冲突证据与结论相左，只能经推理（说明为何被排除）与结论发生关系
-                conflict.append({k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")}
-                                | {"verdict_label": label, "resolution_type": c.get("resolution_type", "Other"),
-                                   "why": c.get("why", "")})
-        for e in ([] if (sel_sup or sel_conf) else self.evidence[qid]):  # 兜底：按说法映射
+                conflict.append(
+                    {k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")}
+                    | {
+                        "verdict_label": label,
+                        "resolution_type": c.get("resolution_type", "Other"),
+                        "why": c.get("why", ""),
+                    }
+                )
+        for e in [] if (sel_sup or sel_conf) else self.evidence[qid]:  # 兜底：按说法映射
             s_score = c_score = 0
             c_type = None
-            for l in e["links"]:
-                cid, rel = l["claim_id"], l["relation"]
-                w = 2 if l.get("strength") == "full" else 1
+            for lk in e["links"]:
+                cid, rel = lk["claim_id"], lk["relation"]
+                w = 2 if lk.get("strength") == "full" else 1
                 if cid in accepted and rel in ("asserts", "context"):
                     s_score += w
                 elif cid in rejected and rel == "refutes":
                     s_score += w
                 elif cid in rejected and rel == "asserts":
-                    c_score += w; c_type = rejected[cid].get("resolution_type", "Other")
+                    c_score += w
+                    c_type = rejected[cid].get("resolution_type", "Other")
                 elif cid in accepted and rel == "refutes":
-                    c_score += w; c_type = c_type or "Other"
+                    c_score += w
+                    c_type = c_type or "Other"
             item = {k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "fact_des")}
-            if s_score and s_score >= c_score:      # 同一证据不同时进入两侧
+            if s_score and s_score >= c_score:  # 同一证据不同时进入两侧
                 support.append(item | {"verdict_label": sup_label(e)})
             elif c_score:
                 conflict.append(item | {"verdict_label": "partial_support", "resolution_type": c_type})
@@ -465,7 +592,7 @@ class TopicRun:
         groups_with_ev = 0
         for d in decisions:
             cl = set(d.get("adopted", [])) | set(d.get("parallel", []))
-            if any(l["claim_id"] in cl for e in sup_ev for l in e["links"]):
+            if any(lk["claim_id"] in cl for e in sup_ev for lk in e["links"]):
                 groups_with_ev += 1
         steps = len(decisions) + 1
         with_ev = groups_with_ev + (1 if sup_ev else 0)
@@ -475,49 +602,83 @@ class TopicRun:
         claim_text = {c["claim_id"]: c["text"] for c in q["claims"]}
         ev_by_claim = defaultdict(list)
         for e in self.evidence[qid]:
-            for l in e["links"]:
-                if l.get("relation") == "asserts":
-                    ev_by_claim[l["claim_id"]].append(e["para_id"])
+            for lk in e["links"]:
+                if lk.get("relation") == "asserts":
+                    ev_by_claim[lk["claim_id"]].append(e["para_id"])
         chosen_sup = [s["para_id"] for s in support]
         chosen_conf = {c["para_id"]: c for c in conflict}
 
         def key_ev(cids, pool):
             linked = {p for c in cids for p in ev_by_claim[c]}
             return [p for p in pool if p in linked], len(linked)
+
         records = []
         for d in decisions:
             kept = d.get("adopted", []) + d.get("parallel", [])
             for r in d.get("rejected", []):
                 a_ev, a_n = key_ev(kept, chosen_sup)
                 r_ev, r_n = key_ev([r["claim_id"]], list(chosen_conf))
-                records.append({
-                    "question_id": qid, "group_id": d.get("group_id"), "record_type": "rejected",
-                    "conflict_point": f"{'、'.join(claim_text.get(c, c) for c in kept)} ⟷ {claim_text.get(r['claim_id'], r['claim_id'])}",
-                    "adopted_claims": [{"claim_id": c, "text": claim_text.get(c, c)} for c in kept],
-                    "rejected_claim": {"claim_id": r["claim_id"], "text": claim_text.get(r["claim_id"], r["claim_id"])},
-                    "resolution_type": r.get("resolution_type", "Other"),
-                    "why_adopted": d.get("why_adopted", ""), "why_rejected": r.get("why_rejected", ""),
-                    "adopted_key_evidence": a_ev, "rejected_key_evidence": r_ev,
-                    "evidence_count": {"adopted_linked": a_n, "rejected_linked": r_n},
-                    "intermediate_conclusion": d.get("intermediate_conclusion", ""),
-                    "minority_opinion": d.get("minority_opinion", ""), "reopen_if": d.get("reopen_if", "")})
+                records.append(
+                    {
+                        "question_id": qid,
+                        "group_id": d.get("group_id"),
+                        "record_type": "rejected",
+                        "conflict_point": f"{'、'.join(claim_text.get(c, c) for c in kept)} ⟷ {claim_text.get(r['claim_id'], r['claim_id'])}",
+                        "adopted_claims": [{"claim_id": c, "text": claim_text.get(c, c)} for c in kept],
+                        "rejected_claim": {
+                            "claim_id": r["claim_id"],
+                            "text": claim_text.get(r["claim_id"], r["claim_id"]),
+                        },
+                        "resolution_type": r.get("resolution_type", "Other"),
+                        "why_adopted": d.get("why_adopted", ""),
+                        "why_rejected": r.get("why_rejected", ""),
+                        "adopted_key_evidence": a_ev,
+                        "rejected_key_evidence": r_ev,
+                        "evidence_count": {"adopted_linked": a_n, "rejected_linked": r_n},
+                        "intermediate_conclusion": d.get("intermediate_conclusion", ""),
+                        "minority_opinion": d.get("minority_opinion", ""),
+                        "reopen_if": d.get("reopen_if", ""),
+                    }
+                )
             if len(d.get("parallel", [])) > 1:
-                records.append({
-                    "question_id": qid, "group_id": d.get("group_id"), "record_type": "parallel",
-                    "conflict_point": " ⟷ ".join(claim_text.get(c, c) for c in d["parallel"]),
-                    "parallel_claims": [{"claim_id": c, "text": claim_text.get(c, c),
-                                         "key_evidence": key_ev([c], chosen_sup + list(chosen_conf))[0]} for c in d["parallel"]],
-                    "resolution_type": "Other", "why_parallel": d.get("why_adopted", ""),
-                    "intermediate_conclusion": d.get("intermediate_conclusion", ""),
-                    "minority_opinion": d.get("minority_opinion", ""), "reopen_if": d.get("reopen_if", "")})
+                records.append(
+                    {
+                        "question_id": qid,
+                        "group_id": d.get("group_id"),
+                        "record_type": "parallel",
+                        "conflict_point": " ⟷ ".join(claim_text.get(c, c) for c in d["parallel"]),
+                        "parallel_claims": [
+                            {
+                                "claim_id": c,
+                                "text": claim_text.get(c, c),
+                                "key_evidence": key_ev([c], chosen_sup + list(chosen_conf))[0],
+                            }
+                            for c in d["parallel"]
+                        ],
+                        "resolution_type": "Other",
+                        "why_parallel": d.get("why_adopted", ""),
+                        "intermediate_conclusion": d.get("intermediate_conclusion", ""),
+                        "minority_opinion": d.get("minority_opinion", ""),
+                        "reopen_if": d.get("reopen_if", ""),
+                    }
+                )
 
         return {
-            "conclusion": {"question_id": qid, "question": q["question"], "conclusion_id": f"CL{qid[-1]}",
-                           "conclusion": arb.get("conclusion", ""), "supporting_facts": support,
-                           "conflicting_facts": conflict},
-            "confidence": {"question_id": qid, "conclusion_confidence": conf,
-                           "evidence": [{"fact_id": e["fact_id"], "para_id": e["para_id"], **e["confidence"]}
-                                        for e in self.evidence[qid]]},
+            "conclusion": {
+                "question_id": qid,
+                "question": q["question"],
+                "conclusion_id": f"CL{qid[-1]}",
+                "conclusion": arb.get("conclusion", ""),
+                "supporting_facts": support,
+                "conflicting_facts": conflict,
+            },
+            "confidence": {
+                "question_id": qid,
+                "conclusion_confidence": conf,
+                "evidence": [
+                    {"fact_id": e["fact_id"], "para_id": e["para_id"], **e["confidence"]} for e in self.evidence[qid]
+                ],
+            },
             "resolution": records,
             "causal": [self._causal(qid, c) for c in arb.get("causal", []) if isinstance(c, dict)],
             "graph": self._graph(q, decisions, claim_text, support, conflict, arb.get("conclusion", ""), conf),
@@ -527,8 +688,15 @@ class TopicRun:
         """因果关系条目：补充所引证据的来源等级与置信度，并给出证据等级（强/中/弱）"""
         by_pid = {e["para_id"]: e for e in self.evidence[qid]}
         evs = [by_pid[p] for p in c.get("evidence", []) if p in by_pid]
-        details = [{"para_id": e["para_id"], "fact_des": e["fact_des"], "source_level": e["source_level"],
-                    "confidence": e["confidence"]["score"]} for e in evs]
+        details = [
+            {
+                "para_id": e["para_id"],
+                "fact_des": e["fact_des"],
+                "source_level": e["source_level"],
+                "confidence": e["confidence"]["score"],
+            }
+            for e in evs
+        ]
         n_indep = len({e["cluster"] for e in evs})
         best = max((e["confidence"]["score"] for e in evs), default=0)
         if c.get("type") == "仅相关" or not evs:
@@ -539,65 +707,147 @@ class TopicRun:
             grade = "中"
         else:
             grade = "弱"
-        return {"question_id": qid, "cause": c.get("cause", ""), "effect": c.get("effect", ""), "type": c.get("type", ""),
-                "why": c.get("why", ""), "evidence": [e["para_id"] for e in evs], "evidence_detail": details,
-                "independent_sources": n_indep, "evidence_grade": grade,
-                "grade_rule": "强：最高证据置信度≥0.8 且独立来源≥2；中：最高证据置信度≥0.65；弱：其余或类型为仅相关"}
+        return {
+            "question_id": qid,
+            "cause": c.get("cause", ""),
+            "effect": c.get("effect", ""),
+            "type": c.get("type", ""),
+            "why": c.get("why", ""),
+            "evidence": [e["para_id"] for e in evs],
+            "evidence_detail": details,
+            "independent_sources": n_indep,
+            "evidence_grade": grade,
+            "grade_rule": "强：最高证据置信度≥0.8 且独立来源≥2；中：最高证据置信度≥0.65；弱：其余或类型为仅相关",
+        }
 
     def _graph(self, q, decisions, claim_text, support, conflict, conclusion="", conf=None) -> Dict:
         qid = q["question_id"]
-        nodes = [{"id": qid, "type": "question", "label": q["question"]},
-                 {"id": f"{qid}/C", "type": "conclusion", "label": conclusion,
-                  "confidence": (conf or {}).get("score"), "tier": (conf or {}).get("tier")}]
+        nodes = [
+            {"id": qid, "type": "question", "label": q["question"]},
+            {
+                "id": f"{qid}/C",
+                "type": "conclusion",
+                "label": conclusion,
+                "confidence": (conf or {}).get("score"),
+                "tier": (conf or {}).get("tier"),
+            },
+        ]
         edges = [{"from": f"{qid}/C", "to": qid, "type": "answers"}]
         for d in decisions:
             gid = f"{qid}/{d.get('group_id')}"
             status = "parallel" if len(d.get("parallel", [])) > 1 else "decided"
-            nodes.append({"id": gid, "type": "intermediate", "label": d.get("intermediate_conclusion", ""), "status": status})
+            nodes.append(
+                {"id": gid, "type": "intermediate", "label": d.get("intermediate_conclusion", ""), "status": status}
+            )
             edges.append({"from": gid, "to": f"{qid}/C", "type": "supports_conclusion"})
             for c in d.get("adopted", []) + d.get("parallel", []):
                 nodes.append({"id": f"{qid}/{c}", "type": "claim", "label": claim_text.get(c, c), "status": "adopted"})
                 edges.append({"from": f"{qid}/{c}", "to": gid, "type": "adopted"})
             for r in d.get("rejected", []):
                 c = r["claim_id"]
-                nodes.append({"id": f"{qid}/{c}", "type": "claim", "label": claim_text.get(c, c), "status": "rejected",
-                              "resolution_type": r.get("resolution_type"), "why": r.get("why_rejected")})
+                nodes.append(
+                    {
+                        "id": f"{qid}/{c}",
+                        "type": "claim",
+                        "label": claim_text.get(c, c),
+                        "status": "rejected",
+                        "resolution_type": r.get("resolution_type"),
+                        "why": r.get("why_rejected"),
+                    }
+                )
                 edges.append({"from": f"{qid}/{c}", "to": gid, "type": "rejected"})
         for e in self.evidence[qid]:
-            nodes.append({"id": f"{qid}/{e['para_id']}", "type": "evidence", "para_id": e["para_id"],
-                          "doc_id": e["doc_id"], "label": e["fact_des"], "confidence": e["confidence"]["score"]})
-            for l in e["links"]:
-                edges.append({"from": f"{qid}/{e['para_id']}", "to": f"{qid}/{l['claim_id']}", "type": l["relation"],
-                              "strength": l.get("strength")})
-        return {"question_id": qid, "nodes": nodes, "edges": edges,
-                "side": {"support": [s["para_id"] for s in support], "conflict": [c["para_id"] for c in conflict]}}
+            nodes.append(
+                {
+                    "id": f"{qid}/{e['para_id']}",
+                    "type": "evidence",
+                    "para_id": e["para_id"],
+                    "doc_id": e["doc_id"],
+                    "label": e["fact_des"],
+                    "confidence": e["confidence"]["score"],
+                }
+            )
+            for lk in e["links"]:
+                edges.append(
+                    {
+                        "from": f"{qid}/{e['para_id']}",
+                        "to": f"{qid}/{lk['claim_id']}",
+                        "type": lk["relation"],
+                        "strength": lk.get("strength"),
+                    }
+                )
+        return {
+            "question_id": qid,
+            "nodes": nodes,
+            "edges": edges,
+            "side": {"support": [s["para_id"] for s in support], "conflict": [c["para_id"] for c in conflict]},
+        }
 
     def run(self, out_dir: Path):
         out_dir.mkdir(parents=True, exist_ok=True)
-        self.parse(); self.screen(); self.extract()
+        self.parse()
+        self.screen()
+        self.extract()
         outs = []
         for q in self.parsed:
             d = self.deliberate(q)
             self.trace.setdefault("deliberation", {})[q["question_id"]] = d
             outs.append(self.assemble(q, d))
-        keep = lambda e: {k: e[k] for k in ("fact_id", "doc_id", "para_id", "quote", "char_start", "char_end",
-                                             "fact_des", "argument", "entities")}
-        candidates = [keep(e) | {"question_id": qid, "links": e["links"], "source_level": e["source_level"],
-                                 "strength": e["strength"], "cluster": e["cluster"], "publish_time": e["publish_time"],
-                                 "source_credibility": e["source_credibility"], "confidence": e["confidence"]["score"]}
-                      for qid, evs in self.evidence.items() for e in evs]
+
+        def keep(e):
+            return {
+                k: e[k]
+                for k in (
+                    "fact_id",
+                    "doc_id",
+                    "para_id",
+                    "quote",
+                    "char_start",
+                    "char_end",
+                    "fact_des",
+                    "argument",
+                    "entities",
+                )
+            }
+
+        candidates = [
+            keep(e)
+            | {
+                "question_id": qid,
+                "links": e["links"],
+                "source_level": e["source_level"],
+                "strength": e["strength"],
+                "cluster": e["cluster"],
+                "publish_time": e["publish_time"],
+                "source_credibility": e["source_credibility"],
+                "confidence": e["confidence"]["score"],
+            }
+            for qid, evs in self.evidence.items()
+            for e in evs
+        ]
         # 提交的证据 = 各题被选入支撑或冲突的证据（评分按此比对）
-        chosen = {(o["conclusion"]["question_id"], f["para_id"]) for o in outs
-                  for f in o["conclusion"]["supporting_facts"] + o["conclusion"]["conflicting_facts"]}
+        chosen = {
+            (o["conclusion"]["question_id"], f["para_id"])
+            for o in outs
+            for f in o["conclusion"]["supporting_facts"] + o["conclusion"]["conflicting_facts"]
+        }
         evidence = [keep(e) for qid, evs in self.evidence.items() for e in evs if (qid, e["para_id"]) in chosen]
         # 提交格式与样例集一致：argument 中原文没有的字段不输出；结论条目只保留样例中的字段
         for e in evidence:
             e["argument"] = {k: v for k, v in e["argument"].items() if v or k in ("主体", "内容", "影响")}
         fact_keys = ("fact_id", "doc_id", "quote", "fact_des", "verdict_label", "resolution_type")
-        conclusions = [{**o["conclusion"],
-                        "supporting_facts": [{k: f[k] for k in fact_keys if k in f} for f in o["conclusion"]["supporting_facts"]],
-                        "conflicting_facts": [{k: f[k] for k in fact_keys if k in f} for f in o["conclusion"]["conflicting_facts"]]}
-                       for o in outs]
+        conclusions = [
+            {
+                **o["conclusion"],
+                "supporting_facts": [
+                    {k: f[k] for k in fact_keys if k in f} for f in o["conclusion"]["supporting_facts"]
+                ],
+                "conflicting_facts": [
+                    {k: f[k] for k in fact_keys if k in f} for f in o["conclusion"]["conflicting_facts"]
+                ],
+            }
+            for o in outs
+        ]
         files = {
             "evidence.json": evidence,
             "evidence_candidates.json": candidates,
@@ -611,10 +861,14 @@ class TopicRun:
         for name, data in files.items():
             (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         # 自检：quote 必须逐字可定位
-        bad = [e["fact_id"] for e in evidence
-               if self.corpus.docs[e["doc_id"]]["content"][e["char_start"]:e["char_end"]] != e["quote"]]
-        logger.info(f"[{self.corpus.name}] 完成：证据 {len(evidence)} 条，quote 不可定位 {len(bad)} 条，"
-                    f"LLM 调用 {self.usage()}")
+        bad = [
+            e["fact_id"]
+            for e in evidence
+            if self.corpus.docs[e["doc_id"]]["content"][e["char_start"] : e["char_end"]] != e["quote"]
+        ]
+        logger.info(
+            f"[{self.corpus.name}] 完成：证据 {len(evidence)} 条，quote 不可定位 {len(bad)} 条，LLM 调用 {self.usage()}"
+        )
         return files
 
 
@@ -626,8 +880,10 @@ def load_questions(topic_dir: Path, qfile: str | None) -> List[Dict]:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("topic_dir"); ap.add_argument("out_dir")
-    ap.add_argument("--questions"); ap.add_argument("--screen", default="all", choices=["all", "topk"])
+    ap.add_argument("topic_dir")
+    ap.add_argument("out_dir")
+    ap.add_argument("--questions")
+    ap.add_argument("--screen", default="all", choices=["all", "topk"])
     a = ap.parse_args()
     td = Path(a.topic_dir)
     TopicRun(td, load_questions(td, a.questions), a.screen).run(Path(a.out_dir))

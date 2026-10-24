@@ -1,8 +1,9 @@
 """
 补充自评（样例集）：评分标准 2.2.2 字段准确率、需求书"证据确实支撑率"、"高置信结论正确率"。
-用法：python -m duozhi.eval_extra <样例集根目录> <运行输出根目录>
-需先对该输出跑过 duozhi.concl_judge（高置信正确率要用其结论判定）。
+用法：python -m duozhi.eval.extra <样例集根目录> <运行输出根目录>
+需先对该输出跑过 duozhi.eval.conclusion（高置信正确率要用其结论判定）。
 """
+
 from __future__ import annotations
 
 import json
@@ -40,7 +41,10 @@ def _ent_ok(sub, gold) -> bool:
 
 def main(root: str, out: str):
     judge = get_llm("judge")
-    concl = {(r["topic"], r["question_id"]): r for r in json.loads((Path(out) / "conclusion_judge.json").read_text(encoding="utf-8"))}
+    concl = {
+        (r["topic"], r["question_id"]): r
+        for r in json.loads((Path(out) / "conclusion_judge.json").read_text(encoding="utf-8"))
+    }
     report = {"fields": {}, "support": {}, "confidence": []}
     f_tot = {k: [0, 0] for k in ("时间", "主体", "地点", "数值口径", "entities")}
     s_tot = {"yes": 0, "partial": 0, "no": 0}
@@ -48,7 +52,10 @@ def main(root: str, out: str):
         od = Path(out) / td.name
         if not (od / "evidence.json").exists():
             continue
-        gold = {(e["doc_id"], e["para_id"]): e for e in json.loads((td / "evidence_samples.json").read_text(encoding="utf-8"))}
+        gold = {
+            (e["doc_id"], e["para_id"]): e
+            for e in json.loads((td / "evidence_samples.json").read_text(encoding="utf-8"))
+        }
         sub = json.loads((od / "evidence.json").read_text(encoding="utf-8"))
         # 1) 字段准确率：在精确命中的证据上逐字段比对
         pairs = [(s, gold[(s["doc_id"], s["para_id"])]) for s in sub if (s["doc_id"], s["para_id"]) in gold]
@@ -56,13 +63,19 @@ def main(root: str, out: str):
         def jf(pr):
             s, g = pr
             ga, sa = g.get("argument", {}), s.get("argument", {})
-            u = "\n".join(f"{k}：标准值「{ga.get(k, '')}」 提交值「{sa.get(k, '')}」" for k in ("时间", "主体", "地点", "数值口径"))
+            u = "\n".join(
+                f"{k}：标准值「{ga.get(k, '')}」 提交值「{sa.get(k, '')}」"
+                for k in ("时间", "主体", "地点", "数值口径")
+            )
             return judge.json("fieldjudge", FIELD_JUDGE, f"证据：{g.get('fact_des', '')}\n{u}")
+
         res = pmap(jf, pairs)
-        for (s, g), r in zip(pairs, res):
+        for (s, g), r in zip(pairs, res, strict=True):
             for k in ("时间", "主体", "地点", "数值口径"):
-                f_tot[k][0] += bool(r.get(k)); f_tot[k][1] += 1
-            f_tot["entities"][0] += _ent_ok(s.get("entities", []), g.get("entities", [])); f_tot["entities"][1] += 1
+                f_tot[k][0] += bool(r.get(k))
+                f_tot[k][1] += 1
+            f_tot["entities"][0] += _ent_ok(s.get("entities", []), g.get("entities", []))
+            f_tot["entities"][1] += 1
         # 2) 证据确实支撑率：结论 × 每条支撑证据
         conc = json.loads((od / "conclusions.json").read_text(encoding="utf-8"))
         by_key = {(e["doc_id"], e["para_id"]): e for e in sub}
@@ -71,22 +84,37 @@ def main(root: str, out: str):
             for f in q.get("supporting_facts", []):
                 e = by_key.get((f["doc_id"], f.get("para_id") or f.get("_para_id")), f)
                 jobs.append((q, e))
-        sres = pmap(lambda j: judge.json("supjudge", SUPPORT_JUDGE,
-                                         f"问题：{j[0]['question']}\n结论：{j[0]['conclusion']}\n\n证据段落：{(j[1].get('quote') or '')[:600]}"), jobs)
+        sres = pmap(
+            lambda j: judge.json(
+                "supjudge",
+                SUPPORT_JUDGE,
+                f"问题：{j[0]['question']}\n结论：{j[0]['conclusion']}\n\n证据段落：{(j[1].get('quote') or '')[:600]}",
+            ),
+            jobs,
+        )
         for r in sres:
             s_tot[r.get("label", "no")] = s_tot.get(r.get("label", "no"), 0) + 1
         # 3) 高置信结论正确率
         confs = json.loads((od / "confidence.json").read_text(encoding="utf-8"))
         for c in confs:
             lab = concl.get((td.name, c["question_id"]), {}).get("label")
-            report["confidence"].append({"topic": td.name, "question_id": c["question_id"],
-                                         "score": c["conclusion_confidence"]["score"], "label": lab})
+            report["confidence"].append(
+                {
+                    "topic": td.name,
+                    "question_id": c["question_id"],
+                    "score": c["conclusion_confidence"]["score"],
+                    "label": lab,
+                }
+            )
     n_sup = sum(s_tot.values())
     report["fields"] = {k: round(a / b, 3) if b else None for k, (a, b) in f_tot.items()}
     report["fields"]["n_matched"] = f_tot["时间"][1]
     report["fields"]["Field_acc"] = round(sum(a / b for a, b in f_tot.values() if b) / len(f_tot), 3)
-    report["support"] = {**s_tot, "yes_rate": round(s_tot["yes"] / n_sup, 3) if n_sup else None,
-                         "yes_or_partial_rate": round((s_tot["yes"] + s_tot["partial"]) / n_sup, 3) if n_sup else None}
+    report["support"] = {
+        **s_tot,
+        "yes_rate": round(s_tot["yes"] / n_sup, 3) if n_sup else None,
+        "yes_or_partial_rate": round((s_tot["yes"] + s_tot["partial"]) / n_sup, 3) if n_sup else None,
+    }
     for th in (0.8, 0.7):
         hi = [c for c in report["confidence"] if c["score"] >= th]
         lo = [c for c in report["confidence"] if c["score"] < th]

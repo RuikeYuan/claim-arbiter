@@ -5,6 +5,7 @@
 用法：python -m duozhi.console [--data ../data] [--port 8765]
 浏览器打开 http://127.0.0.1:8765
 """
+
 from __future__ import annotations
 
 import argparse
@@ -32,7 +33,7 @@ from duozhi.pipeline import TopicRun, load_questions
 
 HERE = Path(__file__).resolve().parent
 CODE = HERE.parent
-PAGE = HERE / "console.html"
+PAGE = HERE / "web" / "console.html"
 BJ = timezone(timedelta(hours=8))
 
 # DeepSeek 价格（元 / 百万 token）：工作日 9–12、14–18 为高峰，其余为闲时
@@ -62,10 +63,17 @@ def list_topics(data_root: Path):
             docs = json.loads(raw.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
-        out.append({"key": str(td.relative_to(data_root)), "name": td.name, "group": str(td.parent.relative_to(data_root)) if td.parent != data_root else data_root.name,
-                    "docs": len(docs), "paras": sum(len(d.get("paragraphs", [])) for d in docs),
-                    "questions": [{"question_id": q["question_id"], "question": q["question"]} for q in qs],
-                    "has_gold": (td / "evidence_samples.json").exists()})
+        out.append(
+            {
+                "key": str(td.relative_to(data_root)),
+                "name": td.name,
+                "group": str(td.parent.relative_to(data_root)) if td.parent != data_root else data_root.name,
+                "docs": len(docs),
+                "paras": sum(len(d.get("paragraphs", [])) for d in docs),
+                "questions": [{"question_id": q["question_id"], "question": q["question"]} for q in qs],
+                "has_gold": (td / "evidence_samples.json").exists(),
+            }
+        )
     return out
 
 
@@ -79,7 +87,9 @@ def save_upload(data_root: Path, body: dict) -> str:
         raise ValueError("raw_documents.json 格式不对：应为文档数组，每篇含 doc_id、content、paragraphs")
     if isinstance(qs, dict):
         qs = qs.get("questions", [])
-    qs = [{"question_id": q.get("question_id") or f"q_{i + 1:03d}", "question": q["question"]} for i, q in enumerate(qs)]
+    qs = [
+        {"question_id": q.get("question_id") or f"q_{i + 1:03d}", "question": q["question"]} for i, q in enumerate(qs)
+    ]
     (td / "raw_documents.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1), encoding="utf-8")
     (td / "questions.json").write_text(json.dumps(qs, ensure_ascii=False, indent=1), encoding="utf-8")
     return str(td.relative_to(data_root))
@@ -91,17 +101,23 @@ def summarize(rec: dict) -> str:
     o, t = rec["output"], rec["task"]
     try:
         if t == "parse":
-            return "；".join(f"{q.get('question_id')} 拆出 {len(q.get('claims', []))} 个说法" for q in o.get("questions", []))
+            return "；".join(
+                f"{q.get('question_id')} 拆出 {len(q.get('claims', []))} 个说法" for q in o.get("questions", [])
+            )
         if t == "screen":
             return f"命中 {len(o.get('hits', []))} 个（问题, 段落）"
         if t == "extract":
             fs = o.get("facts", []) if isinstance(o, dict) else o
-            return f"抽出 {len(fs)} 条事实" + (f"：{fs[0].get('fact_des', '')[:40]}…" if fs and isinstance(fs[0], dict) else "")
+            return f"抽出 {len(fs)} 条事实" + (
+                f"：{fs[0].get('fact_des', '')[:40]}…" if fs and isinstance(fs[0], dict) else ""
+            )
         if t == "advocate":
             return f"说法{o.get('claim_id', '')}：" + (o.get("case") or json.dumps(o, ensure_ascii=False))[:90]
         if t == "checker":
-            return (f"口径组 {len(o.get('groups', []))}、时效 {len(o.get('timeliness', []))}、来源问题 {len(o.get('source_issues', []))}、"
-                    f"缺证 {len(o.get('missing_evidence', []))}、越界 {len(o.get('overreach', []))}")
+            return (
+                f"口径组 {len(o.get('groups', []))}、时效 {len(o.get('timeliness', []))}、来源问题 {len(o.get('source_issues', []))}、"
+                f"缺证 {len(o.get('missing_evidence', []))}、越界 {len(o.get('overreach', []))}"
+            )
         if t.startswith("arbiter") or t in ("single", "rewrite"):
             return "结论：" + (o.get("conclusion") or "")[:90]
         if t == "selector":
@@ -112,9 +128,17 @@ def summarize(rec: dict) -> str:
             return f"精选 支撑 {len(o.get('support') or [])} 条、冲突 {len(o.get('conflict') or [])} 条：{(o.get('why') or '')[:60]}"
         if t == "reviewer":
             rs = o.get("risks", []) if isinstance(o, dict) else o
-            return "无风险" if not rs else "风险 " + "、".join(f"{r.get('code')}({r.get('severity')})" for r in rs if isinstance(r, dict))
+            return (
+                "无风险"
+                if not rs
+                else "风险 " + "、".join(f"{r.get('code')}({r.get('severity')})" for r in rs if isinstance(r, dict))
+            )
         if t in ("semjudge", "concljudge"):
-            return (o.get("label", "") + " " + o.get("why", ""))[:90] if "label" in o else f"语义匹配 {len(o.get('pairs', []))} 对"
+            return (
+                (o.get("label", "") + " " + o.get("why", ""))[:90]
+                if "label" in o
+                else f"语义匹配 {len(o.get('pairs', []))} 对"
+            )
     except Exception:  # noqa: BLE001
         pass
     return json.dumps(o, ensure_ascii=False)[:90]
@@ -125,8 +149,8 @@ class Job:
         self.id = datetime.now(BJ).strftime("%Y%m%d-%H%M%S")
         self.kind, self.topics, self.data_root, self.mode = kind, topics, data_root, mode
         self.run_dir = run_dir or CODE / "runs" / (f"console-{self.id}" + ("" if mode == "multi" else "-single"))
-        self.events: list = []   # {"i","t","type",...}
-        self.calls: list = []    # 完整输入输出，按需取
+        self.events: list = []  # {"i","t","type",...}
+        self.calls: list = []  # 完整输入输出，按需取
         self.status, self.error = "running", ""
         self.topic, self.question, self.stage = "", "", ""
         self.abort = False
@@ -144,9 +168,21 @@ class Job:
         with self.lock:
             n = len(self.calls)
             self.calls.append({**rec, "topic": self.topic, "question": self.question})
-        self.emit("call", n=n, role=rec["role"], task=rec["task"], cached=rec["cached"], secs=rec["secs"],
-                  pt=rec["prompt_tokens"], ct=rec["completion_tokens"], topic=self.topic, question=self.question,
-                  stage=self.stage, summary=summarize(rec), in_len=len(rec["user"]))
+        self.emit(
+            "call",
+            n=n,
+            role=rec["role"],
+            task=rec["task"],
+            cached=rec["cached"],
+            secs=rec["secs"],
+            pt=rec["prompt_tokens"],
+            ct=rec["completion_tokens"],
+            topic=self.topic,
+            question=self.question,
+            stage=self.stage,
+            summary=summarize(rec),
+            in_len=len(rec["user"]),
+        )
 
     def snapshot(self, since: int) -> dict:
         with self.lock:
@@ -155,12 +191,27 @@ class Job:
             pt = sum(c["prompt_tokens"] for c in calls)
             ct = sum(c["completion_tokens"] for c in calls)
         pin, pout = PRICE[period()]
-        return {"id": self.id, "kind": self.kind, "status": self.status, "error": self.error, "events": ev,
-                "topic": self.topic, "question": self.question, "stage": self.stage,
-                "elapsed": round(time.time() - self.started), "run": self.run_dir.name,
-                "stats": {"calls": len(calls), "cached": sum(c["cached"] for c in calls), "prompt_tokens": pt,
-                          "completion_tokens": ct, "cost": round((pt * pin + ct * pout) / 1e6, 2), "period": period()},
-                "results": self.results}
+        return {
+            "id": self.id,
+            "kind": self.kind,
+            "status": self.status,
+            "error": self.error,
+            "events": ev,
+            "topic": self.topic,
+            "question": self.question,
+            "stage": self.stage,
+            "elapsed": round(time.time() - self.started),
+            "run": self.run_dir.name,
+            "stats": {
+                "calls": len(calls),
+                "cached": sum(c["cached"] for c in calls),
+                "prompt_tokens": pt,
+                "completion_tokens": ct,
+                "cost": round((pt * pin + ct * pout) / 1e6, 2),
+                "period": period(),
+            },
+            "results": self.results,
+        }
 
 
 def make_run_class(job: Job):
@@ -178,30 +229,45 @@ def make_run_class(job: Job):
 
         def extract(self):
             r = self._stage("事实抽取", super().extract)
-            job.emit("info", text=f"候选证据：" + "，".join(f"{q} {len(v)} 条" for q, v in self.evidence.items()))
+            job.emit("info", text="候选证据：" + "，".join(f"{q} {len(v)} 条" for q, v in self.evidence.items()))
             return r
 
         def deliberate(self, q):
             job.question = q["question_id"]
-            job.emit("question", question=q["question_id"], text=q["question"],
-                     claims=[f"{c['claim_id']}：{c['text']}" for c in q.get("claims", [])])
+            job.emit(
+                "question",
+                question=q["question_id"],
+                text=q["question"],
+                claims=[f"{c['claim_id']}：{c['text']}" for c in q.get("claims", [])],
+            )
             return self._stage("研判", super().deliberate, q)
 
         def assemble(self, q, d):
             out = super().assemble(q, d)
             c = out["conclusion"]
             conf = out["confidence"].get("conclusion_confidence", {})
-            job.emit("conclusion", question=q["question_id"], text=c.get("conclusion", ""),
-                     score=conf.get("score"), tier=conf.get("tier"), calc=conf.get("calc", ""),
-                     sup=len(c.get("supporting_facts", [])), conf=len(c.get("conflicting_facts", [])))
+            job.emit(
+                "conclusion",
+                question=q["question_id"],
+                text=c.get("conclusion", ""),
+                score=conf.get("score"),
+                tier=conf.get("tier"),
+                calc=conf.get("calc", ""),
+                sup=len(c.get("supporting_facts", [])),
+                conf=len(c.get("conflicting_facts", [])),
+            )
             return out
+
     return ConsoleRun
 
 
 def run_job(job: Job):
     llm_mod.HOOKS.append(job.on_call)
-    sink = logger.add(lambda m: job.emit("log", level=m.record["level"].name, text=m.record["message"][:300]),
-                      level="INFO", format="{message}")
+    sink = logger.add(
+        lambda m: job.emit("log", level=m.record["level"].name, text=m.record["message"][:300]),
+        level="INFO",
+        format="{message}",
+    )
     old_mode = os.environ.get("DUOZHI_MODE")
     try:
         if job.mode == "single":
@@ -212,16 +278,20 @@ def run_job(job: Job):
             Run = make_run_class(job)
             job.run_dir.mkdir(parents=True, exist_ok=True)
             (job.run_dir / "console_models.json").write_text(
-                json.dumps(model_config.snapshot(), ensure_ascii=False, indent=1), encoding="utf-8")
+                json.dumps(model_config.snapshot(), ensure_ascii=False, indent=1), encoding="utf-8"
+            )
             job.emit("models", models=model_config.snapshot())
             for key in job.topics:
                 td = job.data_root / key
                 job.topic, job.question = td.name, ""
                 job.emit("topic", topic=td.name)
-                Run(td, load_questions(td, str(td / "questions.json") if (td / "questions.json").exists() else None)
-                    ).run(job.run_dir / td.name)
+                Run(
+                    td, load_questions(td, str(td / "questions.json") if (td / "questions.json").exists() else None)
+                ).run(job.run_dir / td.name)
                 job.emit("topic_done", topic=td.name)
-            (job.run_dir / "console_topics.json").write_text(json.dumps(job.topics, ensure_ascii=False), encoding="utf-8")
+            (job.run_dir / "console_topics.json").write_text(
+                json.dumps(job.topics, ensure_ascii=False), encoding="utf-8"
+            )
             job.results = {"run": job.run_dir.name}
         elif job.kind == "score":
             job.results = score_run(job)
@@ -244,9 +314,10 @@ def run_job(job: Job):
 
 def score_run(job: Job) -> dict:
     """客观分（精确 + 语义匹配）与结论一致性（大模型判定）"""
-    from duozhi.concl_judge import PROMPT
+    from duozhi.eval.conclusion import PROMPT
+    from duozhi.eval.scorer import score
     from duozhi.llm import get_llm
-    from duozhi.scorer import score
+
     judge = get_llm("judge")
     out = {}
     for key in job.topics:
@@ -262,12 +333,21 @@ def score_run(job: Job) -> dict:
         labels = []
         for g in gold:
             job.question = g["question_id"]
-            r = judge.json("concljudge", PROMPT,
-                           f"问题：{g['question']}\n\n标准结论：{g['conclusion']}\n\n系统结论：{mine.get(g['question_id'], {}).get('conclusion', '')}")
-            labels.append({"question_id": g["question_id"], "label": r.get("label"), "why": r.get("why"),
-                           "gold": g["conclusion"]})
-        out[td.name] = {"objective": s.get("exact_match_points_of_32"), "evidence": s.get("evidence"),
-                        "supporting": s.get("supporting"), "conflicting": s.get("conflicting"), "labels": labels}
+            r = judge.json(
+                "concljudge",
+                PROMPT,
+                f"问题：{g['question']}\n\n标准结论：{g['conclusion']}\n\n系统结论：{mine.get(g['question_id'], {}).get('conclusion', '')}",
+            )
+            labels.append(
+                {"question_id": g["question_id"], "label": r.get("label"), "why": r.get("why"), "gold": g["conclusion"]}
+            )
+        out[td.name] = {
+            "objective": s.get("exact_match_points_of_32"),
+            "evidence": s.get("evidence"),
+            "supporting": s.get("supporting"),
+            "conflicting": s.get("conflicting"),
+            "labels": labels,
+        }
     (job.run_dir / "console_score.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     return {"score": out}
 
@@ -278,8 +358,11 @@ def run_topics(run_dir: Path, data_root: Path) -> list:
     if f.exists():
         return json.loads(f.read_text(encoding="utf-8"))
     keys = {Path(t["key"]).name: t["key"] for t in list_topics(data_root)}
-    return [keys[d.name] for d in sorted(run_dir.iterdir()) if d.is_dir() and d.name in keys
-            and (d / "conclusions.json").exists()]
+    return [
+        keys[d.name]
+        for d in sorted(run_dir.iterdir())
+        if d.is_dir() and d.name in keys and (d / "conclusions.json").exists()
+    ]
 
 
 def list_runs(data_root: Path) -> list:
@@ -296,9 +379,15 @@ def list_runs(data_root: Path) -> list:
         sc = d / "console_score.json"
         mf = d / "console_models.json"
         models = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else None
-        runs.append({"run": d.name, "topics": [t.name for t in tops], "models": models,
-                     "time": datetime.fromtimestamp(mt, BJ).strftime("%m-%d %H:%M"),
-                     "score": json.loads(sc.read_text(encoding="utf-8")) if sc.exists() else None})
+        runs.append(
+            {
+                "run": d.name,
+                "topics": [t.name for t in tops],
+                "models": models,
+                "time": datetime.fromtimestamp(mt, BJ).strftime("%m-%d %H:%M"),
+                "score": json.loads(sc.read_text(encoding="utf-8")) if sc.exists() else None,
+            }
+        )
     return runs[:40]
 
 
@@ -307,17 +396,41 @@ def run_detail(run_dir: Path, data_root: Path) -> dict:
     for key in run_topics(run_dir, data_root):
         od = run_dir / Path(key).name
         concl = json.loads((od / "conclusions.json").read_text(encoding="utf-8"))
-        confs = {c["question_id"]: c.get("conclusion_confidence", {})
-                 for c in json.loads((od / "confidence.json").read_text(encoding="utf-8"))} if (od / "confidence.json").exists() else {}
+        confs = (
+            {
+                c["question_id"]: c.get("conclusion_confidence", {})
+                for c in json.loads((od / "confidence.json").read_text(encoding="utf-8"))
+            }
+            if (od / "confidence.json").exists()
+            else {}
+        )
         trace = json.loads((od / "trace.json").read_text(encoding="utf-8")) if (od / "trace.json").exists() else {}
-        out.append({"key": key, "name": od.name, "usage": trace.get("llm_usage", {}),
-                    "questions": [{"question_id": q["question_id"], "question": q["question"], "conclusion": q["conclusion"],
-                                   "sup": len(q.get("supporting_facts", [])), "conf": len(q.get("conflicting_facts", [])),
-                                   "score": confs.get(q["question_id"], {}).get("score"),
-                                   "tier": confs.get(q["question_id"], {}).get("tier") or confs.get(q["question_id"], {}).get("level")}
-                                  for q in concl]})
+        out.append(
+            {
+                "key": key,
+                "name": od.name,
+                "usage": trace.get("llm_usage", {}),
+                "questions": [
+                    {
+                        "question_id": q["question_id"],
+                        "question": q["question"],
+                        "conclusion": q["conclusion"],
+                        "sup": len(q.get("supporting_facts", [])),
+                        "conf": len(q.get("conflicting_facts", [])),
+                        "score": confs.get(q["question_id"], {}).get("score"),
+                        "tier": confs.get(q["question_id"], {}).get("tier")
+                        or confs.get(q["question_id"], {}).get("level"),
+                    }
+                    for q in concl
+                ],
+            }
+        )
     sc = run_dir / "console_score.json"
-    return {"run": run_dir.name, "topics": out, "score": json.loads(sc.read_text(encoding="utf-8")) if sc.exists() else None}
+    return {
+        "run": run_dir.name,
+        "topics": out,
+        "score": json.loads(sc.read_text(encoding="utf-8")) if sc.exists() else None,
+    }
 
 
 def panel_html(run_dir: Path, data_root: Path) -> bytes:
@@ -350,9 +463,13 @@ class State:
 
 def api_key_status() -> dict:
     roles = [r for r in llm_mod.ROLES if os.getenv(f"DUOZHI_{r}_API_KEY")]
-    return {"default": bool(os.getenv("DUOZHI_LLM_API_KEY")), "roles": roles,
-            "model": os.getenv("DUOZHI_LLM_MODEL", ""), "base_url": os.getenv("DUOZHI_LLM_BASE_URL", ""),
-            "fake": os.getenv("DUOZHI_LLM_FAKE") == "1"}
+    return {
+        "default": bool(os.getenv("DUOZHI_LLM_API_KEY")),
+        "roles": roles,
+        "model": os.getenv("DUOZHI_LLM_MODEL", ""),
+        "base_url": os.getenv("DUOZHI_LLM_BASE_URL", ""),
+        "fake": os.getenv("DUOZHI_LLM_FAKE") == "1",
+    }
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -407,8 +524,15 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
             if u.path == "/api/status":
                 j = State.job
-                return self._json({"key": api_key_status(), "period": period(), "price": PRICE[period()],
-                                   "data_root": str(State.data_root), "job": j.snapshot(len(j.events)) if j else None})
+                return self._json(
+                    {
+                        "key": api_key_status(),
+                        "period": period(),
+                        "price": PRICE[period()],
+                        "data_root": str(State.data_root),
+                        "job": j.snapshot(len(j.events)) if j else None,
+                    }
+                )
             if u.path == "/api/models":
                 return self._json(model_config.current())
             if u.path == "/api/topics":
@@ -425,15 +549,23 @@ class Handler(BaseHTTPRequestHandler):
             if u.path.startswith("/api/run/"):
                 return self._json(run_detail(self._run_dir(u.path[9:]), State.data_root))
             if u.path.startswith("/panel/"):
-                return self._send(200, panel_html(self._run_dir(u.path[7:]), State.data_root), "text/html; charset=utf-8")
+                return self._send(
+                    200, panel_html(self._run_dir(u.path[7:]), State.data_root), "text/html; charset=utf-8"
+                )
             if u.path.startswith("/zip/"):
                 rd = self._run_dir(u.path[5:])
                 body, report = submission_zip(rd, State.data_root)
                 if q.get("check"):
                     return self._json(report)
                 fn = f"提交-{rd.name}.zip"
-                return self._send(200, body, "application/zip",
-                                  {"Content-Disposition": f"attachment; filename*=UTF-8''{__import__('urllib.parse').parse.quote(fn)}"})
+                return self._send(
+                    200,
+                    body,
+                    "application/zip",
+                    {
+                        "Content-Disposition": f"attachment; filename*=UTF-8''{__import__('urllib.parse').parse.quote(fn)}"
+                    },
+                )
             self._send(404, b"not found", "text/plain")
         except FileNotFoundError:
             self._send(404, b"not found", "text/plain")

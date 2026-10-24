@@ -7,9 +7,10 @@
   2.5   冲突证据完整性/准确率（13 分）
 未实现（需大模型判定，预留 semantic_judge 钩子）：第二阶段语义匹配、2.2.2 字段准确率、2.3 结论一致性。
 
-用法：python -m duozhi.scorer <标准答案专题目录> <提交目录>
+用法：python -m duozhi.eval.scorer <标准答案专题目录> <提交目录>
 提交目录内需有 evidence.json、conclusions.json，结构与样例同构。
 """
+
 from __future__ import annotations
 
 import json
@@ -80,22 +81,28 @@ def _match(pred: List[dict], gold: List[dict], judge, texts: Dict[Key, dict], ch
     rest_p = [k for k in pk if k not in hit_p]
     for i in range(0, len(rest_p), chunk):
         cand_g = [k for k in rest_g if k not in hit_g]
-        part = rest_p[i:i + chunk]
+        part = rest_p[i : i + chunk]
         if not cand_g or not part:
             break
-        user = ("===S===\n" + "\n".join(f"S{j}: {_text(pk[k], texts)}" for j, k in enumerate(part)) +
-                "\n\n===G===\n" + "\n".join(f"G{j}: {_text(gk[k], texts)}" for j, k in enumerate(cand_g)))
+        user = (
+            "===S===\n"
+            + "\n".join(f"S{j}: {_text(pk[k], texts)}" for j, k in enumerate(part))
+            + "\n\n===G===\n"
+            + "\n".join(f"G{j}: {_text(gk[k], texts)}" for j, k in enumerate(cand_g))
+        )
         try:
             pairs = judge.json("semjudge", SEMANTIC_JUDGE, user).get("pairs", [])
         except Exception:  # noqa: BLE001
             pairs = []
         for pr in pairs:
             try:
-                si = int(str(pr[0]).lstrip("Ss")); gi = int(str(pr[1]).lstrip("Gg"))
+                si = int(str(pr[0]).lstrip("Ss"))
+                gi = int(str(pr[1]).lstrip("Gg"))
             except (ValueError, IndexError, TypeError):
                 continue
             if 0 <= si < len(part) and 0 <= gi < len(cand_g) and part[si] not in hit_p and cand_g[gi] not in hit_g:
-                hit_p.add(part[si]); hit_g.add(cand_g[gi])
+                hit_p.add(part[si])
+                hit_g.add(cand_g[gi])
     return hit_p, hit_g
 
 
@@ -128,7 +135,8 @@ def score(gold_dir: Path, sub_dir: Path, judge=None) -> Dict:
         for qid, gd in g_q.items():
             sp = [e for e in s_ev if e.get("question_id") == qid] or s_ev
             hp, hg = _match(sp, [g_all.get(k, v) for k, v in gd.items()], judge, texts)
-            hit_p_all |= hp; hit_g_all |= hg
+            hit_p_all |= hp
+            hit_g_all |= hg
     p, r, f = _prf_counts(len(hit_p_all & set(s_all)), len(s_all), len(hit_g_all & set(g_all)), len(g_all))
     ev_pts = 7 if (f >= 0.85 and p >= 0.8 and r >= 0.8) else tier(f, [(0.75, 5), (0.65, 3)])
 
@@ -145,9 +153,19 @@ def score(gold_dir: Path, sub_dir: Path, judge=None) -> Dict:
             n_pred, n_gold = len(_keys(pred)), len(_keys(gold))
             qp, qr, _ = _prf_counts(len(hp), n_pred, len(hg), n_gold)
             w = n_gold
-            wp += qp * w; wr += qr * w; wsum += w
-            per_q.append({"question_id": gq["question_id"], "P": round(qp, 3), "R": round(qr, 3),
-                          "pred": n_pred, "gold": n_gold, "hit": len(hg)})
+            wp += qp * w
+            wr += qr * w
+            wsum += w
+            per_q.append(
+                {
+                    "question_id": gq["question_id"],
+                    "P": round(qp, 3),
+                    "R": round(qr, 3),
+                    "pred": n_pred,
+                    "gold": n_gold,
+                    "hit": len(hg),
+                }
+            )
         agg[side] = {"P": wp / wsum if wsum else 0, "R": wr / wsum if wsum else 0, "per_question": per_q}
 
     sup, conf = agg["supporting_facts"], agg["conflicting_facts"]
@@ -156,10 +174,18 @@ def score(gold_dir: Path, sub_dir: Path, judge=None) -> Dict:
 
     return {
         "evidence": {"P": round(p, 3), "R": round(r, 3), "F1": round(f, 3), "points_of_7": ev_pts},
-        "supporting": {"P": round(sup["P"], 3), "R": round(sup["R"], 3), "points_of_12": sup_pts,
-                       "per_question": sup["per_question"]},
-        "conflicting": {"P": round(conf["P"], 3), "R": round(conf["R"], 3), "points_of_13": conf_pts,
-                        "per_question": conf["per_question"]},
+        "supporting": {
+            "P": round(sup["P"], 3),
+            "R": round(sup["R"], 3),
+            "points_of_12": sup_pts,
+            "per_question": sup["per_question"],
+        },
+        "conflicting": {
+            "P": round(conf["P"], 3),
+            "R": round(conf["R"], 3),
+            "points_of_13": conf_pts,
+            "per_question": conf["per_question"],
+        },
         "exact_match_points_of_32": ev_pts + sup_pts + conf_pts,
         "matching": "精确+语义" if judge is not None else "仅精确",
         "note": "字段准确率(3)、结论一致性(15)未计入",
@@ -172,5 +198,6 @@ if __name__ == "__main__":
     judge = None
     if use_sem:
         from duozhi.llm import get_llm
+
         judge = get_llm("judge")
     print(json.dumps(score(Path(args[0]), Path(args[1]), judge), ensure_ascii=False, indent=2))

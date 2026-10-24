@@ -6,6 +6,7 @@
   保证后续证据 quote 可在原文逐字定位
 - 中文用 jieba 分词，英文按单词小写，BM25 打分
 """
+
 from __future__ import annotations
 
 import ast
@@ -21,9 +22,11 @@ from rank_bm25 import BM25Okapi
 
 jieba.setLogLevel(logging.WARNING)
 
-_STOP = set("的 了 是 在 和 与 及 或 为 对 将 被 把 也 都 而 并 等 其 该 这 那 有 中 上 下 以 于 之 就 还 又 从 到 由 向 让 给 着 过 吗 呢 吧 啊 "
-            "应 应以 为准 还是 是否 哪 哪一 哪方 哪一方 什么 怎么 如何 能否 到底 真的 说法 所称 称 "
-            "the a an of to in on and or is are was were be by for with as at from that this it".split())
+_STOP = set(
+    "的 了 是 在 和 与 及 或 为 对 将 被 把 也 都 而 并 等 其 该 这 那 有 中 上 下 以 于 之 就 还 又 从 到 由 向 让 给 着 过 吗 呢 吧 啊 "
+    "应 应以 为准 还是 是否 哪 哪一 哪方 哪一方 什么 怎么 如何 能否 到底 真的 说法 所称 称 "
+    "the a an of to in on and or is are was were be by for with as at from that this it".split()
+)
 _TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9\-\.]*|\d+(?:\.\d+)?|[一-鿿]+")
 
 
@@ -80,12 +83,22 @@ class TopicCorpus:
             if isinstance(plist, str):
                 plist = ast.literal_eval(plist)
             for p in plist:
-                text = d["content"][p["char_start"]:p["char_end"]]
+                text = d["content"][p["char_start"] : p["char_end"]]
                 if len(text.strip()) < min_chars:
                     continue
-                paras.append(Paragraph(d["doc_id"], p["para_id"], p["char_start"], p["char_end"], text,
-                                       d.get("title", ""), d.get("publish_time", ""),
-                                       d.get("source_credibility"), d.get("content_url", "")))
+                paras.append(
+                    Paragraph(
+                        d["doc_id"],
+                        p["para_id"],
+                        p["char_start"],
+                        p["char_end"],
+                        text,
+                        d.get("title", ""),
+                        d.get("publish_time", ""),
+                        d.get("source_credibility"),
+                        d.get("content_url", ""),
+                    )
+                )
         c = cls(topic_dir.name, docs, paras)
         c._bm25 = BM25Okapi([tokenize(p.title + " " + p.text) for p in paras])
         return c
