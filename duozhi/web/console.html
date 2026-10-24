@@ -66,16 +66,24 @@ h2:first-child{margin-top:0}
 .node .n{font-weight:700;font-size:13px}
 .node .c{font-size:11px;color:var(--ink3);font-variant-numeric:tabular-nums}
 .node .pv{font-size:10px;margin-top:3px;white-space:nowrap}
-.pv-deepseek{color:#1f5eff}.pv-zhipu{color:#7a3fd1}.pv-google{color:#1a7f4b}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pv-deepseek{color:#8fb0ff}:root:not([data-theme="light"]) .pv-zhipu{color:#c4a2ff}:root:not([data-theme="light"]) .pv-google{color:#5fd39a}}
 .mcfg{width:min(980px,96vw)!important;max-height:92vh;overflow:auto}
 .mcfg table td,.mcfg table th{padding:6px 6px;vertical-align:middle}
 .mcfg select,.mcfg input[type=text],.mcfg input[type=password]{padding:5px 8px}
-.mcfg .kr{display:grid;grid-template-columns:90px 1fr auto auto;gap:8px;align-items:center}
+.mcfg .kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mcfg .kreg{grid-column:1/-1;font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.08em;margin-top:6px}
+.mcfg .kr{display:grid;grid-template-columns:118px 1fr auto;gap:6px 8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.mcfg .kr.used{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc-soft)}
+.mcfg .kr .nm{font-weight:600;font-size:13px;line-height:1.3}
+.mcfg .kr .nm a{font-weight:400;font-size:11px;color:var(--acc);text-decoration:none;display:block}
+.mcfg .kr .ex{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mcfg .kr .nt{grid-column:1/-1;font-size:11px;color:var(--ink3)}
+.mcfg .kr .tst{grid-column:1/-1;min-width:0}
+.mcfg .bulk{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mcfg .savebox{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink2)}
 .mcfg .presets{display:flex;flex-wrap:wrap;gap:6px}
 .mcfg .desc{font-size:11px;color:var(--ink3)}
-.mcfg .tst{font-size:12px;min-width:120px}
-@media (max-width:700px){.mcfg .kr{grid-template-columns:1fr}.mcfg table{display:block;overflow-x:auto}}
+.mcfg .tst{font-size:12px}
+@media (max-width:760px){.mcfg .kgrid{grid-template-columns:1fr}.mcfg table{display:block;overflow-x:auto}}
 .node.done{border-color:var(--ok);background:var(--ok-soft)}
 .node.active{border-color:var(--acc);background:var(--acc-soft);box-shadow:0 0 0 3px var(--acc-soft)}
 .node.active .n::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:5px;vertical-align:middle;animation:p 1s infinite}
@@ -207,16 +215,17 @@ td.num{font-variant-numeric:tabular-nums}
 
 <div class="modal" id="mModal"><div class="in mcfg">
   <div class="row"><b style="flex:1">模型配置 · 每个智能体单独选厂商与模型</b><button class="ghost" onclick="closeModels()">关闭</button></div>
-  <div class="faint" style="font-size:12px">API Key 只保存在本次启动的程序内存里，不写入任何文件；改动对下一次运行生效。相同输入、相同模型会命中缓存，换模型会重新调用。</div>
-  <div style="display:grid;gap:8px" id="mKeys"></div>
+  <div class="faint" style="font-size:12px">支持国内外主流厂商及任何 OpenAI 兼容接口。API Key 默认只保存在本次启动的程序内存里；勾选下方「保存到本机」则写入 .env.local（不会提交到仓库、不会打进 Docker 镜像），重启后自动生效。改动对下一次运行生效；相同输入、相同模型会命中缓存，换模型会重新调用。</div>
+  <div class="kgrid" id="mKeys"></div>
   <div class="presets"><span class="faint" style="font-size:12px;align-self:center">一键方案：</span>
     <button onclick="preset('rec')">推荐（全部 DeepSeek，v18）</button>
-    <button onclick="preset('zhipu')">全部智谱</button>
-    <button onclick="preset('google')">全部 Google</button>
     <button onclick="preset('mix')">混合：抽取用 DeepSeek，研判用 Google</button>
+    <span class="bulk"><span class="faint" style="font-size:12px">全部智能体改用</span><select id="mBulk"></select><button onclick="preset('bulk')">应用到全部</button></span>
   </div>
   <table><thead><tr><th>智能体</th><th>厂商</th><th>模型</th><th>思考模式</th></tr></thead><tbody id="mRoles"></tbody></table>
-  <div class="row" style="justify-content:flex-end"><span id="mMsg" class="faint" style="font-size:12px;flex:1"></span><button onclick="closeModels()">取消</button><button class="primary" onclick="saveModels()">应用</button></div>
+  <div class="row" style="justify-content:flex-end"><span id="mMsg" class="faint" style="font-size:12px;flex:1"></span>
+    <label class="savebox"><input type="checkbox" id="mSave" style="width:auto">保存到本机 .env.local</label>
+    <button onclick="closeModels()">取消</button><button class="primary" onclick="saveModels()">应用</button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -299,75 +308,127 @@ async function loadStatus(){
 }
 
 // ---------- 模型配置
-const PV = {deepseek:"DeepSeek", zhipu:"智谱", google:"Google"};
-let MC = null, keyDraft = {};
+let MC = null;
+const PVN = k => (MC && MC.providers[k] ? MC.providers[k].name : k);
+const PV_COLOR = {deepseek:"#1f5eff", zhipu:"#7a3fd1", google:"#1a7f4b", qwen:"#ff6a00", moonshot:"#4b5563", doubao:"#3370ff", hunyuan:"#0052d9",
+  qianfan:"#2468f2", minimax:"#e5484d", siliconflow:"#7c3aed", openai:"#10a37f", anthropic:"#c96442", openrouter:"#6467f2", ollama:"#64748b", custom:"#64748b"};
+const hasKey = k => MC.providers[k].key_set || !MC.providers[k].key_required;
 async function loadModels(){ MC = await api("/api/models"); showProviders(); }
 function showProviders(){
   if (!MC) return;
   const cnt = {};
   MC.roles.forEach(r => {
     cnt[r.provider] = (cnt[r.provider]||0) + 1;
-    const el = $("pv_"+r.role); if (el){ el.className = "pv pv-"+r.provider; el.textContent = PV[r.provider] + (r.thinking ? " · 思考" : ""); el.title = r.model; }
+    const el = $("pv_"+r.role); if (el){ el.className = "pv"; el.style.color = PV_COLOR[r.provider] || ""; el.textContent = PVN(r.provider) + (r.thinking ? " · 思考" : ""); el.title = r.model; }
   });
-  const miss = Object.entries(MC.providers).filter(([k,p]) => cnt[k] && !p.key_set).map(([k])=>PV[k]);
+  const miss = Object.keys(cnt).filter(k => !hasKey(k)).map(PVN);
   const btn = $("model");
-  btn.textContent = "模型：" + Object.entries(cnt).map(([k,n]) => `${PV[k]}×${n}`).join(" ") + (miss.length ? `（缺 ${miss.join("、")} Key）` : "");
+  btn.textContent = "模型：" + Object.entries(cnt).map(([k,n]) => `${PVN(k)}×${n}`).join(" ") + (miss.length ? `（缺 ${miss.join("、")} Key）` : "");
   btn.style.color = miss.length ? "var(--bad)" : "";
+}
+function byRegion(){
+  const g = {};
+  Object.entries(MC.providers).forEach(([k,p]) => (g[p.region] = g[p.region] || []).push([k,p]));
+  return g;
+}
+function keyStatus(k){
+  const p = MC.providers[k];
+  return (p.key_set ? '<span class="tag ok">已配置</span>' : !p.key_required ? '<span class="tag acc">无需 Key</span>' : '<span class="tag bad">未配置</span>')
+    + (p.thinking ? ' <span class="tag">支持思考开关</span>' : "");
+}
+function drawKeys(){
+  const used = new Set(readRoles().map(r => r.provider)), g = byRegion();
+  const keep = {}; document.querySelectorAll("#mKeys input").forEach(i => keep[i.id] = i.value);   // 重绘时保留已输入内容
+  $("mKeys").innerHTML = Object.entries(MC.regions).map(([rg, rn]) => (g[rg] || []).length ? `<div class="kreg">${esc(rn)}</div>` +
+    g[rg].map(([k,p]) => `<div class="kr ${used.has(k) ? "used" : ""}">
+      <div class="nm" style="color:${PV_COLOR[k] || "inherit"}">${esc(p.name)}${p.key_url ? `<a href="${esc(p.key_url)}" target="_blank" rel="noopener">申请 Key ↗</a>` : ""}</div>
+      <input type="password" id="key_${k}" placeholder="${p.key_set ? "已配置（留空则沿用）" : p.key_required ? "粘贴 API Key" : "可留空"}" autocomplete="off">
+      <button onclick="testKey('${k}')">测试</button>
+      ${p.editable ? `<div class="ex"><input type="text" id="cbase" placeholder="接口地址，如 http://10.0.0.5:8000/v1" value="${esc(p.base_url)}" onchange="drawRoleLists()">
+        <input type="text" id="cmodels" placeholder="模型名，多个用逗号分隔" value="${esc(p.models.join(","))}" onchange="drawRoleLists()"></div>` : ""}
+      ${p.note ? `<div class="nt">${esc(p.note)}</div>` : ""}
+      <span class="tst" id="tst_${k}">${keyStatus(k)}</span></div>`).join("") : "").join("");
+  Object.entries(keep).forEach(([id, v]) => { const i = $(id); if (i && v) i.value = v; });
+}
+function customBody(){
+  const b = $("cbase"), m = $("cmodels");
+  return b ? {base_url: b.value.trim(), models: m.value.split(",").map(x=>x.trim()).filter(Boolean)} : undefined;
+}
+function modelsOf(k){ const c = k === "custom" ? customBody() : null; return c ? c.models : MC.providers[k].models; }
+function drawRoleLists(){
+  document.querySelectorAll("#mRoles datalist").forEach(d => d.remove());
+  $("mRoles").insertAdjacentHTML("beforeend", Object.keys(MC.providers).map(k => `<datalist id="dl_${k}">${modelsOf(k).map(m=>`<option value="${esc(m)}">`).join("")}</datalist>`).join(""));
 }
 function openModels(){
   if (!MC) return;
-  keyDraft = {};
-  $("mKeys").innerHTML = Object.entries(MC.providers).map(([k,p]) => `
-    <div class="kr"><b>${p.name}</b>
-      <input type="password" id="key_${k}" placeholder="${p.key_set ? "已配置（留空则沿用）" : "粘贴 API Key"}" autocomplete="off">
-      <button onclick="testKey('${k}')">测试连接</button>
-      <span class="tst" id="tst_${k}">${p.key_set ? '<span class="tag ok">已配置</span>' : '<span class="tag bad">未配置</span>'}</span></div>`).join("");
+  $("mKeys").innerHTML = "";
   drawRoles(MC.roles);
+  drawKeys(); drawRoleLists();
+  $("mBulk").innerHTML = pvOptions("deepseek");
+  $("mSave").checked = !!MC.saved;
   $("mMsg").textContent = ""; $("mModal").classList.add("on");
 }
 function closeModels(){ $("mModal").classList.remove("on") }
+function pvOptions(sel){
+  const g = byRegion();
+  return Object.entries(MC.regions).map(([rg, rn]) => `<optgroup label="${esc(rn)}">${(g[rg]||[]).map(([k,p]) =>
+    `<option value="${k}" ${k===sel?"selected":""}>${esc(p.name)}${hasKey(k) ? "" : "（未配置 Key）"}</option>`).join("")}</optgroup>`).join("");
+}
+const thinkLabel = (p, rec) => p.thinking ? "开启" + (rec ? ' <span class="faint" style="font-size:11px">（推荐开）</span>' : "") : '<span class="faint" style="font-size:11px">该厂商无统一开关</span>';
 function drawRoles(roles){
-  $("mRoles").innerHTML = roles.map(r => `<tr data-role="${r.role}">
+  $("mRoles").innerHTML = roles.map(r => { const p = MC.providers[r.provider];
+    return `<tr data-role="${r.role}">
     <td><b>${esc(r.label)}</b><div class="desc">${esc(r.desc)}</div></td>
-    <td><select class="m-pv" onchange="pvChange(this)">${Object.entries(PV).map(([k,n]) => `<option value="${k}" ${k===r.provider?"selected":""}>${n}</option>`).join("")}</select></td>
-    <td><input type="text" class="m-model" list="dl_${r.provider}" value="${esc(r.model)}" style="min-width:150px"></td>
-    <td><label style="display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" class="m-think" style="width:auto" ${r.thinking?"checked":""}> 开启${r.recommend_thinking?' <span class="faint" style="font-size:11px">（推荐开）</span>':''}</label></td></tr>`).join("") +
-    Object.entries(MC.providers).map(([k,p]) => `<datalist id="dl_${k}">${p.models.map(m=>`<option value="${m}">`).join("")}</datalist>`).join("");
+    <td><select class="m-pv" onchange="pvChange(this)">${pvOptions(r.provider)}</select></td>
+    <td><input type="text" class="m-model" list="dl_${r.provider}" value="${esc(r.model)}" style="min-width:170px" placeholder="输入模型名"></td>
+    <td><label style="display:flex;gap:6px;align-items:center;white-space:nowrap"><input type="checkbox" class="m-think" style="width:auto" ${r.thinking && p.thinking ? "checked" : ""} ${p.thinking ? "" : "disabled"}>
+      <span class="m-tl">${thinkLabel(p, r.recommend_thinking)}</span></label></td></tr>`; }).join("");
+  if ($("mKeys").innerHTML) drawRoleLists();
 }
 function pvChange(sel){
-  const tr = sel.closest("tr"), k = sel.value, inp = tr.querySelector(".m-model");
-  inp.setAttribute("list", "dl_"+k); inp.value = MC.providers[k].models[0];
+  const tr = sel.closest("tr"), k = sel.value, p = MC.providers[k], inp = tr.querySelector(".m-model"), cb = tr.querySelector(".m-think");
+  const rec = (MC.roles.find(r => r.role === tr.dataset.role) || {}).recommend_thinking;
+  inp.setAttribute("list", "dl_"+k); inp.value = modelsOf(k)[0] || "";
+  cb.disabled = !p.thinking; cb.checked = p.thinking && rec;
+  tr.querySelector(".m-tl").innerHTML = thinkLabel(p, rec);
+  drawKeys();
 }
 function readRoles(){
   return [...document.querySelectorAll("#mRoles tr")].map(tr => ({role: tr.dataset.role, provider: tr.querySelector(".m-pv").value,
     model: tr.querySelector(".m-model").value.trim(), thinking: tr.querySelector(".m-think").checked}));
 }
 function preset(name){
+  const bulk = $("mBulk").value;
   const rs = MC.roles.map(r => {
     let pv = "deepseek";
-    if (name === "zhipu") pv = "zhipu";
-    if (name === "google") pv = "google";
+    if (name === "bulk") pv = bulk;
     if (name === "mix") pv = ["ADVOCATE","CHECKER","ARBITER","RANKER","REVIEWER"].includes(r.role) ? "google" : "deepseek";
-    if (r.role === "JUDGE") pv = "deepseek";  // 评测员固定，保证不同方案之间打分标准一致
-    return {...r, provider: pv, model: MC.providers[pv].models[0], thinking: r.recommend_thinking};
+    if (r.role === "JUDGE" && name !== "bulk") pv = "deepseek";  // 评测员固定，保证不同方案之间打分标准一致
+    return {...r, provider: pv, model: modelsOf(pv)[0] || "", thinking: r.recommend_thinking};
   });
-  drawRoles(rs); $("mMsg").textContent = "评测员固定用 DeepSeek，保证不同方案的打分标准一致。点「应用」生效。";
+  drawRoles(rs); drawKeys();
+  $("mMsg").textContent = (name === "bulk" ? `已全部切换到 ${PVN(bulk)}` : "评测员固定用 DeepSeek，保证不同方案的打分标准一致") + "。点「应用」生效。";
 }
 async function testKey(k){
   const el = $("tst_"+k); el.innerHTML = '<span class="faint">测试中…</span>';
   const row = readRoles().find(r => r.provider === k);
   try{
-    const r = await api("/api/models/test", {provider:k, key: $("key_"+k).value, model: row ? row.model : ""});
-    el.innerHTML = r.ok ? `<span class="tag ok">可用 ${r.ms}ms</span>` : `<span class="tag bad" title="${esc(r.error)}">失败：${esc((r.error||"").slice(0,40))}</span>`;
-    if (r.ok) await loadModels();
+    const r = await api("/api/models/test", {provider:k, key: $("key_"+k).value, model: row ? row.model : "", custom: k === "custom" ? customBody() : undefined});
+    if (r.ok) {   // Key 已被后端记下：刷新"已配置"状态，保留表格里尚未应用的改动
+      const roles = readRoles(); MC = await api("/api/models");
+      MC.roles = roles.map(x => ({...MC.roles.find(y => y.role === x.role), ...x}));
+      drawRoles(MC.roles); drawKeys(); showProviders();
+    }
+    $("tst_"+k).innerHTML = r.ok ? `<span class="tag ok">可用 ${r.ms}ms · 回复「${esc(r.reply)}」</span>` : `<span class="tag bad" title="${esc(r.error)}">失败：${esc((r.error||"").slice(0,60))}</span>`;
   }catch(e){ el.innerHTML = `<span class="tag bad">${esc(e.message)}</span>` }
 }
 async function saveModels(){
-  const keys = {}; Object.keys(PV).forEach(k => { const v = $("key_"+k).value.trim(); if (v) keys[k] = v; });
+  const keys = {}; Object.keys(MC.providers).forEach(k => { const i = $("key_"+k); if (i && i.value.trim()) keys[k] = i.value.trim(); });
   try{
-    MC = await api("/api/models", {keys, roles: readRoles()});
+    MC = await api("/api/models", {keys, roles: readRoles(), custom: customBody(), save: $("mSave").checked});
     showProviders(); closeModels();
-    toast(MC.missing_keys && MC.missing_keys.length ? `已应用，但还缺 ${MC.missing_keys.join("、")} 的 API Key` : "已应用，下次运行生效");
+    const saved = $("mSave").checked ? "，已保存到 .env.local" : "";
+    toast(MC.missing_keys && MC.missing_keys.length ? `已应用${saved}，但还缺 ${MC.missing_keys.join("、")} 的 API Key` : `已应用${saved}，下次运行生效`);
   }catch(e){ $("mMsg").textContent = e.message }
 }
 // ---------- 运行
@@ -441,7 +502,7 @@ function addEvent(e){
   } else if (e.type === "error"){
     h = `<div class="ev err">${tm}<div class="who">出错</div><div class="tx">${esc(e.text)}</div></div>`;
   } else if (e.type === "models"){
-    const g = {}; e.models.forEach(m => { const k = `${PV[m.provider]} ${m.model}`; (g[k] = g[k] || []).push(m.label + (m.thinking ? "（思考）" : "")) });
+    const g = {}; e.models.forEach(m => { const k = `${PVN(m.provider)} ${m.model}`; (g[k] = g[k] || []).push(m.label + (m.thinking ? "（思考）" : "")) });
     h = `<div class="ev">${tm}<div class="who faint">模型</div><div class="tx muted">${Object.entries(g).map(([k,v]) => `<b>${esc(k)}</b>：${v.map(esc).join("、")}`).join("<br>")}</div></div>`;
   } else if (e.type === "done" || e.type === "stopped"){
     h = `<div class="ev stage">${tm}<div class="who">${e.type==="done"?"完成":"停止"}</div><div class="tx"></div></div>`;

@@ -461,17 +461,6 @@ class State:
     data_root: Path = CODE / "data" if (CODE / "data").exists() else CODE.parent / "data"
 
 
-def api_key_status() -> dict:
-    roles = [r for r in llm_mod.ROLES if os.getenv(f"DUOZHI_{r}_API_KEY")]
-    return {
-        "default": bool(os.getenv("DUOZHI_LLM_API_KEY")),
-        "roles": roles,
-        "model": os.getenv("DUOZHI_LLM_MODEL", ""),
-        "base_url": os.getenv("DUOZHI_LLM_BASE_URL", ""),
-        "fake": os.getenv("DUOZHI_LLM_FAKE") == "1",
-    }
-
-
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a):  # 安静
         pass
@@ -526,7 +515,6 @@ class Handler(BaseHTTPRequestHandler):
                 j = State.job
                 return self._json(
                     {
-                        "key": api_key_status(),
                         "period": period(),
                         "price": PRICE[period()],
                         "data_root": str(State.data_root),
@@ -581,19 +569,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if u.path == "/api/upload":
                 return self._json({"key": save_upload(State.data_root, body)})
-            if u.path == "/api/key":
-                k = (body.get("key") or "").strip()
-                if k:
-                    os.environ["DUOZHI_LLM_API_KEY"] = k  # 只在本进程内有效，不写盘
-                    os.environ.setdefault("DUOZHI_LLM_BASE_URL", body.get("base_url") or "https://api.deepseek.com")
-                    os.environ.setdefault("DUOZHI_LLM_MODEL", body.get("model") or "deepseek-flash")
-                return self._json(api_key_status())
             if u.path == "/api/models":
                 if State.job and State.job.status == "running":
                     return self._json({"error": "运行中不能改模型配置，请先停止或等待完成"}, 409)
                 return self._json(model_config.apply(body))
             if u.path == "/api/models/test":
-                return self._json(model_config.test(body.get("provider"), body.get("model"), body.get("key")))
+                return self._json(
+                    model_config.test(body.get("provider"), body.get("model"), body.get("key"), body.get("custom"))
+                )
             if u.path in ("/api/run", "/api/score"):
                 if State.job and State.job.status == "running":
                     return self._json({"error": "已有任务在运行"}, 409)

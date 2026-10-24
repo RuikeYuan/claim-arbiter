@@ -78,6 +78,7 @@ class LLM:
         temperature: float = 0.0,
         extra_body: Optional[dict] = None,
         role: str = "default",
+        max_tokens: Optional[int] = None,
     ):
         from openai import OpenAI
 
@@ -93,6 +94,8 @@ class LLM:
         self.extra_body = (
             extra_body if extra_body is not None else json.loads(os.getenv("DUOZHI_LLM_EXTRA", "{}") or "{}")
         )
+        # 单次输出上限：各厂商上限不同（DeepSeek 等可到 32000，部分厂商只允许 8192）
+        self.max_tokens = max_tokens or int(os.getenv("DUOZHI_LLM_MAX_TOKENS", "32000"))
         self.usage = {"calls": 0, "cached": 0, "prompt_tokens": 0, "completion_tokens": 0, "errors": 0}
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -131,8 +134,9 @@ class LLM:
         system: str,
         user: str,
         retries: int = 6,
-        max_tokens: int = int(os.getenv("DUOZHI_LLM_MAX_TOKENS", "32000")),
+        max_tokens: Optional[int] = None,
     ) -> Any:
+        max_tokens = max_tokens or self.max_tokens
         cp = self._cache_path(task, system, user)
         t0 = time.time()
         if cp.exists():
@@ -201,13 +205,18 @@ def get_llm(role: Optional[str] = None):
         from duozhi.fake_llm import FakeLLM
 
         return FakeLLM()
+    from duozhi import model_config
+
     r = (role or "").upper()
     g = lambda k: os.getenv(f"DUOZHI_{r}_{k}") if r else None  # noqa: E731
     extra = g("EXTRA")
+    # 角色单独指定了端点但没给 Key 时，按端点找对应厂商的 Key（.env.local 里的 DUOZHI_KEY_<厂商>）
+    key = g("API_KEY") or (model_config.key_for(g("BASE_URL")) if g("BASE_URL") else None)
     return LLM(
-        api_key=g("API_KEY"),
+        api_key=key,
         base_url=g("BASE_URL"),
         model=g("MODEL"),
         extra_body=json.loads(extra) if extra else None,
         role=r or "default",
+        max_tokens=int(g("MAX_TOKENS")) if g("MAX_TOKENS") else None,
     )
