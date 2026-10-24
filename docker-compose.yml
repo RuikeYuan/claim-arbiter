@@ -1,10 +1,14 @@
 # 用法：
 #   1. 在本目录放好 .env.local（模型 Key 等），并在其中加一行 DUOZHI_CONSOLE_PASSWORD=你的访问密码
-#   2. docker compose up -d --build
+#   2. docker compose up -d --build（国内服务器：PIP_INDEX=https://pypi.tuna.tsinghua.edu.cn/simple docker compose up -d --build）
 #   3. 浏览器打开 http://服务器IP:8765 ，输入密码（用户名随便填）
+# 国内云服务器一键安装见 deploy/install.sh
 services:
   console:
-    build: .
+    build:
+      context: .
+      args:
+        PIP_INDEX: ${PIP_INDEX:-https://pypi.org/simple}
     image: claim-arbiter:latest
     container_name: claim-arbiter
     restart: unless-stopped
@@ -15,3 +19,5 @@ services:
       - ./data:/app/data
       - ./runs:/app/runs
       - ./cache:/app/cache
+      # 网页「模型配置」勾选「保存到本机」时写回宿主机这个文件，重建容器不丢
+      - ./.env.local:/app/.env.local
