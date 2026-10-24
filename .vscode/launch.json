@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "操作台（本机）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "duozhi.console",
+      "args": ["--no-browser"],
+      "envFile": "${workspaceFolder}/.env.local",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "跑单个专题（刘翔）",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "duozhi.run_all",
+      "args": ["data/样例集-拓尔思-20261012", "runs/debug", "--only", "刘翔"],
+      "envFile": "${workspaceFolder}/.env.local",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "离线冒烟测试",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "unittest",
+      "args": ["discover", "tests"],
+      "cwd": "${workspaceFolder}"
+    }
+  ]
+}
