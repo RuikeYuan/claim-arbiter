@@ -1,0 +1,7 @@
+# 可选：本地向量检索（duozhi/dense.py），有 NVIDIA 显卡时先装 CUDA 版 torch：
+#   pip install "torch==2.5.1+cu121" -f https://mirrors.aliyun.com/pytorch-wheels/cu121/
+# 再装本文件：pip install -r requirements-local.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+# 不装也能运行，流水线退回只用 BM25 / 大模型初筛
+torch
+sentence-transformers
+numpy
