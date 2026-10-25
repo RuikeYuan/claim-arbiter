@@ -13,3 +13,6 @@ data/样例集-修订/
 cache/
 .venv/
 dist/
+
+# 第三方智能体配置可能含令牌
+agents.json

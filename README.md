@@ -7,8 +7,9 @@
 
 ```
 问题解析 → 段落初筛(逐段对"说法"判定) → 结构化抽取 → 同源聚类
-  → 辩护人(每个说法一个) → 核查员 → 仲裁者 → 结论数字回查
+  → 辩护人(每个说法一个) → 核查员 → [第三方智能体，经 MCP / HTTP 接入] → 仲裁者 → 结论数字回查
   → 说法映射为支撑/冲突 → 置信度 / 冲突消解 / 因果 / 推理图
+全过程（每次智能体调用、输出文件摘要）写入哈希链审计日志 audit.jsonl，可校验是否被篡改
 ```
 
 ## 目录结构
@@ -23,15 +24,20 @@ claim-arbiter/
 │   ├── deterministic.py     同源聚类、置信度公式、数字回查（不依赖大模型，可复算）
 │   ├── corpus.py            语料加载、段落切分、BM25
 │   ├── package.py           交卷打包与自检
+│   ├── audit.py             防篡改审计日志：哈希链 / HMAC 签名、校验
+│   ├── agents.py            第三方智能体接入（MCP / HTTP），意见交仲裁者参考
+│   ├── mcp.py               最小 MCP 实现（stdio，JSON-RPC 2.0，只用标准库）
+│   ├── mcp_server.py        把研判能力作为 MCP 工具对外提供
 │   ├── console.py           演示操作台（网页服务）
 │   ├── viz.py               研判面板（单文件 HTML）
 │   ├── run_all.py           批量运行
 │   ├── fake_llm.py          离线假模型（测试用）
 │   ├── web/                 操作台与面板的页面
 │   └── eval/                自评工具：评分复现、结论一致性、有效率、字段准确率、检索召回实验
-├── tools/                   修订版样例生成、自建练习专题下载
+├── tools/                   修订版样例生成、自建练习专题下载、第三方智能体示例 demo_agent_mcp.py
 ├── tests/                   冒烟测试（离线，不需要 Key）
-├── docs/                    字段说明、部署说明
+├── docs/                    字段说明、部署说明、智能体接入
+├── agents.example.json      第三方智能体登记样例（复制为 agents.json 启用）
 ├── data/                    样例集（自建练习专题不入库）
 ├── *.bat                    Windows 一键脚本：console / run / pack / sync / build_practice
 └── Dockerfile, docker-compose.yml
@@ -75,6 +81,16 @@ DUOZHI_LLM_FAKE=1 python -m duozhi.run_all ...             # 离线管道自测
 ```bash
 python -m unittest discover tests   # 离线冒烟测试，不需要 API Key
 ruff check . && ruff format --check .   # 代码规范
+```
+
+## 第三方智能体接入与审计（加分项）
+
+见 [docs/智能体接入.md](docs/智能体接入.md)。
+
+```bash
+copy agents.example.json agents.json        # 启用示例第三方智能体（来源独立性审计员，MCP）
+python -m duozhi.mcp_server                 # 本系统作为 MCP 服务器，供其他智能体调用
+python -m duozhi.audit runs/<运行>/<专题>    # 校验审计哈希链与输出文件
 ```
 
 ## 部署

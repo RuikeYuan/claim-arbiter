@@ -16,6 +16,7 @@ import json
 import sys
 from pathlib import Path
 
+from duozhi import audit
 from duozhi.corpus import TopicCorpus
 from duozhi.deterministic import LEVEL_WEIGHT, RISK_FACTOR, STRENGTH_WEIGHT, W
 
@@ -62,6 +63,7 @@ def topic_data(topic_dir: Path, out_dir: Path) -> dict:
                 "decisions": arb.get("decisions", []),
                 "advocates": d.get("advocates", []),
                 "checker": d.get("checker", {}),
+                "external": d.get("external", []),
                 "review": arb.get("review", {}),
                 "selector": arb.get("selector_items", []),
                 "number_check": arb.get("number_check"),
@@ -107,7 +109,14 @@ def topic_data(topic_dir: Path, out_dir: Path) -> dict:
             paras.setdefault(p.doc_id, []).append([p.para_id, p.char_start, p.char_end])
     for did in docs:
         docs[did]["paras"] = paras.get(did, [])
-    return {"name": topic_dir.name, "questions": questions, "docs": docs, "usage": trace.get("llm_usage", {})}
+    ok, problems, summary = audit.verify(out_dir)
+    return {
+        "name": topic_dir.name,
+        "questions": questions,
+        "docs": docs,
+        "usage": trace.get("llm_usage", {}),
+        "audit": {"ok": ok, "problems": problems, **summary} if summary else None,
+    }
 
 
 def render(topics: list, run_name: str, dest: Path) -> Path:

@@ -4,10 +4,12 @@
 问题解析 → 段落初筛(按说法判定) → 结构化抽取 → 同源聚类
   → 辩护人(每个说法一个) → 核查员 → 仲裁者 → 数字回查
   → 说法映射为支撑/冲突 → 置信度 / 冲突消解 / 因果 / 推理图
+配置了第三方智能体（agents.json）时，仲裁前征询其意见；全过程写入哈希链审计日志 audit.jsonl。
 
 用法：
   python -m duozhi.pipeline <专题目录> <输出目录> [--questions questions.json] [--screen all|topk]
-专题目录需含 raw_documents.json；问题取自 --questions，缺省时取专题目录下 conclusions.json 中的 question 字段（样例集自测用）。
+专题目录需含 raw_documents.json；问题取自 --questions，缺省时依次找专题目录下的 questions.json 等问题清单，
+都没有时取 conclusions.json 中的 question 字段（样例集自测用）。问题清单格式兼容见 parse_questions。
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, List
@@ -22,7 +25,9 @@ from urllib.parse import urlparse
 
 from loguru import logger
 
+from duozhi import agents as A
 from duozhi import prompts as P
+from duozhi.audit import AuditedLLM, AuditLog, canonical, sha256
 from duozhi.corpus import TopicCorpus
 from duozhi.deterministic import (
     claim_confidence,
@@ -127,12 +132,15 @@ def vote_arbiters(samples: List[Dict]) -> Dict:
 
 class TopicRun:
     def __init__(self, topic_dir: Path, questions: List[Dict], screen_mode: str = "all"):
+        self.topic_dir = topic_dir
         self.corpus = TopicCorpus.load(topic_dir)
         self.questions = questions
         self.screen_mode = screen_mode
-        # 每个角色可配置不同模型（见 llm.get_llm），未单独配置的角色共用默认模型
+        self.audit = AuditLog()
+        self.agents = A.load_agents()
+        # 每个角色可配置不同模型（见 llm.get_llm），未单独配置的角色共用默认模型；每次调用都记入审计链
         self.llms = {
-            r: get_llm(r)
+            r: AuditedLLM(get_llm(r), self.audit, r)
             for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector", "ranker", "reviewer")
         }
         self.pmap = {p.para_id: p for p in self.corpus.paragraphs}
@@ -316,6 +324,13 @@ class TopicRun:
             f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}\n\n===核查报告===\n"
             f"{json.dumps(checker, ensure_ascii=False)}"
         )
+        external = []
+        if self.agents:
+            payload = A.build_input(self.corpus.name, q, self.evidence[qid], advocates, checker)
+            external = A.consult(self.agents, payload, self.audit)
+            ext_txt = A.format_for_arbiter(external)
+            if ext_txt:
+                arb_user += f"\n\n===第三方智能体意见（仅供参考，须按证据原文核验，不能替代证据）===\n{ext_txt}"
         # 仲裁者独立裁决 N 次（DUOZHI_ARBITER_VOTES，默认 1，实验性），证据按多数票保留，结论取与投票结果最一致的一次
         n = max(1, int(os.getenv("DUOZHI_ARBITER_VOTES", "1")))
         samples = pmap(
@@ -343,7 +358,7 @@ class TopicRun:
         if os.getenv("DUOZHI_SELECTOR", "1") != "0":
             self.select_evidence(q, head, arbiter)
         arbiter["review"] = self.review(q, head, arbiter)
-        return {"advocates": advocates, "checker": checker, "arbiter": arbiter}
+        return {"advocates": advocates, "checker": checker, "external": external, "arbiter": arbiter}
 
     def review(self, q: Dict, head: str, arbiter: Dict) -> Dict:
         """审校员：检查结论的风险项，结果用于置信度的风险系数"""
@@ -785,14 +800,30 @@ class TopicRun:
 
     def run(self, out_dir: Path):
         out_dir.mkdir(parents=True, exist_ok=True)
+        self.audit.append(
+            "run_start",
+            topic=self.corpus.name,
+            mode=os.getenv("DUOZHI_MODE") or "multi",
+            raw_documents_sha256=sha256((self.topic_dir / "raw_documents.json").read_bytes()),
+            questions_sha256=sha256(canonical(self.questions)),
+            external_agents=[a["id"] for a in self.agents],
+        )
         self.parse()
+        self.audit.append("stage", stage="parse", questions=len(self.parsed))
         self.screen()
+        self.audit.append("stage", stage="screen", hits=len(self.hits))
         self.extract()
+        self.audit.append("stage", stage="extract", evidence=sum(len(v) for v in self.evidence.values()))
         outs = []
         for q in self.parsed:
             d = self.deliberate(q)
             self.trace.setdefault("deliberation", {})[q["question_id"]] = d
             outs.append(self.assemble(q, d))
+            self.audit.append(
+                "conclusion",
+                question_id=q["question_id"],
+                conclusion_sha256=sha256(outs[-1]["conclusion"].get("conclusion", "")),
+            )
 
         def keep(e):
             return {
@@ -832,10 +863,11 @@ class TopicRun:
             for f in o["conclusion"]["supporting_facts"] + o["conclusion"]["conflicting_facts"]
         }
         evidence = [keep(e) for qid, evs in self.evidence.items() for e in evs if (qid, e["para_id"]) in chosen]
-        # 提交格式与样例集一致：argument 中原文没有的字段不输出；结论条目只保留样例中的字段
+        # 提交格式与样例集一致：argument 中原文没有的字段不输出；结论条目保留样例中的字段，另加 para_id
+        # （评分标准 2.1/附录 A.3：supporting_facts / conflicting_facts 按 (doc_id, para_id) 精确匹配，样例里缺这一列）
         for e in evidence:
             e["argument"] = {k: v for k, v in e["argument"].items() if v or k in ("主体", "内容", "影响")}
-        fact_keys = ("fact_id", "doc_id", "quote", "fact_des", "verdict_label", "resolution_type")
+        fact_keys = ("fact_id", "doc_id", "para_id", "quote", "fact_des", "verdict_label", "resolution_type")
         conclusions = [
             {
                 **o["conclusion"],
@@ -860,6 +892,8 @@ class TopicRun:
         }
         for name, data in files.items():
             (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+        head = self.audit.seal(out_dir, list(files))
+        logger.info(f"[{self.corpus.name}] 审计链 {len(self.audit.records)} 条，链头 {head[:16]}")
         # 自检：quote 必须逐字可定位
         bad = [
             e["fact_id"]
@@ -872,10 +906,70 @@ class TopicRun:
         return files
 
 
-def load_questions(topic_dir: Path, qfile: str | None) -> List[Dict]:
-    src = Path(qfile) if qfile else topic_dir / "conclusions.json"
-    data = json.loads(src.read_text(encoding="utf-8"))
-    return [{"question_id": q["question_id"], "question": q["question"]} for q in data]
+QUESTION_FILES = ("questions.json", "questions.jsonl", "questions.txt", "问题清单.json", "问题清单.txt", "问题.json")
+_ID_KEYS = ("question_id", "qid", "id", "问题编号", "编号", "序号")
+_TEXT_KEYS = ("question", "text", "content", "问题", "title", "题目")
+_LIST_KEYS = ("questions", "question_list", "data", "items", "问题清单", "问题")
+
+
+def find_question_file(topic_dir: Path) -> Path | None:
+    """测试集问题清单的文件名未公布：先找常见名，再找文件名含 question/问题 的文件，最后回落到样例集的 conclusions.json"""
+    for n in QUESTION_FILES:
+        if (topic_dir / n).exists():
+            return topic_dir / n
+    known = {"raw_documents.json", "evidence_samples.json", "conclusions.json"}
+    for p in sorted(topic_dir.iterdir()):
+        if p.is_file() and p.name not in known and p.suffix in (".json", ".jsonl", ".txt"):
+            if "question" in p.name.lower() or "问题" in p.name:
+                return p
+    return topic_dir / "conclusions.json" if (topic_dir / "conclusions.json").exists() else None
+
+
+def parse_questions(text: str, suffix: str = ".json", topic: str = "") -> List[Dict]:
+    """兼容多种问题清单格式，统一为 [{question_id, question}]：
+    对象数组（键名 question_id/qid/id… 与 question/text/问题…）、外包一层 {"questions": [...]}、
+    {题号: 问题} 映射、{专题名: [...]}（整个测试集一个文件）、字符串数组、JSONL、纯文本一行一题（可带 "q_001:" "1." 前缀）"""
+    text = text.lstrip("﻿")
+    if suffix == ".txt":
+        data = [ln for ln in text.splitlines() if ln.strip()]
+    elif suffix == ".jsonl":
+        data = [json.loads(ln) for ln in text.splitlines() if ln.strip()]
+    else:
+        data = json.loads(text)
+    if isinstance(data, dict):
+        if topic and isinstance(data.get(topic), (list, dict)):
+            data = data[topic]
+        if isinstance(data, dict):
+            inner = next((data[k] for k in _LIST_KEYS if isinstance(data.get(k), list)), None)
+            if inner is not None:
+                data = inner
+            elif all(isinstance(v, str) for v in data.values()):
+                data = [{"question_id": k, "question": v} for k, v in data.items()]
+            else:
+                raise ValueError(f"无法识别的问题清单结构，顶层键：{list(data)[:10]}")
+    out = []
+    for i, q in enumerate(data, 1):
+        if isinstance(q, str):
+            m = re.match(r"^\s*(q_\d+|Q\d+|\d+)\s*[:：.、)）]\s*(.+)$", q)
+            qid, qtext = (m.group(1), m.group(2)) if m else (None, q.strip())
+            if qid and qid.isdigit():
+                qid = None
+        else:
+            qid = next((str(q[k]) for k in _ID_KEYS if q.get(k) not in (None, "")), None)
+            qtext = next((str(q[k]) for k in _TEXT_KEYS if q.get(k)), "")
+        if not qtext.strip():
+            raise ValueError(f"第 {i} 个问题没有问题文本：{str(q)[:100]}")
+        out.append({"question_id": qid or f"q_{i:03d}", "question": qtext.strip()})
+    if len({q["question_id"] for q in out}) != len(out):
+        raise ValueError("问题清单中题号重复")
+    return out
+
+
+def load_questions(topic_dir: Path, qfile: str | None = None) -> List[Dict]:
+    src = Path(qfile) if qfile else find_question_file(topic_dir)
+    if src is None or not src.exists():
+        raise FileNotFoundError(f"{topic_dir} 下没有问题清单（questions.json 等），可用 --questions 指定")
+    return parse_questions(src.read_text(encoding="utf-8"), src.suffix.lower(), topic_dir.name)
 
 
 if __name__ == "__main__":

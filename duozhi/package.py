@@ -5,14 +5,15 @@
 
 压缩包结构：
   字段说明.docx
-  <专题名>/evidence.json conclusions.json confidence.json resolution.json causal.json
+  <专题名>/evidence.json conclusions.json confidence.json resolution.json causal.json audit.jsonl
 
 自检（任何一项不通过都会列出，严重问题时不生成压缩包）：
   1. 每个专题五个文件齐全、是合法 JSON
-  2. 证据、结论的字段与样例集一致（不多不少）
+  2. 证据、结论的字段与样例集一致（不多不少；结论中的证据条目另加 para_id，供按 (doc_id, para_id) 精确匹配）
   3. 每条证据的 quote 能在原文按 char_start/char_end 逐字定位
   4. 结论覆盖测试集的全部问题，每题至少一条支撑证据
   5. 结论引用的 fact_id 都能在 evidence.json 中找到
+  6. 审计日志 audit.jsonl 哈希链完整、输出文件运行后未被改动（不通过只提醒：人工改判后重打包属正常）
 """
 
 from __future__ import annotations
@@ -22,10 +23,13 @@ import sys
 import zipfile
 from pathlib import Path
 
+from duozhi import audit
+from duozhi.pipeline import load_questions
+
 FILES = ("evidence.json", "conclusions.json", "confidence.json", "resolution.json", "causal.json")
 EVIDENCE_KEYS = {"fact_id", "doc_id", "para_id", "quote", "char_start", "char_end", "fact_des", "argument", "entities"}
 CONCL_KEYS = {"question_id", "question", "conclusion_id", "conclusion", "supporting_facts", "conflicting_facts"}
-SUP_KEYS = {"fact_id", "doc_id", "quote", "fact_des", "verdict_label"}
+SUP_KEYS = {"fact_id", "doc_id", "para_id", "quote", "fact_des", "verdict_label"}
 CONF_KEYS = SUP_KEYS | {"resolution_type"}
 DOC = Path(__file__).resolve().parent.parent / "docs" / "字段说明.docx"
 
@@ -57,8 +61,11 @@ def check_topic(topic_dir: Path, out_dir: Path):
     if bad:
         errors.append(f"{len(bad)} 条证据的 quote 无法在原文定位：{bad[:5]}")
     ids = {e["fact_id"] for e in ev}
-    q_file = topic_dir / "questions.json" if (topic_dir / "questions.json").exists() else topic_dir / "conclusions.json"
-    want = {q["question_id"] for q in json.loads(q_file.read_text(encoding="utf-8"))} if q_file.exists() else set()
+    try:
+        want = {q["question_id"] for q in load_questions(topic_dir)}
+    except (FileNotFoundError, ValueError) as e:
+        want = set()
+        warns.append(f"读不到问题清单，未核对是否每题都有结论：{e}")
     got = {q.get("question_id") for q in cl}
     if want - got:
         errors.append(f"缺少问题的结论：{sorted(want - got)}")
@@ -84,6 +91,9 @@ def check_topic(topic_dir: Path, out_dir: Path):
         warns.append("confidence.json 为空")
     if not data["resolution.json"]:
         warns.append("resolution.json 为空")
+    ok, problems, _ = audit.verify(out_dir)
+    if not ok:
+        warns.append("审计链校验未通过：" + "；".join(problems[:3]))
     return errors, warns
 
 
@@ -121,6 +131,8 @@ def main(root: str, out: str, dest: str | None = None) -> int:
         for td in topics:
             for f in FILES:
                 z.write(out / td.name / f, f"{td.name}/{f}")
+            if (out / td.name / audit.AUDIT_FILE).exists():
+                z.write(out / td.name / audit.AUDIT_FILE, f"{td.name}/{audit.AUDIT_FILE}")
     print(f"\n全部通过，已生成：{dest}")
     return 0
 

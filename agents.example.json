@@ -1,0 +1,22 @@
+{
+  "_说明": "复制为 agents.json 即启用；enabled=false 的条目不调用。字段与约定见 docs/智能体接入.md",
+  "agents": [
+    {
+      "id": "source-auditor",
+      "name": "来源独立性审计员",
+      "transport": "mcp-stdio",
+      "command": ["python", "tools/demo_agent_mcp.py"],
+      "tool": "review_claims",
+      "timeout": 120
+    },
+    {
+      "id": "business-agent",
+      "name": "业务研判智能体（HTTP 示例）",
+      "enabled": false,
+      "transport": "http",
+      "url": "http://127.0.0.1:9000/review",
+      "headers": {"Authorization": "Bearer <token>"},
+      "timeout": 300
+    }
+  ]
+}

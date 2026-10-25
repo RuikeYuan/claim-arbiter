@@ -29,7 +29,7 @@ from loguru import logger
 
 from duozhi import llm as llm_mod
 from duozhi import model_config, package, viz
-from duozhi.pipeline import TopicRun, load_questions
+from duozhi.pipeline import TopicRun, load_questions, parse_questions
 
 HERE = Path(__file__).resolve().parent
 CODE = HERE.parent
@@ -55,11 +55,8 @@ def list_topics(data_root: Path):
     out = []
     for raw in sorted(data_root.glob("**/raw_documents.json")):
         td = raw.parent
-        qf = td / "questions.json" if (td / "questions.json").exists() else td / "conclusions.json"
-        if not qf.exists():
-            continue
         try:
-            qs = json.loads(qf.read_text(encoding="utf-8"))
+            qs = load_questions(td)
             docs = json.loads(raw.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             continue
@@ -70,7 +67,7 @@ def list_topics(data_root: Path):
                 "group": str(td.parent.relative_to(data_root)) if td.parent != data_root else data_root.name,
                 "docs": len(docs),
                 "paras": sum(len(d.get("paragraphs", [])) for d in docs),
-                "questions": [{"question_id": q["question_id"], "question": q["question"]} for q in qs],
+                "questions": qs,
                 "has_gold": (td / "evidence_samples.json").exists(),
             }
         )
@@ -82,14 +79,11 @@ def save_upload(data_root: Path, body: dict) -> str:
     td = data_root / "上传" / name
     td.mkdir(parents=True, exist_ok=True)
     raw = json.loads(body["raw_documents"])
-    qs = json.loads(body["questions"])
+    qs = parse_questions(
+        body["questions"], ".json" if body["questions"].lstrip("﻿").lstrip()[:1] in "[{" else ".txt", name
+    )
     if not isinstance(raw, list) or not all("doc_id" in d and "content" in d for d in raw):
         raise ValueError("raw_documents.json 格式不对：应为文档数组，每篇含 doc_id、content、paragraphs")
-    if isinstance(qs, dict):
-        qs = qs.get("questions", [])
-    qs = [
-        {"question_id": q.get("question_id") or f"q_{i + 1:03d}", "question": q["question"]} for i, q in enumerate(qs)
-    ]
     (td / "raw_documents.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1), encoding="utf-8")
     (td / "questions.json").write_text(json.dumps(qs, ensure_ascii=False, indent=1), encoding="utf-8")
     return str(td.relative_to(data_root))
@@ -285,9 +279,7 @@ def run_job(job: Job):
                 td = job.data_root / key
                 job.topic, job.question = td.name, ""
                 job.emit("topic", topic=td.name)
-                Run(
-                    td, load_questions(td, str(td / "questions.json") if (td / "questions.json").exists() else None)
-                ).run(job.run_dir / td.name)
+                Run(td, load_questions(td)).run(job.run_dir / td.name)
                 job.emit("topic_done", topic=td.name)
             (job.run_dir / "console_topics.json").write_text(
                 json.dumps(job.topics, ensure_ascii=False), encoding="utf-8"
