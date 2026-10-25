@@ -62,9 +62,9 @@ def list_topics(data_root: Path):
             continue
         out.append(
             {
-                "key": str(td.relative_to(data_root)),
+                "key": td.relative_to(data_root).as_posix(),  # 统一用 /：Windows 的反斜杠到浏览器端会被当成转义吞掉
                 "name": td.name,
-                "group": str(td.parent.relative_to(data_root)) if td.parent != data_root else data_root.name,
+                "group": td.parent.relative_to(data_root).as_posix() if td.parent != data_root else data_root.name,
                 "docs": len(docs),
                 "paras": sum(len(d.get("paragraphs", [])) for d in docs),
                 "questions": qs,
@@ -86,7 +86,7 @@ def save_upload(data_root: Path, body: dict) -> str:
         raise ValueError("raw_documents.json 格式不对：应为文档数组，每篇含 doc_id、content、paragraphs")
     (td / "raw_documents.json").write_text(json.dumps(raw, ensure_ascii=False, indent=1), encoding="utf-8")
     (td / "questions.json").write_text(json.dumps(qs, ensure_ascii=False, indent=1), encoding="utf-8")
-    return str(td.relative_to(data_root))
+    return td.relative_to(data_root).as_posix()
 
 
 # ---------------------------------------------------------------- 任务
