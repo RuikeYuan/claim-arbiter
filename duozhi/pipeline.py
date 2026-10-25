@@ -205,8 +205,37 @@ class TopicRun:
                     prev = self.hits.get((qid, pid))
                     if not prev or h.get("strength") == "full":
                         self.hits[(qid, pid)] = {"strength": h.get("strength", "partial"), "why": h.get("why", "")}
-        logger.info(f"[{self.corpus.name}] 初筛命中 {len(self.hits)} 个(问题,段落)对")
+        n_llm = len(self.hits)
+        self._recall_supplement()
+        logger.info(
+            f"[{self.corpus.name}] 初筛命中 {len(self.hits)} 个(问题,段落)对（大模型 {n_llm}，检索补召回 {len(self.hits) - n_llm}）"
+        )
         self.trace["screen_hits"] = [{"question_id": q, "para_id": p, **v} for (q, p), v in self.hits.items()]
+
+    def _recall_supplement(self):
+        """检索补召回：大模型初筛与关键词/向量检索漏掉的证据重叠很少，取并集可显著提高召回
+        （Agnes 实测：大模型 60% → 并 BM25 前 100 为 78%、前 200 为 82%）。补进来的段落由抽取环节再判一次相关性。
+        DUOZHI_SCREEN_BM25_K：每题按 BM25 补前 K 段，默认 100，0 关闭
+        DUOZHI_SCREEN_DENSE_K：每题按本地向量检索补前 K 段，默认 0（需 requirements-local.txt，见 duozhi/dense.py）"""
+        from duozhi.eval.retrieval_recall import sub_queries
+
+        bm25_k = int(os.getenv("DUOZHI_SCREEN_BM25_K", "100"))
+        dense_k = int(os.getenv("DUOZHI_SCREEN_DENSE_K", "0"))
+        index = None
+        if dense_k:
+            from duozhi.dense import DenseIndex
+
+            index = DenseIndex(self.corpus)
+        for q in self.parsed:
+            qs = list(dict.fromkeys(sub_queries(q["question"]) + [c["text"] for c in q["claims"]]))
+            found = []
+            if bm25_k:
+                found += [("bm25", h.para.para_id) for h in self.corpus.search_multi(qs, bm25_k, max(200, 2 * bm25_k))]
+            if index is not None:
+                found += [("dense", pid) for pid in index.search_multi(qs, dense_k)]
+            for src, pid in found:
+                if (q["question_id"], pid) not in self.hits:
+                    self.hits[(q["question_id"], pid)] = {"strength": "partial", "why": f"检索补召回（{src}）"}
 
     # 3. 结构化抽取
     def extract(self):
