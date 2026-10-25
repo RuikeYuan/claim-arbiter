@@ -55,6 +55,13 @@ _P_COUNT = re.compile(
 )
 
 
+def arbiter_prompt() -> str:
+    """仲裁者提示词；DUOZHI_ARBITER_SUBQ=1 时加入子问题逐项判定规则（实验中，默认关闭）"""
+    if os.getenv("DUOZHI_ARBITER_SUBQ", "0") == "1":
+        return P.ARBITER.replace("挑选证据规则（", P.ARBITER_SUBQ + "\n\n挑选证据规则（", 1)
+    return P.ARBITER
+
+
 def fact_gate(question: str):
     """问人数的题：返回段落必须匹配的数字模式；其他题返回 None（不校验）"""
     return _P_COUNT if _Q_COUNT.search(question) else None
@@ -404,7 +411,7 @@ class TopicRun:
         # 仲裁者独立裁决 N 次（DUOZHI_ARBITER_VOTES，默认 1，实验性），证据按多数票保留，结论取与投票结果最一致的一次
         n = max(1, int(os.getenv("DUOZHI_ARBITER_VOTES", "1")))
         samples = pmap(
-            lambda i: self.llms["arbiter"].json("arbiter" if i == 0 else f"arbiter-v{i}", P.ARBITER, arb_user),
+            lambda i: self.llms["arbiter"].json("arbiter" if i == 0 else f"arbiter-v{i}", arbiter_prompt(), arb_user),
             list(range(n)),
             workers=n,
         )
