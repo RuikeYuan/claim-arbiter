@@ -44,6 +44,22 @@ SCREEN_PARA_MAX = 1500  # 初筛时单段展示上限（quote 仍取整段原文
 EVID_SHOW_MAX = 400  # 智能体阅读证据时的原文展示上限
 
 
+# 只校验"问人数"的题：题目里出现"人数/多少人"或并列的多个数字。"伤亡""遇难"等词在问口径、问定性的题里也常见，
+# 不能据此触发；问金额性质的题（如"这笔钱是买断费还是补偿金"）正确的冲突证据也常不写数额，所以不校验金额
+_Q_COUNT = re.compile(r"人数|多少人|几人|\d+\s*人|\d+\s*[、，,]\s*\d+")
+_P_COUNT = re.compile(
+    # 汉字数字后不认"名"：报道里"一名飞行员""两名机长"很常见，并不是在报人数
+    r"\d+\s*(?:余|多)?\s*(?:人|名|具)|[一二两三四五六七八九十百千]+\s*(?:余|多)?\s*(?:人|具)"
+    r"|\d+\s*(?:people|dead|killed|deaths|victims|passengers)|all but one",
+    re.I,
+)
+
+
+def fact_gate(question: str):
+    """问人数的题：返回段落必须匹配的数字模式；其他题返回 None（不校验）"""
+    return _P_COUNT if _Q_COUNT.search(question) else None
+
+
 def _fmt_questions(parsed: List[Dict]) -> str:
     lines = []
     for q in parsed:
@@ -492,10 +508,34 @@ class TopicRun:
         # 排序：core 优先，其次证据置信度；同源簇只留一条；每题设上限
         by_pid = {e["para_id"]: e for e in cands}
 
-        # 文档顺序先验：数据集文档编号靠前的多为整理者认定的核心报道（样例标准证据所在文档编号中位数位于前 18%）
+        # 题型要素校验（v19 人工抽查：同专题不同题的段落互相串题）：问人数的题，段落里没有人数的冲突侧剔除、支撑侧降权
+        gate = fact_gate(q["question"]) if os.getenv("DUOZHI_FACT_GATE", "1") != "0" else None
+
+        def gate_ok(p):
+            return gate is None or bool(gate.search(by_pid[p]["quote"]))
+
+        n_conf = len(conf)
+        conf = [c for c in conf if gate_ok(c["para_id"])]
+        if len(conf) < n_conf:
+            arbiter["fact_gate"] = {"pattern": gate.pattern, "dropped_conflict": n_conf - len(conf)}
+
+        # 文档顺序先验：数据集文档编号靠前的多为整理者认定的核心报道（样例标准证据所在文档编号中位数位于前 18%）。
+        # 测试集的文档顺序未必如此（v19 人工复核提示过拟合风险），由 0.6 降到 0.3，
+        # 并加上"段落覆盖结论中的数字与实体"的程度：参考答案选的多是信息密度最高、包含结论具体数字和核心实体的段落
         doc_ids = sorted(self.corpus.docs)
         doc_q = {d: i / max(1, len(doc_ids) - 1) for i, d in enumerate(doc_ids)}
-        prior = float(os.getenv("DUOZHI_DOC_PRIOR", "0.6"))
+        prior = float(os.getenv("DUOZHI_DOC_PRIOR", "0.3"))
+        cover_w = float(os.getenv("DUOZHI_COVER_W", "0.5"))
+        concl_nums = set(re.findall(r"\d+(?:\.\d+)?", concl))
+
+        def coverage(e):
+            parts = []
+            if concl_nums:
+                parts.append(sum(n in e["quote"] for n in concl_nums) / len(concl_nums))
+            ents = [x for x in e.get("entities") or [] if isinstance(x, str) and len(x) >= 2]
+            if ents:
+                parts.append(sum(x in concl for x in ents) / len(ents))
+            return sum(parts) / len(parts) if parts else 0.0
 
         def rank_score(p):
             e = by_pid[p]
@@ -503,6 +543,8 @@ class TopicRun:
                 (1.0 if items[p].get("weight") == "core" else 0.0)
                 + prior * (1 - doc_q.get(e["doc_id"], 1.0))
                 + 0.5 * e["confidence"]["score"]
+                + cover_w * coverage(e)
+                - (0.0 if gate_ok(p) else 1.0)
             )
 
         def pick(pids, cap, per_cluster=1):
@@ -520,6 +562,9 @@ class TopicRun:
         conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
         conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
         sup_sel = pick(sup, sup_max)
+        # 同源簇每簇只留 1 条时凑不满上限：允许每簇再留 1 条补足（同一权威通稿的不同段落、或参考答案在同簇选了 2 条）
+        if len(sup_sel) < sup_max and os.getenv("DUOZHI_SUP_FILL", "1") != "0":
+            sup_sel += [p for p in pick(sup, sup_max, per_cluster=2) if p not in sup_sel][: sup_max - len(sup_sel)]
         # 冲突一侧：同一冲突说法常被多家媒体分别报道，参考答案会分别列出，所以同源簇允许多留一条、上限放宽
         conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], conf_max, conf_pc)
         # 证据精选员：挑选员判出的相关证据往往有几十条，按启发式排序取前几条丢掉了很多关键证据；
