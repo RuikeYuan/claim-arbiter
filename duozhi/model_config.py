@@ -19,6 +19,16 @@ ENV_FILE = Path(".env.local")
 # max_tokens：单次输出上限，取各厂商常见模型都能接受的值
 PROVIDERS = {
     # ---- 国内 ----
+    "agnes": {
+        "name": "Agnes AI",
+        "region": "cn",
+        "base_url": "https://apihub.agnes-ai.cn/v1",
+        "models": ["agnes-2.5-flash", "agnes-3.0-flash", "agnes-2.5-pro-alpha"],
+        "think_on": None,
+        "think_off": None,
+        "key_url": "https://platform.agnes-ai.cn/settings/apiKeys",
+        "note": "agnes-2.5-flash 免费且自带推理；免费档每分钟约 10 次请求，.env.local 设 DUOZHI_LLM_RPM=9 自动限速。agnes-2.5-pro-alpha 需付费",
+    },
     "deepseek": {
         "name": "DeepSeek",
         "region": "cn",

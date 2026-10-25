@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import re
+import time
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, List
@@ -800,6 +801,7 @@ class TopicRun:
 
     def run(self, out_dir: Path):
         out_dir.mkdir(parents=True, exist_ok=True)
+        t0 = time.time()
         self.audit.append(
             "run_start",
             topic=self.corpus.name,
@@ -888,7 +890,7 @@ class TopicRun:
             "resolution.json": [r for o in outs for r in o["resolution"]],
             "causal.json": [c for o in outs for c in o["causal"]],
             "graph.json": [o["graph"] for o in outs],
-            "trace.json": self.trace | {"llm_usage": self.usage()},
+            "trace.json": self.trace | {"llm_usage": self.usage(), "elapsed_secs": round(time.time() - t0, 1)},
         }
         for name, data in files.items():
             (out_dir / name).write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -901,7 +903,7 @@ class TopicRun:
             if self.corpus.docs[e["doc_id"]]["content"][e["char_start"] : e["char_end"]] != e["quote"]
         ]
         logger.info(
-            f"[{self.corpus.name}] 完成：证据 {len(evidence)} 条，quote 不可定位 {len(bad)} 条，LLM 调用 {self.usage()}"
+            f"[{self.corpus.name}] 完成（{(time.time() - t0) / 60:.1f} 分钟）：证据 {len(evidence)} 条，quote 不可定位 {len(bad)} 条，LLM 调用 {self.usage()}"
         )
         return files
 

@@ -6,6 +6,7 @@
   DUOZHI_LLM_BASE_URL   例：https://api.deepseek.com  /  https://api.anthropic.com/v1/
   DUOZHI_LLM_MODEL      例：deepseek-chat  /  qwen-plus  /  claude-sonnet-5-5
   DUOZHI_LLM_CONCURRENCY 并发数，默认 4
+  DUOZHI_LLM_RPM        每分钟最多发起的请求数（全局，跨线程；免费档限流的厂商用），缺省不限
 特性：强制 JSON 输出与解析修复、失败重试、磁盘缓存（相同输入不重复计费，结果可复现）
 """
 
@@ -15,6 +16,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -23,6 +25,23 @@ from typing import Any, Callable, List, Optional
 from loguru import logger
 
 CACHE_DIR = Path(os.getenv("DUOZHI_CACHE_DIR", Path(__file__).parent / ".cache"))
+_RATE_LOCK = threading.Lock()
+_NEXT_SLOT = [0.0]
+
+
+def _rate_wait() -> None:
+    """按 DUOZHI_LLM_RPM 均匀排开请求的发起时刻（缓存命中不经过这里）"""
+    rpm = float(os.getenv("DUOZHI_LLM_RPM", "0") or 0)
+    if rpm <= 0:
+        return
+    with _RATE_LOCK:
+        now = time.monotonic()
+        slot = max(now, _NEXT_SLOT[0])
+        _NEXT_SLOT[0] = slot + 60.0 / rpm
+    if slot > now:
+        time.sleep(slot - now)
+
+
 # 调用钩子：每次调用完成后依次调用 hook(rec)，rec 含角色、任务、输入、输出、耗时、token；操作台用它实时展示进度
 HOOKS: List[Callable[[dict], None]] = []
 
@@ -148,6 +167,7 @@ class LLM:
         for attempt in range(retries):
             try:
                 # 流式接收：思考模型单次请求可能超过 5 分钟，非流式长连接会被网络中间层切断
+                _rate_wait()
                 stream = self.client.chat.completions.create(
                     model=self.model,
                     temperature=self.temperature,
