@@ -25,6 +25,12 @@ from typing import Any, Callable, List, Optional
 from loguru import logger
 
 CACHE_DIR = Path(os.getenv("DUOZHI_CACHE_DIR", Path(__file__).parent / ".cache"))
+
+
+class OutputTruncated(RuntimeError):
+    """输出连续被截断（思考过程占满 max_tokens）：再重试也多半一样，由调用方拆小批量重做"""
+
+
 _RATE_LOCK = threading.Lock()
 _NEXT_SLOT = [0.0]
 
@@ -164,6 +170,7 @@ class LLM:
             self._dump(task, system, user, data, True)
             return data
         last_err = None
+        truncated = 0
         for attempt in range(retries):
             try:
                 # 流式接收：思考模型单次请求可能超过 5 分钟，非流式长连接会被网络中间层切断
@@ -193,12 +200,17 @@ class LLM:
                         finish = chunk.choices[0].finish_reason or finish
                 self.usage["calls"] += 1
                 content = "".join(parts)
-                if not content.strip() and finish == "length":
+                if finish == "length":
+                    truncated += 1
+                    if truncated >= 2:
+                        raise OutputTruncated(f"[{task}] 输出连续 {truncated} 次被截断（思考过程占满 max_tokens）")
                     raise ValueError("输出被截断（思考过程占满 max_tokens），请调小批量或调大 DUOZHI_LLM_MAX_TOKENS")
                 data = parse_json(content)
                 cp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
                 self._dump(task, system, user, data, False, time.time() - t0, (pt, ct))
                 return data
+            except OutputTruncated:
+                raise
             except Exception as e:  # noqa: BLE001
                 last_err = e
                 self.usage["errors"] += 1

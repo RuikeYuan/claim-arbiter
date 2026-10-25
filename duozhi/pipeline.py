@@ -37,7 +37,7 @@ from duozhi.deterministic import (
     same_source_clusters,
     unsupported_numbers,
 )
-from duozhi.llm import get_llm, pmap
+from duozhi.llm import OutputTruncated, get_llm, pmap
 
 SCREEN_BATCH_CHARS = int(os.getenv("DUOZHI_SCREEN_BATCH_CHARS", "12000"))
 SCREEN_PARA_MAX = 1500  # 初筛时单段展示上限（quote 仍取整段原文）
@@ -188,6 +188,14 @@ class TopicRun:
         def screen_batch(b):
             try:
                 return self.llms["screen"].json("screen", P.SCREEN, f"{qtext}\n\n===段落===\n" + "\n\n".join(b))
+            except OutputTruncated as e:  # 思考过长把输出占满：拆成两半分别初筛，直到单段
+                if len(b) > 1:
+                    logger.warning(f"[{self.corpus.name}] 初筛输出被截断，{len(b)} 段拆成两批重做")
+                    halves = [screen_batch(b[: len(b) // 2]), screen_batch(b[len(b) // 2 :])]
+                    return {"hits": [h for r in halves if isinstance(r, dict) for h in r.get("hits", [])]}
+                logger.error(f"[{self.corpus.name}] 初筛失败，跳过 1 段：{str(e)[:120]}")
+                self.trace.setdefault("skipped_batches", []).append({"task": "screen", "n": 1})
+                return {"hits": []}
             except RuntimeError as e:  # 同上：单批失败跳过
                 logger.error(f"[{self.corpus.name}] 初筛失败，跳过一批 {len(b)} 段：{str(e)[:120]}")
                 self.trace.setdefault("skipped_batches", []).append({"task": "screen", "n": len(b)})
@@ -250,12 +258,26 @@ class TopicRun:
 
         def run(job):
             q, pids = job
+            try:
+                return extract_batch(q, pids)
+            except OutputTruncated as e:  # 同初筛：拆成两半重做，直到单段
+                if len(pids) > 1:
+                    logger.warning(f"[{self.corpus.name}] 抽取输出被截断，{len(pids)} 段拆成两批重做")
+                    a, b = run((q, pids[: len(pids) // 2])), run((q, pids[len(pids) // 2 :]))
+                    return q["question_id"], a[1] + b[1]
+                logger.error(f"[{self.corpus.name}] 抽取失败，跳过 {pids[0]}：{str(e)[:120]}")
+                self.trace.setdefault("skipped_batches", []).append({"task": "extract", "paras": pids})
+                return q["question_id"], []
+
+        def extract_batch(q, pids):
             claims = "\n".join(f"  说法 {c['claim_id']}: {c['text']}" for c in q["claims"])
             user = f"问题：{q['question']}\n候选说法：\n{claims}\n\n" + "\n\n".join(
                 _fmt_para(self.pmap[p], 3000, with_src=True) for p in pids
             )
             try:
                 r = self.llms["extract"].json("extract", P.EXTRACT, user)
+            except OutputTruncated:
+                raise
             except RuntimeError as e:  # 单批重试仍失败（模型持续返回空/坏 JSON）：跳过这一批，不让整个专题中断
                 logger.error(f"[{self.corpus.name}] 抽取失败，跳过 {len(pids)} 段（{pids[0]} 起）：{str(e)[:120]}")
                 self.trace.setdefault("skipped_batches", []).append({"task": "extract", "paras": pids})
