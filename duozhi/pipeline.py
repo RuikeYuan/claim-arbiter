@@ -522,12 +522,14 @@ class TopicRun:
             arbiter["fact_gate"] = {"pattern": gate.pattern, "dropped_conflict": n_conf - len(conf)}
 
         # 文档顺序先验：数据集文档编号靠前的多为整理者认定的核心报道（样例标准证据所在文档编号中位数位于前 18%）。
-        # 测试集的文档顺序未必如此（v19 人工复核提示过拟合风险），由 0.6 降到 0.3，
-        # 并加上"段落覆盖结论中的数字与实体"的程度：参考答案选的多是信息密度最高、包含结论具体数字和核心实体的段落
+        # 测试集的文档顺序未必如此（v19 人工复核提示过拟合风险），可用 DUOZHI_DOC_PRIOR 调低。
+        # DUOZHI_COVER_W：按"段落覆盖结论中的数字与实体"加分（v19 复核建议）。DeepSeek 吉隆专题消融：
+        # 先验 0.3 + 覆盖 0.5 时支撑 P/R 0.02/0.06，恢复 0.6 + 0 时 0.17/0.22（覆盖加分偏向转载的综述长段），
+        # 所以两者默认保持 v19 的取值，开关留作测试集文档顺序异常时使用
         doc_ids = sorted(self.corpus.docs)
         doc_q = {d: i / max(1, len(doc_ids) - 1) for i, d in enumerate(doc_ids)}
-        prior = float(os.getenv("DUOZHI_DOC_PRIOR", "0.3"))
-        cover_w = float(os.getenv("DUOZHI_COVER_W", "0.5"))
+        prior = float(os.getenv("DUOZHI_DOC_PRIOR", "0.6"))
+        cover_w = float(os.getenv("DUOZHI_COVER_W", "0"))
         concl_nums = set(re.findall(r"\d+(?:\.\d+)?", concl))
 
         def coverage(e):
