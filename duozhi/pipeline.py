@@ -239,11 +239,13 @@ class TopicRun:
     def _recall_supplement(self):
         """检索补召回：大模型初筛与关键词/向量检索漏掉的证据重叠很少，取并集可显著提高召回
         （Agnes 实测：大模型 60% → 并 BM25 前 100 为 78%、前 200 为 82%）。补进来的段落由抽取环节再判一次相关性。
-        DUOZHI_SCREEN_BM25_K：每题按 BM25 补前 K 段，默认 100，0 关闭
+        默认关闭：初筛模型强时（DeepSeek 召回约 89%）补进的大多是无关段落，吉隆专题候选由约 250 对涨到 993 对，
+        辩护、仲裁、挑选都要读几百条证据，支撑证据精确匹配几乎归零。只在初筛模型召回低（如 agnes-2.5-flash）时打开。
+        DUOZHI_SCREEN_BM25_K：每题按 BM25 补前 K 段，默认 0（关闭）
         DUOZHI_SCREEN_DENSE_K：每题按本地向量检索补前 K 段，默认 0（需 requirements-local.txt，见 duozhi/dense.py）"""
         from duozhi.eval.retrieval_recall import sub_queries
 
-        bm25_k = int(os.getenv("DUOZHI_SCREEN_BM25_K", "100"))
+        bm25_k = int(os.getenv("DUOZHI_SCREEN_BM25_K", "0"))
         dense_k = int(os.getenv("DUOZHI_SCREEN_DENSE_K", "0"))
         index = None
         if dense_k:
