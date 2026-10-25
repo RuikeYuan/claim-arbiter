@@ -6,7 +6,7 @@
   DUOZHI_LLM_BASE_URL   例：https://api.deepseek.com  /  https://api.anthropic.com/v1/
   DUOZHI_LLM_MODEL      例：deepseek-chat  /  qwen-plus  /  claude-sonnet-5-5
   DUOZHI_LLM_CONCURRENCY 并发数，默认 4
-  DUOZHI_LLM_RPM        每分钟最多发起的请求数（全局，跨线程；免费档限流的厂商用），缺省不限
+  DUOZHI_LLM_RPM        每分钟最多发起的请求数（按端点计，跨线程；免费档限流的厂商用），缺省不限；DUOZHI_<ROLE>_RPM 可单独指定
 特性：强制 JSON 输出与解析修复、失败重试、磁盘缓存（相同输入不重复计费，结果可复现）
 """
 
@@ -32,18 +32,17 @@ class OutputTruncated(RuntimeError):
 
 
 _RATE_LOCK = threading.Lock()
-_NEXT_SLOT = [0.0]
+_NEXT_SLOT: dict = {}  # 端点 -> 下一个可发起请求的时刻；限流按账号（端点）计，同端点的各角色共用
 
 
-def _rate_wait() -> None:
-    """按 DUOZHI_LLM_RPM 均匀排开请求的发起时刻（缓存命中不经过这里）"""
-    rpm = float(os.getenv("DUOZHI_LLM_RPM", "0") or 0)
+def _rate_wait(endpoint: str, rpm: float) -> None:
+    """按每分钟请求数均匀排开同一端点的请求发起时刻（缓存命中不经过这里）"""
     if rpm <= 0:
         return
     with _RATE_LOCK:
         now = time.monotonic()
-        slot = max(now, _NEXT_SLOT[0])
-        _NEXT_SLOT[0] = slot + 60.0 / rpm
+        slot = max(now, _NEXT_SLOT.get(endpoint, 0.0))
+        _NEXT_SLOT[endpoint] = slot + 60.0 / rpm
     if slot > now:
         time.sleep(slot - now)
 
@@ -104,16 +103,20 @@ class LLM:
         extra_body: Optional[dict] = None,
         role: str = "default",
         max_tokens: Optional[int] = None,
+        rpm: Optional[float] = None,
     ):
         from openai import OpenAI
 
         self.role = role
         self.model = model or os.environ["DUOZHI_LLM_MODEL"]
+        self.base_url = base_url or os.getenv("DUOZHI_LLM_BASE_URL") or ""
         self.client = OpenAI(
             api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
-            base_url=base_url or os.getenv("DUOZHI_LLM_BASE_URL"),
+            base_url=self.base_url or None,
             max_retries=0,
         )
+        # 每分钟请求上限：角色单独指定（DUOZHI_<ROLE>_RPM）优先，否则用 DUOZHI_LLM_RPM；0 不限
+        self.rpm = rpm if rpm is not None else float(os.getenv("DUOZHI_LLM_RPM", "0") or 0)
         self.temperature = temperature
         # 厂商专有参数，例：智谱 '{"thinking":{"type":"enabled","effort":"low"}}'
         self.extra_body = (
@@ -174,7 +177,7 @@ class LLM:
         for attempt in range(retries):
             try:
                 # 流式接收：思考模型单次请求可能超过 5 分钟，非流式长连接会被网络中间层切断
-                _rate_wait()
+                _rate_wait(self.base_url, self.rpm)
                 stream = self.client.chat.completions.create(
                     model=self.model,
                     temperature=self.temperature,
@@ -251,4 +254,5 @@ def get_llm(role: Optional[str] = None):
         extra_body=json.loads(extra) if extra else None,
         role=r or "default",
         max_tokens=int(g("MAX_TOKENS")) if g("MAX_TOKENS") else None,
+        rpm=float(g("RPM")) if g("RPM") else None,
     )
