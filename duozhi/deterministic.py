@@ -154,9 +154,33 @@ def unsupported_numbers(conclusion: str, evidence_texts: Iterable[str], question
 
 # ---------- 时间字段规范化 ----------
 
+# 英文月份（英文报道常见 "June 12, 2025" / "July 2025"）
+_EN_MONTHS = {
+    "january": "01", "jan": "01", "february": "02", "feb": "02", "march": "03", "mar": "03",
+    "april": "04", "apr": "04", "may": "05", "june": "06", "jun": "06", "july": "07", "jul": "07",
+    "august": "08", "aug": "08", "september": "09", "sep": "09", "sept": "09",
+    "october": "10", "oct": "10", "november": "11", "nov": "11", "december": "12", "dec": "12",
+}  # fmt: skip
+_EN_MONTH_RE = (
+    r"(January|February|March|April|May|June|July|August|September|October|November|December|"
+    r"Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)"
+)
+
 _DATE_PATTERNS = [
     (re.compile(r"(\d{4})[-/.年](\d{1,2})[-/.月](\d{1,2})日?"), lambda m, y, mo: (m[1], m[2], m[3])),
     (re.compile(r"(\d{4})[-/.年](\d{1,2})月?(?![\d日])"), lambda m, y, mo: (m[1], m[2], None)),
+    (
+        re.compile(r"\b" + _EN_MONTH_RE + r"\.?\s+(\d{1,2}),?\s+(\d{4})\b", re.IGNORECASE),
+        lambda m, y, mo: (m[3], _EN_MONTHS[m[1].lower()], m[2]),
+    ),
+    (
+        re.compile(r"\b(\d{1,2})\s+" + _EN_MONTH_RE + r"\.?,?\s+(\d{4})\b", re.IGNORECASE),
+        lambda m, y, mo: (m[3], _EN_MONTHS[m[2].lower()], m[1]),
+    ),
+    (
+        re.compile(r"\b" + _EN_MONTH_RE + r"\.?\s+(\d{4})\b", re.IGNORECASE),
+        lambda m, y, mo: (m[2], _EN_MONTHS[m[1].lower()], None),
+    ),
     (re.compile(r"(?<![\d年])(\d{1,2})月(\d{1,2})日"), lambda m, y, mo: (y, m[1], m[2])),
     (re.compile(r"(?<!\d)(\d{4})年?(?![\d月/.-])"), lambda m, y, mo: (m[1], "", None)),
     (re.compile(r"(?<![\d月年])(\d{1,2})日"), lambda m, y, mo: (y, mo, m[1])),

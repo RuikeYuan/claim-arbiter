@@ -31,6 +31,7 @@ from duozhi import prompts as P
 from duozhi.audit import AuditedLLM, AuditLog, canonical, sha256
 from duozhi.corpus import TopicCorpus
 from duozhi.deterministic import (
+    LEVEL_WEIGHT,
     claim_confidence,
     evidence_confidence,
     normalize_dates,
@@ -244,7 +245,47 @@ class TopicRun:
         logger.info(
             f"[{self.corpus.name}] 初筛命中 {len(self.hits)} 个(问题,段落)对（大模型 {n_llm}，检索补召回 {len(self.hits) - n_llm}）"
         )
+        self._cap_hits()
         self.trace["screen_hits"] = [{"question_id": q, "para_id": p, **v} for (q, p), v in self.hits.items()]
+
+    def _cap_hits(self):
+        """初筛收紧（DUOZHI_SCREEN_MAX_PER_Q，默认 150，0 关闭）：大专题单题命中过多时，全部保留 strength=full，
+        其余按 1.2×BM25 名次 + 0.8×文档顺序先验 + 0.3×信源可信度 截到上限。
+        回测（秦志佩，6 专题）：吉隆候选 -59.7%，标准证据召回 87.3%→84.0%；常规专题每题 55-106 段，不受影响"""
+        cap = int(os.getenv("DUOZHI_SCREEN_MAX_PER_Q", "150"))
+        if cap <= 0:
+            return
+        by_q = defaultdict(list)
+        for (qid, pid), v in self.hits.items():
+            by_q[qid].append((pid, v))
+        if all(len(v) <= cap for v in by_q.values()):
+            return
+        doc_ids = sorted(self.corpus.docs)
+        doc_q = {d: i / max(1, len(doc_ids) - 1) for i, d in enumerate(doc_ids)}
+        n_paras = max(1, len(self.corpus.paragraphs))
+        qtext = {q["question_id"]: q["question"] for q in self.parsed}
+        kept = {}
+        for qid, plist in by_q.items():
+            if len(plist) <= cap:  # 未超上限的题保持原顺序，抽取批次不变，缓存可复用
+                kept.update({(qid, pid): v for pid, v in plist})
+                continue
+            bm_rank = {h.para.para_id: i for i, h in enumerate(self.corpus.search(qtext.get(qid, ""), n_paras))}
+
+            def score(item, bm_rank=bm_rank):
+                pid, v = item
+                p = self.pmap[pid]
+                cred = p.source_credibility if p.source_credibility is not None else 0.5
+                return (
+                    (10.0 if v.get("strength") == "full" else 0.0)
+                    + 1.2 * (1 - bm_rank.get(pid, n_paras) / n_paras)
+                    + 0.8 * (1 - doc_q.get(p.doc_id, 1.0))
+                    + 0.3 * cred
+                )
+
+            kept.update({(qid, pid): v for pid, v in sorted(plist, key=score, reverse=True)[:cap]})
+        logger.info(f"[{self.corpus.name}] 初筛收紧（每题上限 {cap}）：{len(self.hits)} → {len(kept)} 个(问题,段落)对")
+        self.trace["screen_cap"] = {"cap": cap, "before": len(self.hits), "after": len(kept)}
+        self.hits = kept
 
     def _recall_supplement(self):
         """检索补召回：大模型初筛与关键词/向量检索漏掉的证据重叠很少，取并集可显著提高召回
@@ -578,12 +619,14 @@ class TopicRun:
                 - (0.0 if gate_ok(p) else 1.0)
             )
 
-        def pick(pids, cap, per_cluster=1):
+        def pick(pids, cap, per_cluster=1, core_per_cluster=None):
+            """按 rank_score 排序，每个同源簇最多留 per_cluster 条；core_per_cluster 给挑选员标为 core 的证据单独放宽"""
             pids = sorted(pids, key=lambda p: -rank_score(p))
             out, seen = [], {}
             for p in pids:
                 cl = by_pid[p]["cluster"]
-                if seen.get(cl, 0) >= per_cluster:
+                lim = core_per_cluster if core_per_cluster and items[p].get("weight") == "core" else per_cluster
+                if seen.get(cl, 0) >= lim:
                     continue
                 seen[cl] = seen.get(cl, 0) + 1
                 out.append(p)
@@ -592,7 +635,9 @@ class TopicRun:
         sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7"))
         conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
         conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
-        sup_sel = pick(sup, sup_max)
+        # core 支撑证据每簇可留几条（秦志佩 v26 实验用 2；默认 1 = 原行为，待对照实验定默认值）
+        sup_core_pc = int(os.getenv("DUOZHI_SUP_CORE_PER_CLUSTER", "1"))
+        sup_sel = pick(sup, sup_max, core_per_cluster=sup_core_pc if sup_core_pc > 1 else None)
         # 同源簇每簇只留 1 条时凑不满上限：允许每簇再留 1 条补足（同一权威通稿的不同段落、或参考答案在同簇选了 2 条）
         if len(sup_sel) < sup_max and os.getenv("DUOZHI_SUP_FILL", "1") != "0":
             sup_sel += [p for p in pick(sup, sup_max, per_cluster=2) if p not in sup_sel][: sup_max - len(sup_sel)]
@@ -608,8 +653,9 @@ class TopicRun:
             def fmt_r(tag, pids):
                 return (
                     "\n".join(
-                        f"{tag}【{p}】{by_pid[p]['publish_time'][:10]} 等级{by_pid[p]['source_level']}"
-                        f" 同源簇{by_pid[p]['cluster']}：{by_pid[p]['fact_des']}"
+                        f"{tag}【{p}】[权重:{items.get(p, {}).get('weight', 'minor')}] {by_pid[p]['publish_time'][:10]}"
+                        f" 等级{by_pid[p]['source_level']} 同源簇{by_pid[p]['cluster']}：{by_pid[p]['fact_des']}"
+                        f"（挑选依据：{items.get(p, {}).get('why', '')}）"
                         for p in pids
                     )
                     or "（无）"
@@ -828,25 +874,35 @@ class TopicRun:
         }
 
     def _causal(self, qid: str, c: Dict) -> Dict:
-        """因果关系条目：补充所引证据的来源等级与置信度，并给出证据等级（强/中/弱）"""
+        """因果关系条目：所引证据按来源等级权重 × 证据置信度加权（评分标准 4.1.2：证据等级参与加权计算），
+        加独立来源加成得因果证据分，再分强 / 中 / 弱三档；计算式随条目输出，可复算"""
         by_pid = {e["para_id"]: e for e in self.evidence[qid]}
         evs = [by_pid[p] for p in c.get("evidence", []) if p in by_pid]
-        details = [
-            {
-                "para_id": e["para_id"],
-                "fact_des": e["fact_des"],
-                "source_level": e["source_level"],
-                "confidence": e["confidence"]["score"],
-            }
-            for e in evs
-        ]
+        details, parts, weighted = [], [], 0.0
+        for e in evs:
+            level = e.get("source_level") or "主流媒体"
+            lw = LEVEL_WEIGHT.get(level, 0.5)
+            cs = e["confidence"]["score"]
+            weighted += lw * cs
+            parts.append(f"{lw}({level})×{cs:.3f}")
+            details.append(
+                {
+                    "para_id": e["para_id"],
+                    "fact_des": e["fact_des"],
+                    "source_level": level,
+                    "level_weight": lw,
+                    "confidence": cs,
+                }
+            )
         n_indep = len({e["cluster"] for e in evs})
-        best = max((e["confidence"]["score"] for e in evs), default=0)
+        bonus = round(min(0.15, 0.05 * max(0, n_indep - 1)), 3)
+        score = round(min(1.0, (weighted / len(evs) if evs else 0.0) + bonus), 3)
+        calc = f"mean({' + '.join(parts)}) + 独立来源加成 {bonus} = {score:.3f}" if parts else "0"
         if c.get("type") == "仅相关" or not evs:
             grade = "弱"
-        elif best >= 0.8 and n_indep >= 2:
+        elif score >= 0.72 and n_indep >= 2:
             grade = "强"
-        elif best >= 0.65:
+        elif score >= 0.52:
             grade = "中"
         else:
             grade = "弱"
@@ -859,8 +915,12 @@ class TopicRun:
             "evidence": [e["para_id"] for e in evs],
             "evidence_detail": details,
             "independent_sources": n_indep,
+            "causal_confidence_score": score,
+            "causal_score_calc": calc,
             "evidence_grade": grade,
-            "grade_rule": "强：最高证据置信度≥0.8 且独立来源≥2；中：最高证据置信度≥0.65；弱：其余或类型为仅相关",
+            "grade_rule": "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；"
+            "强：分数 ≥0.72 且独立来源 ≥2；中：分数 ≥0.52；弱：其余或类型为仅相关。"
+            "来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3",
         }
 
     def _graph(self, q, decisions, claim_text, support, conflict, conclusion="", conf=None) -> Dict:
