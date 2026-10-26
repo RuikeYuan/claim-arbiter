@@ -143,7 +143,7 @@ support 还要给出 directness（评价的是这条原文对**最终结论**的
 必须对每一条候选证据都给出判断，不得遗漏。
 输出 {"items":[{"para_id":"…","label":"support|conflict|none","weight":"core|minor","directness":"direct|inferred","resolution_type":"…","why":"一句话"}]}"""
 
-# 仲裁者附加规则（DUOZHI_ARBITER_SUBQ=1 时插在"挑选证据规则"之前）：v22 的 6 道"部分一致"里有 5 道是
+# 仲裁者附加规则（默认插在"挑选证据规则"之前，DUOZHI_ARBITER_SUBQ=0 关闭）：v22 的 6 道"部分一致"里有 5 道是
 # 主问题判对、却在标准认为不可判定的子问题上下了结论；1 道是把可判定的常识性定性弱化成了不可判定
 ARBITER_SUBQ = """子问题逐项判定（问题含多个子问题，或结论里附带次要断言时，必须遵守）：
 - 写结论前，先把问题和你打算写进结论的每一个断言拆成子问题，逐个判断"可判定"还是"不可判定"。

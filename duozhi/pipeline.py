@@ -56,8 +56,8 @@ _P_COUNT = re.compile(
 
 
 def arbiter_prompt() -> str:
-    """仲裁者提示词；DUOZHI_ARBITER_SUBQ=1 时加入子问题逐项判定规则（实验中，默认关闭）"""
-    if os.getenv("DUOZHI_ARBITER_SUBQ", "0") == "1":
+    """仲裁者提示词：默认加入子问题逐项判定规则（v26：结论一致率 83.3%→86.1%，语义匹配分 4.2→5.8）；DUOZHI_ARBITER_SUBQ=0 关闭"""
+    if os.getenv("DUOZHI_ARBITER_SUBQ", "1") == "1":
         return P.ARBITER.replace("挑选证据规则（", P.ARBITER_SUBQ + "\n\n挑选证据规则（", 1)
     return P.ARBITER
 
@@ -167,6 +167,9 @@ class TopicRun:
             r: AuditedLLM(get_llm(r), self.audit, r)
             for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector", "ranker", "reviewer")
         }
+        # 冲突证据单独用另一个模型挑选（DUOZHI_CONFLICT_SELECTOR_MODEL 等，见 select_evidence）
+        if os.getenv("DUOZHI_CONFLICT_SELECTOR_MODEL"):
+            self.llms["conflict_selector"] = AuditedLLM(get_llm("conflict_selector"), self.audit, "conflict_selector")
         self.pmap = {p.para_id: p for p in self.corpus.paragraphs}
         self.trace: Dict = {"topic": topic_dir.name}
 
@@ -498,19 +501,36 @@ class TopicRun:
                 for e in es
             )
 
-        outs = pmap(
-            lambda es: self.llms["selector"].json(
-                "selector",
-                P.SELECTOR,
-                f"{head}\n\n===最终结论===\n{concl}\n\n===各口径组裁决===\n{dec}\n\n===候选证据===\n{fmt(es)}",
-            ),
-            chunks,
-        )
-        items = {}
-        for o in outs:
-            for it in o.get("items", []) if isinstance(o, dict) else o:
-                if isinstance(it, dict) and it.get("para_id"):
-                    items[it["para_id"]] = it
+        def label_all(llm) -> Dict:
+            outs = pmap(
+                lambda es: llm.json(
+                    "selector",
+                    P.SELECTOR,
+                    f"{head}\n\n===最终结论===\n{concl}\n\n===各口径组裁决===\n{dec}\n\n===候选证据===\n{fmt(es)}",
+                ),
+                chunks,
+            )
+            got = {}
+            for o in outs:
+                for it in o.get("items", []) if isinstance(o, dict) else o:
+                    if isinstance(it, dict) and it.get("para_id"):
+                        got[it["para_id"]] = it
+            return got
+
+        items = label_all(self.llms["selector"])
+        # 混合挑选：支撑证据沿用主挑选员的判定，冲突证据改用另一模型的判定（v25：agnes-3.0-flash 挑冲突证据
+        # 召回 42%→50%、有效率 74%→81%，但挑支撑证据有效率 86%→65%，所以只取它的冲突一侧）
+        if "conflict_selector" in self.llms:
+            other = label_all(self.llms["conflict_selector"])
+            merged = {}
+            for p in set(items) | set(other):
+                if items.get(p, {}).get("label") == "support":
+                    merged[p] = items[p]
+                elif other.get(p, {}).get("label") == "conflict":
+                    merged[p] = other[p]
+                else:
+                    merged[p] = {**(items.get(p) or other[p]), "label": "none"}
+            items = merged
         valid = {e["para_id"] for e in cands}
         sup = [p for p, it in items.items() if p in valid and it.get("label") == "support"]
         conf = [it for p, it in items.items() if p in valid and it.get("label") == "conflict"]
