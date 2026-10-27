@@ -1,0 +1,2826 @@
+{
+ "topic": "柬泰边境争端（2025.12–2026.9）",
+ "parse": [
+  {
+   "question_id": "q_001",
+   "question": "泰方称两次出动F-16打击柬军事目标，柬方称境内军事设施未遭空袭，哪一方有可核查证据支持？",
+   "qtype": "传闻核查",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "泰方两次出动F-16打击柬军事目标有可核查证据支持"
+    },
+    {
+     "claim_id": "B",
+     "text": "柬方境内军事设施未遭空袭有可核查证据支持"
+    }
+   ],
+   "dims": [
+    "发布方",
+    "证据类型",
+    "时点",
+    "打击目标"
+   ]
+  },
+  {
+   "question_id": "q_002",
+   "question": "泰方称柬方率先开火、柬方称泰军率先开火，现有记录能否判定2025年12月边境冲突谁先动武？",
+   "qtype": "归因定性",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "2025年12月边境冲突中柬方率先开火"
+    },
+    {
+     "claim_id": "B",
+     "text": "2025年12月边境冲突中泰军率先开火"
+    }
+   ],
+   "dims": [
+    "时点",
+    "事件记录来源",
+    "开火主体"
+   ]
+  },
+  {
+   "question_id": "q_003",
+   "question": "西方媒体称中国向柬埔寨提供大量武器援助偏帮一方，这一说法是否有可证实的证据支撑？",
+   "qtype": "传闻核查",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "中国向柬埔寨提供大量武器援助偏帮一方有可证实证据支撑"
+    },
+    {
+     "claim_id": "B",
+     "text": "中国向柬埔寨提供大量武器援助偏帮一方无可证实证据支撑"
+    }
+   ],
+   "dims": [
+    "发布方",
+    "证据类型",
+    "援助主体",
+    "援助性质"
+   ]
+  }
+ ],
+ "screen_hits": [
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p8",
+   "strength": "partial",
+   "why": "柬埔寨国防部声明称将通报柬泰边境局势最新进展，属柬方官方表态，可能涉及对泰方F-16打击说法的回应。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p11",
+   "strength": "partial",
+   "why": "柬方称所有军事准备均在柬领土内进行、仅为防御，间接涉及柬境内军事设施是否遭空袭的争议背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p12",
+   "strength": "partial",
+   "why": "柬方称武装部队准备执行命令抵御任何形式侵略，属柬方对军事冲突的官方立场。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_003#p2",
+   "strength": "partial",
+   "why": "泰方抗议柬方关于泰军非法占领并开展军事行动的指控，涉及双方军事行动争议。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_003#p4",
+   "strength": "partial",
+   "why": "泰方称停火后维持现有阵地属遵守联合声明，否认非法占领，涉及军事行动争议。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_003#p6",
+   "strength": "partial",
+   "why": "泰方称安全措施完全遵守联合声明第6条，包括不进入对方领空和领土，涉及空袭指控的限定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p8",
+   "strength": "partial",
+   "why": "柬国防部声明通报边境局势最新进展，可能涉及谁先开火的争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p11",
+   "strength": "partial",
+   "why": "柬方称军事准备纯属防御、旨在捍卫领土完整，间接回应谁先动武。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p12",
+   "strength": "partial",
+   "why": "柬方称准备抵御任何形式侵略，属对冲突起因的官方立场。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_003#p2",
+   "strength": "partial",
+   "why": "泰方抗议柬方指控并称遵守双边协议，涉及冲突责任归属争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_003#p4",
+   "strength": "partial",
+   "why": "泰方称停火后维持阵地系遵守降级措施，否认非法占领，涉及冲突行为争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_003#p6",
+   "strength": "partial",
+   "why": "泰方称遵守联合声明第6条不采取挑衅行动，涉及谁先动武的限定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_003#p1",
+   "strength": "partial",
+   "why": "泰方声明遵守停火协议，提及2025年12月27日联合声明，属冲突后程序节点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_003#p8",
+   "strength": "partial",
+   "why": "泰方称边界事务须在降级氛围下推进，涉及冲突后降级安排。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_003#p9",
+   "strength": "partial",
+   "why": "泰方呼吁柬方落实联合声明中的降级措施，涉及停火后程序节点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_002#p8",
+   "strength": "partial",
+   "why": "柬国防部声明呼吁仅依赖官方核实信息，涉及信息可信度但未直接回应中国军援说法。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_002#p12",
+   "strength": "partial",
+   "why": "柬方呼吁媒体依赖官方来源，属对信息真实性的限定，间接涉及外部军援传闻的可核实性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_006#p4",
+   "strength": "full",
+   "why": "泰国国防部长声明称2025年12月8日晨柬埔寨发动军事攻击，属泰方对谁先动武的官方表态。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_006#p3",
+   "strength": "partial",
+   "why": "泰方声明称柬方持续违反和挑衅，提供泰方关于冲突起因的单方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_006#p7",
+   "strength": "partial",
+   "why": "泰方称柬方使用重武器袭击致泰军伤亡，属对柬方动武的指控。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_006#p8",
+   "strength": "partial",
+   "why": "泰方称被迫行使自卫权，间接表明其立场为柬方先动武。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_007#p6",
+   "strength": "partial",
+   "why": "记者提问提及媒体关注中柬军事装备合作，引出中方对武器援助说法的回应。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_007#p7",
+   "strength": "full",
+   "why": "中方官方回应称中柬泰开展正常军备合作、不针对第三方且与边境冲突无关，直接回应偏帮指控。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_007#p8",
+   "strength": "partial",
+   "why": "中方称作为柬泰好朋友积极劝和促谈，提供中方对柬泰争端立场的官方表态。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_008#p2",
+   "strength": "partial",
+   "why": "柬埔寨政府称柏威夏寺遭泰国军事攻击受损562处，属柬方对泰军行动后果的官方陈述，但未直接涉及F-16空袭。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_008#p8",
+   "strength": "partial",
+   "why": "提及2025年两起事件造成破坏，属柬方对泰方军事行动致损的记录，可作背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_009#p8",
+   "strength": "partial",
+   "why": "柬国防部发言人新闻稿标题称泰军发动两次袭击，涉及泰方两次打击的说法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_009#p10",
+   "strength": "partial",
+   "why": "柬方称2025年12月8日泰军攻击柬军并炮击寺庙，涉及泰方军事行动但未提F-16。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_009#p10",
+   "strength": "full",
+   "why": "柬方陈述泰军于12月8日05:04率先发动攻击，是柬方对谁先动武的直接说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_009#p11",
+   "strength": "partial",
+   "why": "柬方称袭击发生在泰方多日挑衅之后，提供冲突先后的背景限定。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_009#p12",
+   "strength": "partial",
+   "why": "柬方称两次袭击期间未还击并请东盟观察团调查，涉及两次袭击及调查程序。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_009#p12",
+   "strength": "partial",
+   "why": "柬方称两次袭击中未报复并请东盟观察团调查，涉及冲突经过与调查节点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_008#p12",
+   "strength": "partial",
+   "why": "柬文化部声明称泰军炸弹和炮击造成柏威夏寺损坏，涉及泰方打击但未提F-16。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p1",
+   "strength": "partial",
+   "why": "公报提及柬泰12月27日边界总委员会特别会议签署停火联合声明，属冲突后续程序节点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p3",
+   "strength": "partial",
+   "why": "提及柬泰联合边界委员会依据12月27日联合声明开展工作，属停火程序背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_012#p2",
+   "strength": "partial",
+   "why": "王毅称柬泰军方日前达成停火协议，属冲突结束的程序节点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_012#p3",
+   "strength": "partial",
+   "why": "提及停火协议来之不易、不能重燃战火，属冲突与停火背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p2",
+   "strength": "partial",
+   "why": "提及2025年5月士兵致命冲突后紧张升级、双方互相指责挑衅，但未明确谁先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p3",
+   "strength": "partial",
+   "why": "提及相互指责挑衅导致冲突升级并最终于7月24日发生重大军事对抗，涉及冲突起因但未判定谁先动武"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p4",
+   "strength": "partial",
+   "why": "提及2025年12月紧张局势再度升级，与问题所涉时间节点相关但未说明谁先动武"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_017#p5",
+   "strength": "partial",
+   "why": "泰国外交部对牺牲泰军人员表示哀悼，属泰方对冲突的官方表态，但未说明谁先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_017#p9",
+   "strength": "partial",
+   "why": "提及2025年12月27日停火生效及72小时监督观察，属冲突程序节点，但未涉及谁先动武"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p3",
+   "strength": "partial",
+   "why": "泰方声明称柬方于2026年2月24日向泰领土发射40毫米榴弹，违反2025年12月27日联合声明，属泰方对柬方挑衅行为的单方指控。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p4",
+   "strength": "partial",
+   "why": "引述联合声明第1条双方同意立即停火并避免无端向对方阵地开火，提供判断先开火争议的协议背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p6",
+   "strength": "partial",
+   "why": "泰方称柬方反复故意挑衅，并称泰方被迫采取临时稳定措施，属泰方对冲突起因的单方陈述。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p7",
+   "strength": "partial",
+   "why": "泰方称其措施纯属防御性质，涉及对谁先动武/行动性质的泰方立场。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_020#p1",
+   "strength": "partial",
+   "why": "标题提及泰国军队在柬军阵地缴获中国武器及外交部回应，涉及中国武器援助争议的可核查线索。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_020#p3",
+   "strength": "partial",
+   "why": "标题称泰国军方指柬埔寨再次违反停火协议发动袭击，属泰方对先开火/违约的单方指控。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_021#p2",
+   "strength": "full",
+   "why": "明确记载泰柬边境7日爆发激烈冲突，双方均指责对方‘先开火’，并引述泰陆军称柬军向泰多地开火，直接涉及谁先动武的争议双方说法。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_023#p1",
+   "strength": "partial",
+   "why": "标题及导语称西方媒体质疑中方偏帮一方，中方驳斥，涉及该争议的存在及中方回应。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_023#p2",
+   "strength": "full",
+   "why": "记者提问明确称近期西方媒体报道中国向柬埔寨提供大量武器援助、质疑中方偏帮一方，直接陈述该说法的内容。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_023#p3",
+   "strength": "partial",
+   "why": "中方发言人回应称秉持公正公允立场、劝和促谈，否认偏帮，属被指控方回应。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_023#p4",
+   "strength": "partial",
+   "why": "中方称中国同柬泰都开展正常防务合作，指个别西方媒体企图挑拨，属对武器援助偏帮说法的回应。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_024#p1",
+   "strength": "full",
+   "why": "标题及正文称有媒体关注中柬军事装备合作，外交部回应中方与柬泰双方合作都不针对第三方、与边境冲突无关，直接涉及中国对柬武器合作争议及中方表态。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_024#p2",
+   "strength": "partial",
+   "why": "中方重申与柬泰合作不针对第三方、与冲突无关，并称就此与柬泰保持沟通，属对被指偏帮的回应。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_027#p2",
+   "strength": "full",
+   "why": "该段直接陈述泰国军方宣布出动F-16战机摧毁柬方两处军事设施，是泰方说法的一手转述。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_027#p1",
+   "strength": "full",
+   "why": "该段引述法新社报道，称柬埔寨国防部和泰国军队均指责对方首先开火，呈现双方各执一词。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_027#p2",
+   "strength": "partial",
+   "why": "该段提到近期边境冲突始于5月底争议地区交火并致一名柬士兵死亡，提供时间线背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_027#p6",
+   "strength": "partial",
+   "why": "该段提到泰国士兵两次因触发地雷受伤后双方警戒状态接近临界，属冲突诱因背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p3",
+   "strength": "partial",
+   "why": "该段陈述柬方称泰方以合影为由扣押柬方人员，属柬方对泰方行为的指控，涉及冲突责任。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p6",
+   "strength": "partial",
+   "why": "该段陈述柬方视角下泰方地面入侵与空中轰炸并行，属柬方对泰方动武的指控。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p10",
+   "strength": "partial",
+   "why": "该段柬方称泰方军事行动覆盖所有接壤省份、战斗机轰炸蔓延至非接壤区域，属柬方对泰方动武的指控。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p12",
+   "strength": "partial",
+   "why": "该段柬方称泰国轰炸无差别包括学校和中国援建桥梁，属柬方对泰方动武的指控。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_029#p2",
+   "strength": "full",
+   "why": "该段为中国外交部发言人郭嘉昆回应中柬军事装备合作，称合作不针对第三方、与柬泰边境冲突无关，是官方对相关说法的表态。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_029#p3",
+   "strength": "partial",
+   "why": "该段陈述中方称作为柬泰双方好朋友劝和促谈，涉及中方在冲突中立场的官方表态。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_029#p9",
+   "strength": "partial",
+   "why": "该段重复外交部就柬泰边境争端及中柬军事装备合作的回应，涉及中方对军援说法的表态。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_029#p10",
+   "strength": "partial",
+   "why": "该段提到泰国因士兵触雷受伤暂停执行泰柬和平声明，属与冲突相关的泰方行动背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p12",
+   "strength": "full",
+   "why": "该段转述泰国陆军称24日柬方率先开火，柬埔寨国防部发言人则称泰军首先开火、柬军行使自卫权，直接呈现双方对谁先动武的对立说法"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_038#p2",
+   "strength": "full",
+   "why": "该段记载5月28日交火，泰方称是柬方率先开火、泰方还击，属可核查的双方说法记录"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_038#p12",
+   "strength": "full",
+   "why": "该段记载7月27日泰国外交部称柬方率先开火、7月28日柬国防部称泰方凌晨率先开火，呈现双方互相指责先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_041#p4",
+   "strength": "full",
+   "why": "该段记载7月27日泰国外交部说柬方率先开火，属双方对先动武的指责记录"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_041#p5",
+   "strength": "full",
+   "why": "该段记载7月28日柬国防部发言人称泰方凌晨率先开火、泰军方称柬方攻击彻夜未停，呈现双方对立说法"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p2",
+   "strength": "partial",
+   "why": "该段仅一句'双方均指责对方先开火'，未给出具体时间与细节，属概括性背景"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_037#p3",
+   "strength": "partial",
+   "why": "该段引述柬新闻部大臣称泰军持续攻击柬目标，属柬方对泰方动武的指控，但未直接判定谁先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_033#p1",
+   "strength": "partial",
+   "why": "该段记载2025年5月28日柬泰边境短暂交火致1名柬士兵死亡，属冲突事件背景，未载明谁先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_033#p2",
+   "strength": "partial",
+   "why": "该段记载5月28日冲突地点及双方电话沟通达成停火，属事件背景，未载明谁先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p1",
+   "strength": "partial",
+   "why": "该段提及12月7日柬泰边境枪炮声打破平静，属冲突爆发时间背景，未载明谁先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p1",
+   "strength": "partial",
+   "why": "该段提及柬泰边境冲突持续17天、柬方称边境战斗仍在持续，属冲突持续背景，未载明谁先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p1",
+   "strength": "full",
+   "why": "泰方称柬埔寨当天使用重型武器向泰国边境多地开火、泰国进行反击，属泰方对谁先动武的陈述。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_043#p2",
+   "strength": "full",
+   "why": "柬埔寨国防部声明称泰国军队出动F-16战机空袭柬埔寨多地，属柬方对空袭的陈述。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p2",
+   "strength": "full",
+   "why": "柬方称泰国军队当天继续对柬埔寨多地发动袭击，属柬方对谁先动武的陈述。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p3",
+   "strength": "partial",
+   "why": "报道称15日泰国和柬埔寨均称遭到对方袭击，属双方互指对方先动武的概括。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p5",
+   "strength": "partial",
+   "why": "提及2025年冲突升级、一名柬埔寨士兵在巡逻中身亡引发连锁军事反应，属冲突起因背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_047#p11",
+   "strength": "partial",
+   "why": "提及5月28日柬泰军队在边境争议地区发生短暂冲突、1名柬埔寨士兵身亡，属冲突记录。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_049#p3",
+   "strength": "partial",
+   "why": "提及2025年12月27日柬泰签署停火联合声明及此前边境对峙，属冲突时间节点背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_049#p7",
+   "strength": "partial",
+   "why": "提及柬方不承认武力改变边界、泰军争议地区行动及柬方拟申诉，属双方立场背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_052#p1",
+   "strength": "partial",
+   "why": "柬方国防部发言人指控泰军凌晨向柬领土发射炮弹并发动地面进攻，属柬方对谁先动武的单方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_052#p3",
+   "strength": "partial",
+   "why": "泰方称自27日4时以来柬军仍未停火并向泰境开火，泰方被迫反击，属泰方对谁先动武的单方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_053#p1",
+   "strength": "partial",
+   "why": "泰方称柬方使用重型武器向泰边境开火、泰方反击，属泰方对谁先动武的单方说法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_053#p2",
+   "strength": "partial",
+   "why": "柬方国防部声明称泰军出动F-16战机空袭柬埔寨多地，属柬方对泰方空袭的指控，但未直接否认柬境内军事设施遭空袭。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_053#p2",
+   "strength": "partial",
+   "why": "柬方称泰军当天继续对柬多地发动袭击，属柬方对谁先动武的单方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_054#p1",
+   "strength": "full",
+   "why": "泰方第二军区给出具体时间线称柬军14时16分开火、泰军随即还击，属泰方对谁先动武的可核查记录式陈述。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_054#p2",
+   "strength": "partial",
+   "why": "提及泰方公告称冲突致两名士兵受伤并按交战规则回应，标题提及柬称未还击。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_054#p3",
+   "strength": "full",
+   "why": "泰总理府称因柬方开火泰军反击；柬国防部称泰军14时15分开火、柬军未还击并于14时32分停止，双方各执一词的时间线。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_060#p1",
+   "strength": "partial",
+   "why": "泰陆军第二军区就泰柬边境新一轮交火时间线做出澄清，涉及谁先动武的记录。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_061#p1",
+   "strength": "partial",
+   "why": "微博标题提及柬泰边境冲突双方互指对方攻击，泰国国防部发布会通报。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_063#p2",
+   "strength": "full",
+   "why": "泰国副总理兼国防部长普坦证实冲突并指柬方率先开火、泰军被迫还击，属泰方对谁先动武的官方表态。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_065#p10",
+   "strength": "partial",
+   "why": "泰方承认出动F-16战机与无人机进行空袭，但未提及柬方否认及可核查证据"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_072#p2",
+   "strength": "full",
+   "why": "柬国防部辟谣称境内军事设施未遭空袭，并指泰媒散布虚假信息，涉及F-16空袭说法"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_072#p3",
+   "strength": "full",
+   "why": "泰空军承认当日出动F-16执行任务，称目标为柬方非法军事设施，但未提供空袭实况影像"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_065#p1",
+   "strength": "partial",
+   "why": "称双方互相指责对方挑起事端，但未给出具体先开火记录"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_065#p3",
+   "strength": "partial",
+   "why": "柬泰官员互相控诉对方首先动武，各自召回大使"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_067#p2",
+   "strength": "partial",
+   "why": "称12月7日爆发冲突，双方始终互相指责对方先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_068#p1",
+   "strength": "full",
+   "why": "新华社报道泰陆军称柬方率先开枪，柬国防部发言人称双方发生冲突"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_072#p1",
+   "strength": "partial",
+   "why": "称2025年7月24日冲突双方互指对方率先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_070#p1",
+   "strength": "partial",
+   "why": "称柬泰24日冲突并互相指责对方违反国际法"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_074#p3",
+   "strength": "full",
+   "why": "该段陈述泰军称柬武器攻击致平民伤亡，并称泰军于10时58分出动F-16摧毁柬方两处军事设施，属泰方直接说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_074#p3",
+   "strength": "full",
+   "why": "该段引法新社报道称双方均指责对方首先开火，并给出泰方伤亡数字，属双方各执一词的记录。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_075#p2",
+   "strength": "partial",
+   "why": "该段提到泰军方宣称精准打击柬埔寨军事基地的照片在社交平台传播，属泰方说法背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_075#p3",
+   "strength": "full",
+   "why": "该段称柬方坚称是假消息，反驳泰媒所谓摧毁第8、第9轻步兵师指挥部纯属虚构，属柬方否认。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_075#p4",
+   "strength": "partial",
+   "why": "该段指出泰方打击时间有10:58与下午两个版本、目标数量从两处变多个，属可核查的统计口径矛盾。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_075#p5",
+   "strength": "partial",
+   "why": "该段称泰方空袭照片缺乏地理坐标、时间水印等元数据，无法验证拍摄地点和时间，属证据可核查性限定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_076#p6",
+   "strength": "full",
+   "why": "该段引柬国防部称泰军发动攻击、柬方未还击，引泰陆军第二军区称柬军首先开火、泰军正当防卫，属双方各执一词的直接记录。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_076#p1",
+   "strength": "partial",
+   "why": "该段称中国不偏袒任何一方、积极调停，属对偏帮说法的间接回应。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_078#p6",
+   "strength": "partial",
+   "why": "该段称柬埔寨深度依赖中国军事合作（中国制坦克、防空系统），属西方媒体偏帮说法的背景材料，但未提供可证实证据。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_081#p3",
+   "strength": "partial",
+   "why": "该段为泰军就纽约编辑室报道的澄清，称报道引用柬方单方面信息，属泰方对相关指控的官方回应。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_081#p4",
+   "strength": "partial",
+   "why": "该段引泰陆军发言人称相关报道缺乏明确来源、内容歪曲，属泰方官方表态。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_081#p9",
+   "strength": "partial",
+   "why": "泰军发言人称泰方因一名士兵踩雷受伤而动用F-16战机和空袭进行回应，涉及泰方出动F-16的说法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_081#p10",
+   "strength": "partial",
+   "why": "泰军发言人称因柬方率先用重武器攻击泰军和平民区，泰军才请求F-16支援以摧毁柬方攻击能力，涉及泰方F-16出动理由。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_081#p11",
+   "strength": "partial",
+   "why": "泰方称仅针对军事目标使用F-16，涉及泰方对空袭目标性质的说明。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_082#p8",
+   "strength": "partial",
+   "why": "英文简报称泰国于7月24日在柬埔寨实施空袭，涉及泰方空中打击的第三方记录。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_081#p6",
+   "strength": "partial",
+   "why": "段落称柬埔寨是冲突挑起方（'จุดชนวน'），涉及谁先动武的争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_081#p10",
+   "strength": "partial",
+   "why": "泰军发言人称柬方率先用重武器攻击泰军和平民区，涉及谁先开火的泰方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_082#p8",
+   "strength": "partial",
+   "why": "英文简报称冲突始于7月24日，涉及枪战、炮击、火箭弹，泰方实施空袭，提供时间线背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_082#p12",
+   "strength": "partial",
+   "why": "段落称柬泰双方互相指责对方挑起当前冲突，涉及双方对谁先动武的相互指责。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_083#p9",
+   "strength": "partial",
+   "why": "记者问及中国外长王毅称柬埔寨不想打仗，泰军发言人回应，涉及中国在柬泰冲突中的角色表态。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_083#p11",
+   "strength": "partial",
+   "why": "段落提及中国提议充当泰柬之间的调解人，涉及中国介入冲突的第三方角色。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_085#p2",
+   "strength": "full",
+   "why": "该段陈述泰国陆军发言人24日表示泰国当天打击了柬埔寨军事目标，包括两次出动F-16战机实施打击。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_085#p6",
+   "strength": "full",
+   "why": "该段陈述泰国陆军第二军区称当天泰国出动空军F-16战机摧毁柬埔寨两处军事设施。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_088#p4",
+   "strength": "full",
+   "why": "该段陈述泰国军方表示泰方当日出动F-16战机摧毁柬方两处军事设施。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_089#p3",
+   "strength": "partial",
+   "why": "该段称泰国出动F-16战机对柬实施空袭，属第三方转述泰方行动。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_085#p1",
+   "strength": "partial",
+   "why": "该段为泰国外交部更新泰柬边境局势并回应争议的标题，涉及争议回应但无具体内容。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_085#p1",
+   "strength": "partial",
+   "why": "该段为泰国外交部更新泰柬边境局势并回应争议的标题，涉及争议回应但无具体内容。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_085#p1",
+   "strength": "partial",
+   "why": "该段为泰国外交部更新泰柬边境局势并回应争议的标题，涉及争议回应但无具体内容。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_090#p2",
+   "strength": "partial",
+   "why": "泰方称柬方对泰平民区发射BM-21火箭，属泰方对冲突行为的单方陈述"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_090#p3",
+   "strength": "partial",
+   "why": "泰方呼吁联合国调查并指责柬方，属泰方立场陈述"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_090#p4",
+   "strength": "partial",
+   "why": "泰方称军事行动系依《联合国宪章》第51条的自卫，仅针对柬军事目标"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_090#p5",
+   "strength": "full",
+   "why": "柬方称7月24日首先发动攻击的是泰国，柬方被迫自卫"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_090#p6",
+   "strength": "partial",
+   "why": "柬方强调自己是被动一方、泰国才是策划者"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_091#p1",
+   "strength": "full",
+   "why": "记载7月24日交火、双方互相指责对方先开火，并转述泰方称柬方率先开火"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_091#p2",
+   "strength": "full",
+   "why": "柬国防部发言人证实交火并称泰军率先开火、柬方行使自卫权"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_091#p3",
+   "strength": "partial",
+   "why": "提及7月23日双方降低外交关系等级及5月28日短暂冲突背景"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_092#p1",
+   "strength": "partial",
+   "why": "泰方维泰将军指责柬方越界袭击构成战争罪行"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_092#p2",
+   "strength": "partial",
+   "why": "泰方称柬向泰平民区发射BM-21火箭并呼吁联合国调查"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_092#p4",
+   "strength": "partial",
+   "why": "泰方称行动系依《联合国宪章》第51条自卫、仅打击柬军事目标"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_092#p5",
+   "strength": "full",
+   "why": "柬方称7月24日泰国先发制人攻击柏威夏省和奥多棉吉省，柬被迫自卫"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_092#p6",
+   "strength": "partial",
+   "why": "柬方坚称自己是受害方、冲突由泰国先挑起"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_095#p2",
+   "strength": "partial",
+   "why": "记载7月24日以来双方冲突并互相指责对方违反国际法"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_096#p2",
+   "strength": "partial",
+   "why": "称2025年12月7日边境擦枪走火是本轮武装冲突导火索"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_098#p3",
+   "strength": "full",
+   "why": "明确记载泰方投入多架F-16战机空袭柬埔寨两个军区司令部，柬方使用BM-21火箭炮还击，双方指责对方率先挑起冲突"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_098#p3",
+   "strength": "full",
+   "why": "记载泰柬双方均指责对方率先挑起此次冲突，并提及F-16空袭与BM-21炮击"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_098#p2",
+   "strength": "partial",
+   "why": "据央视新闻报道7月24日上午泰柬在边境发生交火"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_098#p6",
+   "strength": "partial",
+   "why": "提及泰国空军装备美制F-16战斗机，但未涉及出动F-16打击柬军事目标的具体说法"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_099#p1",
+   "strength": "full",
+   "why": "明确记载7月24日泰柬边境冲突双方均表示对方先开火并互相指责"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_099#p4",
+   "strength": "partial",
+   "why": "记载柬埔寨参议院主席洪森称柬边境地区遭泰国炮击，属柬方对谁先动武的指控"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_099#p5",
+   "strength": "full",
+   "why": "洪森表示泰国士兵开始攻击柬军、柬军只能反击，属柬方对谁先开火的直接陈述"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_099#p6",
+   "strength": "partial",
+   "why": "洪玛奈致信联合国称泰国武装部队对柬阵地发动袭击，属柬方对泰方先动武的指控"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_099#p11",
+   "strength": "full",
+   "why": "记载5月28日泰柬短暂冲突双方互相指责对方率先开火，属对谁先动武争议的直接陈述"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_100#p2",
+   "strength": "partial",
+   "why": "柬国防部称泰军对柏威夏寺及平民区炮击并使用迫击炮、重机枪和无人机，未提及F-16空袭"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_100#p3",
+   "strength": "partial",
+   "why": "泰国总理称三军已控制几乎全部目标区域并迫使柬军撤离，属泰方军事行动成果的官方表态"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_100#p4",
+   "strength": "partial",
+   "why": "泰国国防部发言人称冲突致34名泰国平民死亡，属泰方对冲突后果的官方陈述"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_100#p12",
+   "strength": "partial",
+   "why": "提及7月24日泰柬边境爆发武装冲突双方互相指责对方违反国际法，属对谁先动武争议的概括"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_101#p8",
+   "strength": "partial",
+   "why": "提及社交媒体画面显示泰国战机对柬埔寨境内目标实施定点打击，属对泰方空袭柬目标的转述"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_103#p3",
+   "strength": "full",
+   "why": "详细记载泰国陆军称柬方率先开火的时间地点，以及柬方指责泰军使用重型武器袭击，双方各执一词"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_103#p4",
+   "strength": "full",
+   "why": "记载泰国陆军称柬方发射火箭弹、泰方打击柬军事目标，以及洪森称泰军先攻击柬军只能反击，双方说法并列"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_103#p8",
+   "strength": "partial",
+   "why": "记载地雷事件导火索及双方互相指责，属冲突起因的争议背景"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_104#p3",
+   "strength": "partial",
+   "why": "提及泰国代总理称柬方攻击平民构成战争罪，属泰方对冲突责任的单方指控"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_105#p1",
+   "strength": "partial",
+   "why": "陈述7月24日泰柬边境发生交火并造成伤亡，但未说明谁先开火"
+  }
+ ],
+ "deliberation": {
+  "q_001": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "泰陆军发言人明确称7月24日打击柬军事目标并“两次出动F-16”（doc_085#p2）；泰第二军区、泰军方及法新社等均报道F-16摧毁柬两处军事设施（doc_085#p6、doc_088#p4、doc_074#p3、doc_027#p2）；泰空军亦承认出动F-16执行任务（doc_072#p3）。这形成官方承认加多家媒体转引的证据链，足以支持“泰方曾公开称并记录两次F-16打击”的可核查性。",
+     "key_evidence": [
+      "doc_085#p2",
+      "doc_085#p6",
+      "doc_088#p4",
+      "doc_074#p3",
+      "doc_027#p2",
+      "doc_065#p10",
+      "doc_072#p3",
+      "doc_081#p10"
+     ],
+     "valid_under": "限定在“泰方官方公开承认及媒体转引”口径，时点为2025-07-24前后；不适用于要求独立影像元数据或第三方现场核查的口径。",
+     "weaknesses": "核心证据多为泰方同一来源的官方表态和转引；空袭照片缺地理坐标、时间水印而无法验证（doc_075#p5），打击时间与目标数存在矛盾（doc_075#p4），柬方否认且指相关视频为假（doc_072#p2、doc_075#p3）。只能证明泰方公开承认/宣布，不能以独立物证核实实际打击。",
+     "self_assessment": "moderate"
+    },
+    {
+     "claim_id": "B",
+     "case": "限定于2025年7月24日网传“F-16摧毁柬军第8、9轻步兵师指挥部”一事，B有间接可核查线索：柬国防部辟谣称境内军事设施未遭空袭（doc_072#p2）；该网传视频经核实为2023年俄乌画面（同）；泰空军承认F-16执行任务但未提供空袭实况影像（doc_072#p3）；柬方指“摧毁指挥部”虚构（doc_075#p3）；数字取证专家指泰方空袭照片缺地理坐标、时间水印，无法验证（doc_075#p5）。故泰方公开材料不可核验，B在此口径下获间接支持。",
+     "key_evidence": [
+      "doc_072#p2",
+      "doc_072#p3",
+      "doc_075#p3",
+      "doc_075#p5"
+     ],
+     "valid_under": "仅限2025年7月24日网传“F-16摧毁柬军第8、9轻步兵师指挥部”这一具体说法及泰方公开空袭材料的可核验性；不能推广为整个冲突期间柬境内所有军事设施均未遭空袭。",
+     "weaknesses": "最大弱点：柬方自身后续称泰军F-16空袭柬多地（doc_043#p2、doc_053#p2），泰陆军发言人称两次F-16打击军事目标（doc_085#p2），泰军方称摧毁两处军事设施（doc_088#p4），与B直接冲突；doc_072#p2仅为柬方官方辟谣，非独立核查，且证据中无AOT调查结论、现场勘验或卫星影像等正面核查材料。",
+     "self_assessment": "weak"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "2025年7月24日泰军是否两次出动F-16打击柬埔寨军事目标、柬境内相关军事设施是否遭空袭（核心为泰方宣布摧毁柬两处军事设施及网传摧毁第8、9轻步兵师指挥部）",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "同一时点、同一类目标的正反陈述，可直接比较。A需证明两次出动且命中军事目标；B需证明境内军事设施未遭空袭。柬方后续称F-16空袭多地（doc_043#p2、doc_053#p2）属更广时段/地点口径，不能直接等同于7月24日“两次”细节，也不能自动补强A。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "B",
+      "superseded_by": "A",
+      "evidence": "doc_072#p2;doc_043#p2;doc_053#p2;doc_081#p10",
+      "note": "B若按题目字面作“柬境内军事设施未遭空袭”的全称判断，其直接依据是7月24日对一段网传视频的早期辟谣；后续柬国防部自身在2025年12月15日通报泰军F-16空袭多地（doc_043#p2、doc_053#p2，同源簇S39只算一源），泰陆军2026-01-06又称请求F-16支援打击柬攻击能力（doc_081#p10）。故全称B已被后续口径取代或至少须限缩；仅“网传摧毁第8、9轻步兵师指挥部的视频为假”仍成立。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "核心“两次出动F-16”仅见泰陆军发言人doc_085#p2；doc_085#p6、doc_088#p4、doc_027#p2、doc_074#p3、doc_081#p10等均属泰方官方表态或对同一泰军宣布的转引，同源簇S29/S74/S75/S76/S65-S69不能计为多个独立来源。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_065#p10、doc_089#p3、doc_098#p3、doc_101#p8等为自媒体、转述或社交媒体画面，不能作为独立可核查证据；doc_075#p5还指出泰军照片缺地理坐标、时间水印等元数据。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "泰空军承认F-16执行任务（doc_072#p3）未提供空袭实况影像；“执行任务”不等于“两次打击并摧毁军事目标”。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_043#p2、doc_053#p2虽称F-16空袭多地，但为柬方官方口径且同属S39重复来源，不能独立核验A的两次打击细节。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B的核心仅来自柬国防部对网传视频的辟谣（doc_072#p2），属单方官方声明，无AOT调查结论、卫星影像或第三方现场记录。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_075#p3是媒体转述柬方反驳，doc_075#p5为二手/未具名数字取证说法，均非原始核查报告；只能证明一段视频为假或泰方照片不可验证，不能证明B全称。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B与柬方后续官方通报（doc_043#p2、doc_053#p2，均为S39同一来源）矛盾；这些材料本身也是柬方口径而非独立核查。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "独立卫星/航空影像、带地理坐标和时间水印的打击前后对比、飞行轨迹或任务记录、弹药投放记录、目标毁伤评估、东盟观察员小组（AOT）现场调查报告、第三方媒体现场核实",
+      "note": "现有证据只有泰方公开宣布、转引及缺元数据的照片，缺少可独立复核的物证和程序记录。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "对相关军事设施的现场勘验记录、卫星影像、AOT调查结论、官方受损/未受损清单、允许独立记者或观察员进入的记录",
+      "note": "现有证据只有柬国防部对一段假视频的辟谣和泰方材料不可核验的指摘，无法覆盖“境内军事设施未遭空袭”的全称判断。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "把泰方官方承认加媒体转引称为“证据链”并推出“可核查”，越权：媒体转引不是独立核查，官方承认只能证明泰方公开宣称，不能证明实际两次出动并命中军事目标。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "将“摧毁两处军事设施”等同于“两次出动F-16”，混淆目标数与架次/波次；现有证据没有对“两次”逐一对应任务记录或影像。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "以F-16执行任务、空袭照片和泰军声明支持“两次精准打击”，忽略doc_075#p4指出的时间两版本、目标数由“两处”变“多个”，以及doc_075#p5照片缺元数据的问题。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "以一段网传视频为假、泰方照片不可核验，推出B“境内军事设施未遭空袭”获间接支持，越权；这是以证据缺席或不可验证替代正面证明。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "把柬国防部单方辟谣当作可核查证据，未提供AOT调查、现场勘验或卫星影像；且将限缩于7月24日网传第8、9轻步兵师指挥部的结论，推广为题目B的全称“境内军事设施未遭空袭”，存在口径漂移。"
+     }
+    ]
+   },
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [],
+      "rejected": [],
+      "parallel": [
+       "A",
+       "B"
+      ],
+      "why_adopted": "按parallel条件：A与B均只有单方官方表态、媒体转引或自行公布材料，均未出示任务记录、卫星/航空影像、AOT调查报告、现场勘验等关键原始凭据；第三方客观记录双方均缺，不能选边。",
+      "intermediate_conclusion": "2025年7月24日泰军是否两次F-16打击柬军事目标、柬军事设施是否未遭空袭，公开信息层面不可判定，A、B并列。",
+      "minority_opinion": "A方主张泰军方宣布加多家媒体转引形成证据链；B方主张网传视频为假且泰照片缺元数据可反证未遭空袭。两者均未被采纳为可核查证据。",
+      "reopen_if": "出现东盟观察员小组调查结论、独立卫星/航空影像、带地理坐标和时间水印的打击前后对比、飞行任务或弹药记录、现场勘验及独立记者核实。"
+     }
+    ],
+    "conclusion": "双方均未提供可独立核查的证据。A方仅有泰陆军发言人“两次出动F-16”及泰军方“摧毁两处军事设施”的宣布和媒体转引；B方仅有柬国防部对网传视频的辟谣，泰方照片被指缺地理坐标、时间水印，泰空军承认执行任务但未提供空袭实况影像。公开信息层面无法判定实际打击或未遭空袭，A、B并列。",
+    "supporting_evidence": [
+     "doc_072#p2",
+     "doc_072#p3",
+     "doc_075#p5"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_027#p2",
+      "resolution_type": "Credibility",
+      "why": "泰军方单方宣布出动F-16摧毁两处军事设施，正是结论认定缺乏独立核查的A方说法。"
+     },
+     {
+      "para_id": "doc_085#p2",
+      "resolution_type": "Credibility",
+      "why": "泰陆军发言人宣布两次出动F-16打击，正是结论所指仅有宣布、无可独立核查证据的一方说法。"
+     },
+     {
+      "para_id": "doc_075#p3",
+      "resolution_type": "Credibility",
+      "why": "泰方公布空袭照片并宣称摧毁指挥部，柬方斥为假消息，属结论判为不可核验的单方说法。"
+     },
+     {
+      "para_id": "doc_075#p4",
+      "resolution_type": "Credibility",
+      "why": "泰方打击时间与目标数量口径前后不一，构成结论所指不可核验的冲突版本。"
+     },
+     {
+      "para_id": "doc_085#p6",
+      "resolution_type": "Credibility",
+      "why": "泰陆军第二军区称摧毁柬两处军事设施，属结论判为不可核验的单方宣布。"
+     },
+     {
+      "para_id": "doc_043#p2",
+      "resolution_type": "Credibility",
+      "why": "柬国防部称泰军F-16空袭多地，属单方指控，与结论认定无独立证据相冲突。"
+     },
+     {
+      "para_id": "doc_053#p2",
+      "resolution_type": "Credibility",
+      "why": "同doc_043重复的柬方单方空袭指控，缺乏可核查证据。"
+     },
+     {
+      "para_id": "doc_074#p3",
+      "resolution_type": "Credibility",
+      "why": "法新社转引泰军方宣布F-16摧毁两处军事设施，属A方单方说法，与结论认定无独立证据相冲突。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [
+     {
+      "cause": "泰方仅发布军方声明及缺元数据照片，柬方仅发布国防部辟谣",
+      "effect": "双方均无法以独立客观记录证明实际打击或未遭空袭",
+      "type": "直接因果",
+      "why": "可核查性依赖第三方影像、任务记录或现场调查，现有证据均为单方表态或转引",
+      "evidence": [
+       "doc_085#p2",
+       "doc_072#p2",
+       "doc_075#p5",
+       "doc_072#p3"
+      ]
+     }
+    ],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_085#p2",
+      "doc_088#p4",
+      "doc_072#p2",
+      "doc_072#p3",
+      "doc_075#p5",
+      "doc_075#p4"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_027#p2",
+       "resolution_type": "Source_Priority",
+       "why": "仅转引泰军方宣布摧毁两处军事设施，非独立核实。"
+      },
+      {
+       "para_id": "doc_074#p3",
+       "resolution_type": "Source_Priority",
+       "why": "法新社转引泰军方说法，仍属单方宣布的媒体转述。"
+      },
+      {
+       "para_id": "doc_075#p3",
+       "resolution_type": "Credibility",
+       "why": "泰方自行公布空袭照片、柬方立即反驳，单方材料不可验证。"
+      },
+      {
+       "para_id": "doc_043#p2",
+       "resolution_type": "Most_Recent",
+       "why": "后续柬方称F-16空袭多地，限缩B全称，但同为柬方单方口径。"
+      },
+      {
+       "para_id": "doc_081#p10",
+       "resolution_type": "Source_Priority",
+       "why": "泰陆军发言人单方表态请求F-16支援，不能独立核验打击细节。"
+      },
+      {
+       "para_id": "doc_101#p8",
+       "resolution_type": "Source_Priority",
+       "why": "社交媒体画面及自媒体转述，不构成可核查客观记录。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_002#p11",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "仅陈述柬方军事准备在本国领土内进行，未涉及空袭是否发生或证据问题。"
+     },
+     {
+      "para_id": "doc_002#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "呼吁和平解决与依赖官方信息，与空袭证据可核查性无直接关系。"
+     },
+     {
+      "para_id": "doc_002#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "仅为柬国防部发布通报的程序性说明，无实质内容。"
+     },
+     {
+      "para_id": "doc_003#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "泰方抗议柬方非法占领指控，属另一时段另一议题，与F-16空袭证据无关。"
+     },
+     {
+      "para_id": "doc_003#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "泰方否认领土占领，与空袭可核查证据问题无关。"
+     },
+     {
+      "para_id": "doc_003#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "泰方称不进入对方领空，属停火后表态，与7月空袭证据无直接关系。"
+     },
+     {
+      "para_id": "doc_008#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "涉及柏威夏寺损毁，属另一事件，与F-16空袭证据可核查性无关。"
+     },
+     {
+      "para_id": "doc_008#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "柏威夏寺562处受损点，属另一议题，不涉及空袭证据核查。"
+     },
+     {
+      "para_id": "doc_008#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "ICC审议2025年事件破坏报告，与空袭证据问题无直接关系。"
+     },
+     {
+      "para_id": "doc_009#p10",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "柬方称泰军12月8日攻击，属另一时段事件，与7月F-16空袭证据无关。"
+     },
+     {
+      "para_id": "doc_009#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "柬方称未还击并通报东盟观察员，属另一事件，与空袭证据核查无直接关系。"
+     },
+     {
+      "para_id": "doc_009#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "柬方称泰军发动两次袭击，属12月另一事件，与7月空袭证据无关。"
+     },
+     {
+      "para_id": "doc_027#p2",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "泰军方单方宣布出动F-16摧毁两处军事设施，正是结论认定缺乏独立核查的A方说法。"
+     },
+     {
+      "para_id": "doc_043#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "柬国防部称泰军F-16空袭多地，属单方指控，与结论认定无独立证据相冲突。"
+     },
+     {
+      "para_id": "doc_053#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "同doc_043重复的柬方单方空袭指控，缺乏可核查证据。"
+     },
+     {
+      "para_id": "doc_065#p10",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体转述泰军方承认出动F-16空袭，属单方说法且来源权威性低。"
+     },
+     {
+      "para_id": "doc_072#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "核实网传视频实为2023年俄乌画面、柬国防部辟谣，直接支撑B方仅有辟谣而无独立证据的判断。"
+     },
+     {
+      "para_id": "doc_072#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "泰空军承认出动F-16但未提供空袭实况影像，直接支撑A方缺乏可核查证据的结论。"
+     },
+     {
+      "para_id": "doc_074#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "法新社转引泰军方宣布F-16摧毁两处军事设施，属A方单方说法，与结论认定无独立证据相冲突。"
+     },
+     {
+      "para_id": "doc_075#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "泰军方宣称精准打击的照片在社交平台传播，属被结论质疑的单方宣传材料。"
+     },
+     {
+      "para_id": "doc_075#p3",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "泰方公布空袭照片并宣称摧毁指挥部，柬方斥为假消息，属结论判为不可核验的单方说法。"
+     },
+     {
+      "para_id": "doc_075#p4",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "泰方打击时间与目标数量口径前后不一，构成结论所指不可核验的冲突版本。"
+     },
+     {
+      "para_id": "doc_075#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "数字取证专家指泰方照片缺地理坐标、时间水印，直接支撑结论中照片不可核验的判断。"
+     },
+     {
+      "para_id": "doc_081#p10",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "泰陆军发言人称需请求F-16支援，属泰方单方宣布出动战机的说法。"
+     },
+     {
+      "para_id": "doc_081#p11",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅称仅针对军事目标、依比例行动，未涉及可核查证据问题。"
+     },
+     {
+      "para_id": "doc_081#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰方指有关信息缺来源、系单方听取柬方，属一般性反驳，未涉及具体证据核查。"
+     },
+     {
+      "para_id": "doc_081#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅称各军种协调、非仅因踩雷回应，与证据可核查性无直接关系。"
+     },
+     {
+      "para_id": "doc_082#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "报告称泰方24日在柬实施空袭，属转述泰方单方说法，结论未采信为可核查证据。"
+     },
+     {
+      "para_id": "doc_085#p2",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "泰陆军发言人宣布两次出动F-16打击，正是结论所指仅有宣布、无可独立核查证据的一方说法。"
+     },
+     {
+      "para_id": "doc_085#p6",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "泰陆军第二军区称摧毁柬两处军事设施，属结论判为不可核验的单方宣布。"
+     },
+     {
+      "para_id": "doc_088#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "泰军方称出动F-16摧毁两处设施，为同一单方说法的媒体转引。"
+     },
+     {
+      "para_id": "doc_089#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体转述泰方出动F-16空袭，属未经核实的单方说法转引。"
+     },
+     {
+      "para_id": "doc_098#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体称泰方多架F-16空袭两个军区司令部，属单方说法转述。"
+     },
+     {
+      "para_id": "doc_100#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "柬国防部指控泰军炮击寺庙与平民区，属另一时点另一问题，与空袭可核查性无直接关系。"
+     },
+     {
+      "para_id": "doc_101#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "社交媒体画面称泰战机定点打击，属未经核实的单方影像说法。"
+     }
+    ],
+    "review": {
+     "risks": [
+      {
+       "code": "R5",
+       "severity": "medium",
+       "why": "结论称B方“仅有”辟谣，遗漏柬国防部另称泰军空袭多地并通报平民伤亡等高等级材料，也未提泰方目标数量与时间口径不一，限定不完整。"
+      }
+     ]
+    }
+   }
+  },
+  "q_002": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "泰方在12月7—8日形成连续官方口径：12月7日下午柬军在普帕莱克/普兰欣帕孔开火致2名泰兵受伤，泰军还击（doc_054#p1）；12月8日上午柬方发动军事攻击（doc_006#p4），泰方称此前柬方持续挑衅（doc_006#p3），泰军被迫自卫（doc_006#p8）；泰陆军第二军区亦称柬军首先开火（doc_076#p6），泰方后续说明系柬方先使用重武器（doc_081#p10）。故在泰方官方口径下A成立。",
+     "key_evidence": [
+      "doc_054#p1",
+      "doc_006#p4",
+      "doc_006#p3",
+      "doc_006#p8",
+      "doc_076#p6",
+      "doc_081#p10"
+     ],
+     "valid_under": "仅泰方官方口径/2025-12-07至12-08时点；中立媒体记录为双方互指，不能作为独立事实认定。",
+     "weaknesses": "核心证据均为泰方单方声明；柬方对12月7日同一事件称泰军14:15先开火、柬未还击（doc_054#p3），12月8日称泰军05:04先攻击（doc_009#p10）并称已通报AOT（doc_009#p12）；无AOT调查结论或独立程序记录，中立报道多称互指（doc_021#p2、doc_067#p2）。",
+     "self_assessment": "moderate"
+    },
+    {
+     "claim_id": "B",
+     "case": "以柬方国防部高可信度记录为最强链条：12月7日14:15泰军向柬军开火、柬未还击并经联络机制要求停火（doc_054#p3）；12月8日05:04泰军又在An Ses发动攻击并以坦克射击（doc_009#p10），柬称此前泰军多日挑衅（doc_009#p11），柬两次未还击并通报东盟观察团（doc_009#p12）。这形成具体时点、地点和程序记录，故在柬方口径下可支持B；但须与泰方相反记录并置。",
+     "key_evidence": [
+      "doc_054#p3",
+      "doc_009#p10",
+      "doc_009#p11",
+      "doc_009#p12",
+      "doc_076#p6"
+     ],
+     "valid_under": "仅按柬埔寨官方口径、以12月7日14:15或12月8日05:04为冲突起点时成立；非中立事实认定",
+     "weaknesses": "最大弱点是双方官方各执一词且无独立核验：泰方称12月7日14:16柬军先在普帕莱克开火伤2名泰兵（doc_054#p1-p3），12月8日又称柬方先发动攻击（doc_006#p4）；柬方仅通报AOT，证据中无AOT调查报告，属关键证据缺席。",
+     "self_assessment": "moderate"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "2025年12月边境冲突整体/起始动武责任（双方以‘率先开火/先动武’表述，统计主体为泰柬边境冲突，范围为2025年12月，核心时点为12月7日下午与12月8日上午）",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "A、B是同一宏命题的正反两端，可以直接比较；但现有证据主要由泰方与柬方各自官方单方声明构成，中立媒体多仅记录‘双方互指先开火’，无独立调查、东盟观察团结论或联合程序文件。12月7日与12月8日两个子事件中双方分别给出相反时点和归责，不能据单方声明判定谁先动武。2025年7月的冲突记录（如doc_038、doc_041、doc_068、doc_091、doc_092、doc_099、doc_103等）属于另一事件口径，不能用于判定本题12月冲突。"
+     }
+    ],
+    "timeliness": [],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "A的12月核心证据（doc_054、doc_006#p3/#p4/#p7/#p8、doc_076#p6泰方部分、doc_081#p10等）均为泰国外交部、国防部或陆军第二军区的单方声明或转述；doc_006#p3/#p4/#p7/#p8虽分属S8-S11，但同属泰方阵营，不能算多个独立来源；doc_081#p10是泰方说明，不是独立核验。中立报道doc_021#p2、doc_067#p2、doc_061#p1仅记录双方互指，不能佐证A。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B的12月核心证据（doc_009#p10-p12、doc_054#p3柬方部分、doc_076#p6柬方部分、doc_099#p4-p6等）均为柬埔寨国防部、洪森或洪玛奈的单方声明；doc_009#p10-p12属同一柬方来源链；doc_009#p12仅称已通报或拟请东盟观察团调查，无AOT文件或调查结论；部分自媒体转述（doc_090、doc_092等）不能独立佐证，且多指向7月事件。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "泰方若主张柬方率先开火，本应存在12月7日至8日的两军联络机制记录、雷达/弹道/监控或现场时序记录、伤情与射击时间核验，以及提交东盟观察团、联合边界委员会或停火监督机制的书面材料/调查报告",
+      "note": "证据中只有泰方单方声明和媒体转述，未见独立程序文件、AOT调查结论或可核验的原始记录。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "柬方若主张泰军率先开火，本应存在其向东盟观察团（AOT）通报的正式文件、调查请求或AOT报告、两军既定联络机制记录，以及12月7日14:15/12月8日05:04的现场弹着、雷达、监控或时序核验材料",
+      "note": "doc_009#p12仅称柬方已通报/拟请AOT调查，但证据中无AOT通报文件、调查申请、调查报告或联络机制原始记录；其他柬方时点陈述亦无独立记录支撑。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "辩护人以‘泰方在12月7—8日形成连续官方口径’推导A成立，但官方口径连续只能证明泰方一致主张，不能证明客观事实；doc_076#p6同文同时载有柬方相反陈述，不能只取泰方部分；doc_081#p10称柬方‘先使用重武器’也不等于证明柬方‘率先开火/先动武’。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护人以柬方声明中的具体时点、地点和‘已通报AOT’推导B成立，但所谓具体时点和程序记录均来自柬方单方叙述，证据中无AOT文件或调查结论；doc_054#p3、doc_076#p6同文均含泰方相反说法，不能作为B的独立佐证；柬方称‘未还击’也不能反推泰方先开火。"
+     }
+    ]
+   },
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [],
+      "rejected": [],
+      "parallel": [
+       "A",
+       "B"
+      ],
+      "why_adopted": "泰方与柬方均只有单方声明，关键原始凭据缺席，公开信息层面不可判定，不能选边。",
+      "intermediate_conclusion": "G1不可判定：A、B并列，均不能作为已发生事实采信。",
+      "minority_opinion": "泰方连续官方口径主张A；柬方以具体时点主张B。二者均未被采纳为事实认定。",
+      "reopen_if": "出现东盟观察团调查报告、两军联络机制记录、弹道/雷达/监控时序核验或联合边界委员会文件等独立原始凭据时。"
+     }
+    ],
+    "conclusion": "现有记录不能判定2025年12月边境冲突谁先动武。可确定：泰方12月7—8日称柬方率先开火，柬方称12月7日14时15分及12月8日约05:04泰军先攻击，双方均系单方声明；中立媒体仅记双方互指。无东盟观察团报告、两军联络记录或弹道/监控时序等独立凭据，故A、B均不可判定、不能采信；7月冲突记录不适用于本题。",
+    "supporting_evidence": [
+     "doc_021#p2",
+     "doc_040#p2",
+     "doc_067#p2",
+     "doc_061#p1"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_006#p4",
+      "resolution_type": "Source_Priority",
+      "why": "泰方单方称12月8日柬方发动军事攻击，正是结论判为不可采信的A方说法。"
+     },
+     {
+      "para_id": "doc_009#p10",
+      "resolution_type": "Source_Priority",
+      "why": "柬方单方称12月8日约05:04泰军先攻击，正是结论判为不可采信的B方说法。"
+     },
+     {
+      "para_id": "doc_054#p1",
+      "resolution_type": "Source_Priority",
+      "why": "泰方第二军区单方称12月7日柬军先开火，正是结论判不可采信的A方说法"
+     },
+     {
+      "para_id": "doc_054#p3",
+      "resolution_type": "Source_Priority",
+      "why": "泰总理府称柬方开火、柬国防部称泰军14时15分开火，两方单方指控并列，正是不可判定的核心张力"
+     },
+     {
+      "para_id": "doc_063#p2",
+      "resolution_type": "Source_Priority",
+      "why": "泰防长单方称柬方率先开火，属结论排除的A方指控"
+     },
+     {
+      "para_id": "doc_076#p6",
+      "resolution_type": "Other",
+      "why": "柬国防部称泰军攻击且柬未还击、泰陆军称柬军首先开火，均为双方单方声明，正是结论判不可判定的对立说法。"
+     },
+     {
+      "para_id": "doc_074#p3",
+      "resolution_type": "Other",
+      "why": "法新社报道双方互指对方先开火，并转述泰军方称柬方攻击致平民伤亡，属结论所排除的单方说法，构成冲突一方。"
+     },
+     {
+      "para_id": "doc_081#p10",
+      "resolution_type": "Other",
+      "why": "泰方说明称柬方先使用重武器攻击，属被结论排除的单方指控，构成冲突证据。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_021#p2",
+      "doc_067#p2",
+      "doc_040#p2",
+      "doc_061#p1",
+      "doc_076#p6",
+      "doc_054#p3",
+      "doc_009#p12"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_006#p4",
+       "resolution_type": "Credibility",
+       "why": "泰方单方称柬方发动军事攻击，无独立记录佐证。"
+      },
+      {
+       "para_id": "doc_054#p1",
+       "resolution_type": "Credibility",
+       "why": "泰方军区单方称柬军先开火，柬方同日给出相反时点。"
+      },
+      {
+       "para_id": "doc_009#p10",
+       "resolution_type": "Credibility",
+       "why": "柬方单方称泰军05:04攻击，无AOT或联络记录佐证。"
+      },
+      {
+       "para_id": "doc_043#p1",
+       "resolution_type": "Credibility",
+       "why": "泰方国防部单方称柬使用重武器开火，属12月15日单方表态。"
+      },
+      {
+       "para_id": "doc_043#p2",
+       "resolution_type": "Credibility",
+       "why": "柬方国防部单方称泰军继续袭击，与泰方说法相反。"
+      },
+      {
+       "para_id": "doc_081#p10",
+       "resolution_type": "Credibility",
+       "why": "泰方事后说明称柬方先使用重武器，非独立核验且未直接证明率先开火。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_003#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段是2026年12月泰方对柬方占领指控的抗议，与2025年12月谁先开火无直接关系。"
+     },
+     {
+      "para_id": "doc_003#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段是停火后部队位置与非法占领之争，不涉及先开火判定。"
+     },
+     {
+      "para_id": "doc_003#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段是停火后安全措施合规性表态，与先开火问题无关。"
+     },
+     {
+      "para_id": "doc_003#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段呼吁柬方落实排雷等降级措施，不涉及谁先动武。"
+     },
+     {
+      "para_id": "doc_006#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "泰方单方称柬方持续违反和挑衅，属被结论列为不可采信的单方说法。"
+     },
+     {
+      "para_id": "doc_006#p4",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "泰方单方称12月8日柬方发动军事攻击，正是结论判为不可采信的A方说法。"
+     },
+     {
+      "para_id": "doc_006#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "泰方单方称柬方使用重武器致伤亡，属单方指控，不能作为先开火依据。"
+     },
+     {
+      "para_id": "doc_006#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "泰方称被迫行使自卫权，隐含柬方先攻击的单方立场，与结论不可判定相张力。"
+     },
+     {
+      "para_id": "doc_009#p10",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "柬方单方称12月8日约05:04泰军先攻击，正是结论判为不可采信的B方说法。"
+     },
+     {
+      "para_id": "doc_009#p11",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "柬方称泰军多日挑衅在先，属单方指控，不能作为先开火依据。"
+     },
+     {
+      "para_id": "doc_009#p12",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "柬方称未还击并拟请东盟观察团调查，属单方声明，结论指出无观察团报告。"
+     },
+     {
+      "para_id": "doc_021#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "中立媒体明确记载双方均指责对方先开火，直接支撑结论中双方互指、无法判定。"
+     },
+     {
+      "para_id": "doc_027#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段为7月24日冲突双方互指，属7月事件，结论明确不适用于本题。"
+     },
+     {
+      "para_id": "doc_029#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段为7月24日泰方称柬方率先开火、柬方称泰军先开火，属7月冲突记录，不适用于本题。"
+     },
+     {
+      "para_id": "doc_030#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段讲12月冲突持续与会议地点分歧，未涉及谁先开火。"
+     },
+     {
+      "para_id": "doc_038#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段为7月时间线中泰方称柬方率先开火，属7月冲突，不适用于本题。"
+     },
+     {
+      "para_id": "doc_038#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段为5月28日短暂交火泰方称柬方率先开火，属5月事件，不适用于本题。"
+     },
+     {
+      "para_id": "doc_040#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "报道明确写双方均指责对方先开火，未作判定，直接支撑结论不可判定。"
+     },
+     {
+      "para_id": "doc_041#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段为7月27日泰方称柬方率先开火，属7月冲突记录，不适用于本题。"
+     },
+     {
+      "para_id": "doc_041#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段为7月28日柬方称泰方先开火，属7月冲突记录，不适用于本题。"
+     },
+     {
+      "para_id": "doc_043#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "泰方单方称柬方使用重武器开火，属结论排除的单方指控，且时点为15日非7—8日"
+     },
+     {
+      "para_id": "doc_043#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "柬方单方称泰军15日继续袭击，属另一极单方指控"
+     },
+     {
+      "para_id": "doc_043#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "仅记双方互指遭袭，未涉7—8日谁先开火的具体判定"
+     },
+     {
+      "para_id": "doc_049#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "讲12月27日停火后局势降温，与谁先动武判定无关"
+     },
+     {
+      "para_id": "doc_052#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "7月27日柬方单方指控，属7月冲突，结论明确不适用于本题"
+     },
+     {
+      "para_id": "doc_052#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "7月冲突泰方单方说法，与12月谁先动武无关"
+     },
+     {
+      "para_id": "doc_053#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "重复泰方15日单方称柬方开火，属被排除的单方指控"
+     },
+     {
+      "para_id": "doc_053#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "柬方15日单方称泰军袭击，属另一极单方指控"
+     },
+     {
+      "para_id": "doc_054#p1",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "泰方第二军区单方称12月7日柬军先开火，正是结论判不可采信的A方说法"
+     },
+     {
+      "para_id": "doc_054#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "泰军方称按交战规则回应，隐含柬方先动武的单方口径"
+     },
+     {
+      "para_id": "doc_054#p3",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "泰总理府称柬方开火、柬国防部称泰军14时15分开火，两方单方指控并列，正是不可判定的核心张力"
+     },
+     {
+      "para_id": "doc_060#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "仅称泰方澄清时间线并撤离居民，未给出可核验的先后凭据"
+     },
+     {
+      "para_id": "doc_061#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "why": "中立媒体记双方互指攻击，与结论'仅记双方互指'一致"
+     },
+     {
+      "para_id": "doc_063#p2",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "泰防长单方称柬方率先开火，属结论排除的A方指控"
+     },
+     {
+      "para_id": "doc_065#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "7月冲突双方互指，结论明确不适用于本题"
+     },
+     {
+      "para_id": "doc_065#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "7月冲突互控先动武，与12月判定无关"
+     },
+     {
+      "para_id": "doc_067#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "明确12月7日冲突双方始终互指先开火，直接支撑不可判定结论"
+     },
+     {
+      "para_id": "doc_068#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "7月24日泰方称柬方率先开枪，属7月冲突，不适用本题"
+     },
+     {
+      "para_id": "doc_070#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "7月冲突互指违反国际法，与12月谁先动武无关"
+     },
+     {
+      "para_id": "doc_072#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "7月冲突互指率先开火，属7月记录，不适用本题"
+     },
+     {
+      "para_id": "doc_074#p3",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "法新社报道双方互指对方先开火，并转述泰军方称柬方攻击致平民伤亡，属结论所排除的单方说法，构成冲突一方。"
+     },
+     {
+      "para_id": "doc_076#p6",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "柬国防部称泰军攻击且柬未还击、泰陆军称柬军首先开火，均为双方单方声明，正是结论判不可判定的对立说法。"
+     },
+     {
+      "para_id": "doc_081#p10",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰方说明称柬方先使用重武器攻击，属被结论排除的单方指控，构成冲突证据。"
+     },
+     {
+      "para_id": "doc_081#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰方文章称柬埔寨是点火者但泰国升级局势，呈现单方归因与相反立场，与结论不可判定形成张力。"
+     },
+     {
+      "para_id": "doc_082#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "记录7月冲突双方致函安理会互指，属另一时段事件，结论明确7月记录不适用于本题。"
+     },
+     {
+      "para_id": "doc_085#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "报道7月24日冲突双方均称对方先开火，属7月事件，与12月判定无直接关系。"
+     },
+     {
+      "para_id": "doc_090#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰军方称柬向平民区发射火箭，属单方指控，构成冲突一方。"
+     },
+     {
+      "para_id": "doc_090#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰政府呼吁联合国调查并称柬暴行，属单方指控与归责，构成冲突证据。"
+     },
+     {
+      "para_id": "doc_090#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰军方称行动系自卫、指柬蓄意野蛮，属单方说法，与结论不可判定形成张力。"
+     },
+     {
+      "para_id": "doc_090#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "柬方称7月24日泰国先攻击，属7月事件，不适用于12月判定。"
+     },
+     {
+      "para_id": "doc_090#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "柬方强调被动未主动出击，属7月冲突单方说法，与12月问题无直接关系。"
+     },
+     {
+      "para_id": "doc_091#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰军方称柬军7月24日率先开火，属7月事件，结论明确不适用于本题。"
+     },
+     {
+      "para_id": "doc_091#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "柬国防部称泰军7月率先开火，属7月事件，与12月判定无直接关系。"
+     },
+     {
+      "para_id": "doc_091#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "报道7月边境冲突及外交降级，属背景性7月事件。"
+     },
+     {
+      "para_id": "doc_092#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰方指责柬越界袭击构成战争罪行，属单方归责指控，构成冲突一方。"
+     },
+     {
+      "para_id": "doc_092#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰方称柬向平民区发射火箭并呼吁调查，属单方指控，构成冲突证据。"
+     },
+     {
+      "para_id": "doc_092#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰军方称行动纯属自卫、指柬侵略，属单方说法，与结论不可判定形成张力。"
+     },
+     {
+      "para_id": "doc_092#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "柬方称7月24日泰国先发制人，属7月事件，不适用于12月判定。"
+     },
+     {
+      "para_id": "doc_092#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "柬方坚称冲突由泰国先挑起，属7月冲突单方说法，与12月问题无直接关系。"
+     },
+     {
+      "para_id": "doc_095#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "报道7月24日以来冲突双方互指并同意停火，属7月事件背景，与12月判定无直接关系。"
+     },
+     {
+      "para_id": "doc_096#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅泛称12月7日擦枪走火为导火索，未指明谁先开火，与A/B判定无直接关系。"
+     },
+     {
+      "para_id": "doc_098#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "记录的是7月24日交火，属结论明确排除适用的7月冲突，与12月谁先动武无关。"
+     },
+     {
+      "para_id": "doc_098#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "7月冲突双方互指率先挑起，属另一时段，不适用于12月判定。"
+     },
+     {
+      "para_id": "doc_099#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "7月24日双方均称对方先开火，是7月记录，结论已声明不适用于本题。"
+     },
+     {
+      "para_id": "doc_099#p11",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "7月冲突互指率先开火及领导人表态，与12月谁先动武无直接关系。"
+     },
+     {
+      "para_id": "doc_099#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "洪森称柬边境遭泰炮击，属7月冲突单方说法，不涉及12月事件。"
+     },
+     {
+      "para_id": "doc_099#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "洪森称泰军先攻击，属7月冲突单方陈述，与12月判定无关。"
+     },
+     {
+      "para_id": "doc_099#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "洪玛奈致信安理会称泰军袭击，属7月冲突单方指控，不适用于12月。"
+     },
+     {
+      "para_id": "doc_100#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰军方称7月26日柬军开火后还击，属7月时段，与12月谁先动武无关。"
+     },
+     {
+      "para_id": "doc_103#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰陆军通报7月24日柬方率先开火及柬方反指，属7月冲突记录，结论已排除适用。"
+     },
+     {
+      "para_id": "doc_103#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰陆军称柬方发射火箭弹、洪森称遭泰炮击，均为7月冲突单方说法，与12月无关。"
+     },
+     {
+      "para_id": "doc_103#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "地雷事件及7月23日导火索属7月冲突背景，不涉及12月谁先动武。"
+     },
+     {
+      "para_id": "doc_105#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "人民日报时间线记7月24日交火，属7月冲突，结论已声明不适用于本题。"
+     }
+    ],
+    "review": {
+     "risks": [
+      {
+       "code": "R4",
+       "severity": "medium",
+       "why": "“无东盟观察团报告、两军联络记录或弹道/监控时序等独立凭据”是证据未载明的消极断言，应改为“现有证据中未见”，否则理由强于材料。"
+      }
+     ]
+    }
+   }
+  },
+  "q_003": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "最强论证只能搭出间接线索链：有记者转述西方媒体称中国向柬提供大量武器援助并质疑偏帮（doc_023#p2）；有报道标题称泰军在柬军阵地缴获中国武器（doc_020#p1）；有分析称柬深度依赖中国军事合作、装备含中国制坦克与防空系统（doc_078#p6）；外交部答问承认中柬开展正常军备合作（doc_007#p6、p7；doc_024#p1）。但这些只支持存在质疑与军备合作迹象，不能单独证明“大量”或“偏帮”。",
+     "key_evidence": [
+      "doc_023#p2",
+      "doc_020#p1",
+      "doc_078#p6",
+      "doc_007#p6",
+      "doc_007#p7",
+      "doc_024#p1"
+     ],
+     "valid_under": "仅在“存在西方媒体指称、战场缴获中国武器报道及中柬正常军备合作”的弱口径下成立；不能延展为已证实“大量援助”或“偏帮一方”。",
+     "weaknesses": "最大弱点：无直接证据证明“大量”和“偏帮”；直接指称仅为媒体转述（doc_023#p2），缴获武器（doc_020#p1）不能证明国家援助，自媒体分析（doc_078#p6）可信度低；官方明确否认与冲突有关/不针对第三方（doc_007#p7、doc_023#p4、doc_024#p2、doc_029#p2）。若确有大量援助偏帮，应有交付、合同、审批或通知记录，但证据中完全缺席。",
+     "self_assessment": "weak"
+    },
+    {
+     "claim_id": "B",
+     "case": "现有证据中，对“大量武器援助偏帮一方”的唯一直接来源是记者转述西方媒体指控（doc_023#p2），并无交付数量、协议、文件或独立调查。中方多次明确称中柬、中泰正常军备合作不针对第三方、与柬泰边境冲突无关（doc_007#p7、doc_024#p1、doc_029#p2），并称秉持公正劝和促谈（doc_023#p3、doc_023#p4）。澎湃报道仅列“泰军缴获中国武器，外交部回应”标题，无具体事实细节（doc_020#p1）。故在给定证据下，该指控缺乏可证实支撑。",
+     "key_evidence": [
+      "doc_023#p2",
+      "doc_007#p7",
+      "doc_024#p1",
+      "doc_029#p2",
+      "doc_023#p3",
+      "doc_023#p4",
+      "doc_020#p1"
+     ],
+     "valid_under": "限定于给定公开证据口径：所谓“可证实”须有可核查的数量、交付记录、协议、官方文件或独立调查；媒体转述与官方否认均不足以单独证实。",
+     "weaknesses": "doc_020#p1存在“泰军缴获中国武器”报道标题，doc_078#p6称柬埔寨深度依赖中国军事合作，虽无数量与交付细节，仍构成间接线索；官方否认属当事方表态，非独立核实。",
+     "self_assessment": "moderate"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "关于‘中国是否向柬埔寨提供大量武器援助并因此在柬泰边境冲突中偏帮一方’这一指称，是否已有可核查证据支撑；证据标准为可核查的数量、交付记录、协议、官方文件或独立调查。",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "A与B为同一命题的正反判断，应直接比较。doc_023#p2仅证明存在西方媒体指称及记者转述，不等于指称内容已被证实；doc_020#p1的‘泰军缴获中国武器’是标题式战场报道，不能直接等同于国家‘大量援助’；doc_007#p7、doc_024#p2、doc_029#p2所述‘正常军备合作’也不等于承认‘大量援助偏帮’。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_007#p7;doc_024#p2;doc_029#p2",
+      "note": "A所依赖的早期指称主要见doc_023#p2的记者转述（约2025年12月记者会）及doc_020#p1的2025-12-17标题式报道。2026-08-12外交部答问（doc_007#p7、doc_024#p2、doc_029#p2）后续明确中柬、中泰为正常军备合作、不针对第三方、与柬泰边境冲突无关，且未出现任何交付数量或独立核实；A的‘有可证实证据’结论被后续更完整口径削弱。此处‘superseded_by B’指证据结论上的取代，不是事实发生时间上的取代。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "核心指称仅见记者转述西方媒体报道（doc_023#p2），未给出原始报道、具名信源、数量、交付清单或独立调查，属转述/单方指称，不能作为可证实证据。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_020#p1仅为澎湃新闻列表中的标题式条目‘泰军缴获中国武器，外交部回应’，无缴获时间地点、武器型号数量、溯源鉴定，且属泰方单方说法，不能证明中国国家援助。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_078#p6为自媒体转述/分析（同源簇S64，可信度0.6），称柬埔寨‘深度依赖中国军事合作’不能作为独立证据。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "同源簇S13（doc_007#p7、doc_024#p2）与S31（doc_029#p2）实质为同一外交部表态的不同转载；S25/S26（doc_023#p3、doc_023#p4）为同一记者会，只算一个独立来源，不能叠加证明A。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "支持B的官方否认（doc_007#p7、doc_024#p2、doc_029#p2、doc_023#p3、doc_023#p4）均属中方单方声明或同源转载，不能作为独立核实；B应表述为‘公开证据不足’，不能表述为‘事实不存在’。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_076#p1为自媒体评论（同源簇S62），仅称中方不偏袒，属转述/评论，不能独立佐证B。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "武器交付合同、出口许可或审批文件、海关或物流记录、数量清单、交付时间地点、受援单位签收记录、卫星图像或独立调查、缴获武器溯源鉴定",
+      "note": "若‘大量武器援助偏帮一方’成立，上述记录应至少出现若干；证据清单完全没有，仅有记者转述和标题式缴获报道。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "柬泰冲突中具体使用中国援助武器的战场证据、第三方独立核实或东盟/联合国调查记录",
+      "note": "现有证据无冲突时点与中国交付之间的可核查关联，无法证明‘偏帮’。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "doc_078#p6称柬埔寨‘深度依赖中国军事合作’只能说明长期军贸或依赖关系，不能推出中国在柬泰边境冲突中提供‘大量武器援助’并‘偏帮一方’。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_020#p1标题‘泰军缴获中国武器’不能推出武器由中国政府近期大量援助、用于该冲突或体现偏帮；缺少型号、数量、交付链和溯源。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_007#p6、doc_007#p7、doc_024#p1承认‘正常军备合作’不等于承认‘大量援助’或‘偏帮’；官方同段明确‘不针对第三方、与柬泰边境冲突无关’，A方将其用作间接线索属超出证据。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_023#p2仅证明有记者转述西方媒体指称，不能证明指称内容真实；把‘存在指控’当作‘有可证实证据’是口径偷换。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_023#p3、doc_023#p4、doc_007#p7等中方‘公正公允/劝和促谈/正常合作’属当事方单方表态，不能独立证明‘未偏帮’；B只能支持‘公开证据不足以证实A’，不能越权为‘事实不存在’。"
+     }
+    ]
+   },
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "B"
+      ],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Credibility",
+        "why_rejected": "A仅依赖记者转述西方媒体指称、标题式“缴获中国武器”报道及自媒体分析，无原始报道、数量清单、交付/审批记录或独立调查；本应出现的可核查记录完全缺席，不能据以认定“大量援助”或“偏帮”。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "在给定证据标准下，B更站得住：A的核心指称只有转述与间接线索，缺少可核查的交付、合同、审批、海关物流或独立调查记录；官方“正常军备合作、不针对第三方、与冲突无关”的表态虽属单方，但结合证据缺席，只能认定公开证据不足以证实A，不能断言事实不存在。",
+      "intermediate_conclusion": "该说法目前无可核查证据支撑，仅有西方媒体指称的记者转述及标题式、自媒体式间接线索；可核查的交付记录与独立核实均缺席。",
+      "minority_opinion": "A方认为存在西方媒体报道、泰军缴获中国武器标题、柬埔寨依赖中国军备及中柬正常军备合作等间接线索，可支撑该指称。",
+      "reopen_if": "出现原始西方报道及具名信源、武器交付合同/出口许可/审批文件、海关或物流记录、数量清单、受援签收记录、缴获武器溯源鉴定或第三方独立调查时，应重新评估。"
+     }
+    ],
+    "conclusion": "无可核查证据支撑该说法。直接来源仅为记者转述西方媒体报道，无原始报道、数量、交付或审批记录；“泰军缴获中国武器”仅为标题式报道，不能证明国家“大量援助”或“偏帮”。中方称中柬、中泰正常军备合作不针对第三方、与柬泰边境冲突无关。故只能认定公开证据不足以证实，不能断言事实不存在。",
+    "supporting_evidence": [
+     "doc_007#p7",
+     "doc_023#p4",
+     "doc_023#p3",
+     "doc_024#p1",
+     "doc_029#p2",
+     "doc_024#p2"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_020#p1",
+      "resolution_type": "Credibility",
+      "why": "列出“泰军缴获中国武器”标题式报道，正是结论认定不能证明国家大量援助或偏帮的间接线索，构成冲突另一方。"
+     },
+     {
+      "para_id": "doc_023#p1",
+      "resolution_type": "Credibility",
+      "why": "标题呈现西方媒体质疑中方偏帮一方的说法，即结论中被排除的指控，属冲突证据。"
+     },
+     {
+      "para_id": "doc_023#p2",
+      "resolution_type": "Credibility",
+      "why": "记者转述西方媒体报道中国向柬埔寨提供大量武器援助，正是结论认定无可核查证据支撑的单方指称。"
+     },
+     {
+      "para_id": "doc_078#p6",
+      "resolution_type": "Credibility",
+      "why": "自媒体称柬埔寨深度依赖中国军事合作、边境冲突成为大国影响力投射场，属结论未采信的自媒体式间接线索。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_007#p7",
+      "doc_024#p1",
+      "doc_023#p4"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_023#p2",
+       "resolution_type": "Credibility",
+       "why": "仅为记者转述西方媒体指称，无原始报道、具名信源、数量或交付记录。"
+      },
+      {
+       "para_id": "doc_020#p1",
+       "resolution_type": "Credibility",
+       "why": "仅为标题式“泰军缴获中国武器”报道，无时间地点、型号数量或溯源鉴定，不能证明国家大量援助。"
+      },
+      {
+       "para_id": "doc_078#p6",
+       "resolution_type": "Source_Priority",
+       "why": "自媒体分析称柬埔寨依赖中国军事合作，不能推出中国在柬泰边境冲突中大量援助并偏帮。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_002#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "柬国防部表态支持和平解决边境问题，与武器援助指控无直接关系。"
+     },
+     {
+      "para_id": "doc_002#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅通报柬泰边境局势，未涉及中国武器援助问题。"
+     },
+     {
+      "para_id": "doc_007#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "记者提问提及媒体关注中柬军事装备合作，但回答内容为西班牙相关，与结论无直接关系。"
+     },
+     {
+      "para_id": "doc_007#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "中方明确称中柬、中泰正常军备合作不针对第三方、与柬泰边境冲突无关，直接支撑结论采信的中方说法。"
+     },
+     {
+      "para_id": "doc_007#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "中方劝和促谈表态，属背景性内容，与武器援助指控无直接关系。"
+     },
+     {
+      "para_id": "doc_020#p1",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "列出“泰军缴获中国武器”标题式报道，正是结论认定不能证明国家大量援助或偏帮的间接线索，构成冲突另一方。"
+     },
+     {
+      "para_id": "doc_023#p1",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "标题呈现西方媒体质疑中方偏帮一方的说法，即结论中被排除的指控，属冲突证据。"
+     },
+     {
+      "para_id": "doc_023#p2",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "记者转述西方媒体报道中国向柬埔寨提供大量武器援助，正是结论认定无可核查证据支撑的单方指称。"
+     },
+     {
+      "para_id": "doc_023#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "中方称秉持公正公允立场劝和促谈，间接支撑结论中中方否认偏帮的说法。"
+     },
+     {
+      "para_id": "doc_023#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "中方称同柬泰开展正常防务合作、个别西方媒体企图挑拨，直接支撑结论采信的中方立场。"
+     },
+     {
+      "para_id": "doc_024#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "外交部称中柬、中泰正常军备合作与边境冲突无关，与结论一致，但为重复报道。"
+     },
+     {
+      "para_id": "doc_024#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "重复中方合作不针对第三方、与冲突无关的表态，支撑结论但非最完整来源。"
+     },
+     {
+      "para_id": "doc_029#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "重复外交部中柬军备合作不针对第三方、与冲突无关的表态。"
+     },
+     {
+      "para_id": "doc_029#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "中方劝和促谈表态，属背景性内容，与武器援助指控无直接关系。"
+     },
+     {
+      "para_id": "doc_029#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅报道外交部就相关议题答问，未提供实质内容，与结论无直接关系。"
+     },
+     {
+      "para_id": "doc_076#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "自媒体评论称中方不偏袒任何一方，属场外观点，非可核查证据。"
+     },
+     {
+      "para_id": "doc_078#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体称柬埔寨深度依赖中国军事合作、边境冲突成为大国影响力投射场，属结论未采信的自媒体式间接线索。"
+     },
+     {
+      "para_id": "doc_083#p11",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰军发言人称中国愿做桥梁，与武器援助指控无直接关系。"
+     },
+     {
+      "para_id": "doc_083#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泰军发言人称柬方情报层面无威胁迹象，与武器援助指控无直接关系。"
+     },
+     {
+      "para_id": "doc_085#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅报道柬泰边境冲突伤亡情况，属背景信息，与武器援助指控无直接关系。"
+     }
+    ],
+    "review": {
+     "risks": []
+    }
+   }
+  }
+ },
+ "llm_usage": {
+  "parse": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 1,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "screen": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 16,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "extract": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 29,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "advocate": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 6,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "checker": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 3,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "arbiter": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 3,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "selector": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 7,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "ranker": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "reviewer": {
+   "model": "deepseek-flash",
+   "calls": 2,
+   "cached": 1,
+   "prompt_tokens": 5908,
+   "completion_tokens": 4322,
+   "errors": 0
+  }
+ }
+}

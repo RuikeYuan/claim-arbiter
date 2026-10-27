@@ -1,0 +1,104 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "王虹所说的 discouraged 并非指北大的教学环境或特定教师让她气馁。 ⟷ 王虹所说的 discouraged 原意指北大的教学环境或特定教师让她气馁。",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "王虹所说的 discouraged 并非指北大的教学环境或特定教师让她气馁。"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "王虹所说的 discouraged 原意指北大的教学环境或特定教师让她气馁。"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "原始出处中王虹原话直接说上大学后数学突然变难、需努力和自律多年，felt a little discouraged，未提北大、教学环境或教师；后续核查媒体明确‘北大让她丧失兴趣’是抽离语境放大，B更符合原意。",
+  "why_rejected": "A以被动语态的关系性联想、公众推测和自媒体演绎为主，缺少王虹本人指认北大教学环境或特定教师的原话；原始访谈紧接数学变难与多年努力，教师记录为宋春伟等鼓励。",
+  "adopted_key_evidence": [
+   "doc_004#p5",
+   "doc_010#p4",
+   "doc_015#p5",
+   "doc_008#p12",
+   "doc_029#p6"
+  ],
+  "rejected_key_evidence": [],
+  "evidence_count": {
+   "adopted_linked": 23,
+   "rejected_linked": 2
+  },
+  "intermediate_conclusion": "在‘原意/原始访谈语境’口径下，discouraged指数学难度与学习过程带来的短暂气馁，不是北大教学环境或特定教师让她气馁。",
+  "minority_opinion": "A方认为discouraged的被动/关系性语境及后续公众归因可指向北大数院的竞争氛围或制度环境，特定教师仅泛化联想。",
+  "reopen_if": "若完整原始视频/文字稿出现王虹明确指认北大教学环境或某位教师令其气馁，或出现相关教学评价、投诉、程序记录，应重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法不属实或无可核查证据。 ⟷ 流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法属实，有可核查证据支撑。",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法不属实或无可核查证据。"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法属实，有可核查证据支撑。"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "三项均有官方专门回应与可核验记录：数院王福正、田青春、王立中等教师及地空学院雷军写过推荐信；王虹具备保研资格但因计划出国不参加；毕业合影标注其在场。具体绩点未公开，不能采信“绩点末位”等网传推断。",
+  "why_rejected": "A所依为匿名网帖、自媒体和“有消息称”的转述，且多自述“真假难辨”；推荐信、保研、合照三项均有更高层级官方回应或照片/表彰记录反证，A所称可核查证据缺失。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [],
+  "evidence_count": {
+   "adopted_linked": 11,
+   "rejected_linked": 1
+  },
+  "intermediate_conclusion": "三项流传说法不属实或无可核查证据支撑；仅“确曾流传”有文本记录。",
+  "minority_opinion": "A主张三项属实且有可核查证据，但其依据主要是传言转述；具体绩点等细节未被原始档案证实。",
+  "reopen_if": "若出现数学系拒写推荐信记录、保研未通过或绩点审核原始文件、合照缺席名单/签到记录，或校方原始档案与现回应矛盾，应重评。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "王虹本人对北大的评价整体为正面。 ⟷ 王虹本人对北大的评价整体为负面。",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "王虹本人对北大的评价整体为正面。"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "王虹本人对北大的评价整体为负面。"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "A由王虹本人多处分项自述直接支撑：转系获师生支持鼓励、学习氛围好、训练打下扎实基础并养成好习惯；B依赖的负面词语境指向求学困难与同辈压力，不构成对北大的整体负面评价。",
+  "why_rejected": "B将discouraged、挣扎、压力大等片段拼合为整体负面；完整专访中这些词指数学难度与同辈压力，且本人同时肯定师友支持、氛围和训练基础，无整体否定北大的原话。",
+  "adopted_key_evidence": [
+   "doc_003#p3",
+   "doc_003#p4",
+   "doc_003#p5",
+   "doc_023#p3",
+   "doc_023#p2",
+   "doc_026#p4",
+   "doc_026#p5",
+   "doc_023#p1"
+  ],
+  "rejected_key_evidence": [
+   "doc_017#p1",
+   "doc_015#p2"
+  ],
+  "evidence_count": {
+   "adopted_linked": 33,
+   "rejected_linked": 4
+  },
+  "intermediate_conclusion": "在“整体评价”口径下，A更站得住：正面分项自述具体且相互印证；B依赖的负面词不指向对北大的整体否定。",
+  "minority_opinion": "B立场：以获奖采访中discouraged、挣扎、压力大等自述，认为她对北大体验偏负面。",
+  "reopen_if": "若出现王虹本人明确整体否定北大培养、师友支持或学习氛围的直接引语，或完整原始访谈文字稿显示discouraged系针对北大机构评价。"
+ }
+]

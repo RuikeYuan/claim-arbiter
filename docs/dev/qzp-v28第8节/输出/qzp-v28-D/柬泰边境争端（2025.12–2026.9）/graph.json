@@ -1,0 +1,2300 @@
+[
+ {
+  "question_id": "q_001",
+  "nodes": [
+   {
+    "id": "q_001",
+    "type": "question",
+    "label": "泰方称两次出动F-16打击柬军事目标，柬方称境内军事设施未遭空袭，哪一方有可核查证据支持？"
+   },
+   {
+    "id": "q_001/C",
+    "type": "conclusion",
+    "label": "双方均未提供可独立核查的证据。A方仅有泰陆军发言人“两次出动F-16”及泰军方“摧毁两处军事设施”的宣布和媒体转引；B方仅有柬国防部对网传视频的辟谣，泰方照片被指缺地理坐标、时间水印，泰空军承认执行任务但未提供空袭实况影像。公开信息层面无法判定实际打击或未遭空袭，A、B并列。",
+    "confidence": 0.351,
+    "tier": "低"
+   },
+   {
+    "id": "q_001/G1",
+    "type": "intermediate",
+    "label": "2025年7月24日泰军是否两次F-16打击柬军事目标、柬军事设施是否未遭空袭，公开信息层面不可判定，A、B并列。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_001/A",
+    "type": "claim",
+    "label": "泰方两次出动F-16打击柬军事目标有可核查证据支持",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/B",
+    "type": "claim",
+    "label": "柬方境内军事设施未遭空袭有可核查证据支持",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/doc_002#p11",
+    "type": "evidence",
+    "para_id": "doc_002#p11",
+    "doc_id": "doc_002",
+    "label": "柬国防部称所有军事准备均在柬埔寨领土内进行，仅为捍卫领土完整。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_002#p12",
+    "type": "evidence",
+    "para_id": "doc_002#p12",
+    "doc_id": "doc_002",
+    "label": "柬国防部表示武装部队支持和平解决边境问题，并呼吁公众和媒体只依赖官方核实信息。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_002#p8",
+    "type": "evidence",
+    "para_id": "doc_002#p8",
+    "doc_id": "doc_002",
+    "label": "柬埔寨国防部就柬泰边境局势向公众及国内外媒体发布最新情况通报。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_003#p2",
+    "type": "evidence",
+    "para_id": "doc_003#p2",
+    "doc_id": "doc_003",
+    "label": "泰国外交部称泰方遵守双边协议，强烈抗议柬方关于泰方非法占领和军事活动的指控。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_003#p4",
+    "type": "evidence",
+    "para_id": "doc_003#p4",
+    "doc_id": "doc_003",
+    "label": "泰国外交部称停火后维持现有部队阵地是遵守联合声明降级措施，否认构成领土占领。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_003#p6",
+    "type": "evidence",
+    "para_id": "doc_003#p6",
+    "doc_id": "doc_003",
+    "label": "泰国外交部称停火后泰军安全措施完全符合联合声明第6段，不采取进入对方领空等挑衅行动。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_008#p12",
+    "type": "evidence",
+    "para_id": "doc_008#p12",
+    "doc_id": "doc_008",
+    "label": "柬文化与美术部2026年1月12日声明称泰军炸弹和炮击严重损毁柏威夏寺建筑。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_008#p2",
+    "type": "evidence",
+    "para_id": "doc_008#p2",
+    "doc_id": "doc_008",
+    "label": "柬埔寨王国政府详细说明泰军攻击造成柏威夏寺562处受损点。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_008#p8",
+    "type": "evidence",
+    "para_id": "doc_008#p8",
+    "doc_id": "doc_008",
+    "label": "ICC会议审议2025年两起事件造成破坏的报告，波及当地社区与旅游业。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_009#p10",
+    "type": "evidence",
+    "para_id": "doc_009#p10",
+    "doc_id": "doc_009",
+    "label": "柬国防部称2025年12月8日晨泰军在安塞地区攻击柬军并炮击多处寺庙。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_009#p12",
+    "type": "evidence",
+    "para_id": "doc_009#p12",
+    "doc_id": "doc_009",
+    "label": "柬国防部称两次袭击中未还击，已第二次通报东盟观察员小组并拟请其调查。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_009#p8",
+    "type": "evidence",
+    "para_id": "doc_009#p8",
+    "doc_id": "doc_009",
+    "label": "柬埔寨国防部发言人新闻稿称泰军发动两次袭击，柬方坚守和平。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_027#p2",
+    "type": "evidence",
+    "para_id": "doc_027#p2",
+    "doc_id": "doc_027",
+    "label": "泰国军方宣布出动F-16战机摧毁柬方两处军事设施。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_043#p2",
+    "type": "evidence",
+    "para_id": "doc_043#p2",
+    "doc_id": "doc_043",
+    "label": "柬埔寨国防部称泰军出动F-16空袭柬多地，内政部通报平民伤亡。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_053#p2",
+    "type": "evidence",
+    "para_id": "doc_053#p2",
+    "doc_id": "doc_053",
+    "label": "柬埔寨国防部称泰军出动F-16空袭柬多地，内政部通报平民伤亡。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_065#p10",
+    "type": "evidence",
+    "para_id": "doc_065#p10",
+    "doc_id": "doc_065",
+    "label": "泰国军方承认出动F-16战机与无人机进行空袭。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_001/doc_072#p2",
+    "type": "evidence",
+    "para_id": "doc_072#p2",
+    "doc_id": "doc_072",
+    "label": "网传泰军空袭视频实为2023年俄乌画面，柬国防部辟谣称境内军事设施未遭空袭。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_072#p3",
+    "type": "evidence",
+    "para_id": "doc_072#p3",
+    "doc_id": "doc_072",
+    "label": "泰国空军承认出动F-16执行任务，但未提供空袭实况影像。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_074#p3",
+    "type": "evidence",
+    "para_id": "doc_074#p3",
+    "doc_id": "doc_074",
+    "label": "法新社报道泰军方称柬方武器攻击致9名平民死亡14人受伤，上午10时58分泰军方宣布出动F-16摧毁柬方两处军事设施。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_075#p2",
+    "type": "evidence",
+    "para_id": "doc_075#p2",
+    "doc_id": "doc_075",
+    "label": "泰军方宣称“精准打击”柬埔寨军事基地的照片在社交平台传播，战机轰鸣声划破东南亚夜空。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_075#p3",
+    "type": "evidence",
+    "para_id": "doc_075#p3",
+    "doc_id": "doc_075",
+    "label": "柬方坚称泰方说法是“假消息”，反驳称摧毁第8、第9轻步兵师指挥部纯属虚构；泰方公布4架F-16空袭照片。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_075#p4",
+    "type": "evidence",
+    "para_id": "doc_075#p4",
+    "doc_id": "doc_075",
+    "label": "泰方宣称的打击时间有10:58与下午两个版本，打击目标数量从“两处”变为“多个”，专家称信息战占七成。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_075#p5",
+    "type": "evidence",
+    "para_id": "doc_075#p5",
+    "doc_id": "doc_075",
+    "label": "数字取证专家发现泰军方空袭照片缺乏地理坐标、时间水印等关键元数据，无法验证拍摄地点和时间。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_081#p10",
+    "type": "evidence",
+    "para_id": "doc_081#p10",
+    "doc_id": "doc_081",
+    "label": "泰陆军发言人称因柬方先以重武器攻击，泰军需请求F-16支援以摧毁柬方攻击能力。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_081#p11",
+    "type": "evidence",
+    "para_id": "doc_081#p11",
+    "doc_id": "doc_081",
+    "label": "泰陆军发言人称泰方仅针对军事目标，并依比例原则谨慎行动以限制损害。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_081#p4",
+    "type": "evidence",
+    "para_id": "doc_081#p4",
+    "doc_id": "doc_081",
+    "label": "泰陆军发言人称有关信息缺乏明确来源且内容歪曲、不符实地情况，系单方面听取柬方信息。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_081#p9",
+    "type": "evidence",
+    "para_id": "doc_081#p9",
+    "doc_id": "doc_081",
+    "label": "泰陆军发言人称泰军各军种协调适当，军事行动并非仅因士兵踩雷而回应。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_082#p8",
+    "type": "evidence",
+    "para_id": "doc_082#p8",
+    "doc_id": "doc_082",
+    "label": "报告称泰柬冲突自7月24日开始，泰方24日在柬埔寨实施空袭，泰当局称冲突致1名士兵和14名平民死亡。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_085#p2",
+    "type": "evidence",
+    "para_id": "doc_085#p2",
+    "doc_id": "doc_085",
+    "label": "泰国陆军发言人24日表示，泰国当天打击柬埔寨军事目标，包括两次出动F-16战机实施打击。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_085#p6",
+    "type": "evidence",
+    "para_id": "doc_085#p6",
+    "doc_id": "doc_085",
+    "label": "泰国陆军第二军区称当天出动空军F-16战机摧毁柬埔寨两处军事设施。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_088#p4",
+    "type": "evidence",
+    "para_id": "doc_088#p4",
+    "doc_id": "doc_088",
+    "label": "泰国军方表示泰方当日出动F-16战机摧毁柬方两处军事设施。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_089#p3",
+    "type": "evidence",
+    "para_id": "doc_089#p3",
+    "doc_id": "doc_089",
+    "label": "7月24日上午泰国指责柬埔寨挑起事端，并出动F-16战机对柬实施空袭。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_001/doc_098#p3",
+    "type": "evidence",
+    "para_id": "doc_098#p3",
+    "doc_id": "doc_098",
+    "label": "泰国方面投入多架F-16战机对柬埔寨两个军区司令部发起空袭。",
+    "confidence": 0.48
+   },
+   {
+    "id": "q_001/doc_100#p2",
+    "type": "evidence",
+    "para_id": "doc_100#p2",
+    "doc_id": "doc_100",
+    "label": "柬埔寨国防部称泰军当天炮击柏威夏寺及班迭棉吉省平民区，使用迫击炮、重机枪和无人机。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_101#p8",
+    "type": "evidence",
+    "para_id": "doc_101#p8",
+    "doc_id": "doc_101",
+    "label": "社交媒体画面显示泰国战机对柬埔寨境内目标实施定点打击，爆炸后烟柱升腾。",
+    "confidence": 0.48
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_001/C",
+    "to": "q_001",
+    "type": "answers"
+   },
+   {
+    "from": "q_001/G1",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/A",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/B",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/doc_002#p11",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_002#p12",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_002#p8",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_003#p2",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_003#p4",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_003#p6",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_008#p12",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_008#p2",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_008#p8",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_009#p10",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_009#p10",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_009#p12",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_009#p12",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_009#p8",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_027#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_043#p2",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_053#p2",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_065#p10",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_072#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_072#p2",
+    "to": "q_001/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_072#p3",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_072#p3",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_074#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_075#p2",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_075#p3",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_075#p3",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_075#p4",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_075#p5",
+    "to": "q_001/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_081#p10",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_081#p11",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_081#p4",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_081#p4",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_081#p9",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_082#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_082#p8",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_085#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_085#p2",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_085#p6",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_088#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_089#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_098#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_100#p2",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_101#p8",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_072#p2",
+    "doc_072#p3",
+    "doc_075#p5"
+   ],
+   "conflict": [
+    "doc_085#p2",
+    "doc_027#p2",
+    "doc_085#p6",
+    "doc_075#p3",
+    "doc_075#p4",
+    "doc_043#p2",
+    "doc_074#p3",
+    "doc_081#p10"
+   ]
+  }
+ },
+ {
+  "question_id": "q_002",
+  "nodes": [
+   {
+    "id": "q_002",
+    "type": "question",
+    "label": "泰方称柬方率先开火、柬方称泰军率先开火，现有记录能否判定2025年12月边境冲突谁先动武？"
+   },
+   {
+    "id": "q_002/C",
+    "type": "conclusion",
+    "label": "现有记录不能判定2025年12月边境冲突谁先动武。可确定：泰方12月7—8日称柬方率先开火，柬方称12月7日14时15分及12月8日约05:04泰军先攻击，双方均系单方声明；中立媒体仅记双方互指。无东盟观察团报告、两军联络记录或弹道/监控时序等独立凭据，故A、B均不可判定、不能采信；7月冲突记录不适用于本题。",
+    "confidence": 0.546,
+    "tier": "中"
+   },
+   {
+    "id": "q_002/G1",
+    "type": "intermediate",
+    "label": "G1不可判定：A、B并列，均不能作为已发生事实采信。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "2025年12月边境冲突中柬方率先开火",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "2025年12月边境冲突中泰军率先开火",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/doc_003#p2",
+    "type": "evidence",
+    "para_id": "doc_003#p2",
+    "doc_id": "doc_003",
+    "label": "泰国外交部抗议柬方关于泰方非法占领和军事行动的指控，称其毫无根据。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_003#p4",
+    "type": "evidence",
+    "para_id": "doc_003#p4",
+    "doc_id": "doc_003",
+    "label": "泰方称停火后维持部队位置是遵守联合声明降级措施，否认非法占领。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_003#p6",
+    "type": "evidence",
+    "para_id": "doc_003#p6",
+    "doc_id": "doc_003",
+    "label": "泰方称停火后安全措施完全符合联合声明第6段不挑衅条款。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_003#p9",
+    "type": "evidence",
+    "para_id": "doc_003#p9",
+    "doc_id": "doc_003",
+    "label": "泰国外交部呼吁柬埔寨立即落实联合声明中的降级措施，特别是人道主义排雷。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_006#p3",
+    "type": "evidence",
+    "para_id": "doc_006#p3",
+    "doc_id": "doc_006",
+    "label": "泰方称柬方持续违反规定并进行挑衅。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_006#p4",
+    "type": "evidence",
+    "para_id": "doc_006#p4",
+    "doc_id": "doc_006",
+    "label": "泰国防部称2025年12月8日上午柬埔寨发动军事攻击，此前泰外交部已出示柬方违反禁雷公约的证据。",
+    "confidence": 0.92
+   },
+   {
+    "id": "q_002/doc_006#p7",
+    "type": "evidence",
+    "para_id": "doc_006#p7",
+    "doc_id": "doc_006",
+    "label": "泰方称柬方使用重武器致泰军伤亡及民用设施损毁，表明柬军方未遵守联合声明。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_006#p8",
+    "type": "evidence",
+    "para_id": "doc_006#p8",
+    "doc_id": "doc_006",
+    "label": "泰国国防部长声明称泰国被迫依国际法行使自卫权，保护领土及军民安全。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_009#p10",
+    "type": "evidence",
+    "para_id": "doc_009#p10",
+    "doc_id": "doc_009",
+    "label": "柬埔寨国防部发言人称2025年12月8日约05:04泰军向柬军发动攻击并继续以坦克射击多处。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_002/doc_009#p11",
+    "type": "evidence",
+    "para_id": "doc_009#p11",
+    "doc_id": "doc_009",
+    "label": "柬方称此次攻击发生在泰军多日挑衅之后，尤以昨日Prorlean Thmar地区事件意在挑起对抗。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_009#p12",
+    "type": "evidence",
+    "para_id": "doc_009#p12",
+    "doc_id": "doc_009",
+    "label": "柬方称两次袭击期间未予还击，并已通报东盟观察团拟请其调查，谴责泰方违反联合声明。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_021#p2",
+    "type": "evidence",
+    "para_id": "doc_021#p2",
+    "doc_id": "doc_021",
+    "label": "泰柬边境7日爆发激烈冲突，双方均指责对方先开火；泰军称柬军向泰方多地开火，柬方称超19万人逃离家园。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_027#p1",
+    "type": "evidence",
+    "para_id": "doc_027#p1",
+    "doc_id": "doc_027",
+    "label": "24日上午泰柬军队在边境争议地区交火，柬国防部和泰国军队均指责对方首先开火。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_029#p12",
+    "type": "evidence",
+    "para_id": "doc_029#p12",
+    "doc_id": "doc_029",
+    "label": "泰国陆军称24日柬方率先开火，柬埔寨国防部则称泰军首先开火，柬军行使自卫权。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_030#p1",
+    "type": "evidence",
+    "para_id": "doc_030#p1",
+    "doc_id": "doc_030",
+    "label": "柬泰边境冲突持续17天，柬方要求改会议地点遭拒，柬方称边境战斗仍在持续。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_038#p12",
+    "type": "evidence",
+    "para_id": "doc_038#p12",
+    "doc_id": "doc_038",
+    "label": "新华网时间线记录7月27日泰国外交部称柬方率先开火，7月28日柬国防部称泰方凌晨率先开火。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_038#p2",
+    "type": "evidence",
+    "para_id": "doc_038#p2",
+    "doc_id": "doc_038",
+    "label": "新华网时间线称5月28日柬泰边境短暂交火致1名柬士兵死亡，泰方称柬方率先开火并还击。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_040#p2",
+    "type": "evidence",
+    "para_id": "doc_040#p2",
+    "doc_id": "doc_040",
+    "label": "报道称柬泰双方均指责对方“先开火”，未给出判定谁先动武的结论。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_041#p4",
+    "type": "evidence",
+    "para_id": "doc_041#p4",
+    "doc_id": "doc_041",
+    "label": "时间线称7月27日泰国外交部说柬方当天清晨率先开火，柬国防部称8万柬平民逃离家园。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_041#p5",
+    "type": "evidence",
+    "para_id": "doc_041#p5",
+    "doc_id": "doc_041",
+    "label": "柬埔寨国防部发言人称泰方7月28日凌晨率先向柬方开火，泰方则称柬方攻击彻夜未停。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_043#p1",
+    "type": "evidence",
+    "para_id": "doc_043#p1",
+    "doc_id": "doc_043",
+    "label": "泰国国防部15日通报称柬埔寨当天使用重型武器向泰国边境多地开火，泰国进行反击。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_043#p2",
+    "type": "evidence",
+    "para_id": "doc_043#p2",
+    "doc_id": "doc_043",
+    "label": "柬埔寨国防部15日声明称当天泰国军队继续对柬埔寨多地发动袭击，包括F-16空袭、炮击和无人机袭击。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_043#p3",
+    "type": "evidence",
+    "para_id": "doc_043#p3",
+    "doc_id": "doc_043",
+    "label": "15日泰国和柬埔寨均称遭到对方袭击，泰方称将打击军事威胁目标，柬方称保持高度警惕。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_049#p3",
+    "type": "evidence",
+    "para_id": "doc_049#p3",
+    "doc_id": "doc_049",
+    "label": "洪森1月7日表示柬方致力于执行停火协议，自2025年12月27日签署停火联合声明以来边境形势总体降温。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_052#p1",
+    "type": "evidence",
+    "para_id": "doc_052#p1",
+    "doc_id": "doc_052",
+    "label": "柬国防部发言人称7月27日2时至6时泰军继续侵犯柬领土，向柏威夏省和奥多棉吉省发射炮弹并发动地面进攻，柬军反击。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_052#p3",
+    "type": "evidence",
+    "para_id": "doc_052#p3",
+    "doc_id": "doc_052",
+    "label": "泰方里差称自27日4时以来柬军仍未停火并向素林府和乌汶府开火，泰方使用远程火炮反击；泰方数据称冲突致13名平民丧生、7名士兵阵亡。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_053#p1",
+    "type": "evidence",
+    "para_id": "doc_053#p1",
+    "doc_id": "doc_053",
+    "label": "15日泰柬均称遭对方袭击，泰国国防部通报称柬埔寨当天使用重型武器向泰边境多地开火，泰国进行反击。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_053#p2",
+    "type": "evidence",
+    "para_id": "doc_053#p2",
+    "doc_id": "doc_053",
+    "label": "柬埔寨国防部15日声明称当天泰国军队继续对柬多地发动袭击，包括F-16空袭、炮击和无人机袭击；内政部称冲突致13名平民死亡、74人受伤、超40万人流离失所。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_054#p1",
+    "type": "evidence",
+    "para_id": "doc_054#p1",
+    "doc_id": "doc_054",
+    "label": "泰国第二军区称12月7日下午柬军在普帕莱克等地开火致2名泰兵受伤，泰军还击。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_054#p2",
+    "type": "evidence",
+    "para_id": "doc_054#p2",
+    "doc_id": "doc_054",
+    "label": "泰国军方公告称12月7日泰柬边境冲突致两名士兵受伤，泰方按交战规则回应。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_054#p3",
+    "type": "evidence",
+    "para_id": "doc_054#p3",
+    "doc_id": "doc_054",
+    "label": "泰总理府称因柬方开火泰军反击；柬国防部称泰军14时15分开火，柬方未还击。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_060#p1",
+    "type": "evidence",
+    "para_id": "doc_060#p1",
+    "doc_id": "doc_060",
+    "label": "泰国陆军第二军区12月8日发声明澄清泰柬边境新一轮交火时间线，泰方一侧四省约70%居民撤离。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_061#p1",
+    "type": "evidence",
+    "para_id": "doc_061#p1",
+    "doc_id": "doc_061",
+    "label": "CCTV国际时讯微博称12月16日泰国国防部新闻发布会通报柬泰边境冲突双方互指对方攻击。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_063#p2",
+    "type": "evidence",
+    "para_id": "doc_063#p2",
+    "doc_id": "doc_063",
+    "label": "泰国副总理兼国防部长普坦证实冲突并称柬方率先开火，泰军被迫还击，双方无人员伤亡。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_065#p1",
+    "type": "evidence",
+    "para_id": "doc_065#p1",
+    "doc_id": "doc_065",
+    "label": "2025年7月26日泰柬边境冲突进入第三天，双方互指挑衅，至少33人死亡、超16.8万人逃离。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_065#p3",
+    "type": "evidence",
+    "para_id": "doc_065#p3",
+    "doc_id": "doc_065",
+    "label": "柬埔寨与泰国官员互相控诉对方首先动武并召回大使，泰方关闭多个边境口岸，双方公布死亡人数。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_067#p2",
+    "type": "evidence",
+    "para_id": "doc_067#p2",
+    "doc_id": "doc_067",
+    "label": "自12月7日爆发的柬泰冲突中双方始终互相指责对方“先开火”，停火谈判进展缓慢。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_068#p1",
+    "type": "evidence",
+    "para_id": "doc_068#p1",
+    "doc_id": "doc_068",
+    "label": "泰国陆军24日表示，当天早上柬埔寨方面在边境地区率先开枪后双方发生冲突；柬国防部发言人称柬士兵与泰士兵发生冲突。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_070#p1",
+    "type": "evidence",
+    "para_id": "doc_070#p1",
+    "doc_id": "doc_070",
+    "label": "2025年7月25日报道，柬泰24日在边境冲突并互相指责对方违反国际法，马来西亚总理安瓦尔呼吁缓和冲突。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_072#p1",
+    "type": "evidence",
+    "para_id": "doc_072#p1",
+    "doc_id": "doc_072",
+    "label": "2025年7月24日柬泰边境骤起冲突，双方互指对方率先开火，外交关系降至冰点。",
+    "confidence": 0.48
+   },
+   {
+    "id": "q_002/doc_074#p3",
+    "type": "evidence",
+    "para_id": "doc_074#p3",
+    "doc_id": "doc_074",
+    "label": "法新社报道柬泰双方均指责对方首先开火，泰军方称柬方攻击致9名平民死亡、14人受伤，并出动F-16摧毁柬方两处军事设施。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_076#p6",
+    "type": "evidence",
+    "para_id": "doc_076#p6",
+    "doc_id": "doc_076",
+    "label": "柬埔寨国防部称泰军在柏威夏省边境发动攻击且柬方未还击；泰国陆军第二军区称柬军在普帕莱克和普兰欣帕孔地区首先开火。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_081#p10",
+    "type": "evidence",
+    "para_id": "doc_081#p10",
+    "doc_id": "doc_081",
+    "label": "泰方说明称并非因泰军踩雷才回应，而是柬方先使用重武器攻击泰军和民用区域，泰军因此请求F-16支援。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_081#p6",
+    "type": "evidence",
+    "para_id": "doc_081#p6",
+    "doc_id": "doc_081",
+    "label": "泰方文章称虽柬埔寨是点火者，但泰国反而升级局势造成严重损失，并称边境争端是为曼谷选举造势。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_082#p12",
+    "type": "evidence",
+    "para_id": "doc_082#p12",
+    "doc_id": "doc_082",
+    "label": "柬泰互相指责对方挑起冲突：泰国致函安理会称柬军7月24日首先开火，柬埔寨致函称泰国发动无端预谋攻击。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_085#p1",
+    "type": "evidence",
+    "para_id": "doc_085#p1",
+    "doc_id": "doc_085",
+    "label": "泰柬士兵24日在边境冲突，双方均称对方先开火，泰方通报13名平民和1名士兵死亡。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_090#p2",
+    "type": "evidence",
+    "para_id": "doc_090#p2",
+    "doc_id": "doc_090",
+    "label": "泰国军方称柬埔寨向泰国平民区发射BM-21火箭，造成学校医院民楼受损。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_090#p3",
+    "type": "evidence",
+    "para_id": "doc_090#p3",
+    "doc_id": "doc_090",
+    "label": "泰国政府呼吁联合国调查，维泰将军称柬埔寨暴行不应被忽视。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_090#p4",
+    "type": "evidence",
+    "para_id": "doc_090#p4",
+    "doc_id": "doc_090",
+    "label": "泰国军方称其军事行动系依《联合国宪章》第51条的自卫，仅针对柬军事目标。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_090#p5",
+    "type": "evidence",
+    "para_id": "doc_090#p5",
+    "doc_id": "doc_090",
+    "label": "柬埔寨官方称事发当天7月24日首先发动攻击的是泰国，袭击柏威夏省和奥多棉吉省。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_002/doc_090#p6",
+    "type": "evidence",
+    "para_id": "doc_090#p6",
+    "doc_id": "doc_090",
+    "label": "柬埔寨方面强调自己一直被动、未主动出击，泰国才是幕后策划者。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_091#p1",
+    "type": "evidence",
+    "para_id": "doc_091#p1",
+    "doc_id": "doc_091",
+    "label": "泰国军方称柬埔寨军队7月24日在边境塔门通寺附近率先开火，双方发生交火。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_091#p2",
+    "type": "evidence",
+    "para_id": "doc_091#p2",
+    "doc_id": "doc_091",
+    "label": "柬埔寨国防部发言人证实交火，称泰国军队率先向柬军开火，柬军依法自卫反制。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_091#p3",
+    "type": "evidence",
+    "para_id": "doc_091#p3",
+    "doc_id": "doc_091",
+    "label": "柬埔寨媒体报道两国军队在柬埔寨奥多棉吉省边境爆发冲突，7月23日双方降低外交关系等级。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_092#p1",
+    "type": "evidence",
+    "para_id": "doc_092#p1",
+    "doc_id": "doc_092",
+    "label": "泰国维泰将军公开指责柬埔寨越界袭击构成战争罪行，违反国际人道法。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_092#p2",
+    "type": "evidence",
+    "para_id": "doc_092#p2",
+    "doc_id": "doc_092",
+    "label": "泰方称柬埔寨向泰国平民区发射BM-21火箭，破坏学校医院居民楼，泰政府呼吁联合国调查。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_092#p4",
+    "type": "evidence",
+    "para_id": "doc_092#p4",
+    "doc_id": "doc_092",
+    "label": "泰国军方称泰方行动纯属自卫，依《联合国宪章》第51条仅打击柬军事目标，指柬行为属侵略。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_002/doc_092#p5",
+    "type": "evidence",
+    "para_id": "doc_092#p5",
+    "doc_id": "doc_092",
+    "label": "柬方称7月24日泰国先发制人攻击柏威夏省和奥多棉吉省，柬被迫自卫。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_092#p6",
+    "type": "evidence",
+    "para_id": "doc_092#p6",
+    "doc_id": "doc_092",
+    "label": "柬方坚称所有攻击和冲突都是泰国先挑起，自己被迫回应。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_095#p2",
+    "type": "evidence",
+    "para_id": "doc_095#p2",
+    "doc_id": "doc_095",
+    "label": "柬泰24日以来边境冲突，双方互相指责对方违反国际法，28日会谈同意停火。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_096#p2",
+    "type": "evidence",
+    "para_id": "doc_096#p2",
+    "doc_id": "doc_096",
+    "label": "去年10月泰柬签停火协议未完全执行，12月7日边境擦枪走火成为本轮冲突导火索。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_098#p2",
+    "type": "evidence",
+    "para_id": "doc_098#p2",
+    "doc_id": "doc_098",
+    "label": "据央视新闻报道，当地时间7月24日上午泰国与柬埔寨在两国边境地区发生交火。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_098#p3",
+    "type": "evidence",
+    "para_id": "doc_098#p3",
+    "doc_id": "doc_098",
+    "label": "泰军F-16空袭柬军区司令部，柬用火箭炮炮击泰境内，两国均指责对方率先挑起冲突。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_099#p1",
+    "type": "evidence",
+    "para_id": "doc_099#p1",
+    "doc_id": "doc_099",
+    "label": "2025年7月24日泰柬士兵在边境冲突，双方均称对方先开火并互相指责违反国际法。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_099#p11",
+    "type": "evidence",
+    "para_id": "doc_099#p11",
+    "doc_id": "doc_099",
+    "label": "双方互相指责对方率先开火，佩通坦和洪玛奈均表示不希望冲突升级。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_099#p4",
+    "type": "evidence",
+    "para_id": "doc_099#p4",
+    "doc_id": "doc_099",
+    "label": "柬埔寨参议院主席洪森称奥多棉吉省和柏威夏省边境地区遭泰国炮击。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_099#p5",
+    "type": "evidence",
+    "para_id": "doc_099#p5",
+    "doc_id": "doc_099",
+    "label": "洪森表示泰国士兵开始攻击柬军，柬军别无选择只能反击。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_099#p6",
+    "type": "evidence",
+    "para_id": "doc_099#p6",
+    "doc_id": "doc_099",
+    "label": "洪玛奈致信联合国安理会主席，称泰国武装部队袭击柬方边境阵地。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_100#p12",
+    "type": "evidence",
+    "para_id": "doc_100#p12",
+    "doc_id": "doc_100",
+    "label": "泰国军方称7月26日柬军人向泰士兵开火后泰军还击。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_103#p3",
+    "type": "evidence",
+    "para_id": "doc_103#p3",
+    "doc_id": "doc_103",
+    "label": "泰陆军通报称24日8时20分许柬方在距泰基地约200米处率先开火，柬方则指责泰军使用重武器袭击。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_103#p4",
+    "type": "evidence",
+    "para_id": "doc_103#p4",
+    "doc_id": "doc_103",
+    "label": "泰陆军称柬方24日上午向泰社区发射火箭弹；洪森称柬边境遭泰炮击，柬军只能反击。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_103#p8",
+    "type": "evidence",
+    "para_id": "doc_103#p8",
+    "doc_id": "doc_103",
+    "label": "7月16日3名泰士兵被地雷炸伤，泰柬互相指责；7月23日泰巡逻队再遇地雷爆炸，成为新一轮冲突导火索。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_105#p1",
+    "type": "evidence",
+    "para_id": "doc_105#p1",
+    "doc_id": "doc_105",
+    "label": "人民日报微博时间线称7月24日泰柬在边境交火，造成多人伤亡，局势升级。",
+    "confidence": 0.66
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_002/C",
+    "to": "q_002",
+    "type": "answers"
+   },
+   {
+    "from": "q_002/G1",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/doc_003#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_003#p4",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_003#p6",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_003#p9",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_006#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_006#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_006#p7",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_006#p8",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_009#p10",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_009#p11",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_009#p12",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_021#p2",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_021#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_027#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_027#p1",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_029#p12",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_029#p12",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_030#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_030#p1",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_038#p12",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_038#p12",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_038#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_040#p2",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_040#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_041#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_041#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_041#p5",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_043#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p2",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p3",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_049#p3",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_049#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_052#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_052#p1",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_052#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_052#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_053#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_053#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_053#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_053#p2",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_054#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_054#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_054#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_054#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_060#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_061#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_061#p1",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_063#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_065#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_065#p1",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_065#p3",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_065#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_067#p2",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_067#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_068#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_068#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_070#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_070#p1",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_072#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_072#p1",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_074#p3",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_074#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_076#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_076#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_081#p10",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_081#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_082#p12",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_082#p12",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_085#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_085#p1",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_090#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_090#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_090#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_090#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_090#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_091#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_091#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_091#p3",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_091#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_092#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_092#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_092#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_092#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_092#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_095#p2",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_095#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_096#p2",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_096#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_098#p2",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_098#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_098#p3",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_098#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_099#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_099#p1",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_099#p11",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_099#p11",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_099#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_099#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_099#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_100#p12",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_103#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_103#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_103#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_103#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_103#p8",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_103#p8",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_105#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_105#p1",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_021#p2",
+    "doc_040#p2",
+    "doc_067#p2",
+    "doc_061#p1"
+   ],
+   "conflict": [
+    "doc_054#p3",
+    "doc_009#p10",
+    "doc_006#p4",
+    "doc_054#p1",
+    "doc_063#p2",
+    "doc_076#p6",
+    "doc_074#p3",
+    "doc_081#p10"
+   ]
+  }
+ },
+ {
+  "question_id": "q_003",
+  "nodes": [
+   {
+    "id": "q_003",
+    "type": "question",
+    "label": "西方媒体称中国向柬埔寨提供大量武器援助偏帮一方，这一说法是否有可证实的证据支撑？"
+   },
+   {
+    "id": "q_003/C",
+    "type": "conclusion",
+    "label": "无可核查证据支撑该说法。直接来源仅为记者转述西方媒体报道，无原始报道、数量、交付或审批记录；“泰军缴获中国武器”仅为标题式报道，不能证明国家“大量援助”或“偏帮”。中方称中柬、中泰正常军备合作不针对第三方、与柬泰边境冲突无关。故只能认定公开证据不足以证实，不能断言事实不存在。",
+    "confidence": 0.926,
+    "tier": "高"
+   },
+   {
+    "id": "q_003/G1",
+    "type": "intermediate",
+    "label": "该说法目前无可核查证据支撑，仅有西方媒体指称的记者转述及标题式、自媒体式间接线索；可核查的交付记录与独立核实均缺席。",
+    "status": "decided"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "中国向柬埔寨提供大量武器援助偏帮一方无可证实证据支撑",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "中国向柬埔寨提供大量武器援助偏帮一方有可证实证据支撑",
+    "status": "rejected",
+    "resolution_type": "Credibility",
+    "why": "A仅依赖记者转述西方媒体指称、标题式“缴获中国武器”报道及自媒体分析，无原始报道、数量清单、交付/审批记录或独立调查；本应出现的可核查记录完全缺席，不能据以认定“大量援助”或“偏帮”。"
+   },
+   {
+    "id": "q_003/doc_002#p12",
+    "type": "evidence",
+    "para_id": "doc_002#p12",
+    "doc_id": "doc_002",
+    "label": "柬国防部称柬军支持和平解决边境问题并准备执行防御命令，呼吁仅采信官方核实信息。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_002#p8",
+    "type": "evidence",
+    "para_id": "doc_002#p8",
+    "doc_id": "doc_002",
+    "label": "柬埔寨国防部就柬泰边境局势向公众及国内外媒体发布最新情况通报。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_007#p6",
+    "type": "evidence",
+    "para_id": "doc_007#p6",
+    "doc_id": "doc_007",
+    "label": "外交部发言人郭嘉昆就媒体关注中柬军事装备合作及中方对柬泰边境争端立场答问。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_007#p7",
+    "type": "evidence",
+    "para_id": "doc_007#p7",
+    "doc_id": "doc_007",
+    "label": "中方称中柬、中泰正常军备合作不针对第三方，更与柬泰边境冲突无关。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_003/doc_007#p8",
+    "type": "evidence",
+    "para_id": "doc_007#p8",
+    "doc_id": "doc_007",
+    "label": "中方称作为柬泰好朋友积极劝和促谈，推动两国尽快停火、恢复双边接触。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_020#p1",
+    "type": "evidence",
+    "para_id": "doc_020#p1",
+    "doc_id": "doc_020",
+    "label": "澎湃新闻列出柬泰边境冲突相关报道，含泰军缴获中国武器及外交部回应等条目。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_023#p1",
+    "type": "evidence",
+    "para_id": "doc_023#p1",
+    "doc_id": "doc_023",
+    "label": "外交部发言人郭嘉昆主持10日例行记者会，回应西方媒体质疑中方在柬泰边境冲突中偏帮一方。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_023#p2",
+    "type": "evidence",
+    "para_id": "doc_023#p2",
+    "doc_id": "doc_023",
+    "label": "记者提问称西方媒体报道中国向柬埔寨提供大量武器援助，质疑中方偏帮柬泰冲突一方。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_023#p3",
+    "type": "evidence",
+    "para_id": "doc_023#p3",
+    "doc_id": "doc_023",
+    "label": "郭嘉昆表示中方秉持公正公允立场劝和促谈，推动柬泰达成停火共识，各方高度赞赏。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_023#p4",
+    "type": "evidence",
+    "para_id": "doc_023#p4",
+    "doc_id": "doc_023",
+    "label": "郭嘉昆称中国同柬泰等东盟国家开展正常防务合作，个别西方媒体企图挑拨关系不会得逞。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_003/doc_024#p1",
+    "type": "evidence",
+    "para_id": "doc_024#p1",
+    "doc_id": "doc_024",
+    "label": "外交部回应称中国与柬埔寨、泰国都开展正常军备合作，与柬泰边境冲突无关。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_024#p2",
+    "type": "evidence",
+    "para_id": "doc_024#p2",
+    "doc_id": "doc_024",
+    "label": "外交部称中方与柬泰合作不针对第三方、与边境冲突无关，并积极劝和促谈推动停火。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_029#p2",
+    "type": "evidence",
+    "para_id": "doc_029#p2",
+    "doc_id": "doc_029",
+    "label": "外交部发言人郭嘉昆表示中柬军备合作不针对第三方，与柬泰边境冲突无关。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_029#p3",
+    "type": "evidence",
+    "para_id": "doc_029#p3",
+    "doc_id": "doc_029",
+    "label": "郭嘉昆称中国作为柬泰好朋友劝和促谈，推动两国停火并恢复接触。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_029#p9",
+    "type": "evidence",
+    "para_id": "doc_029#p9",
+    "doc_id": "doc_029",
+    "label": "报道称外交部发言人郭嘉昆就柬泰边境争端及中柬军事装备合作答记者问。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_076#p1",
+    "type": "evidence",
+    "para_id": "doc_076#p1",
+    "doc_id": "doc_076",
+    "label": "评论观点称中方持续穿梭劝促，不偏袒任何一方，只希望双方尽快停火。",
+    "confidence": 0.52
+   },
+   {
+    "id": "q_003/doc_078#p6",
+    "type": "evidence",
+    "para_id": "doc_078#p6",
+    "doc_id": "doc_078",
+    "label": "文章称柬埔寨深度依赖中国军事合作，泰国采取中美平衡策略。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_003/doc_083#p11",
+    "type": "evidence",
+    "para_id": "doc_083#p11",
+    "doc_id": "doc_083",
+    "label": "泰军发言人称中国愿做泰柬之间的桥梁，最终由两国自行决定。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_083#p9",
+    "type": "evidence",
+    "para_id": "doc_083#p9",
+    "doc_id": "doc_083",
+    "label": "泰军发言人回应中国外长王毅称柬埔寨不想打仗，表示柬方情报层面无令人担忧迹象，不构成对泰威胁。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_085#p1",
+    "type": "evidence",
+    "para_id": "doc_085#p1",
+    "doc_id": "doc_085",
+    "label": "据新华社报道，泰柬士兵24日在边境冲突，泰方通报13名平民和1名士兵死亡、46人受伤。",
+    "confidence": 0.68
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_003/C",
+    "to": "q_003",
+    "type": "answers"
+   },
+   {
+    "from": "q_003/G1",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_003/doc_002#p12",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_002#p8",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_007#p6",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_007#p7",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_007#p8",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_020#p1",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_023#p1",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_023#p2",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_023#p2",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_023#p3",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_023#p4",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_024#p1",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_024#p2",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_029#p2",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_029#p3",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_029#p9",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_076#p1",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_078#p6",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_083#p11",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_083#p9",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_085#p1",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_007#p7",
+    "doc_023#p4",
+    "doc_023#p3",
+    "doc_024#p1",
+    "doc_029#p2",
+    "doc_024#p2"
+   ],
+   "conflict": [
+    "doc_020#p1",
+    "doc_023#p1",
+    "doc_023#p2",
+    "doc_078#p6"
+   ]
+  }
+ }
+]

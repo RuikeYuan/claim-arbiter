@@ -1,0 +1,101 @@
+[
+ {
+  "question_id": "q_003",
+  "cause": "11A座位紧邻紧急出口",
+  "effect": "提高AI171幸存者生还概率",
+  "type": "仅相关",
+  "mechanism": "",
+  "why": "座位紧邻舱门属实，但无调查或个案数据证明因果；专家共识否定座位作用。",
+  "evidence": [
+   "doc_055#p15",
+   "doc_044#p16",
+   "doc_004#p5"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_055#p15",
+    "fact_des": "专家王亚男称民航飞机在此级别坠毁中无应对设计，幸存与座位位置无关，纯属侥幸。",
+    "source_level": "官方表态",
+    "level_weight": 0.9,
+    "confidence": 0.808
+   },
+   {
+    "para_id": "doc_044#p16",
+    "fact_des": "航空专家罗恩·巴茨称，此次事故中11A因靠近紧急出口确是当天最安全座位，但不意味着每架飞机都安全，认为座位决定生死是都市传说。",
+    "source_level": "官方表态",
+    "level_weight": 0.9,
+    "confidence": 0.68
+   },
+   {
+    "para_id": "doc_004#p5",
+    "fact_des": "有分析认为11A座位靠前冲击较小且靠近紧急出口，幸存者或能更快逃离，增加生存机会。",
+    "source_level": "匿名信源",
+    "level_weight": 0.4,
+    "confidence": 0.58
+   }
+  ],
+  "independent_sources": 3,
+  "causal_confidence_score": 0.624,
+  "causal_score_calc": "mean(0.9(官方表态)×0.808 + 0.9(官方表态)×0.680 + 0.4(匿名信源)×0.580) + 独立源加成(0.1) = 0.624",
+  "evidence_grade": "弱",
+  "grade_rule": "按来源等级权重(官方程序记录1.0/官方表态0.9/权威媒体0.8/主流媒体0.65/当事人自述0.55/匿名信源0.4/自媒体0.3)×证据置信度加权均值+独立源加成计算：强(加权分≥0.72且独立源≥2) / 中(加权分≥0.52) / 弱(其余或类型为仅相关)"
+ },
+ {
+  "question_id": "q_003",
+  "cause": "飞机极端坠毁中解体或撞击将乘客抛出，落点有屏蔽物阻挡燃油",
+  "effect": "幸存者得以生还",
+  "type": "直接因果",
+  "mechanism": "",
+  "why": "专家推测的替代机制，与座位编号无直接因果。",
+  "evidence": [
+   "doc_004#p6"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_004#p6",
+    "fact_des": "《航空知识》主编王亚男称不清楚幸存原因，推测旅客可能被抛出且落点有屏蔽物阻挡燃油。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.74
+   }
+  ],
+  "independent_sources": 1,
+  "causal_confidence_score": 0.592,
+  "causal_score_calc": "mean(0.8(权威媒体)×0.740) + 独立源加成(0.0) = 0.592",
+  "evidence_grade": "中",
+  "grade_rule": "按来源等级权重(官方程序记录1.0/官方表态0.9/权威媒体0.8/主流媒体0.65/当事人自述0.55/匿名信源0.4/自媒体0.3)×证据置信度加权均值+独立源加成计算：强(加权分≥0.72且独立源≥2) / 中(加权分≥0.52) / 弱(其余或类型为仅相关)"
+ },
+ {
+  "question_id": "q_003",
+  "cause": "一般统计中紧急出口附近生存率较高",
+  "effect": "AI171个案生还概率提高",
+  "type": "仅相关",
+  "mechanism": "",
+  "why": "一般统计口径不能直接裁决个案因果。",
+  "evidence": [
+   "doc_044#p18",
+   "doc_055#p18"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_044#p18",
+    "fact_des": "航空专家称“黄金逃生位”存在但范围有限，ASDB显示紧急出口5排内生存率72%，机尾63%略高于前部51%，差异不显著。",
+    "source_level": "官方表态",
+    "level_weight": 0.9,
+    "confidence": 0.68
+   },
+   {
+    "para_id": "doc_055#p18",
+    "fact_des": "有研究表明，对着紧急出口及前后一排座位逃生可能性最大，并给出前后排及过道逃生概率数据。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.688
+   }
+  ],
+  "independent_sources": 2,
+  "causal_confidence_score": 0.631,
+  "causal_score_calc": "mean(0.9(官方表态)×0.680 + 0.8(权威媒体)×0.688) + 独立源加成(0.05) = 0.631",
+  "evidence_grade": "弱",
+  "grade_rule": "按来源等级权重(官方程序记录1.0/官方表态0.9/权威媒体0.8/主流媒体0.65/当事人自述0.55/匿名信源0.4/自媒体0.3)×证据置信度加权均值+独立源加成计算：强(加权分≥0.72且独立源≥2) / 中(加权分≥0.52) / 弱(其余或类型为仅相关)"
+ }
+]

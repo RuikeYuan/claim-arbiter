@@ -1,0 +1,145 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "AI事故通报热线能在2026年11月的中美对话后就绪启用 ⟷ AI事故通报热线短期不会就绪（如WIRED所称）",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "AI事故通报热线能在2026年11月的中美对话后就绪启用",
+    "key_evidence": [
+     "doc_004#p4",
+     "doc_021#p1"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "AI事故通报热线短期不会就绪（如WIRED所称）",
+    "key_evidence": [
+     "doc_048#p4",
+     "doc_048#p12",
+     "doc_050#p8",
+     "doc_048#p5",
+     "doc_048#p6",
+     "doc_048#p9"
+    ]
+   }
+  ],
+  "resolution_type": "Other",
+  "why_parallel": "官方程序记录只确认双方同意建立AI事件沟通渠道并将下次AI对话定于今年11月，未载明启用日期。A将其外推为11月对话后就绪启用；B以匿名官员“仍需数周”等进度估计推定短期不就绪。双方均无启用或正式延期的一手程序记录，且涉及未来进度，应判时点未公开、待定。",
+  "intermediate_conclusion": "双方已同意建立AI事件沟通渠道，下次AI对话定于2026年11月；但该渠道是否在11月对话后就绪启用、或短期不会就绪，公开信息不可判定。",
+  "minority_opinion": "A认为官方承诺和11月时间表可支撑对话后至年底前就绪；B认为通报范围、流程、国安事故基准及中方确认均未完成，短期难以就绪。两者均缺一手启用或延期记录。",
+  "reopen_if": "出现双方签署的执行安排、通报流程或联络点清单、系统测试或启用通知、明确启用日期，或正式延期、框架批准文件及中方确认。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "中美AI对话机制应定性为危机管理安排 ⟷ 中美AI对话机制应定性为联合国主渠道下的全球AI治理安排",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "中美AI对话机制应定性为危机管理安排"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "中美AI对话机制应定性为联合国主渠道下的全球AI治理安排"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "已公布的官方程序记录（S3）载明双方建立对话、交流风险与惠益、设AI事件沟通渠道并定于11月首谈；美方公开表述亦聚焦国安级AI事件通报与透明度。B所依赖者多为官媒评论、学者前瞻与对联合国自身对话的描述，非双方程序记录；A的核心功能有客观记录佐证，但官方文本未使用'危机管理'字样，故定性限于'双边风险管控与事件沟通'。",
+  "why_rejected": "联合国'人工智能对话'由《全球数字契约》与联大设立，与中美元首会晤建立的中美AI对话系同名异体；无任何联大、安理会或秘书处文件将中美机制纳入主渠道、授权或规定报告义务——关键程序记录完全缺席。中方仅称'主张发挥联合国主渠道作用'并'愿通过中美AI政府间对话保持沟通'，系并列渠道而非隶属关系。",
+  "adopted_key_evidence": [
+   "doc_051#p11"
+  ],
+  "rejected_key_evidence": [
+   "doc_024#p6",
+   "doc_024#p7",
+   "doc_051#p6"
+  ],
+  "evidence_count": {
+   "adopted_linked": 38,
+   "rejected_linked": 11
+  },
+  "intermediate_conclusion": "中美AI对话机制在现有正式程序中是双边风险—惠益交流与AI事件沟通渠道，属双边风险管控安排；'联合国主渠道下的全球治理安排'缺乏任何授权或衔接记录。",
+  "minority_opinion": "B方：中方外交部将联合国主渠道与中美对话并置，官媒称该机制具全球公共属性、可为全球AI治理提供大国示范并搭建规则，学者视其为未来全球治理标准的起点。",
+  "reopen_if": "出现联合国文件将中美AI对话纳入主渠道并规定报告/授权关系，或双方公布事件分级、通报时限、联络点等危机管理操作文件时重评。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "AI失控责任应由OpenAI管理层等企业承担 ⟷ AI失控责任应由政府介入承担（如Anthropic、奥尔特曼所主张）",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "AI失控责任应由OpenAI管理层等企业承担",
+    "key_evidence": [
+     "doc_058#p1",
+     "doc_058#p2",
+     "doc_058#p4",
+     "doc_017#p12",
+     "doc_022#p12",
+     "doc_058#p5"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "AI失控责任应由政府介入承担（如Anthropic、奥尔特曼所主张）",
+    "key_evidence": [
+     "doc_018#p12",
+     "doc_026#p8",
+     "doc_043#p8",
+     "doc_017#p12",
+     "doc_026#p12",
+     "doc_022#p12",
+     "doc_062#p12"
+    ]
+   }
+  ],
+  "resolution_type": "Other",
+  "why_parallel": "该组涉及AI失控事故的法律/赔偿责任归属，属未决政策责任分歧。贝森特等主张企业/OpenAI管理层担责且政府不替企业或云厂商担责；Anthropic、奥尔特曼等被引为政府介入监管与标准，未出示政府承担事故赔偿的正式授权或程序记录；A亦无司法定责记录。故不选边，裁并列。",
+  "intermediate_conclusion": "G1事故赔偿/法律责任归属未定：A的企业担责说与B的政府介入监管说并存；政府赔偿无正式记录，A亦无司法定责记录。",
+  "minority_opinion": "贝森特等企业担责说与阿莫迪、奥特曼政府监管说均未被排他采纳。",
+  "reopen_if": "出现对OpenAI管理层的正式责任认定/处罚判决，或政府承担事故赔偿/接管的授权、预算、程序文件时。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G2",
+  "record_type": "parallel",
+  "conflict_point": "AI失控责任应由OpenAI管理层等企业承担 ⟷ AI失控责任应由政府介入承担（如Anthropic、奥尔特曼所主张）",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "AI失控责任应由OpenAI管理层等企业承担",
+    "key_evidence": [
+     "doc_058#p1",
+     "doc_058#p2",
+     "doc_058#p4",
+     "doc_017#p12",
+     "doc_022#p12",
+     "doc_058#p5"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "AI失控责任应由政府介入承担（如Anthropic、奥尔特曼所主张）",
+    "key_evidence": [
+     "doc_018#p12",
+     "doc_026#p8",
+     "doc_043#p8",
+     "doc_017#p12",
+     "doc_026#p12",
+     "doc_022#p12",
+     "doc_062#p12"
+    ]
+   }
+  ],
+  "resolution_type": "Other",
+  "why_parallel": "监管路径之争：黄仁勋、萨克斯、吴恩达主张市场/开发者自我监管，责任在开发者/企业；阿莫迪、奥特曼、本吉奥及议员草案主张政府介入标准、许可、审查、事故通报。属并存政策分歧，不替任何一方下定论。",
+  "intermediate_conclusion": "G2监管路径未决：企业自我监管/开发者责任与政府介入标准、许可、审查两类主张并存。",
+  "minority_opinion": "市场/开发者自我监管与政府监管两种主张均保留。",
+  "reopen_if": "出现正式立法、监管机构设立或权威政策评估明确监管路径时。"
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "question_id": "q_001",
+  "cause": "上大学后数学突然变难、需付出努力和自律多年",
+  "effect": "王虹felt a little discouraged",
+  "type": "直接因果",
+  "mechanism": "",
+  "why": "王虹英文原话将discouraged直接接在数学难度与长期学习过程之后",
+  "evidence": [
+   "doc_035#p10",
+   "doc_004#p5"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_035#p10",
+    "fact_des": "王虹自述上大学后数学变难，需努力自律多年才学会，感到有点气馁，随后去巴黎实习。",
+    "source_level": "当事人自述",
+    "level_weight": 0.55,
+    "confidence": 0.68
+   },
+   {
+    "para_id": "doc_004#p5",
+    "fact_des": "界面新闻称王虹原话指大学本科时数学变难、需努力自律才能学会，过程让她felt a little discouraged，媒体引用说明研究过程会沮丧。",
+    "source_level": "主流媒体",
+    "level_weight": 0.65,
+    "confidence": 0.8
+   }
+  ],
+  "independent_sources": 2,
+  "causal_confidence_score": 0.497,
+  "causal_score_calc": "mean(0.55(当事人自述)×0.680 + 0.65(主流媒体)×0.800) + 独立源加成(0.05) = 0.497",
+  "evidence_grade": "弱",
+  "grade_rule": "按来源等级权重(官方程序记录1.0/官方表态0.9/权威媒体0.8/主流媒体0.65/当事人自述0.55/匿名信源0.4/自媒体0.3)×证据置信度加权均值+独立源加成计算：强(加权分≥0.72且独立源≥2) / 中(加权分≥0.52) / 弱(其余或类型为仅相关)"
+ },
+ {
+  "question_id": "q_001",
+  "cause": "将原话抽离语境并作公众归因",
+  "effect": "出现‘北大教学环境或教师让她气馁’的解读",
+  "type": "间接传导",
+  "mechanism": "",
+  "why": "核查媒体称该解读是流量逻辑下抽离语境、放大为‘北大让她丧失兴趣’",
+  "evidence": [
+   "doc_046#p6",
+   "doc_015#p7"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_046#p6",
+    "fact_des": "王虹在获奖后采访中说自己在北大曾感到discouraged，这是面对高难度数学的正常情绪表达，被流量逻辑抽离语境放大为北大让她丧失兴趣。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.86
+   },
+   {
+    "para_id": "doc_015#p7",
+    "fact_des": "人们推测王虹本科时的discouraged不仅源于数学研究难度，也源于所处学习环境，并试图对其归因。",
+    "source_level": "主流媒体",
+    "level_weight": 0.65,
+    "confidence": 0.72
+   }
+  ],
+  "independent_sources": 2,
+  "causal_confidence_score": 0.628,
+  "causal_score_calc": "mean(0.8(权威媒体)×0.860 + 0.65(主流媒体)×0.720) + 独立源加成(0.05) = 0.628",
+  "evidence_grade": "中",
+  "grade_rule": "按来源等级权重(官方程序记录1.0/官方表态0.9/权威媒体0.8/主流媒体0.65/当事人自述0.55/匿名信源0.4/自媒体0.3)×证据置信度加权均值+独立源加成计算：强(加权分≥0.72且独立源≥2) / 中(加权分≥0.52) / 弱(其余或类型为仅相关)"
+ }
+]

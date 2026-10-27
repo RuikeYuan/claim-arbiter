@@ -1,0 +1,144 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 吉隆口岸泥石流灾害的起始时刻应以官方通稿的8月26日10时30分许为准。",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "吉隆口岸泥石流灾害的起始时刻应以官方通稿的8月26日10时30分许为准。"
+  },
+  "resolution_type": "Other",
+  "why_adopted": "该组只能证明行政通报表述存在，不能证明10时30分是冰崩/泥石流发生的物理时刻。",
+  "why_rejected": "10时30分许仅为行政灾情通报概数，未给出监测或接报原始依据；问题问物理起始，不能以概数通稿替代实测时间链。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_004#p2",
+   "doc_012#p1",
+   "doc_027#p1",
+   "doc_001#p80",
+   "doc_034#p4",
+   "doc_045#p5"
+  ],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 31
+  },
+  "intermediate_conclusion": "行政通报口径的10时30分许不作为物理起始时刻。",
+  "minority_opinion": "A方认为官方通稿形成稳定行政认定口径，应作为灾情起始和响应基准；该口径未被正式改口，但不适用于物理起始。",
+  "reopen_if": "若出现10时30分许的原始监测、接报记录或正式说明确认其为物理发生时刻，应重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G3",
+  "record_type": "parallel",
+  "conflict_point": "评估伤亡与受灾统计时应采用中方所称泥石流口径。 ⟷ 评估伤亡与受灾统计时应采用联合国与尼泊尔所称洪灾或山崩口径。",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "评估伤亡与受灾统计时应采用中方所称泥石流口径。",
+    "key_evidence": [
+     "doc_019#p149",
+     "doc_019#p175",
+     "doc_019#p185",
+     "doc_019#p22",
+     "doc_019#p45",
+     "doc_019#p85",
+     "doc_022#p7",
+     "doc_004#p5",
+     "doc_012#p1",
+     "doc_031#p1",
+     "doc_031#p4",
+     "doc_039#p5",
+     "doc_043#p5",
+     "doc_023#p56"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "评估伤亡与受灾统计时应采用联合国与尼泊尔所称洪灾或山崩口径。",
+    "key_evidence": [
+     "doc_035#p95",
+     "doc_039#p5",
+     "doc_043#p5"
+    ]
+   }
+  ],
+  "resolution_type": "Other",
+  "why_parallel": "若把A/B理解为覆盖中尼两侧全部伤亡与受灾统计的单一整体口径，则二者冲突且均过宽：A的连续数据限定于吉隆口岸/我方一侧，B的官方统计主要针对尼泊尔一侧及跨境人道需求；UN OCHA同时引用中方数据，表明B未替换中国境内统计。应按统计主体拆分，跨境合计并列两套口径。",
+  "intermediate_conclusion": "整体二选一不成立；中方一侧采用A，尼方一侧及跨境人道统计采用B，跨境合计须并列两套口径并标明统计主体与时点。",
+  "minority_opinion": "将A或B作为覆盖中尼两侧全部统计的单一整体口径，均未被采纳。",
+  "reopen_if": "若出现中尼双方或联合国牵头的联合灾情评估、共同术语及数据核验文件。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "官方与中科院认定的海拔约5200米冰川断裂冰岩崩说法成立。 ⟷ 媒体所称上游冰湖溃决说法成立。",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "官方与中科院认定的海拔约5200米冰川断裂冰岩崩说法成立。"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "媒体所称上游冰湖溃决说法成立。"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "同一事件中，A有官方程序记录（西藏自治区政府新闻办发布会）、中科院成都山地所和自然资源部等认定，并得到遥感、实地踏勘及后续科学调查支撑；B仅有早期媒体/初步假说，缺乏冰湖溃口、水位骤变、蓄水量快速释放等原始观测，且被后续证据取代。",
+  "why_rejected": "B为灾后初期媒体转述及尼方初步假说；8月30日西藏官方发布会与中科院成都山地所最终认定，以及后续遥感、无人机和科学调查明确排除本次为GLOF，冰湖面积未见异常。",
+  "adopted_key_evidence": [
+   "doc_019#p143",
+   "doc_001#p233",
+   "doc_001#p237",
+   "doc_001#p431",
+   "doc_040#p4",
+   "doc_001#p419",
+   "doc_001#p420",
+   "doc_001#p421"
+  ],
+  "rejected_key_evidence": [
+   "doc_022#p41",
+   "doc_031#p1",
+   "doc_031#p6",
+   "doc_022#p4"
+  ],
+  "evidence_count": {
+   "adopted_linked": 187,
+   "rejected_linked": 9
+  },
+  "intermediate_conclusion": "A成立；B作为2026-08-26本次灾害成因被排除。",
+  "minority_opinion": "媒体早期所称上游冰湖溃决或堵河成湖后溃坝的假说。",
+  "reopen_if": "若出现本次上游某一冰湖溃口、水位骤变或蓄水量快速释放的原始遥感/现场记录，或官方正式文本改认冰湖溃决，应重新评估。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G2",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 媒体所称上游冰湖溃决说法成立。",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "媒体所称上游冰湖溃决说法成立。"
+  },
+  "resolution_type": "Other",
+  "why_adopted": "该组仅确认历史冰湖溃决事实和一般风险背景，不构成对本次事件B口径的采信。",
+  "why_rejected": "该组所述为2025-07-08冰湖溃决历史事件及流域55个冰湖风险背景，与2026-08-26本次成因非同一时点、同一事件，不能作为B成立的证据。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_022#p41",
+   "doc_031#p1",
+   "doc_031#p6",
+   "doc_022#p4"
+  ],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 9
+  },
+  "intermediate_conclusion": "历史/风险背景，不支撑B作为本次成因。",
+  "minority_opinion": "将2025年冰湖溃决历史与2026年本次事件混同的说法。",
+  "reopen_if": "若发现2026年本次事件与2025年冰湖溃决存在直接水力连接或同一冰湖溃决记录，应重评。"
+ }
+]

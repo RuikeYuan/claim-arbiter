@@ -1,0 +1,140 @@
+{
+ "fields": {
+  "时间": 0.505,
+  "主体": 0.447,
+  "地点": 0.563,
+  "数值口径": 0.893,
+  "entities": 0.117,
+  "n_matched": 103,
+  "Field_acc": 0.505
+ },
+ "support": {
+  "yes": 45,
+  "partial": 84,
+  "no": 4,
+  "yes_rate": 0.338,
+  "yes_or_partial_rate": 0.97
+ },
+ "confidence": [
+  {
+   "topic": "2026·8·26 吉隆口岸泥石流灾害",
+   "question_id": "q_001",
+   "score": 0.317,
+   "label": "一致"
+  },
+  {
+   "topic": "2026·8·26 吉隆口岸泥石流灾害",
+   "question_id": "q_002",
+   "score": 0.703,
+   "label": "一致"
+  },
+  {
+   "topic": "2026·8·26 吉隆口岸泥石流灾害",
+   "question_id": "q_003",
+   "score": 0.739,
+   "label": "一致"
+  },
+  {
+   "topic": "中美AI事故预警提议（2026.9）",
+   "question_id": "q_001",
+   "score": 0.71,
+   "label": "一致"
+  },
+  {
+   "topic": "中美AI事故预警提议（2026.9）",
+   "question_id": "q_002",
+   "score": 0.966,
+   "label": "一致"
+  },
+  {
+   "topic": "中美AI事故预警提议（2026.9）",
+   "question_id": "q_003",
+   "score": 0.681,
+   "label": "一致"
+  },
+  {
+   "topic": "刘翔编制“二选一”事件",
+   "question_id": "q_001",
+   "score": 0.96,
+   "label": "一致"
+  },
+  {
+   "topic": "刘翔编制“二选一”事件",
+   "question_id": "q_002",
+   "score": 0.632,
+   "label": "一致"
+  },
+  {
+   "topic": "刘翔编制“二选一”事件",
+   "question_id": "q_003",
+   "score": 0.418,
+   "label": "部分一致"
+  },
+  {
+   "topic": "印度航空 AI171 空难（2025.6–2026.5）",
+   "question_id": "q_001",
+   "score": 0.464,
+   "label": "部分一致"
+  },
+  {
+   "topic": "印度航空 AI171 空难（2025.6–2026.5）",
+   "question_id": "q_002",
+   "score": 0.836,
+   "label": "一致"
+  },
+  {
+   "topic": "印度航空 AI171 空难（2025.6–2026.5）",
+   "question_id": "q_003",
+   "score": 0.621,
+   "label": "一致"
+  },
+  {
+   "topic": "柬泰边境争端（2025.12–2026.9）",
+   "question_id": "q_001",
+   "score": 0.523,
+   "label": "一致"
+  },
+  {
+   "topic": "柬泰边境争端（2025.12–2026.9）",
+   "question_id": "q_002",
+   "score": 0.52,
+   "label": "一致"
+  },
+  {
+   "topic": "柬泰边境争端（2025.12–2026.9）",
+   "question_id": "q_003",
+   "score": 0.926,
+   "label": "一致"
+  },
+  {
+   "topic": "王虹“北大discouraged”事件",
+   "question_id": "q_001",
+   "score": 0.915,
+   "label": "一致"
+  },
+  {
+   "topic": "王虹“北大discouraged”事件",
+   "question_id": "q_002",
+   "score": 0.803,
+   "label": "部分一致"
+  },
+  {
+   "topic": "王虹“北大discouraged”事件",
+   "question_id": "q_003",
+   "score": 0.89,
+   "label": "一致"
+  }
+ ],
+ "conf_ge_0.8": {
+  "n_high": 7,
+  "acc_high": 0.857,
+  "n_low": 11,
+  "acc_low": 0.818
+ },
+ "conf_ge_0.7": {
+  "n_high": 10,
+  "acc_high": 0.9,
+  "n_low": 8,
+  "acc_low": 0.75
+ }
+}

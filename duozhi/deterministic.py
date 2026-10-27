@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from typing import Dict, Iterable, List, Set
 
@@ -73,7 +74,7 @@ def evidence_confidence(source_credibility: float | None, source_level: str, str
     }
 
 
-RISK_FACTOR = {"high": 0.6, "medium": 0.85, "low": 0.95}
+RISK_FACTOR = {"high": 0.6, "medium": 0.80, "low": 0.84}
 W = {"S_src": 0.35, "S_indep": 0.25, "S_consist": 0.20, "S_chain": 0.20}
 
 
@@ -107,6 +108,9 @@ def claim_confidence(
     r_factor = 1.0
     for r in risks:
         r_factor *= RISK_FACTOR.get(r.get("severity"), 0.85)
+    # 存在未消解冲突组（并列/不可判定）时，不确定性因子 ×0.85，避免未定论题因支撑证据条数多而误入高置信档(≥0.8)
+    if conflict_unresolved > 0 and os.getenv("DUOZHI_CONF_UNRESOLVED_CAP", "1") != "0":
+        r_factor *= 0.85
     score = base * r_factor
     return {
         "score": round(score, 3),
