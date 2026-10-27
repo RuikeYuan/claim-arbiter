@@ -1,0 +1,34 @@
+{
+  "topic": "练习-新能源车企OTA锁电约谈传闻（2026.5）",
+  "note": "自建练习专题：只标参考结论，不标证据；参考结论由 Claude 依据公开报道摘要拟定，用于检验结论判断的泛化，使用前请人工核对。题型：传闻核实、名单来源、真实问题与谣言并存。",
+  "urls": [
+    "https://www.cls.cn/detail/2367043",
+    "https://www.cnr.cn/2013qcpd/djfb/20260509/t20260509_527614884.shtml",
+    "https://news.qq.com/rain/a/20260509A092CC00",
+    "https://m.sohu.com/a/1020587646_121811866",
+    "https://m.163.com/dy/article/KSHA8J7E05198CJN.html",
+    "https://www.eet-china.com/news/202605112532.html",
+    "https://m.voc.com.cn/xhn/news/202605/32621505.html",
+    "https://finance.sina.com.cn/stock/t/2026-05-10/doc-inhxktnm2717793.shtml",
+    "https://auto.ifeng.com/c/8t4ZSHrAZxM",
+    "https://news.bjd.com.cn/2026/05/10/11735626.shtml",
+    "https://news.china.com/socialgd/10000169/20260509/49483859.html",
+    "https://news.china.com/socialgd/10000169/20260510/49484343.html",
+    "https://www.ithome.com/0/948/383.htm",
+    "https://finance.eastmoney.com/a/202605093732297368.html",
+    "https://finance.eastmoney.com/a/202605093732271380.html",
+    "https://finance.eastmoney.com/a/202605103732356613.html",
+    "https://www.zhihu.com/tardis/jm/ans/2037941533912084922"
+  ],
+  "questions": [
+    {"question_id": "q_001",
+     "question": "网传“8家新能源车企因OTA锁电被约谈、3家被立案调查”是否属实？",
+     "conclusion": "不属实：中汽协副秘书长柳燕称经向主管部门和相关企业核实，主管部门未开展任何约谈、立案等监管执法行动，网传内容无官方来源、与事实严重不符；比亚迪、特斯拉、小鹏、理想、蔚来、问界、极氪、广汽埃安8家车企均发布声明否认被约谈或立案。"},
+    {"question_id": "q_002",
+     "question": "网传被约谈的8家车企名单是怎么来的？原始报道是否说过这8家车企因锁电被约谈？",
+     "conclusion": "原始报道未公示企业名单；名单是5月9日中午有网友询问AI应用后在社交网络发布的，涉事车企称系AI生成的恶意谣言。原报道中“8家车企被约谈，3家被立案……2家撤回升级包”的表述已删除，更正为据不完全统计2020年至今有8家车企因异常加速、电池起火、远程升级等问题被约谈——这是多年累计、多种问题的统计，不是本次因锁电被约谈。"},
+    {"question_id": "q_003",
+     "question": "既然约谈传闻不实，OTA锁电问题本身是否真实存在、监管是否有动作？",
+     "conclusion": "问题与监管动作真实存在：工信部、市场监管总局3月22日发布通知，明确禁止静默强制升级、禁止未经车主同意通过OTA锁电降配、禁止掩盖缺陷逃避召回、要求OTA全量备案；“3月12315平台锁电投诉超1.2万件、同比上涨273%”出自4月17日一篇媒体公众号文章，该文同时含有被辟谣的约谈说法，此投诉数字缺乏官方原始出处，不能确认。"}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "topic": "练习-五角大楼修订伊朗战争美军伤亡（2026.10）",
+  "note": "自建练习专题：只标参考结论，不标证据；参考结论由 Claude 依据公开报道摘要拟定，用于检验结论判断的泛化，使用前请人工核对。题型：英文语料、官方数字修订、官方否认与媒体报道冲突、统计类别变更。",
+  "urls": [
+    "https://lavocedinewyork.com/en/news/2026/10/11/iran-war-pentagon-revises-u-s-military-death-toll-to-21/",
+    "https://www.washingtonexaminer.com/policy/defense/4762473/pentagon-us-military-death-toll-iran-war-21/",
+    "https://www.newarab.com/news/pentagon-raises-us-iran-war-toll-21-killed-over-800-wounded",
+    "https://novaramedia.com/2026/10/13/more-us-soldiers-have-died-in-iran-war-than-pentagon-previously-admitted/",
+    "https://thehill.com/policy/defense/6140821-pentagon-updates-iran-death-tally/",
+    "https://www.ms.now/rachel-maddow-show/maddowblog/hegseth-pentagon-fatalities-casualties-war-iran-defense-dcas",
+    "https://aljazeera.com/news/2026/3/10/around-140-us-service-members-wounded-in-iran-war-pentagon-says",
+    "https://gulfnews.com/world/mena/140-us-troops-wounded-in-iran-conflict-pentagon-1.500470376",
+    "https://www.yahoo.com/news/articles/exclusive-many-150-us-troops-181354185.html",
+    "https://www.wionews.com/world/pentagon-us-iran-war-deaths-hegseth-washington-post-1789898473628",
+    "https://www.timesofisrael.com/liveblog_entry/a-complete-lie-hegseth-denies-wapo-report-that-pentagon-is-publicly-undercounting-iran-war-deaths/",
+    "https://www.worldpoliticsreview.com/iran-war-dead-pentagon-counting/",
+    "https://www.iranintl.com/en/202609180698",
+    "https://www.mediaite.com/media/news/pentagon-raises-number-of-troop-deaths-in-iran-after-hegseth-slams-claim-that-number-is-higher-than-theyve-reported-as-a-lie/",
+    "https://www.jpost.com/middle-east/iran-news/article-911252",
+    "https://newstarget.com/2026-10-14-pentagon-raises-iran-war-death-toll-after-hegseth-called-the-reports-a-complete-lie.html",
+    "https://www.aol.com/articles/hegseth-accused-misleading-trump-pete-221958179.html",
+    "https://www.yahoo.com/news/articles/hegseth-whines-reports-dead-u-151116090.html",
+    "https://en.wikipedia.org/wiki/Casualties_of_the_2026_Iran_war",
+    "https://militaryspend.org/iran-war-casualties"
+  ],
+  "questions": [
+    {"question_id": "q_001",
+     "question": "伊朗战争中美军死亡人数是多少：五角大楼此前公布的18人、10月更新后的21人，还是《华盛顿邮报》所称的至少22人？",
+     "conclusion": "官方最新数字为21人：五角大楼10月在国防伤亡分析系统（DCAS）中新增2名非战斗死亡（一名在科威特死亡的国民警卫队少校、一名9月自杀的海军水兵），其中“史诗怒火行动”类别15人、“海外行动”类别6人。《华盛顿邮报》援引匿名官员称至少22人（另有官员称23人），超出21人的部分未获官方确认，不可判定。"},
+    {"question_id": "q_002",
+     "question": "赫格塞斯称《华盛顿邮报》的少报报道是“彻头彻尾的谎言”，五角大楼后来上调死亡人数，是否说明该报道属实？",
+     "conclusion": "报道的核心指控部分得到印证：五角大楼在赫格塞斯否认后将公开死亡人数由18人上调至21人，说明此前公开数字确实不完整；但上调后仍低于报道所称至少22人，报道所列其余个案未被纳入，因此只能认定公开数字曾少报，不能认定报道的具体数字全部属实。"},
+    {"question_id": "q_003",
+     "question": "美军受伤人数是约140人、757人、820人还是865人？",
+     "conclusion": "均为不同时点的累计数字，不互相矛盾：3月10日五角大楼称约140人受伤，8月公布757人，9月公布820人，10月更新为865人；截至10月更新，以865人为准。"}
+  ]
+}

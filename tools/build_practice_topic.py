@@ -33,8 +33,14 @@ CRED = [
     (r"\.gov\.cn$", 0.95),
     (r"(news\.cn|xinhuanet\.com|cctv\.(cn|com)|people\.com\.cn)$", 0.9),
     (r"(chinadaily\.com\.cn|chinanews\.com\.cn|thepaper\.cn|stdaily\.com|yicai\.com|jiemian\.com)$", 0.8),
+    (r"(caixin\.com|cnr\.cn|cls\.cn|bjd\.com\.cn|ctdsb\.net|huxiu\.com)$", 0.8),
+    (r"(aljazeera\.com|washingtonexaminer\.com|timesofisrael\.com|jpost\.com|worldpoliticsreview\.com)$", 0.8),
     (r"(sina\.(cn|com\.cn)|qq\.com|ifeng\.com|163\.com|jstv\.com|yzwb\.net)$", 0.7),
+    (r"(sohu\.com|eastmoney\.com|china\.com|ithome\.com|eet-china\.com|voc\.com\.cn|stnn\.cc)$", 0.7),
+    (r"(cna\.com\.tw|udn\.com|gulfnews\.com|newarab\.com|wionews\.com|yahoo\.com|aol\.com|ms\.now)$", 0.7),
+    (r"(lavocedinewyork\.com|novaramedia\.com|mediaite\.com|iranintl\.com|wikipedia\.org)$", 0.6),
     (r"(rfa\.org|renminbao\.com|chinadigitaltimes\.net|hk01\.com)$", 0.55),
+    (r"(epochtimes\.com|ntdtv\.com|secretchina\.com|szhgh\.com|newstarget\.com|militaryspend\.org)$", 0.45),
     (r"(smzdm\.com|autohome\.com\.cn|zhihu\.com|weibo\.com)$", 0.45),
 ]
 
