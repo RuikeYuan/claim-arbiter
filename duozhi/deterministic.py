@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from typing import Dict, Iterable, List, Set
 
@@ -75,6 +76,9 @@ def evidence_confidence(source_credibility: float | None, source_level: str, str
 
 RISK_FACTOR = {"high": 0.6, "medium": 0.85, "low": 0.95}
 W = {"S_src": 0.35, "S_indep": 0.25, "S_consist": 0.20, "S_chain": 0.20}
+# 存在未消解冲突组（并列/不可判定）时结论整体打折，避免未定论题因支撑证据多而进入高档（qzp-v28 第 8 节）；
+# DUOZHI_CONF_UNRESOLVED_CAP=0 关闭
+UNRESOLVED_FACTOR = 0.85 if os.getenv("DUOZHI_CONF_UNRESOLVED_CAP", "1") != "0" else 1.0
 
 
 def claim_confidence(
@@ -85,13 +89,14 @@ def claim_confidence(
     review: Dict | None = None,
 ) -> Dict:
     """
-    结论置信度 C = B × R
+    结论置信度 C = B × R × U
       B（证据基础分）= 0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain
         S_src     信源可信度：支撑证据置信度最高的 5 条取均值
         S_indep   证据数量：1 - 0.5^n，n 为支撑证据的独立来源（同源簇）数
         S_consist 一致性：1 / (1 + 未消解冲突口径组数)
         S_chain   推理链完整度：有证据支撑的推理环节 / 推理环节总数
       R（审校风险系数）= 审校员指出的每项风险相乘：高风险 ×0.6，中风险 ×0.85，低风险 ×0.95；无风险为 1
+      U（未消解冲突系数）= 有未消解冲突口径组时 0.85，否则 1
     分档：高 ≥0.8，中 0.5–0.8，低 <0.5。没有任何风险、且证据充分的结论才可能进入"高"。
     """
     if not support:
@@ -107,11 +112,12 @@ def claim_confidence(
     r_factor = 1.0
     for r in risks:
         r_factor *= RISK_FACTOR.get(r.get("severity"), 0.85)
-    score = base * r_factor
+    u_factor = UNRESOLVED_FACTOR if conflict_unresolved > 0 else 1.0
+    score = base * r_factor * u_factor
     return {
         "score": round(score, 3),
         "tier": tier(score),
-        "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R",
+        "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U",
         "terms": {
             "S_src": round(s_src, 3),
             "S_indep": round(s_indep, 3),
@@ -123,11 +129,12 @@ def claim_confidence(
             "chain_steps_with_evidence": chain_steps_with_evidence,
             "B": round(base, 3),
             "R": round(r_factor, 3),
+            "U": round(u_factor, 3),
             "risks": [{k: r.get(k) for k in ("code", "severity", "why")} for r in risks],
         },
         "calc": (
-            f"(0.35×{s_src:.3f} + 0.25×{s_indep:.3f} + 0.20×{s_cons:.3f} + 0.20×{s_chain:.3f}) × {r_factor:.3f}"
-            f" = {base:.3f} × {r_factor:.3f} = {score:.3f}"
+            f"(0.35×{s_src:.3f} + 0.25×{s_indep:.3f} + 0.20×{s_cons:.3f} + 0.20×{s_chain:.3f}) × {r_factor:.3f} × {u_factor:.3f}"
+            f" = {base:.3f} × {r_factor:.3f} × {u_factor:.3f} = {score:.3f}"
         ),
     }
 

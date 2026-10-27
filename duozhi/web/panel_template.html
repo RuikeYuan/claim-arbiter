@@ -321,7 +321,9 @@ function decisionsOf(q, s) {
     const all = [...(d.adopted || []), ...(d.parallel || []), ...(d.rejected || []).map(r => r.claim_id)];
     const out = {...d, adopted: [], parallel: [], rejected: []};
     for (const cid of all) {
-      const v = s.claim[cid] ?? claimStatusRaw(q, cid);
+      // 同一说法可能在不同口径组里身份不同（G1 采信、G2 并列），未人工改判时按本组记录取，不能用全局第一次出现的身份
+      const v = s.claim[cid] ?? ((d.adopted || []).includes(cid) ? 'adopted'
+        : (d.parallel || []).includes(cid) ? ((d.parallel || []).length > 1 ? 'parallel' : 'adopted') : 'rejected');
       if (v === 'rejected') out.rejected.push((d.rejected || []).find(r => r.claim_id === cid) || {claim_id: cid, resolution_type: 'Other', why_rejected: '人工改判为排除'});
       else if (v === 'parallel') out.parallel.push(cid);
       else out.adopted.push(cid);
@@ -377,11 +379,12 @@ function conclConf(q, s) {
   const B = P.W.S_src * s_src + P.W.S_indep * s_indep + P.W.S_consist * s_cons + P.W.S_chain * s_chain;
   const risks = risksOf(q, s);
   const R = risks.reduce((a, r) => a * (P.RISK_FACTOR[r.severity] ?? 0.85), 1);
-  const score = r3(B * R);
+  const U = unresolved > 0 ? (P.UNRESOLVED_FACTOR ?? 1) : 1;
+  const score = r3(B * R * U);
   return {score, tier: tierOf(score),
     terms: {S_src: r3(s_src), S_indep: r3(s_indep), n_independent_sources: n, S_consist: r3(s_cons), unresolved_conflict_groups: unresolved,
-            S_chain: r3(s_chain), chain_steps: steps, chain_steps_with_evidence: withEv, B: r3(B), R: r3(R), risks},
-    calc: `(0.35×${s_src.toFixed(3)} + 0.25×${s_indep.toFixed(3)} + 0.20×${s_cons.toFixed(3)} + 0.20×${s_chain.toFixed(3)}) × ${R.toFixed(3)} = ${B.toFixed(3)} × ${R.toFixed(3)} = ${score.toFixed(3)}`};
+            S_chain: r3(s_chain), chain_steps: steps, chain_steps_with_evidence: withEv, B: r3(B), R: r3(R), U: r3(U), risks},
+    calc: `(0.35×${s_src.toFixed(3)} + 0.25×${s_indep.toFixed(3)} + 0.20×${s_cons.toFixed(3)} + 0.20×${s_chain.toFixed(3)}) × ${R.toFixed(3)} × ${U.toFixed(3)} = ${B.toFixed(3)} × ${R.toFixed(3)} × ${U.toFixed(3)} = ${score.toFixed(3)}`};
 }
 function confNow(q, ti = T) { const s = peek(q, ti); return s ? conclConf(q, s) : {score: q.conf.score ?? 0, tier: q.conf.tier ?? tierOf(q.conf.score ?? 0), terms: q.conf.terms || {}}; }
 
@@ -431,7 +434,7 @@ function hero(q, s, c) {
   const t = c.terms || {};
   const dims = [['信源可信度', 'S_src', t.S_src], ['证据数量', 'S_indep', t.S_indep, `${t.n_independent_sources ?? '–'} 个独立来源`],
                 ['一致性', 'S_consist', t.S_consist, `${t.unresolved_conflict_groups ?? 0} 组未消解`], ['推理链完整性', 'S_chain', t.S_chain, `${t.chain_steps_with_evidence ?? '–'}/${t.chain_steps ?? '–'} 环有证据`],
-                ['审校风险系数', 'R', t.R, `${(t.risks || []).length} 项风险`]];
+                ['审校风险系数', 'R', t.R, `${(t.risks || []).length} 项风险`], ['未消解冲突系数', 'U', t.U ?? 1, (t.U ?? 1) < 1 ? '有未消解冲突' : '无']];
   const bad = s.concl !== undefined ? unsupportedNumbers(s.concl, q) : [];
   return `<div class="card hero"><div style="min-width:0">
       <div class="qtag"><span class="badge b-acc">${esc(q.qid)}</span><span>${esc(topic().name)}</span></div>
@@ -697,14 +700,14 @@ function tabCausal(q) {
 function tabConfidence(q, s) {
   const now = conclConf(q, s), orig = q.conf || {}, ot = orig.terms || {};
   const rows = [['S_src 信源可信度', 'S_src', '支撑证据置信度最高 5 条均值'], ['S_indep 证据数量', 'S_indep', '1 − 0.5^n'], ['n 独立来源数', 'n_independent_sources', '同源转载聚为一簇'], ['S_consist 一致性', 'S_consist', '1 / (1 + 未消解组数)'],
-    ['未消解冲突口径组', 'unresolved_conflict_groups', '并列不可判定计为未消解'], ['S_chain 推理链完整性', 'S_chain', '有证据的环节 / 环节总数'], ['B 证据基础分', 'B', '加权和'], ['R 审校风险系数', 'R', '高×0.6 中×0.85 低×0.95']];
+    ['未消解冲突口径组', 'unresolved_conflict_groups', '并列不可判定计为未消解'], ['S_chain 推理链完整性', 'S_chain', '有证据的环节 / 环节总数'], ['B 证据基础分', 'B', '加权和'], ['R 审校风险系数', 'R', '高×0.6 中×0.85 低×0.95'], ['U 未消解冲突系数', 'U', `有未消解组 ×${P.UNRESOLVED_FACTOR ?? 1}，否则 1`]];
   const cell = (a, b) => `<td class="num ${a !== b && b !== undefined ? 'diff' : ''}">${a ?? '–'}</td>`;
   const same = Math.abs((orig.score ?? 0) - now.score) < 0.0015 && !isEdited(key());
   const scores = q.cands.map(e => evConf(e, s).score);
   const bins = Array.from({length: 10}, (_, i) => scores.filter(x => Math.min(9, Math.floor(x * 10)) === i).length), mx = Math.max(1, ...bins);
   const dist = {高: scores.filter(x => x >= 0.8).length, 中: scores.filter(x => x >= 0.5 && x < 0.8).length, 低: scores.filter(x => x < 0.5).length};
   return `<div class="card"><h3><span class="bar"></span>结论置信度</h3>
-    <p class="small">C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R　分档：高 ≥0.8，中 0.5–0.8，低 &lt;0.5。修改证据归属、来源等级、陈述完整度、说法裁决、结论文本或驳回审校风险后，按同一公式即时重算。</p>
+    <p class="small">C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U　分档：高 ≥0.8，中 0.5–0.8，低 &lt;0.5。修改证据归属、来源等级、陈述完整度、说法裁决、结论文本或驳回审校风险后，按同一公式即时重算。</p>
     <table><tr><th>分项</th><th>计算</th><th style="text-align:right">系统输出</th><th style="text-align:right">当前（含人工修改）</th></tr>
     ${rows.map(([n, k, f]) => `<tr><td>${n}</td><td class="small">${f}</td><td class="num">${ot[k] ?? '–'}</td>${cell(now.terms[k], ot[k])}</tr>`).join('')}
     <tr><td><b>结论置信度 C</b></td><td></td><td class="num"><b>${orig.score ?? '–'}</b> ${esc(orig.tier ?? '')}</td>${cell(now.score.toFixed(3) + ' ' + now.tier, (orig.score ?? 0).toFixed(3) + ' ' + (orig.tier ?? ''))}</tr></table>
@@ -810,7 +813,8 @@ function openNode(id, keep) {
        <tr><td>S_indep 证据数量</td><td class="num">${t.S_indep ?? '–'}</td><td class="small">${t.n_independent_sources ?? '–'} 个独立来源</td></tr>
        <tr><td>S_consist 一致性</td><td class="num">${t.S_consist ?? '–'}</td><td class="small">${t.unresolved_conflict_groups ?? 0} 组未消解</td></tr>
        <tr><td>S_chain 推理链完整性</td><td class="num">${t.S_chain ?? '–'}</td><td class="small">${t.chain_steps_with_evidence ?? '–'}/${t.chain_steps ?? '–'} 环有证据</td></tr>
-       <tr><td>R 审校风险系数</td><td class="num">${t.R ?? '–'}</td><td class="small">${(t.risks || []).map(r => esc(r.code)).join('、') || '无风险'}</td></tr></table>
+       <tr><td>R 审校风险系数</td><td class="num">${t.R ?? '–'}</td><td class="small">${(t.risks || []).map(r => esc(r.code)).join('、') || '无风险'}</td></tr>
+       <tr><td>U 未消解冲突系数</td><td class="num">${t.U ?? 1}</td><td class="small">${t.unresolved_conflict_groups ?? 0} 组未消解</td></tr></table>
        <h3><span class="bar"></span>支撑证据（${s.support.size}）</h3>${[...s.support].map(p => evOf(q, p)).filter(Boolean).map(e => `<div class="box2"><span class="chip" data-open="${esc(e.para_id)}">${esc(e.para_id)}</span> ${esc(e.fact_des)}</div>`).join('') || '<div class="empty">无</div>'}`);
   }
   if (id.startsWith('G:')) {

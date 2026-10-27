@@ -114,6 +114,7 @@ class LLM:
             api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
             base_url=self.base_url or None,
             max_retries=0,
+            timeout=90.0,
         )
         # 每分钟请求上限：角色单独指定（DUOZHI_<ROLE>_RPM）优先，否则用 DUOZHI_LLM_RPM；0 不限
         self.rpm = rpm if rpm is not None else float(os.getenv("DUOZHI_LLM_RPM", "0") or 0)

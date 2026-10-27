@@ -18,7 +18,7 @@ from pathlib import Path
 
 from duozhi import audit
 from duozhi.corpus import TopicCorpus
-from duozhi.deterministic import LEVEL_WEIGHT, RISK_FACTOR, STRENGTH_WEIGHT, W
+from duozhi.deterministic import LEVEL_WEIGHT, RISK_FACTOR, STRENGTH_WEIGHT, UNRESOLVED_FACTOR, W
 
 TEMPLATE = Path(__file__).parent / "web" / "panel_template.html"
 
@@ -128,6 +128,7 @@ def render(topics: list, run_name: str, dest: Path) -> Path:
             "LEVEL_WEIGHT": LEVEL_WEIGHT,
             "STRENGTH_WEIGHT": STRENGTH_WEIGHT,
             "RISK_FACTOR": RISK_FACTOR,
+            "UNRESOLVED_FACTOR": UNRESOLVED_FACTOR,
             "W": W,
         },
     }
