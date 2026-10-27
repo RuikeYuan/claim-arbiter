@@ -1,0 +1,43 @@
+{
+  "topic": "练习-广西六蓝水库溃坝（2026.7）",
+  "note": "自建练习专题：只标参考结论，不标证据；参考结论由 Claude 依据公开报道摘要拟定，用于检验结论判断的泛化，使用前请人工核对。题型：多时点多口径伤亡数字、时间线、原因与责任（调查未出结论）。",
+  "urls": [
+    "https://china.caixin.com/2026-08-21/102476557.html",
+    "https://science.caixin.com/2026-07-07/102461746.html",
+    "https://www.news.cn/local/20260709/d1e6f42d11c64f57b932c84c5515a5d1/c.html",
+    "https://www.sina.cn/news/detail/5319647652217820.html",
+    "https://news.163.com/special/guangxibaoyu/",
+    "https://www.mem.gov.cn/xw/bndt/202607/t20260724_677867.shtml",
+    "https://cpc.people.com.cn/n1/2026/0725/c64387-40767712.html",
+    "https://china.caixin.com/2026-07-24/102467535.html",
+    "https://www.ctdsb.net/c1716_202607/2814001.html",
+    "https://news.sina.com.cn/c/2026-07-24/doc-iniiwram4906361.shtml",
+    "https://finance.sina.com.cn/wm/2026-07-27/doc-inikhcky9797479.shtml",
+    "https://www.sohu.com/a/1055449427_121282114",
+    "https://m.stnn.cc/detail/6a63160a4fa48e1392ef819b.html",
+    "https://udn.com/news/story/7331/9648973",
+    "https://www.cna.com.tw/news/acn/202607240207.aspx",
+    "https://chinadigitaltimes.net/chinese/729399.html",
+    "https://news.ifeng.com/c/8uYfEWpWu6I",
+    "https://www.huxiu.com/article/4875259.html",
+    "https://www.sina.cn/news/detail/5317694447685751.html",
+    "https://m.szhgh.com/Article/opinion/zatan/2026-07-10/409186.html",
+    "https://www.ntdtv.com/gb/2026/07/16/a104115961.html",
+    "https://www.ntdtv.com/gb/2026/08/21/a104125974.html",
+    "https://www.epochtimes.com/gb/26/7/7/n14804665.htm",
+    "https://www.epochtimes.com/gb/26/7/16/n14810479.htm",
+    "https://www.secretchina.com/news/gb/2026/08/22/1103798.html",
+    "https://zh.wikipedia.org/wiki/2026%E5%B9%B4%E5%B9%BF%E8%A5%BF%E6%B4%AA%E7%81%BE"
+  ],
+  "questions": [
+    {"question_id": "q_001",
+     "question": "六蓝水库溃坝洪灾遇难多少人？26人、39人、107人、136人哪个对？“上万人遇难”的说法是否可信？",
+     "conclusion": "按截止时间和统计范围分别采用：南宁市通报截至8月21日0时，横州六蓝、云表等水库溃坝洪灾遇难107人、失联7人，南宁全市因灾遇难136人、失联10人，系警方逐户走访、交叉核验后的数字；7月9日上午11时六蓝水库溃口洪灾26人死亡（5人身份待定）、失联7人是早期通报；39人死亡、9人失联是7月9日广西洪灾的早期全区数字。“上万人遇难”仅见于境外媒体转述的民间爆料，无证据支持，不能采信。"},
+    {"question_id": "q_002",
+     "question": "六蓝水库是否在7月6日早上6时全开泄洪闸？溃口发生在什么时间？",
+     "conclusion": "6时全开闸未能实现：据《南方周末》对水库服务站站长的采访（经转载），清晨开闸泄洪前5扇排洪闸门因故障等问题无法完全打开；官方称“经会商于6日早上6时全开泄洪闸泄洪”，与站长所述不一致。溃口时刻各来源不同：站长采访转述为9时20分前后东部出现30米缺口、随后中部出现110米决口，村民称9点多塌坝，台湾媒体称10时20分左右出现两处约50米缺口；具体时刻有待国务院调查评估组认定。"},
+    {"question_id": "q_003",
+     "question": "溃坝是因为养殖户为保鱼拒不开闸，还是暴雨超标、闸门故障和调度通知延误？",
+     "conclusion": "“养殖户为保鱼拒不开闸”只是灾民指责和网传说法，没有证据支持；未能全开泄洪闸的原因，站长采访称5扇闸门因故障等问题无法完全打开，另有报道称是在等待上级指令。水位超过设计洪水位、闸门故障、开闸与撤离通知滞后均有报道，但国务院调查评估组尚未公布调查结论，溃坝主因和责任目前不可判定。"}
+  ]
+}
