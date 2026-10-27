@@ -73,7 +73,7 @@ def to_doc(doc_id: str, html: str, url: str) -> dict | None:
         "publish_time": date,
         "content": text,
         "paragraphs": paras,
-        "source_credibility": str(credibility(url)),
+        "source_credibility": credibility(url),
         "content_url": url,
     }
 
