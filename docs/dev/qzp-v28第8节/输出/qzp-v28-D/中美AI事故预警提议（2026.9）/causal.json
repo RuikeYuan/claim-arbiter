@@ -1,0 +1,117 @@
+[
+ {
+  "question_id": "q_001",
+  "cause": "官方程序记录只确认建立AI事件沟通渠道并将下次AI对话定于今年11月",
+  "effect": "热线启用日期未公开，无法据此判定11月对话后就绪",
+  "type": "直接因果",
+  "mechanism": "",
+  "why": "文本未载明启用、测试或联络点安排",
+  "evidence": [
+   "doc_004#p4",
+   "doc_053#p1"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_004#p4",
+    "fact_des": "中美双方同意建立人工智能对话，下次对话今年11月举行，并同意建立人工智能事件沟通渠道。",
+    "source_level": "官方程序记录",
+    "level_weight": 1.0,
+    "confidence": 0.9
+   },
+   {
+    "para_id": "doc_053#p1",
+    "fact_des": "中美同意建立AI安全渠道，但未提及热线启用时间。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.68
+   }
+  ],
+  "independent_sources": 2,
+  "causal_confidence_score": 0.772,
+  "causal_score_calc": "mean(1.0(官方程序记录)×0.900 + 0.8(权威媒体)×0.680) + 独立源加成(0.05) = 0.772",
+  "evidence_grade": "强",
+  "grade_rule": "按来源等级权重(官方程序记录1.0/官方表态0.9/权威媒体0.8/主流媒体0.65/当事人自述0.55/匿名信源0.4/自媒体0.3)×证据置信度加权均值+独立源加成计算：强(加权分≥0.72且独立源≥2) / 中(加权分≥0.52) / 弱(其余或类型为仅相关)"
+ },
+ {
+  "question_id": "q_001",
+  "cause": "后续报道称通报范围、流程、国安事故基准及中方确认仍待敲定",
+  "effect": "WIRED所称短期不会就绪仍属进度估计而非正式延期",
+  "type": "间接传导",
+  "mechanism": "",
+  "why": "信息多来自匿名官员或分析，非一手程序文件",
+  "evidence": [
+   "doc_023#p12",
+   "doc_047#p4",
+   "doc_048#p5",
+   "doc_048#p9"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_023#p12",
+    "fact_des": "中美同意建立AI事件沟通渠道，但通报范围、流程与要求等约束仍需敲定。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.8
+   },
+   {
+    "para_id": "doc_047#p4",
+    "fact_des": "文章称中美需敲定AI风险事件通报范围、流程与要求，建立沟通渠道只是第一步，机制不能停留在口头约定。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.78
+   },
+   {
+    "para_id": "doc_048#p5",
+    "fact_des": "报道称热线多个部分需细化，包括国安事故基准未明、中方尚未明确表态。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.68
+   },
+   {
+    "para_id": "doc_048#p9",
+    "fact_des": "消息人士称有执行力的框架需时间获白宫批准，因贸易休战与芯片出口考量。",
+    "source_level": "匿名信源",
+    "level_weight": 0.4,
+    "confidence": 0.52
+   }
+  ],
+  "independent_sources": 3,
+  "causal_confidence_score": 0.604,
+  "causal_score_calc": "mean(0.8(权威媒体)×0.800 + 0.8(权威媒体)×0.780 + 0.8(权威媒体)×0.680 + 0.4(匿名信源)×0.520) + 独立源加成(0.1) = 0.604",
+  "evidence_grade": "中",
+  "grade_rule": "按来源等级权重(官方程序记录1.0/官方表态0.9/权威媒体0.8/主流媒体0.65/当事人自述0.55/匿名信源0.4/自媒体0.3)×证据置信度加权均值+独立源加成计算：强(加权分≥0.72且独立源≥2) / 中(加权分≥0.52) / 弱(其余或类型为仅相关)"
+ },
+ {
+  "question_id": "q_002",
+  "cause": "官方成果仅列交流风险惠益、AI事件沟通渠道与11月首谈",
+  "effect": "机制功能呈双边风险管控而非全球治理授权",
+  "type": "直接因果",
+  "mechanism": "",
+  "why": "正式文本未设联合国授权、报告或衔接条款",
+  "evidence": [
+   "doc_004#p4",
+   "doc_011#p3"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_004#p4",
+    "fact_des": "中美双方同意建立人工智能对话，交流相关风险和惠益，下次对话于今年11月举行，并建立人工智能事件沟通渠道。",
+    "source_level": "官方程序记录",
+    "level_weight": 1.0,
+    "confidence": 0.9
+   },
+   {
+    "para_id": "doc_011#p3",
+    "fact_des": "人工智能对话由《全球数字契约》承诺、联合国大会设立，是各国与利益攸关方讨论全球AI治理的平台。",
+    "source_level": "官方程序记录",
+    "level_weight": 1.0,
+    "confidence": 0.98
+   }
+  ],
+  "independent_sources": 2,
+  "causal_confidence_score": 0.99,
+  "causal_score_calc": "mean(1.0(官方程序记录)×0.900 + 1.0(官方程序记录)×0.980) + 独立源加成(0.05) = 0.990",
+  "evidence_grade": "强",
+  "grade_rule": "按来源等级权重(官方程序记录1.0/官方表态0.9/权威媒体0.8/主流媒体0.65/当事人自述0.55/匿名信源0.4/自媒体0.3)×证据置信度加权均值+独立源加成计算：强(加权分≥0.72且独立源≥2) / 中(加权分≥0.52) / 弱(其余或类型为仅相关)"
+ }
+]

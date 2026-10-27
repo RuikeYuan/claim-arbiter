@@ -1,0 +1,4368 @@
+{
+ "topic": "刘翔编制“二选一”事件",
+ "parse": [
+  {
+   "question_id": "q_001",
+   "question": "这笔49.4万元应认定为买断费还是自主择业经济补偿金，以哪方口径为准？",
+   "qtype": "归因定性",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "这笔49.4万元应认定为买断费。"
+    },
+    {
+     "claim_id": "B",
+     "text": "这笔49.4万元应认定为自主择业经济补偿金。"
+    }
+   ],
+   "dims": [
+    "款项性质",
+    "发布方口径",
+    "统计主体"
+   ]
+  },
+  {
+   "question_id": "q_002",
+   "question": "拖了11年才安置，是刘翔不愿走还是体育局未放行，哪一方说法站得住？",
+   "qtype": "归因定性",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "拖了11年才安置，原因是刘翔不愿走。"
+    },
+    {
+     "claim_id": "B",
+     "text": "拖了11年才安置，原因是体育局未放行。"
+    }
+   ],
+   "dims": [
+    "归因主体",
+    "发布方",
+    "时点"
+   ]
+  },
+  {
+   "question_id": "q_003",
+   "question": "刘翔退役至今是否真有编制与岗位，官方称其在编不在岗能否以人事档案证实？",
+   "qtype": "传闻核查",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "刘翔退役至今有编制与岗位，官方称其在编不在岗属实，并可由人事档案证实。"
+    },
+    {
+     "claim_id": "B",
+     "text": "刘翔退役至今有编制与岗位、官方称其在编不在岗不属实或无可核查证据。"
+    }
+   ],
+   "dims": [
+    "统计主体",
+    "称谓",
+    "发布方",
+    "核查证据"
+   ]
+  }
+ ],
+ "screen_hits": [
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p2",
+   "strength": "partial",
+   "why": "上海市体育局称刘翔最终选择自主择业，提供组织安置方向，涉及安置性质口径"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p3",
+   "strength": "full",
+   "why": "官方称刘翔9月1日递交自愿选择自主择业申请表并签协议，按规定给予自主择业经济补偿金"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p5",
+   "strength": "partial",
+   "why": "官方称组织安置、自主择业是政策规定的两条安置途径，涉及补偿性质的政策依据"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_006#p2",
+   "strength": "full",
+   "why": "刘翔称已获得49.4万元买断费，今后与体育局再无关联"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_007#p1",
+   "strength": "full",
+   "why": "刘翔称9月1日已经买断，获得49.4万买断费"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_007#p4",
+   "strength": "partial",
+   "why": "评论指出49.4万买断费核算依据、明细标准尚未公开，涉及口径争议"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_008#p2",
+   "strength": "full",
+   "why": "官方声明称刘翔9月1日提交自主择业申请并签协议，按规定给予自主择业经济补偿"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_008#p3",
+   "strength": "full",
+   "why": "刘翔称已收到494000元买断补偿，今后与体育局无关联"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p2",
+   "strength": "partial",
+   "why": "官方称经深入沟通提供多种组织安置方向，刘翔最终选择自主择业，涉及未安置原因"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p3",
+   "strength": "partial",
+   "why": "官方称9月1日刘翔递交自主择业申请，9月7日手续基本办结，涉及时间节点"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_003#p2",
+   "strength": "full",
+   "why": "报道称刘翔2015年宣布退役但安置问题至今未落实，刘翔发帖称体育局让其买断或当教练"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_005#p2",
+   "strength": "full",
+   "why": "刘翔微博原文称体育局让其买断或当教练上班，征求网友意见"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_005#p3",
+   "strength": "partial",
+   "why": "上海体育局回应称8月26日与刘翔沟通，拟通过组织安置或自主择业妥善安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_006#p1",
+   "strength": "full",
+   "why": "报道称刘翔退役11年后发帖曝光安置问题未解决，面临买断与当教练二选一"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_006#p4",
+   "strength": "full",
+   "why": "刘翔质问为何11年后急匆匆让其二人选一，称规定不是借口、迟到11年已不是选择"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_007#p2",
+   "strength": "partial",
+   "why": "评论引述刘翔疑问：为何11年后让我二选一，涉及拖延原因争议"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_008#p7",
+   "strength": "full",
+   "why": "报道称刘翔8月26日发帖称被要求在选择当教练和接受买断之间二选一"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_009#p5",
+   "strength": "full",
+   "why": "刘翔深夜发文称不是我不想走而是你没让我走，直接回应拖延责任"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_002#p2",
+   "strength": "partial",
+   "why": "官方称提供田径中心负责人、技术总监、体育类高校等组织安置方向，涉及岗位安排"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_002#p3",
+   "strength": "partial",
+   "why": "官方称9月7日人事关系手续基本办理完结，涉及编制人事程序"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_006#p3",
+   "strength": "full",
+   "why": "刘翔称官方说按规定处理在编不在岗，但其退役至今没有接到过任何编制及岗位"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_007#p2",
+   "strength": "partial",
+   "why": "评论引述刘翔疑问：没有接到过任何编制及岗位，何谈按规处理在编不在岗"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_008#p10",
+   "strength": "full",
+   "why": "刘翔回应在编不在岗问题，称退役以来未被分配正式岗位"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_009#p9",
+   "strength": "partial",
+   "why": "评论质疑若刘翔未到岗一直领工资则涉及吃空饷，涉及编制岗位状态"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p2",
+   "strength": "partial",
+   "why": "刘翔自述体育局让其买断或当教练，涉及安置选项争议"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p3",
+   "strength": "partial",
+   "why": "上海体育局回应称拟通过组织安置或自主择业妥善安置，涉及安置方式"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p1",
+   "strength": "partial",
+   "why": "刘翔称没有第三条路可选，涉及安置选项争议"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p7",
+   "strength": "full",
+   "why": "引述刘翔原话'不是我不想走，而是你没让我走'，并分析11年未安置系单位未主动安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p8",
+   "strength": "partial",
+   "why": "提及巡视组批评在编不在岗、要求梳理，涉及11年未安置原因"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_011#p8",
+   "strength": "partial",
+   "why": "提及在编不在岗人员梳理，涉及编制与岗位状态"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_012#p2",
+   "strength": "full",
+   "why": "官方通报称刘翔选择自主择业并按规定给予自主择业经济补偿金"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_012#p2",
+   "strength": "partial",
+   "why": "官方称前期深入沟通并提供多种组织安置方向，刘翔最终选择自主择业"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_012#p5",
+   "strength": "partial",
+   "why": "称体育局因巡视整改清理在编不在岗，刘翔被要求二选一"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_012#p5",
+   "strength": "partial",
+   "why": "称刘翔长期人事关系在体育系统却无实际岗位"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_012#p6",
+   "strength": "full",
+   "why": "刘翔称9月1日已选择买断，获49.4万元买断费"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_012#p7",
+   "strength": "partial",
+   "why": "刘翔称迟到11年的安置已不是选择，涉及安置拖延"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p3",
+   "strength": "partial",
+   "why": "称刘翔2015年退役后人事关系挂体育系统11年，职位团委副书记不坐班"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_013#p3",
+   "strength": "full",
+   "why": "明确称刘翔职位为团委副书记、无行政级别、不坐班，属在编不在岗"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p4",
+   "strength": "partial",
+   "why": "称在编不在岗专项治理铺开、巡视组批评宽松软，解释二选一由来"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_013#p4",
+   "strength": "partial",
+   "why": "提及在编不在岗专项治理及巡视组批评"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p7",
+   "strength": "partial",
+   "why": "引刘翔反问分广告费时怎么不依法依规安置，涉及安置拖延争议"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p8",
+   "strength": "partial",
+   "why": "称分红时规则严、安置环节搁置11年"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_013#p9",
+   "strength": "partial",
+   "why": "称多家媒体按补偿办法推算买断金额在85万到130万元之间，与49.4万口径不同"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_014#p1",
+   "strength": "full",
+   "why": "新华社报道刘翔称9月1日买断，获49.4万元买断费"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p2",
+   "strength": "partial",
+   "why": "提及体育局回应系执行退役安置规定，涉及安置依据"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p3",
+   "strength": "partial",
+   "why": "刘翔称当教练和买断迟到了11年已不是选择"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_016#p1",
+   "strength": "full",
+   "why": "报道刘翔接受49.4万元人民币退役买断费用，并引述其关于编制的言论。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_017#p1",
+   "strength": "full",
+   "why": "确认买断金额为49.4万元人民币，并记录刘翔捐赠薪资。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_023#p1",
+   "strength": "full",
+   "why": "刘翔称已于9月1日买断，获得49.4万元买断费。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_024#p2",
+   "strength": "full",
+   "why": "上海体育局称按规定给予自主择业经济补偿金，与刘翔所称买断费形成口径对照。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_025#p1",
+   "strength": "full",
+   "why": "刘翔宣布完成买断，获得49.4万元补偿。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_025#p6",
+   "strength": "full",
+   "why": "说明买断对应自主择业经济补偿办法的制度口径。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_019#p7",
+   "strength": "partial",
+   "why": "体育局要求刘翔二选一：全职教练或一次性买断离开体制。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_019#p8",
+   "strength": "partial",
+   "why": "刘翔发帖称面临教练或买断的两难选择。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_019#p10",
+   "strength": "partial",
+   "why": "体育局回应称两条路径是唯一可行选项，符合退役运动员安置规定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_021#p2",
+   "strength": "partial",
+   "why": "刘翔发帖称体育局让其买断或当教练，距退役已11年。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_023#p2",
+   "strength": "partial",
+   "why": "刘翔称体育局让其买断或当教练，体育局回应称系执行安置规定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_023#p3",
+   "strength": "partial",
+   "why": "刘翔回应称当教练和买断迟到了11年，已不是选择。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_024#p1",
+   "strength": "partial",
+   "why": "体育局称提供多种组织安置方向，刘翔最终选择自主择业。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_025#p3",
+   "strength": "partial",
+   "why": "称刘翔退役11年人事档案安置手续悬而未决，保留挂名身份。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_025#p5",
+   "strength": "partial",
+   "why": "刘翔质问为何11年后才急匆匆让其二选一。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_025#p7",
+   "strength": "partial",
+   "why": "称刘翔在退役11年后、巡视整改压力下被动接受选项。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_016#p1",
+   "strength": "partial",
+   "why": "引述刘翔关于从未被告知拥有编制的言论。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_017#p1",
+   "strength": "partial",
+   "why": "报道刘翔结束长达11年的在编不在岗状态。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_019#p6",
+   "strength": "partial",
+   "why": "称刘翔退役后作为体育局下属工作人员生活，但无明确岗位头衔。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_024#p1",
+   "strength": "partial",
+   "why": "体育局称提供田径中心负责人、技术总监等组织安置方向。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_025#p3",
+   "strength": "partial",
+   "why": "称刘翔保留上海市体育局团委副书记挂名身份，未落实具体岗位。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_025#p5",
+   "strength": "partial",
+   "why": "提及2026年上海以在编不在岗问题要求体育系统整改。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_025#p12",
+   "strength": "full",
+   "why": "刘翔声明9月1日完成买断，获49.4万元补偿，今后与体育局再无关联。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_026#p4",
+   "strength": "partial",
+   "why": "提及自主择业（买断补偿金）选项及过渡状态持续10年。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_026#p5",
+   "strength": "partial",
+   "why": "提及自主择业一次性买断拿钱走人、刘翔未签买断协议。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_026#p9",
+   "strength": "partial",
+   "why": "提及上海买断金额属政策固定档位，非体育局自由定价。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_026#p11",
+   "strength": "partial",
+   "why": "提及签字买断（自主择业）彻底脱编及商务收入归属规则。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_027#p2",
+   "strength": "partial",
+   "why": "上海体育局称拟通过组织安置或自主择业予以安置。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_028#p3",
+   "strength": "partial",
+   "why": "提及体育局给出买断或当教练两个选项，刘翔对买断表示不懂。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_029#p4",
+   "strength": "partial",
+   "why": "体育局声明提供组织安置或自主择业（买断）两种标准方案。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_029#p6",
+   "strength": "full",
+   "why": "明确9月1日刘翔办理自主择业手续，获49.4万元买断费。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_029#p8",
+   "strength": "full",
+   "why": "刘翔公布已于9月1日买断并领取49.4万元买断费。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p1",
+   "strength": "full",
+   "why": "引刘翔原话'并不是我不想走，而是你没让我走'，并分析体育局不放行原因。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p2",
+   "strength": "partial",
+   "why": "解释刘翔挂编待安置、拖了10年，并澄清非体育局拦着不让辞职。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p3",
+   "strength": "partial",
+   "why": "称人事关系档案留在体育局体系未办结解除手续。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p4",
+   "strength": "partial",
+   "why": "称过渡状态持续10年悬而未决，核心矛盾是刘翔不愿当教练。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p5",
+   "strength": "partial",
+   "why": "称刘翔迟迟没签买断协议，体育局不能单方面剔除编制。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p6",
+   "strength": "partial",
+   "why": "称形成僵局：刘翔不接受教练岗又未签买断，单位不能单方面除名。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p7",
+   "strength": "partial",
+   "why": "称奥运冠军属特殊安置对象，单位不敢强行清退只能等其选择。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p8",
+   "strength": "partial",
+   "why": "称合适管理岗位长期未匹配，安置方案落不了地。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p9",
+   "strength": "partial",
+   "why": "反驳体育局扣人猜测，称卡住的是人事档案而非人身自由。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_026#p10",
+   "strength": "partial",
+   "why": "总结刘翔不想当教练又未签字买断、体育局不能单方面除名，僵局10年。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_027#p3",
+   "strength": "partial",
+   "why": "称2015年退役后人事关系保留上海体育系统，挂任团委副书记，在编不在岗十一年。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_027#p4",
+   "strength": "partial",
+   "why": "称商业代言分成照旧而人事安置一拖再拖，是不对称。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_027#p5",
+   "strength": "partial",
+   "why": "称拖到2026年因编制专项清理、巡视点名要求梳理在编不在岗人员。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_028#p1",
+   "strength": "full",
+   "why": "引刘翔原话'并不是我不想走，而是你没让我走，10年了'。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_028#p7",
+   "strength": "partial",
+   "why": "评论称退役十年后才被想起是严重时间错位、延迟安置。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p5",
+   "strength": "full",
+   "why": "引刘翔'不是我不想走而是你没让我走'，并提在编不在岗11年及编制清查。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_026#p2",
+   "strength": "full",
+   "why": "称刘翔退役后名义上仍挂在上海体育系统编制内，属在编待安置状态。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_026#p3",
+   "strength": "partial",
+   "why": "称人事关系、档案一直留在上海体育局体系，未办结解除手续。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_026#p6",
+   "strength": "partial",
+   "why": "称档案和人事关系挂在系统里一拖10年。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_026#p11",
+   "strength": "partial",
+   "why": "称刘翔退役10年人事编制关系一直保留在上海体育系统。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_027#p3",
+   "strength": "full",
+   "why": "称刘翔挂任市体育局团委副书记，兼职不坐班无行政级别，典型在编不在岗。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_027#p5",
+   "strength": "partial",
+   "why": "称上海体育系统被要求梳理在编不在岗人员，刘翔是存量。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_028#p3",
+   "strength": "partial",
+   "why": "称刘翔退役后担任体育局团委副书记，非公务员、无行政级别、不坐班。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_029#p5",
+   "strength": "partial",
+   "why": "称刘翔退役11年长期处于在编不在岗状态。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_029#p7",
+   "strength": "partial",
+   "why": "上海市竞体中心工作人员称刘翔目前还在该单位，后续统一发公告。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p9",
+   "strength": "partial",
+   "why": "刘翔方称退役11年未接到具体岗位安排，质疑体育局二选一清理历史遗留问题"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_029#p9",
+   "strength": "partial",
+   "why": "刘翔方称退役11年间从未接到任何具体岗位安排"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_029#p10",
+   "strength": "partial",
+   "why": "官方通报称刘翔选择自主择业并办理人事手续，未直接提49.4万性质"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p10",
+   "strength": "partial",
+   "why": "官方称刘翔经沟通后最终选择自主择业，9月1日提交申请"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p3",
+   "strength": "partial",
+   "why": "提及刘翔晒号码布问买断或教练，称人事关系拖11年没人收尾"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_030#p4",
+   "strength": "partial",
+   "why": "称核心不是49.4万补偿而是编制未闭环，未定性补偿性质"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p4",
+   "strength": "partial",
+   "why": "称2015年退役后人事关系仍挂上海体育系统"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_030#p4",
+   "strength": "partial",
+   "why": "称退役后编制一直没闭环、人事关系挂上海体育系统"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_030#p5",
+   "strength": "full",
+   "why": "明确称自主择业经济补偿49.4万，并述8月26日双方口径"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p5",
+   "strength": "partial",
+   "why": "述8月26日求助及当天体育局按组织安置、自主择业处理"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_030#p6",
+   "strength": "partial",
+   "why": "提及49.4万相关工资补助数额及官方通报自主择业补偿"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p6",
+   "strength": "partial",
+   "why": "官方称前期给过组织安置方向，刘翔称退役至今没接到编制及岗位"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_030#p6",
+   "strength": "full",
+   "why": "刘翔称退役至今没接到任何编制及岗位，官方称给过安置方向"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p7",
+   "strength": "partial",
+   "why": "称一边说给方向一边说没岗位，人事拖11年"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_030#p7",
+   "strength": "partial",
+   "why": "称编制一年年搁着，双方说法矛盾"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_030#p8",
+   "strength": "partial",
+   "why": "称买断49.4万一次性，与上海体育人事再无关联"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p8",
+   "strength": "partial",
+   "why": "称2026年清理在编不在岗突然二选一"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_030#p8",
+   "strength": "partial",
+   "why": "提及清理在编不在岗及买断后与人事无关联"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_030#p12",
+   "strength": "full",
+   "why": "明确称刘翔49.4万买断费，并述组织安置给岗位、自主择业给一次性补偿的政策逻辑"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p12",
+   "strength": "partial",
+   "why": "述9月10日通报前期提供组织安置方向、刘翔最终自主择业及时间轴"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_030#p12",
+   "strength": "partial",
+   "why": "刘翔称退役至今未接到编制岗位，官方称提供过组织安置方向"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_031#p3",
+   "strength": "partial",
+   "why": "称体育局给教练岗或经济买断两选择以了结拖延的退役安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_033#p1",
+   "strength": "partial",
+   "why": "刘翔留言称分广告费时怎么没安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_033#p2",
+   "strength": "partial",
+   "why": "述刘翔发帖买断或当教练，体育局回应将妥善安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_033#p3",
+   "strength": "partial",
+   "why": "体育局称依规主要通过组织安置或自主择业安置，刘翔质疑依哪条规"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_033#p4",
+   "strength": "full",
+   "why": "刘翔原话称不是我不想走而是你没让我走，10年突然要安置"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_033#p5",
+   "strength": "partial",
+   "why": "称刘翔在上海体育局工作但不属体制内工作人员"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_033#p6",
+   "strength": "full",
+   "why": "称刘翔职位是上海体育局团委副书记，但非公务员、无行政级别、不坐班"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p6",
+   "strength": "partial",
+   "why": "官方通报称提供组织安置方向、刘翔选择自主择业并签协议"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p6",
+   "strength": "partial",
+   "why": "官方称前期深入沟通提供组织安置方向，刘翔最终选择自主择业"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p7",
+   "strength": "partial",
+   "why": "官方称按规定给予自主择业经济补偿金，未提49.4万数额"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p7",
+   "strength": "partial",
+   "why": "官方称9月7日人事手续基本办结并给予补偿"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p8",
+   "strength": "partial",
+   "why": "官方称组织安置、自主择业是政策规定两条安置途径"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_036#p1",
+   "strength": "partial",
+   "why": "体育局回应将与刘翔保持沟通妥善安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_036#p2",
+   "strength": "partial",
+   "why": "体育局称8月26日下午与刘翔沟通，拟通过组织安置或自主择业安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_036#p3",
+   "strength": "partial",
+   "why": "引刘翔微博称体育局让买断或当教练上班"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p1",
+   "strength": "partial",
+   "why": "官方通报称提供组织安置方向、刘翔选择自主择业"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_037#p1",
+   "strength": "partial",
+   "why": "官方称前期深入沟通提供组织安置方向，刘翔最终选择自主择业"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p2",
+   "strength": "partial",
+   "why": "官方称按规定给予自主择业经济补偿金"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_037#p2",
+   "strength": "partial",
+   "why": "官方称9月1日递交自主择业申请、9月7日手续办结"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p3",
+   "strength": "partial",
+   "why": "官方称组织安置、自主择业是政策规定两条安置途径"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_038#p1",
+   "strength": "full",
+   "why": "上海市体育局称刘翔选择自主择业并发放自主择业经济补偿金，涉及49.4万元性质认定的一方口径"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_038#p1",
+   "strength": "partial",
+   "why": "体育局称曾提供多个组织安置方向、刘翔最终选择自主择业，涉及安置迟延原因的一方说法"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_038#p1",
+   "strength": "partial",
+   "why": "提到提供田径中心管理岗等组织安置方向及刘翔选择自主择业，涉及编制岗位状态"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_038#p2",
+   "strength": "partial",
+   "why": "称9月7日人事关系手续办结，涉及安置程序节点"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_038#p2",
+   "strength": "partial",
+   "why": "提到人事关系手续办理完结，涉及编制与人事档案节点"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_039#p1",
+   "strength": "full",
+   "why": "官方情况通报称刘翔最终选择自主择业并签署协议，涉及补偿金性质认定"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_039#p1",
+   "strength": "partial",
+   "why": "称经深入沟通提供组织安置方向、刘翔最终选择自主择业，涉及安置迟延原因"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_039#p1",
+   "strength": "partial",
+   "why": "提到提供田径中心负责人等岗位方向，涉及编制岗位安排"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_039#p2",
+   "strength": "full",
+   "why": "明确称按规定给予自主择业经济补偿金，直接涉及49.4万元性质"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_039#p2",
+   "strength": "partial",
+   "why": "称9月7日人事关系手续基本办理完结，涉及人事档案节点"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_039#p3",
+   "strength": "partial",
+   "why": "说明组织安置、自主择业是政策规定的两条安置途径，涉及认定口径"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_039#p3",
+   "strength": "partial",
+   "why": "称过去十年对近千名运动员进行退役安置，涉及安置政策背景"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_039#p4",
+   "strength": "partial",
+   "why": "标题提及刘翔称已于9月1日买断，涉及买断说法"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p1",
+   "strength": "partial",
+   "why": "体育局回应将保持沟通妥善安置，涉及安置争议一方表态"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_040#p3",
+   "strength": "partial",
+   "why": "称拟依据规定主要通过组织安置或自主择业予以安置，涉及安置方式口径"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p3",
+   "strength": "partial",
+   "why": "称8月26日下午与刘翔沟通拟予安置，涉及安置迟延与沟通节点"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p4",
+   "strength": "full",
+   "why": "引刘翔微博称体育局让其买断或当教练，涉及刘翔一方说法"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_041#p1",
+   "strength": "full",
+   "why": "刘翔原话称并非不想走而是对方没让走、10年了突然要安置，直接涉及安置迟延责任"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_041#p1",
+   "strength": "partial",
+   "why": "提到当教练或买断二选一，涉及买断说法"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_041#p2",
+   "strength": "partial",
+   "why": "刘翔称不懂买断一词，涉及对买断性质的认知"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_041#p3",
+   "strength": "partial",
+   "why": "转述体育局将保持沟通妥善安置的表态"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_041#p4",
+   "strength": "partial",
+   "why": "转述体育局拟通过组织安置或自主择业安置刘翔"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_041#p5",
+   "strength": "partial",
+   "why": "引刘翔微博称体育局让其买断或当教练"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_042#p2",
+   "strength": "full",
+   "why": "官方通报称刘翔选择自主择业并按规定给予自主择业经济补偿金"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_042#p2",
+   "strength": "partial",
+   "why": "称经深入沟通提供组织安置方向、刘翔最终选择自主择业"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_042#p2",
+   "strength": "partial",
+   "why": "称9月7日人事关系手续基本办理完结"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_042#p3",
+   "strength": "partial",
+   "why": "说明组织安置、自主择业是政策规定的两条安置途径"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_043#p1",
+   "strength": "full",
+   "why": "称刘翔发文已完成买断、与体育局再无关联，体育局回应尊重自主择业，涉及双方口径"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p1",
+   "strength": "partial",
+   "why": "体育局称提供组织安置方向、刘翔最终选择自主择业"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_043#p2",
+   "strength": "full",
+   "why": "称9月1日递交自主择业申请表、9月7日办结并给予自主择业经济补偿金"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_043#p2",
+   "strength": "partial",
+   "why": "提到人事关系手续9月7日基本办理完结"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_043#p4",
+   "strength": "full",
+   "why": "明确刘翔称9月1日完成买断、获得49.4万元买断费，直接涉及金额与性质"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p4",
+   "strength": "partial",
+   "why": "提到刘翔8月26日发文就买断或当教练征询意见"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p5",
+   "strength": "partial",
+   "why": "称上海官方回应已沟通将主要通过组织安置或自主择业安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_044#p2",
+   "strength": "full",
+   "why": "称刘翔不满体育局要求买断或当教练二选一，并意指体育局为分广告费迟迟不安置"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_044#p2",
+   "strength": "partial",
+   "why": "提到买断与自主择业对应关系"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_044#p3",
+   "strength": "full",
+   "why": "称刘翔表示当年是组织没放他，并讨论十年未安置原因"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_044#p4",
+   "strength": "partial",
+   "why": "说明退役后分组织安置与自主择业两条渠道及政策依据"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_045#p1",
+   "strength": "partial",
+   "why": "称刘翔2015年退役后消失11年，就退役安置问题与体育局公开较真"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_045#p2",
+   "strength": "full",
+   "why": "引刘翔微博称体育局让其买断或当教练上班，涉及刘翔一方说法"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_045#p3",
+   "strength": "partial",
+   "why": "称体育局回应拟通过组织安置或自主择业妥善安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_045#p4",
+   "strength": "full",
+   "why": "引刘翔原话称并非不想走而是对方没让走、10年了突然要安置"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_045#p5",
+   "strength": "partial",
+   "why": "称刘翔2015年后应只保留上海体育局团委副书记身份，属挂名"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_045#p6",
+   "strength": "full",
+   "why": "称该身份属事业编制、兼职不坐班不承担职责但编制在，直接涉及在编不在岗"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_045#p8",
+   "strength": "partial",
+   "why": "分析体育部门为何既不更好安置又不让走人，涉及安置迟延原因"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_045#p10",
+   "strength": "partial",
+   "why": "提到刘翔质疑分广告费时怎么不依法依规安置，涉及商业利益与安置责任"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_045#p11",
+   "strength": "partial",
+   "why": "称团委副书记是兼职但体制内身份有隐性价值"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_045#p12",
+   "strength": "partial",
+   "why": "称11年里刘翔的编制、身份一直在，涉及编制状态"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p2",
+   "strength": "full",
+   "why": "引刘翔质疑十年才安置、分广告费时怎么不依法依规安置，并称并非不想走而是对方没让走"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_046#p3",
+   "strength": "full",
+   "why": "称刘翔人事关系保留在上海体育系统、挂任团委副书记虚职、长期在编不在岗"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p3",
+   "strength": "partial",
+   "why": "称此次被要求二选一或与编制专项清理相关，涉及安置迟延原因"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p4",
+   "strength": "partial",
+   "why": "转述体育局回应将与刘翔保持沟通妥善安置"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p5",
+   "strength": "partial",
+   "why": "称刘翔质疑商业开发时按比例分成而安置时被要求二选一"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_046#p9",
+   "strength": "partial",
+   "why": "将自主择业经济补偿解释为刘翔所说的“买断”，并引凤凰网体育估算补偿在百万元级别，涉及买断费与自主择业补偿金的口径关系。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_047#p1",
+   "strength": "partial",
+   "why": "报道刘翔8月26日发文求助，称体育局让其“买断或当教练上班”，呈现刘翔一方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_047#p2",
+   "strength": "partial",
+   "why": "引述刘翔原话“体育局让我买断或当教练上班，我该怎么办”，呈现其说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_047#p3",
+   "strength": "partial",
+   "why": "记载刘翔2015年4月7日退役至今11年，并引上海体育局回应称其为功勋体育人。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_047#p4",
+   "strength": "partial",
+   "why": "上海体育局回应称8月26日下午与刘翔沟通，拟通过组织安置或自主择业妥善安置，涉及安置程序节点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_048#p1",
+   "strength": "partial",
+   "why": "上海体育局通报称提供组织安置方向，刘翔最终选择自主择业，涉及安置方式定性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p1",
+   "strength": "partial",
+   "why": "官方通报称前期经与刘翔深入沟通并提供组织安置方向，刘翔最终选择自主择业，呈现体育局一方说法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_048#p2",
+   "strength": "full",
+   "why": "官方通报明确9月1日刘翔递交自愿选择自主择业申请表并签协议，9月7日办结并按规定给予自主择业经济补偿金，直接涉及49.4万元性质认定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p2",
+   "strength": "partial",
+   "why": "记载9月1日递交申请表、9月7日人事关系办结等程序节点，涉及安置时间线。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_048#p2",
+   "strength": "partial",
+   "why": "提到刘翔将2015年4月以来全部工资收入捐赠，间接涉及其在编期间领取工资的事实。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p3",
+   "strength": "partial",
+   "why": "官方称过去十年间对近千名运动员进行退役安置，提供安置政策背景与口径。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_049#p9",
+   "strength": "partial",
+   "why": "转载上海体育局通报，称提供组织安置方向、刘翔最终选择自主择业，涉及安置方式定性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_049#p9",
+   "strength": "partial",
+   "why": "官方通报称经深入沟通提供组织安置方向、刘翔最终选择自主择业，呈现体育局说法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_049#p10",
+   "strength": "full",
+   "why": "明确9月1日刘翔递交自愿选择自主择业申请表、9月7日办结并按规定给予自主择业经济补偿金，直接涉及补偿金性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_049#p10",
+   "strength": "partial",
+   "why": "记载9月1日申请、9月7日办结等程序节点，涉及安置时间线。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_049#p10",
+   "strength": "partial",
+   "why": "提到刘翔将2015年4月以来全部工资收入捐赠，间接涉及其在编领取工资的事实。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_049#p11",
+   "strength": "partial",
+   "why": "官方称过去十年间对近千名运动员进行退役安置，提供政策背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_050#p3",
+   "strength": "full",
+   "why": "称刘翔选择收下49.4万买断款并与体育局划清关联，直接陈述49.4万元为买断款。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p4",
+   "strength": "partial",
+   "why": "叙述8月26日刘翔发文称体育局给两个选项：回体系内当教练或办理人事买断，呈现刘翔说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p5",
+   "strength": "full",
+   "why": "引刘翔称“并不是自己一直赖在编制里不肯离开，而是当年退役时安置手续没有办结”，直接呈现刘翔一方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p7",
+   "strength": "partial",
+   "why": "叙述上海市体育局回应肯定刘翔贡献并表示继续沟通妥善推进安置，呈现官方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p8",
+   "strength": "partial",
+   "why": "称9月3日上海市竞技体育训练管理中心表态刘翔工作关系仍保留在单位，最终方案待官方公告，涉及程序节点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_050#p8",
+   "strength": "partial",
+   "why": "竞体中心称刘翔工作关系仍保留在单位，涉及编制与岗位状态。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p9",
+   "strength": "partial",
+   "why": "提出刘翔2015年退役后安置问题拖了十一年，涉及争议时间线。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p10",
+   "strength": "partial",
+   "why": "称刘翔人事关系保留在竞体中心、挂虚职，因编制清理整治被重新处理，涉及未放行与在编不在岗背景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_050#p10",
+   "strength": "full",
+   "why": "称刘翔人事关系保留在上海竞技体育训练管理中心，挂上海市体育局团委副书记荣誉虚职，无行政级别、不用坐班，直接涉及编制与岗位状态。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p11",
+   "strength": "partial",
+   "why": "引《运动员聘用暂行办法》称退役安置原则上12个月内完成，并称刘翔流程一直搁置未按时办结，涉及程序节点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_050#p12",
+   "strength": "full",
+   "why": "称刘翔从体制内领取工资补助累计982935元，其中49.4万为买断补偿金，直接涉及49.4万元性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p12",
+   "strength": "partial",
+   "why": "称刘翔主动公布结果、与体育局再无关联，并提及十一年编制纠葛，涉及安置争议结果。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_050#p12",
+   "strength": "partial",
+   "why": "称刘翔2015年退役后十一年间从体制内领取工资补助，间接涉及在编状态。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_051#p1",
+   "strength": "full",
+   "why": "刘翔本人发文称9月1日已买断，获得49.4万元买断费，直接陈述49.4万元为买断费。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p1",
+   "strength": "partial",
+   "why": "刘翔称等不到官方结果由自己说明，涉及安置争议双方说法。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_051#p1",
+   "strength": "partial",
+   "why": "刘翔称2015年4月7日至今所有工资补助共收入982935元，间接涉及其在编领取工资。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p2",
+   "strength": "partial",
+   "why": "回顾刘翔8月26日发文称体育局让其买断或当教练上班，呈现刘翔说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p3",
+   "strength": "partial",
+   "why": "引上海体育局回应称8月26日下午与刘翔沟通，拟通过组织安置或自主择业妥善安置，呈现官方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p4",
+   "strength": "full",
+   "why": "引刘翔原话“我一直没有离开，并不是我不想走，而是你没让我走，10年了，突然现在要‘安置’我”，直接呈现刘翔一方说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p5",
+   "strength": "partial",
+   "why": "称9月3日记者致电竞体中心，工作人员表示刘翔目前还在该单位，涉及程序节点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_051#p5",
+   "strength": "partial",
+   "why": "竞体中心工作人员称刘翔目前还在该单位，涉及编制与岗位状态。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_052#p1",
+   "strength": "full",
+   "why": "称刘翔发文已买断，获得49.4万买断费，直接陈述49.4万元为买断费。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_052#p2",
+   "strength": "partial",
+   "why": "网友留言质问上海体育局“11年，对刘翔不公平”“11年给个说法”，涉及争议舆论。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_053#p1",
+   "strength": "partial",
+   "why": "提及刘翔发文说明买断结果及上海市体育局发布情况通报回应网友关心细节，涉及双方说法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_053#p2",
+   "strength": "full",
+   "why": "明确11年总计98万元工资补助中49.4万元为自主择业补偿金，即运动员口中的“买断费”，直接涉及49.4万元性质认定。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_053#p2",
+   "strength": "partial",
+   "why": "称十余年来账户钱款一分未动，间接涉及刘翔在编期间领取工资的事实。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_053#p3",
+   "strength": "partial",
+   "why": "刘翔称自己并非用舆论施压选择第三条路，希望规定和安置细则被公开讨论，涉及安置争议中刘翔一方的表态。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_053#p4",
+   "strength": "partial",
+   "why": "刘翔坦言缺乏执教经验、拒绝有竞争力的岗位，涉及其个人选择与安置去向的表态。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_053#p5",
+   "strength": "partial",
+   "why": "提及编制岗位有限、运动员转型门槛及长期搁置诉求，属安置背景但未直接涉及刘翔个案。"
+  }
+ ],
+ "deliberation": {
+  "q_001": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "刘翔本人多次以第一人称明确称“9月1日已经买断，获得49.4万元买断费”，并称此后与体育局再无关联（doc_051#p1、doc_014#p1、doc_043#p4）；新华社及多家媒体均按“买断费”表述且金额一致（doc_023#p1、doc_025#p1、doc_052#p1）；英文报道亦称“buyout payment”（doc_008#p3、doc_016#p1、doc_017#p1）。官方仅概括称“自主择业经济补偿金”，未公开49.4万元的支付名目、协议或核算明细（doc_007#p4），不能排除该款在当事人和媒体口径中即买断费。",
+     "key_evidence": [
+      "doc_051#p1",
+      "doc_014#p1",
+      "doc_043#p4",
+      "doc_023#p1",
+      "doc_025#p1",
+      "doc_052#p1",
+      "doc_008#p3",
+      "doc_016#p1",
+      "doc_017#p1",
+      "doc_007#p4"
+     ],
+     "valid_under": "在刘翔本人陈述及媒体转述的口径下，并以2026年9月10日其微博自述“9月1日已买断”为时点；若以政策正式名目或官方支付名目为准，则不成立。",
+     "weaknesses": "官方高可信通报明确称该款为“自主择业经济补偿金”，且刘翔9月1日递交的是“自愿选择自主择业申请表”并签署协议（doc_039#p1、doc_039#p2、doc_042#p2）；制度解释亦将“买断”对应“自主择业”（doc_025#p6），故“买断费”可能只是俗称而非正式认定名目。",
+     "self_assessment": "moderate"
+    },
+    {
+     "claim_id": "B",
+     "case": "上海市体育局多份通报确认：刘翔9月1日递交《自愿选择自主择业申请表》并签协议，9月7日人事关系办结，并“按规定给予自主择业经济补偿金”（doc_002#p3、doc_012#p2、doc_039#p2）。制度上“买断”对应“自主择业”，即一次性经济补偿（doc_025#p6、doc_046#p9）；媒体亦明确49.4万元为自主择业补偿金，系运动员俗称“买断费”（doc_053#p2、doc_030#p5）。故应按政策/官方口径定性，而非按俗称定性。",
+     "key_evidence": [
+      "doc_002#p3",
+      "doc_012#p2",
+      "doc_039#p2",
+      "doc_024#p2",
+      "doc_025#p6",
+      "doc_046#p9",
+      "doc_053#p2",
+      "doc_030#p5"
+     ],
+     "valid_under": "在上海市体育局官方安置政策口径及2026年9月7日手续办结时点下成立；“买断费”仅作同一笔一次性补偿的俗称。",
+     "weaknesses": "官方通报未公开49.4万元的核算明细或发放凭证，未直接将数字与“自主择业经济补偿金”逐项对应；刘翔多份自述及部分媒体称“买断费”，若以当事人称谓或严格金额明细口径，B的证据链需补强。",
+     "self_assessment": "moderate"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "同一笔49.4万元、同一退役安置支付事件（2026年9月1日申请、9月7日办结）的法定名目与称谓口径；A为刘翔本人及媒体“买断费”口径，B为上海市体育局“自主择业经济补偿金”官方/政策口径",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "两者指向同一金额和同一支付事件，不是金额、主体或时点不同；真实冲突在于应以当事人/媒体俗称还是官方政策名目作正式定性。证据显示B为正式名目，A更可能是同一笔一次性补偿的俗称，但官方未公开49.4万元核算明细，需凭证补强。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_039#p1,doc_039#p2,doc_053#p2",
+      "note": "A的“买断费”主要来自刘翔9月10日自述及媒体转引；同日上海市体育局通报及后续权威解释将同一事件正式表述为“自主择业经济补偿金”，A作为正式认定名目已被澄清/取代，仅可保留为俗称。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "核心依据为刘翔单方自述，且多个报道分别落在同源簇S8、S11、S16、S23、S30、S39、S65等，属于同一当事人陈述的重复转引，只算一个独立来源；英文buyout报道亦主要转述刘翔，不是独立官方认定。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "官方依据高度集中于上海市体育局同一通报的不同转载（同源簇S1、S2、S3、S6、S62等），只算一个独立官方来源；部分将“49.4万元”直接对应“自主择业经济补偿金”的材料是媒体评论或自媒体转述（如doc_053#p2、doc_030#p5及doc_026系列匿名网友解读），不是支付凭证。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "载明“买断费”名目的支付凭证、买断协议、财务发放记录或体育局使用“买断”表述的书面文件",
+      "note": "证据中只有刘翔自述及其转述，没有官方或财务文件把49.4万元正式列为买断费。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "载明49.4万元为“自主择业经济补偿金”的发放凭证、核算明细、申请表/协议原件，以及适用的自主择业经济补偿政策及计算依据",
+      "note": "官方通报提及递交申请表、签协议并给予自主择业经济补偿金，但未公开原件或金额明细，无法从证据中逐项核对49.4万元与该名目的对应关系。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "以刘翔本人反复自述、媒体转引和英文翻译中的“买断费/buyout”推出“应认定为买断费”，属于把同一来源的称谓重复当作独立佐证；官方未公开名目只能说明证据缺席，不能反推A成立。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "以“不能排除该款在当事人和媒体口径中即买断费”来支撑规范性认定，属于从可能性直接跳到应然结论，证据不足以证明正式法律名目。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "官方通报只概括称“按规定给予自主择业经济补偿金”，并未公开49.4万元的支付名目、核算明细或凭证；辩护人直接完成“49.4万元=自主择业经济补偿金”的精确对应，超出官方通报和媒体解释所能证明的范围。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "以制度解释或媒体评论中“买断对应自主择业”直接替代本案支付凭证和金额明细，属于规范/政策层面的类推，不能单独证明本案49.4万元的发放名目。"
+     }
+    ]
+   },
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "B"
+      ],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Source_Priority",
+        "why_rejected": "A的核心依据是刘翔单方自述及媒体转引的“买断费/buyout”；官方程序记录载明其递交自愿选择自主择业申请表、签协议并获自主择业经济补偿金，制度解释亦将“买断”对应“自主择业”，故A仅为俗称，不能作为正式认定名目。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "官方程序记录（申请表、协议、手续办结）与官方通报直接指向“自主择业经济补偿金”；权威媒体明确49.4万元为自主择业补偿金、系运动员口中“买断费”；A缺少支付凭证支撑。",
+      "intermediate_conclusion": "同一笔49.4万元对应2026年9月1日申请、9月7日办结的退役安置支付；正式名目应以官方程序记录“自主择业经济补偿金”为准，“买断费”系俗称；官方未公开49.4万元核算明细，金额构成不可逐项核对。",
+      "minority_opinion": "A方主张“买断费”，依据刘翔微博自述及媒体“buyout/买断”转述；官方未公开49.4万元明细，故该称谓有传播基础，但不能作为正式认定名目。",
+      "reopen_if": "出现载明49.4万元为“买断费”的支付凭证、买断协议，或官方发放明细/政策核算显示该款并非自主择业经济补偿金。"
+     }
+    ],
+    "conclusion": "应以B（上海市体育局官方口径）为准：该49.4万元正式定性为“自主择业经济补偿金”。“买断费”是刘翔本人及媒体对同一笔一次性补偿的俗称，不构成正式名目。可确定的是刘翔9月1日递交自愿选择自主择业申请表并签协议、9月7日手续基本办结；官方未公开49.4万元核算明细，故金额构成不可逐项核对。",
+    "supporting_evidence": [
+     "doc_002#p3",
+     "doc_029#p10",
+     "doc_025#p6",
+     "doc_039#p2",
+     "doc_035#p6",
+     "doc_030#p5",
+     "doc_053#p2",
+     "doc_008#p2"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_007#p1",
+      "resolution_type": "Source_Priority",
+      "why": "当事人自述“9月1日已经买断，获得49.4万买断费”，与结论采信的正式名目相冲突。"
+     },
+     {
+      "para_id": "doc_041#p1",
+      "resolution_type": "Source_Priority",
+      "why": "刘翔单方称被要求“当教练或买断二选一”，使用被结论排除的“买断”说法。"
+     },
+     {
+      "para_id": "doc_013#p9",
+      "resolution_type": "Credibility",
+      "why": "媒体按补偿办法推算买断金额85万至130万元，与结论采用的49.4万元口径及不可逐项核对判断形成数字张力。"
+     },
+     {
+      "para_id": "doc_007#p4",
+      "resolution_type": "Other",
+      "why": "评论以“49.4万买断费”称之并要求公开核算依据，呈现与结论不同的名目口径及对官方未公开明细的质疑。"
+     },
+     {
+      "para_id": "doc_026#p11",
+      "resolution_type": "Credibility",
+      "why": "自媒体称刘翔编制关系仍保留、未完成买断离职手续，与结论认定9月7日手续基本办结相冲突，且属无官方依据的解读。"
+     },
+     {
+      "para_id": "doc_026#p5",
+      "resolution_type": "Source_Priority",
+      "why": "称“自主择业即一次性买断拿钱走人”“未签买断协议”，以买断口径描述同一笔补偿，与官方定性相左。"
+     },
+     {
+      "para_id": "doc_016#p1",
+      "resolution_type": "Source_Priority",
+      "why": "国际媒体称刘翔接受49.4万元退役买断费，采用被结论排除的买断名目。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [
+     {
+      "cause": "刘翔于2026年9月1日递交自愿选择自主择业申请表并签署协议、9月7日人事关系手续基本办结，体育局按规定给予自主择业经济补偿金",
+      "effect": "同一笔49.4万元应作正式名目认定为“自主择业经济补偿金”，“买断费”仅为其俗称",
+      "type": "直接因果",
+      "why": "程序事实与官方制度称谓一致，媒体解释亦将“买断”对应“自主择业”",
+      "evidence": [
+       "doc_039#p1",
+       "doc_039#p2",
+       "doc_053#p2"
+      ]
+     }
+    ],
+    "ranker": {
+     "support": [
+      "doc_002#p3",
+      "doc_029#p10",
+      "doc_053#p2",
+      "doc_025#p6",
+      "doc_035#p6"
+     ],
+     "conflict": [
+      "doc_007#p1",
+      "doc_041#p1",
+      "doc_013#p9",
+      "doc_007#p4",
+      "doc_026#p11",
+      "doc_026#p5",
+      "doc_016#p1"
+     ],
+     "why": "支撑证据取官方程序记录与制度/权威媒体对49.4万元名目的直接表述，冲突证据保留刘翔本人“买断费”原话及由此派生的金额、手续和早期二选一说法，剔除同源转载与背景评论。",
+     "pool": {
+      "support": 9,
+      "conflict": 30
+     }
+    },
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_039#p1",
+      "doc_039#p2",
+      "doc_053#p2",
+      "doc_025#p6",
+      "doc_046#p9"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_051#p1",
+       "resolution_type": "Source_Priority",
+       "why": "刘翔单方自述“买断费49.4万元”，属当事人称谓，低于官方程序记录。"
+      },
+      {
+       "para_id": "doc_014#p1",
+       "resolution_type": "Source_Priority",
+       "why": "新华社报道转述刘翔微博“买断费”，仍是当事人自述的转引。"
+      },
+      {
+       "para_id": "doc_008#p3",
+       "resolution_type": "Source_Priority",
+       "why": "英文报道引刘翔自述“buyout payment”，非官方支付名目。"
+      },
+      {
+       "para_id": "doc_016#p1",
+       "resolution_type": "Source_Priority",
+       "why": "国际体育媒体称“退役买断费”，系转述当事人口径。"
+      },
+      {
+       "para_id": "doc_017#p1",
+       "resolution_type": "Source_Priority",
+       "why": "主流媒体报道“买断方式”及49.4万元补偿，未出示支付凭证。"
+      },
+      {
+       "para_id": "doc_025#p1",
+       "resolution_type": "Source_Priority",
+       "why": "报道称刘翔微博声明“完成买断”，仍属当事人自述转引。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_002#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "官方称刘翔最终选择自主择业，与结论采信的官方口径一致，但未直接提及49.4万元名目。"
+     },
+     {
+      "para_id": "doc_002#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方程序记录直接载明9月1日递交自愿选择自主择业申请表、9月7日办结并按规定给予自主择业经济补偿金，是结论的核心依据。"
+     },
+     {
+      "para_id": "doc_002#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅说明组织安置与自主择业为两条政策途径及安置规模，属背景，未涉及49.4万元定性。"
+     },
+     {
+      "para_id": "doc_006#p2",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "刘翔单方称获49.4万元“买断费”，正是结论中被排除的俗称说法，须作为冲突另一方列出。"
+     },
+     {
+      "para_id": "doc_007#p1",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "当事人自述“9月1日已经买断，获得49.4万买断费”，与结论采信的正式名目相冲突。"
+     },
+     {
+      "para_id": "doc_007#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Other",
+      "why": "评论以“49.4万买断费”称之并要求公开核算依据，呈现与结论不同的名目口径及对官方未公开明细的质疑。"
+     },
+     {
+      "para_id": "doc_008#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "英文官方声明称刘翔申请自主择业并获自主择业经济补偿，与结论一致，系同源官方口径的重复。"
+     },
+     {
+      "para_id": "doc_008#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "刘翔社媒称收到49.4万元buyout payment，属被结论排除的俗称说法。"
+     },
+     {
+      "para_id": "doc_012#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报重复载明自愿选择自主择业、递交申请表并获自主择业经济补偿金，与结论一致。"
+     },
+     {
+      "para_id": "doc_012#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "转述刘翔称已选择“买断”获49.4万元买断费，属被排除的俗称说法。"
+     },
+     {
+      "para_id": "doc_013#p9",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Credibility",
+      "why": "媒体按补偿办法推算买断金额85万至130万元，与结论采用的49.4万元口径及不可逐项核对判断形成数字张力。"
+     },
+     {
+      "para_id": "doc_014#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "新华社转述刘翔称已“买断”获49.4万元“买断费”，属被排除的当事人俗称。"
+     },
+     {
+      "para_id": "doc_016#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "国际媒体称刘翔接受49.4万元退役买断费，采用被结论排除的买断名目。"
+     },
+     {
+      "para_id": "doc_017#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "报道称刘翔通过买断方式结束在编不在岗状态、补偿金49.4万元，属被排除的俗称口径。"
+     },
+     {
+      "para_id": "doc_023#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "与doc_014同源，转述刘翔“买断”“买断费”说法，属冲突方重复。"
+     },
+     {
+      "para_id": "doc_024#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方称9月7日手续办结并按规定给予自主择业经济补偿金，与结论一致。"
+     },
+     {
+      "para_id": "doc_025#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "报道称刘翔宣布已完成买断获49.4万元补偿，采用被排除的买断名目。"
+     },
+     {
+      "para_id": "doc_025#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "该段为页面导航与无关推荐内容，仅末尾残句提及刘翔微博，无实质信息。"
+     },
+     {
+      "para_id": "doc_025#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "指出制度框架中“买断”对应“自主择业”、依2003年办法领取一次性经济补偿，支撑结论将买断认定为俗称、正式名目为自主择业经济补偿金。"
+     },
+     {
+      "para_id": "doc_026#p11",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Credibility",
+      "why": "自媒体称刘翔编制关系仍保留、未完成买断离职手续，与结论认定9月7日手续基本办结相冲突，且属无官方依据的解读。"
+     },
+     {
+      "para_id": "doc_026#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "自媒体转述网友解读，将自主择业直接等同于“买断补偿金”，属于被结论排除的俗称说法。"
+     },
+     {
+      "para_id": "doc_026#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "称“自主择业即一次性买断拿钱走人”“未签买断协议”，以买断口径描述同一笔补偿，与官方定性相左。"
+     },
+     {
+      "para_id": "doc_026#p9",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "通篇以“买断金额/买断补偿金”指称该笔款项，属被结论否定的俗称口径。"
+     },
+     {
+      "para_id": "doc_027#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "引刘翔单方说法“当教练或买断二选一”，呈现被结论排除的买断表述。"
+     },
+     {
+      "para_id": "doc_029#p10",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "官方通报载明刘翔选择自主择业、9月1日提交申请签协议、9月7日办结，直接支撑结论。"
+     },
+     {
+      "para_id": "doc_029#p8",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "刘翔本人微博称“买断并领取49.4万元买断费”，是结论所排除的买断口径核心单方说法。"
+     },
+     {
+      "para_id": "doc_030#p12",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "文中以“49.4万买断”表述，同时引刘翔长文称买断费，属被排除的俗称口径。"
+     },
+     {
+      "para_id": "doc_030#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "仅讨论编制未闭环问题，未涉及款项名目定性。"
+     },
+     {
+      "para_id": "doc_030#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "明确记载9月1日交自愿自主择业申请表、9月7日办结、自主择业经济补偿49.4万，与结论一致。"
+     },
+     {
+      "para_id": "doc_030#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "官方通报称刘翔选自主择业，佐证官方口径，但未直接提49.4万定性。"
+     },
+     {
+      "para_id": "doc_030#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "以“说买断吧，49.4万一次性”表述，属被结论排除的俗称说法。"
+     },
+     {
+      "para_id": "doc_035#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "官方通报原文载明提供组织安置方向、刘翔最终选择自主择业并递交申请表签协议，直接支撑结论。"
+     },
+     {
+      "para_id": "doc_035#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "官方通报明确“按规定给予了自主择业经济补偿金”，是结论采信的正式名目依据。"
+     },
+     {
+      "para_id": "doc_035#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "说明组织安置与自主择业为政策两条途径，佐证制度背景，未直接涉款项定性。"
+     },
+     {
+      "para_id": "doc_037#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "官方通报称刘翔最终选择自主择业，与结论一致，但为同源重复的简版。"
+     },
+     {
+      "para_id": "doc_037#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "官方通报原文载明递交自愿选择自主择业申请表、办结手续并给予自主择业经济补偿金，直接支撑结论。"
+     },
+     {
+      "para_id": "doc_037#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "说明两条安置途径的政策背景，佐证制度框架，未直接涉款项定性。"
+     },
+     {
+      "para_id": "doc_038#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "报道确认刘翔自主择业并发放自主择业经济补偿金，与结论一致。"
+     },
+     {
+      "para_id": "doc_038#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "仅述9月7日手续办结及捐款善举，未涉及款项名目定性。"
+     },
+     {
+      "para_id": "doc_039#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "官方通报称刘翔最终选择自主择业并递交申请表签协议，与结论一致，为同源重复简版。"
+     },
+     {
+      "para_id": "doc_039#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报明确使用“自主择业经济补偿金”表述，与结论采信的正式名目一致。"
+     },
+     {
+      "para_id": "doc_039#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅说明组织安置与自主择业两条政策途径及安置人数，未涉及49.4万元定性。"
+     },
+     {
+      "para_id": "doc_039#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "通报落款附刘翔称9月1日“买断”的链接，呈现了被结论排除的俗称说法。"
+     },
+     {
+      "para_id": "doc_040#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅说明8月26日沟通拟通过组织安置或自主择业安置，未涉及49.4万元名目。"
+     },
+     {
+      "para_id": "doc_041#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "刘翔单方称被要求“当教练或买断二选一”，使用被结论排除的“买断”说法。"
+     },
+     {
+      "para_id": "doc_041#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "刘翔称不懂“买断”一词、没有第三条路，呈现与官方口径不同的当事人说法。"
+     },
+     {
+      "para_id": "doc_042#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报载明刘翔递交自愿选择自主择业申请表、签协议并获自主择业经济补偿金，直接支撑结论。"
+     },
+     {
+      "para_id": "doc_042#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅说明两条安置途径及致敬捐款，未涉及49.4万元定性。"
+     },
+     {
+      "para_id": "doc_043#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "报道同时转述刘翔自述“已完成买断”，呈现被结论排除的俗称说法。"
+     },
+     {
+      "para_id": "doc_043#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "转述官方通报的自主择业申请表、办结及经济补偿金，与结论一致但非最权威原文。"
+     },
+     {
+      "para_id": "doc_043#p4",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "刘翔自述获49.4万元“买断费”，是结论所排除的A口径核心单方说法。"
+     },
+     {
+      "para_id": "doc_044#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "报道称刘翔不满“买断”与“当教练上班”二选一，使用被排除的俗称并含单方指控。"
+     },
+     {
+      "para_id": "doc_044#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅介绍组织安置与自主择业两条渠道的政策背景，未涉及49.4万元定性。"
+     },
+     {
+      "para_id": "doc_046#p9",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "称自主择业即“买断”、估算补偿百万元级别，与结论采信口径及金额构成不可核对形成张力。"
+     },
+     {
+      "para_id": "doc_048#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报称刘翔最终选择自主择业，与结论一致但未直接提补偿金名目。"
+     },
+     {
+      "para_id": "doc_048#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报完整载明自愿选择自主择业申请表、办结及按规定给予自主择业经济补偿金，直接支撑结论。"
+     },
+     {
+      "para_id": "doc_049#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "与官方通报内容一致，重复陈述自主择业经济补偿金，属同源重复。"
+     },
+     {
+      "para_id": "doc_049#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "官方通报回应“买断”问题并称刘翔选择自主择业，可推出正式名目为自主择业而非买断。"
+     },
+     {
+      "para_id": "doc_050#p12",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "自媒体称49.4万为“买断补偿金”，呈现被结论排除的俗称说法。"
+     },
+     {
+      "para_id": "doc_050#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Source_Priority",
+      "why": "自媒体称刘翔收下49.4万“买断款”，使用被结论排除的俗称。"
+     },
+     {
+      "para_id": "doc_051#p1",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "刘翔单方自述称49.4万元为“买断费”，与结论采信的官方“自主择业经济补偿金”名目相左，属被排除的俗称口径。"
+     },
+     {
+      "para_id": "doc_052#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "媒体转引刘翔“买断费”说法，重复被结论否定的非正式名目。"
+     },
+     {
+      "para_id": "doc_053#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "明确称49.4万元为自主择业补偿金，并指出“买断费”仅为运动员俗称，直接支撑结论。"
+     }
+    ],
+    "review": {
+     "risks": [
+      {
+       "code": "R1",
+       "severity": "medium",
+       "why": "结论以B官方口径为准，但B的支撑主要是上海市体育局单方通报/表态及媒体转述，未见申请表、协议或支付凭证等原始程序文件，称“官方程序记录”略有拔高。"
+      }
+     ]
+    }
+   }
+  },
+  "q_002": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "上海体育局通报称刘翔最终自愿递交自主择业申请，表明去留取决于其选择；自媒体梳理称其不愿当教练、又迟迟不签买断，形成“不选教练也不办买断”的僵局，单位不能单方除名，编制只能挂着；其有商业兜底、不催不动，故11年未闭环可归因于本人不作出选择。",
+     "key_evidence": [
+      "doc_002#p3",
+      "doc_026#p4",
+      "doc_026#p5",
+      "doc_026#p6",
+      "doc_026#p9",
+      "doc_030#p7",
+      "doc_045#p10"
+     ],
+     "valid_under": "仅当“不愿走”指其长期不接受教练岗、不签买断、保留编制不主动办结时成立；不能推广为体育局11年从未提出安置或明确拒绝放行。",
+     "weaknesses": "刘翔本人明确说“不是我不想走，而是你没让我走”，直接反证；支持A的核心多为低可信自媒体解读，官方通报仅证明2026年最终自愿自主择业，不证明前11年归因；且缺少11年间具体安置要约、刘翔拒绝或催办记录。B所称“未放行”也无书面通知/程序记录。",
+     "self_assessment": "weak"
+    },
+    {
+     "claim_id": "B",
+     "case": "刘翔在争议爆发时明确称“不是我不想走，而是你没让我走”（doc_009#p5、doc_041#p1），并称11年从未接到具体岗位安排（doc_029#p9）。其人事档案/编制手续长期留在体育系统未办结（doc_025#p3、doc_026#p3），政策原则上12个月内完成安置（doc_050#p11），体育局直到2026年巡视整改清理在编不在岗才要求二选一（doc_012#p5、doc_027#p4）。这支持拖延源于主管单位未启动/未办结放行手续。但“未放行”应限于人事手续，不是限制人身或商业活动（doc_026#p9）。",
+     "key_evidence": [
+      "doc_009#p5",
+      "doc_041#p1",
+      "doc_029#p9",
+      "doc_025#p3",
+      "doc_026#p3",
+      "doc_050#p11",
+      "doc_012#p5",
+      "doc_027#p4",
+      "doc_026#p9"
+     ],
+     "valid_under": "在“未放行”指体育局未主动启动/未办结人事编制放行手续、不指限制人身或商业活动的口径下成立；时点限于2026年9月刘翔选择自主择业前。",
+     "weaknesses": "官方通报称2026年提供田径中心负责人、技术总监、高校等方向，刘翔自愿选择自主择业（doc_002#p3、doc_042#p2），削弱“未放行”；doc_026#p5、doc_026#p7又称刘翔不签买断、单位不能单方除名，指向双方僵局；且2026年前体育局拒绝放行的通知、送达或沟通程序记录在证据中缺席；刘翔“尊重规定、接受疏漏”（doc_014#p3）也未直接归责体育局。",
+     "self_assessment": "moderate"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "刘翔2015年4月退役至2026年9月安置办结期间，长达11年未完成退役安置、人事关系未闭环的原因归属；同一主体为刘翔与上海市体育局，同一事项为退役安置拖延归因。",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "A与B指向同一因果问题，可直接比较。现有证据中，A主要依赖自媒体推断及2026年最终选择自主择业的事实；B有刘翔本人直接陈述“不是我不想走，而是你没让我走”。官方通报只证明2026年提供过安置方向、刘翔最终选择自主择业并办结手续，不能单独证明前11年归因。双方均缺少早期安置程序记录，B的直接当事人陈述强于A的转述推断，但B所称“未放行”也只能限于人事编制手续层面。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_009#p5,doc_041#p1,doc_051#p4",
+      "note": "A所依据的“刘翔不愿走/不催不动”多为8月末至9月的自媒体推断；刘翔本人在同一事件中明确称“不是我不想走，而是你没让我走”。后续官方通报仅确认刘翔2026年最终选择自主择业，并未确认前11年系其不愿走，A的早期推断未获后续材料支持。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "主要依赖低可信自媒体解读与推断（doc_026#p4、doc_026#p5、doc_026#p6、doc_030#p7、doc_045#p10），且doc_026多条属同一自媒体同源簇S49-S51，只能算一个独立来源；官方通报doc_002#p3、doc_012#p2仅证明2026年最终自愿自主择业，不能证明前11年原因。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "核心依据为刘翔本人微博（doc_009#p5、doc_041#p1、doc_051#p4、doc_029#p9等），属单方当事人陈述；多条为同源簇S18、S77、S83等重复转述，只能算一个独立来源；官方未确认“体育局未放行”，评论文章doc_011#p7、doc_027#p4、doc_044#p3多为衍生解读。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "2015年至2026年间体育局向刘翔发出的具体岗位或安置要约、书面通知、刘翔明确拒绝或长期不回应记录、催办协商记录。",
+      "note": "证据中完全没有这些记录；仅有2026年最终选择自主择业及自媒体对“不愿当教练、未签买断、不催不动”的推断，无法证明前11年拖延归因于刘翔不愿走。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "体育局拒绝办理或未启动安置的书面通知、内部审批或程序文件、人事关系未办结的官方说明、适用12个月安置期限及逾期责任记录。",
+      "note": "证据中完全没有此类程序性记录；刘翔“你没让我走”只是当事人陈述，不能等同于存在体育局拒绝放行的正式决定。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "以2026年刘翔最终自愿选择自主择业，倒推前11年“刘翔不愿走”，存在时间错位；以“不愿当教练、未签买断”及自媒体“不催不动”推定因果，证据不足；“单位不能单方除名”来自低可信自媒体解读，不能证明刘翔主动选择拖延。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "以刘翔单方微博“你没让我走”直接证明体育局11年未放行，证据不足；以2026年巡视整改才要求二选一，推断此前11年故意不放行，属越权推断；以自媒体称“原则上12个月内办结”作为规范依据，但未引官方政策原文或适用记录；“手续未办结”不能等同于“体育局拒绝放行”，也可能是双方长期未完成选择。"
+     }
+    ]
+   },
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "B"
+      ],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Other",
+        "why_rejected": "A主要靠2026年刘翔最终选择自主择业倒推前11年“不愿走”，并依赖低可信自媒体对“不催不动”“不签买断”的推断；证据中缺少体育局在2015—2026年间向刘翔发出具体安置要约、通知及刘翔拒绝或催办的记录，且刘翔本人直接称“不是我不想走，而是你没让我走”。按安置手续办理方的程序举证责任与证据缺席，A站不住。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "争议涉及体育局负有办理退役安置手续的程序义务。已查明时间线显示刘翔2015年4月退役后人事关系长期挂上海体育系统，直到2026年8月26日才沟通、9月1日申请、9月7日办结；体育局未出示此前11年履行启动或办结安置义务的任何记录。刘翔“你没让我走”及“11年未接到具体岗位”与时间线一致。故在“未主动启动/未办结人事安置手续”层面，B更站得住。",
+      "intermediate_conclusion": "B在“体育局未主动启动或未办结人事安置手续”意义上更站得住；但不能证明体育局限制刘翔人身或商业活动，也不能证明前11年双方零沟通；A所依据的2026年最终自愿选择不能倒推前11年原因。",
+      "minority_opinion": "A立场认为刘翔不愿当教练、迟迟不签买断、不催不动，体育局不能单方除名，致编制挂起；但该立场缺早期安置要约和刘翔拒绝记录，多为事后推断。",
+      "reopen_if": "出现2015—2026年间体育局向刘翔发出的具体安置要约、书面通知、协商催办记录，或刘翔明确拒绝安置、拒绝办结手续的记录，或体育局拒绝办理安置的正式程序文件。"
+     }
+    ],
+    "conclusion": "在‘体育局未主动启动/未办结人事安置手续’层面，B更站得住：刘翔2015年4月退役后关系挂上海体育系统，至2026年8月26日才沟通、9月7日办结；体育局未出示此前履行安置义务记录，刘翔称‘不是我不想走，而是你没让我走’。A多为自媒体倒推，缺要约及拒绝记录。不能认定限制人身或商业活动，也不能证明前11年零沟通。",
+    "supporting_evidence": [
+     "doc_002#p3",
+     "doc_002#p2",
+     "doc_005#p3",
+     "doc_006#p1",
+     "doc_003#p2",
+     "doc_012#p2",
+     "doc_006#p4",
+     "doc_009#p5"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_026#p5",
+      "resolution_type": "Other",
+      "why": "称刘翔迟迟未签买断协议、本人不想做教练，指向刘翔不配合导致拖延，与B形成张力，属被结论排除的推断。"
+     },
+     {
+      "para_id": "doc_026#p6",
+      "resolution_type": "Credibility",
+      "why": "自媒体称僵局因刘翔不接受教练岗又未签买断，属将责任归于刘翔的单方推断，与结论认定体育局未主动启动相冲突。"
+     },
+     {
+      "para_id": "doc_030#p7",
+      "resolution_type": "Credibility",
+      "why": "称编制一年年搁着‘不催不动’，将拖延归因于刘翔不催，属被结论排除的A方推断。"
+     },
+     {
+      "para_id": "doc_045#p10",
+      "resolution_type": "Other",
+      "why": "评论称刘翔其实也不想彻底脱离体制，属对A的倒推式推断，与结论排除A相冲突。"
+     },
+     {
+      "para_id": "doc_026#p8",
+      "resolution_type": "Credibility",
+      "why": "将安置落不了地归因于长期无匹配岗位的客观原因，弱化体育局未主动启动的责任，与结论取向不同。"
+     },
+     {
+      "para_id": "doc_045#p8",
+      "resolution_type": "Other",
+      "why": "文章分析体育部门既不更好安置也不放人，属对B的推测性解释，与结论'不能证明零沟通'存在张力。"
+     },
+     {
+      "para_id": "doc_044#p2",
+      "resolution_type": "Other",
+      "why": "转述刘翔意指体育局为分广告费迟迟不安置，属单方指控，结论未采信其动机归因。"
+     },
+     {
+      "para_id": "doc_030#p8",
+      "resolution_type": "Credibility",
+      "why": "称刘翔自认无成熟执教方案而选择买断，暗示其个人选择导致拖延，与结论归因体育局形成张力。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [
+     {
+      "cause": "体育局作为安置手续办理方在2015—2026年间未启动或未办结人事安置手续",
+      "effect": "刘翔人事关系悬置11年，直至2026年巡视整改背景下才启动并办结",
+      "type": "直接因果",
+      "why": "时间线显示2026年8月26日才沟通、9月1日申请、9月7日办结，此前无体育局履行安置义务记录；刘翔称“你没让我走”且未接到具体岗位。",
+      "evidence": [
+       "doc_025#p3",
+       "doc_027#p4",
+       "doc_002#p3",
+       "doc_029#p9"
+      ]
+     },
+     {
+      "cause": "2026年清理“在编不在岗”的巡视整改要求",
+      "effect": "体育局将长期悬置的安置问题提上日程并要求刘翔二选一",
+      "type": "间接传导",
+      "why": "多源称体育局因巡视整改清理在编不在岗人员，刘翔恰为存量案例；这是启动安置的外部背景，而非前11年拖延归因于刘翔。",
+      "evidence": [
+       "doc_012#p5",
+       "doc_027#p4",
+       "doc_046#p3"
+      ]
+     }
+    ],
+    "ranker": {
+     "support": [
+      "doc_009#p5",
+      "doc_005#p3",
+      "doc_002#p3",
+      "doc_029#p9",
+      "doc_027#p3",
+      "doc_003#p2",
+      "doc_006#p4",
+      "doc_002#p2"
+     ],
+     "conflict": [
+      "doc_026#p5",
+      "doc_026#p6",
+      "doc_030#p7",
+      "doc_045#p10",
+      "doc_026#p8",
+      "doc_045#p8",
+      "doc_044#p2",
+      "doc_030#p8"
+     ],
+     "why": "支撑侧保留刘翔原话、体育局2026年才沟通及9月办结的官方记录、关系挂靠11年等直接事实；冲突侧保留A方“不签买断/不催不动/等其选择”及未采信的广告费动机、不放人、无匹配岗位等主要独立来源。",
+     "pool": {
+      "support": 45,
+      "conflict": 17
+     }
+    },
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_009#p5",
+      "doc_029#p9",
+      "doc_025#p3",
+      "doc_027#p4",
+      "doc_002#p3",
+      "doc_012#p5"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_026#p6",
+       "resolution_type": "Credibility",
+       "why": "低可信自媒体推断“刘翔不接受教练岗又未签买断”致僵局，缺早期要约与拒绝记录。"
+      },
+      {
+       "para_id": "doc_026#p4",
+       "resolution_type": "Credibility",
+       "why": "低可信自媒体称核心矛盾是刘翔本人不愿当教练，属事后归因。"
+      },
+      {
+       "para_id": "doc_030#p7",
+       "resolution_type": "Credibility",
+       "why": "低可信自媒体以“长期佛系、不催不动”推断刘翔主动搁置，无程序记录佐证。"
+      },
+      {
+       "para_id": "doc_045#p10",
+       "resolution_type": "Credibility",
+       "why": "主流媒体评论推测刘翔“其实也不想彻底脱离体制”，属评论推断而非事实记录。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_002#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报确认2026年才沟通并提供安置方向，此前无履行记录，支撑B。"
+     },
+     {
+      "para_id": "doc_002#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方确认9月1日申请、9月7日办结，证明安置手续迟至2026年才完成。"
+     },
+     {
+      "para_id": "doc_003#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "当事人自述8月26日才被要求二选一，揭示安置问题至2026年仍未落实。"
+     },
+     {
+      "para_id": "doc_005#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "同源重复刘翔8月26日发帖称被要求买断或当教练，佐证安置迟滞。"
+     },
+     {
+      "para_id": "doc_005#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "体育局回应称8月26日下午才沟通安置，印证此前未主动启动。"
+     },
+     {
+      "para_id": "doc_006#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "权威媒体确认退役11年后安置问题仍未解决，支撑B。"
+     },
+     {
+      "para_id": "doc_006#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "刘翔质疑为何11年后才二选一，直接指向体育局未及时安置。"
+     },
+     {
+      "para_id": "doc_007#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "评论称刘翔疑问未解，间接反映安置迟滞与体育局未主动沟通。"
+     },
+     {
+      "para_id": "doc_008#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "外媒报道刘翔8月26日称被要求二选一，佐证安置迟至2026年。"
+     },
+     {
+      "para_id": "doc_009#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "刘翔直接反驳‘不愿走’，称‘你没让我走’，是B的核心依据。"
+     },
+     {
+      "para_id": "doc_010#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "重复刘翔8月26日发帖求助，佐证安置问题迟至2026年。"
+     },
+     {
+      "para_id": "doc_010#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "重复体育局8月26日才沟通的回应，佐证未主动启动。"
+     },
+     {
+      "para_id": "doc_011#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "刘翔称没有第三条路，体育局回应将妥善安置，佐证迟滞与被动。"
+     },
+     {
+      "para_id": "doc_011#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "解读刘翔‘你没让我走’为过去11年单位未主动安置，支撑B。"
+     },
+     {
+      "para_id": "doc_011#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅解释巡视整改背景，未直接涉及谁未放行。"
+     },
+     {
+      "para_id": "doc_012#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报确认2026年才沟通并办结手续，支撑B。"
+     },
+     {
+      "para_id": "doc_012#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "讲巡视整改背景及广告分成，与谁未放行无直接关系。"
+     },
+     {
+      "para_id": "doc_012#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "刘翔称迟到11年的安置已不是选择，间接支撑体育局未及时安置。"
+     },
+     {
+      "para_id": "doc_013#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "自媒体称人事关系挂靠11年在编不在岗，间接支撑未办结安置。"
+     },
+     {
+      "para_id": "doc_013#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅讲在编不在岗治理背景，未直接涉及谁未放行。"
+     },
+     {
+      "para_id": "doc_013#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "转述刘翔反问“分广告费时怎么不依法安置”，把拖延归因于体育系统未依法安置，与A“刘翔不愿走”相反，属被结论质疑的单方说法。"
+     },
+     {
+      "para_id": "doc_013#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "自媒体称安置手续被搁置11年、分红严而退场松，指向体育局未办手续，与A相反。"
+     },
+     {
+      "para_id": "doc_014#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "权威媒体记录刘翔称体育局让其买断或当教练，并披露体育局回应系执行安置规定，直接支撑B的程序未启动判断。"
+     },
+     {
+      "para_id": "doc_014#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "刘翔本人称当教练和买断迟到了11年，直接支撑B“体育局未主动启动安置”的结论。"
+     },
+     {
+      "para_id": "doc_019#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "体育局称教练或买断是仅有的可行选项，说明此前未提供其他安置路径，间接支撑B。"
+     },
+     {
+      "para_id": "doc_019#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "权威媒体记录刘翔首帖称体育局要求二选一，直接支撑B中体育局未主动办结安置手续的事实。"
+     },
+     {
+      "para_id": "doc_019#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "刘翔发帖称陷入两难征求网友意见，反映安置选项迟至2026年才提出，间接支撑B。"
+     },
+     {
+      "para_id": "doc_021#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "权威媒体记录刘翔发帖“体育局让我买断或当教练上班”，距退役已11年，直接支撑B。"
+     },
+     {
+      "para_id": "doc_023#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "why": "与doc_014#p2同源重复，记录刘翔称已买断并捐出工资补助、体育局称执行规定，支撑B但非最完整。"
+     },
+     {
+      "para_id": "doc_023#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "why": "与doc_014#p3同源重复，刘翔称买断和教练迟到了11年，支撑B但非最权威。"
+     },
+     {
+      "para_id": "doc_024#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "上海体育局官方通报称前期沟通后刘翔最终选择自主择业并递交申请表，直接证明安置手续至2026年才办结，支撑B。"
+     },
+     {
+      "para_id": "doc_025#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "主流媒体称退役逾11年人事档案安置手续悬而未决、仅保留挂名身份，直接支撑B。"
+     },
+     {
+      "para_id": "doc_025#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "刘翔质问为何11年后才让二选一，反映体育局此前未启动安置，间接支撑B。"
+     },
+     {
+      "para_id": "doc_025#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "称刘翔在巡视整改压力下被动接受二选一框架，间接支撑B中体育局未主动启动安置。"
+     },
+     {
+      "para_id": "doc_026#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "当事人自述“并不是我不想走，而是你没让我走”，直接支撑B并否定A。"
+     },
+     {
+      "para_id": "doc_026#p10",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "自媒体称刘翔迟迟未签字买断、人事关系悬置10年，暗含刘翔不配合，与B形成张力，属被结论排除的推断。"
+     },
+     {
+      "para_id": "doc_026#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "称刘翔退役后仍挂编制、在编待安置拖了10年，间接支撑B中手续未办结。"
+     },
+     {
+      "para_id": "doc_026#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "称人事关系档案一直留在体育局、未办结解除手续，间接支撑B。"
+     },
+     {
+      "para_id": "doc_026#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "称核心矛盾之一是安排教练岗而刘翔本人不愿意，把拖延归因于刘翔不愿走，与B相反，属被结论排除的推断。"
+     },
+     {
+      "para_id": "doc_026#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "称刘翔迟迟未签买断协议、本人不想做教练，指向刘翔不配合导致拖延，与B形成张力，属被结论排除的推断。"
+     },
+     {
+      "para_id": "doc_026#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体称僵局因刘翔不接受教练岗又未签买断，属将责任归于刘翔的单方推断，与结论认定体育局未主动启动相冲突。"
+     },
+     {
+      "para_id": "doc_026#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "称单位只能等刘翔自己二选一，暗示拖延源于刘翔未选择，与结论中体育局未履行安置义务的认定形成张力。"
+     },
+     {
+      "para_id": "doc_026#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "将安置落不了地归因于长期无匹配岗位的客观原因，弱化体育局未主动启动的责任，与结论取向不同。"
+     },
+     {
+      "para_id": "doc_026#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "主要澄清未限制人身自由及买断补偿无公开证据，属背景性辨析，与核心归因判断无直接支撑或冲突。"
+     },
+     {
+      "para_id": "doc_027#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "权威媒体确认刘翔2015年退役后人事关系挂上海体育系统、在编不在岗十一年，直接支撑结论中关系长期挂靠的事实。"
+     },
+     {
+      "para_id": "doc_027#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "权威媒体称人事安置一拖再拖、拖到2026年才有动静，直接支撑体育局未主动办结安置手续的结论。"
+     },
+     {
+      "para_id": "doc_027#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "解释2026年启动安置的编制清理背景，属背景信息，不直接评价责任归属。"
+     },
+     {
+      "para_id": "doc_028#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "引刘翔原话‘不是我不想走，而是你没让我走，10年了突然现在要安置我’，直接支撑结论采信的当事人说法。"
+     },
+     {
+      "para_id": "doc_028#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "评论称退役十年后才被想起属严重时间错位，间接印证安置延迟，但未指明责任方。"
+     },
+     {
+      "para_id": "doc_029#p10",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "官方通报确认9月1日提交申请、9月7日办结，直接支撑结论中2026年才沟通办结的程序事实。"
+     },
+     {
+      "para_id": "doc_029#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "刘翔社媒原话‘不是我不想走，而是你没让我走’，直接支撑结论采信的当事人陈述。"
+     },
+     {
+      "para_id": "doc_029#p9",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "刘翔称退役11年间从未接到任何具体岗位安排，直接支撑体育局未主动启动安置的结论。"
+     },
+     {
+      "para_id": "doc_030#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "梳理时间轴称11年人事手续未闭环，并记录双方各执一词，间接支撑结论但含自媒体转述。"
+     },
+     {
+      "para_id": "doc_030#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "称人事关系拖11年没人收尾，与结论一致，但属自媒体转述，证明力较弱。"
+     },
+     {
+      "para_id": "doc_030#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "称2015年退役后编制一直未闭环，间接支撑结论中手续未办结的事实。"
+     },
+     {
+      "para_id": "doc_030#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "记录8月26日求助、9月1日申请、9月7日办结及补偿金额，与结论程序事实一致但为自媒体转述。"
+     },
+     {
+      "para_id": "doc_030#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "记录体育局称给过安置方向而刘翔称未接到岗位，呈现双方说法，间接支撑结论对体育局举证不足的判断。"
+     },
+     {
+      "para_id": "doc_030#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "称编制一年年搁着‘不催不动’，将拖延归因于刘翔不催，属被结论排除的A方推断。"
+     },
+     {
+      "para_id": "doc_030#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "称刘翔自认无成熟执教方案而选择买断，暗示其个人选择导致拖延，与结论归因体育局形成张力。"
+     },
+     {
+      "para_id": "doc_031#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "权威英文媒体称该二选一旨在最终敲定拖延已久的退役安置，间接支撑安置长期未办结的结论。"
+     },
+     {
+      "para_id": "doc_033#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "刘翔质问分广告费时怎么没安置，间接印证体育局此前未主动启动安置。"
+     },
+     {
+      "para_id": "doc_033#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅陈述刘翔发帖内容及体育局称其为功勋体育人，未涉及11年未安置原因。"
+     },
+     {
+      "para_id": "doc_033#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "体育局称8月26日才沟通安置，印证此前未办结安置手续。"
+     },
+     {
+      "para_id": "doc_033#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "刘翔直接称'不是我不想走，而是你没让我走'，是结论采信的核心自述。"
+     },
+     {
+      "para_id": "doc_035#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "官方通报称前期沟通后刘翔选择自主择业，印证安置至2026年才推进。"
+     },
+     {
+      "para_id": "doc_035#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方确认9月7日人事关系手续才办结，直接支撑'未办结安置手续'结论。"
+     },
+     {
+      "para_id": "doc_036#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅重复体育局将保持沟通妥善安置的表态，无实质时间线信息。"
+     },
+     {
+      "para_id": "doc_036#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "体育局称8月26日下午才与刘翔沟通安置，印证此前未启动。"
+     },
+     {
+      "para_id": "doc_036#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅陈述刘翔发帖征求网友意见，未涉及未安置原因。"
+     },
+     {
+      "para_id": "doc_037#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "官方称前期沟通提供安置方向，刘翔最终自主择业，印证安置迟至2026年。"
+     },
+     {
+      "para_id": "doc_037#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方确认9月1日递交申请、9月7日手续办结，直接支撑未办结结论。"
+     },
+     {
+      "para_id": "doc_038#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "确认刘翔自主择业并发放补偿金，印证安置至2026年才完成。"
+     },
+     {
+      "para_id": "doc_039#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "通报称经深入沟通刘翔选择自主择业，印证安置迟至2026年推进。"
+     },
+     {
+      "para_id": "doc_039#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅讲安置政策两条途径及十年安置近千人，属背景，未涉及刘翔个案原因。"
+     },
+     {
+      "para_id": "doc_040#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "重复体育局将保持沟通妥善安置的表态，无实质信息。"
+     },
+     {
+      "para_id": "doc_040#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "体育局称8月26日下午才沟通安置，印证此前未启动。"
+     },
+     {
+      "para_id": "doc_040#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅陈述刘翔发帖询问买断或当教练，未涉及未安置原因。"
+     },
+     {
+      "para_id": "doc_041#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "刘翔直接称'不是我不想走，而是你没让我走，10年了'，是结论核心依据。"
+     },
+     {
+      "para_id": "doc_041#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "重复体育局将保持沟通妥善安置的表态，无实质信息。"
+     },
+     {
+      "para_id": "doc_041#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "体育局称8月26日才沟通安置，印证此前未启动。"
+     },
+     {
+      "para_id": "doc_041#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "记录刘翔自述体育局只给买断或当教练两条路，与结论中体育局未主动启动安置、仅提二选一的判断一致。"
+     },
+     {
+      "para_id": "doc_042#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报明确9月1日申请、9月7日办结，直接支撑结论中'至2026年才沟通、9月7日办结'的事实。"
+     },
+     {
+      "para_id": "doc_043#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方表态称前期提供多种安置方向后刘翔选择自主择业，与结论采信的官方口径一致。"
+     },
+     {
+      "para_id": "doc_043#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "刘翔自述9月1日完成买断，印证安置手续在2026年9月才办结，与结论时间线一致。"
+     },
+     {
+      "para_id": "doc_043#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方称已沟通将通过组织安置或自主择业妥善安置，与结论采信的官方程序口径一致。"
+     },
+     {
+      "para_id": "doc_044#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "转述刘翔意指体育局为分广告费迟迟不安置，属单方指控，结论未采信其动机归因。"
+     },
+     {
+      "para_id": "doc_044#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接记录刘翔称'当年是组织没放他'，是结论采信B的核心当事人陈述。"
+     },
+     {
+      "para_id": "doc_045#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "仅交代双方公开较真的背景，未直接涉及哪方说法成立。"
+     },
+     {
+      "para_id": "doc_045#p10",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "评论称刘翔其实也不想彻底脱离体制，属对A的倒推式推断，与结论排除A相冲突。"
+     },
+     {
+      "para_id": "doc_045#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "记录刘翔称体育局只给两条路，与结论中体育局未主动启动安置的判断一致。"
+     },
+     {
+      "para_id": "doc_045#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方回应称拟通过组织安置或自主择业妥善安置，与结论采信的官方口径一致。"
+     },
+     {
+      "para_id": "doc_045#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接记录刘翔'不是我不想走，而是你没让我走'，是结论采信B的关键原文。"
+     },
+     {
+      "para_id": "doc_045#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "文章分析体育部门既不更好安置也不放人，属对B的推测性解释，与结论'不能证明零沟通'存在张力。"
+     },
+     {
+      "para_id": "doc_046#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接记录刘翔'不是我不想走，而是你没让我走'及质疑十年才安置，支撑结论。"
+     },
+     {
+      "para_id": "doc_046#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "公开资料显示刘翔2015年退役后人事关系留上海体育系统、长期在编不在岗，直接支撑结论中关系挂靠未办结的事实。"
+     },
+     {
+      "para_id": "doc_046#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "官方称将保持沟通妥善安置，记者致电两机构均称不清楚，间接印证体育局此前未主动推进。"
+     },
+     {
+      "para_id": "doc_046#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "转述刘翔不满商业收益分配与安置责任反差，属单方指控，结论未采信其动机归因。"
+     },
+     {
+      "para_id": "doc_047#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "记录刘翔2026年8月26日发文称体育局让其买断或当教练，与结论时间线及二选一事实一致。"
+     },
+     {
+      "para_id": "doc_047#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "记录刘翔晒号码布并称体育局让其买断或当教练，与结论中体育局仅提二选一一致。"
+     },
+     {
+      "para_id": "doc_047#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "明确刘翔2015年4月7日退役至今11年，直接支撑结论中'拖了11年'的时间事实。"
+     },
+     {
+      "para_id": "doc_047#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方记录8月26日才首次沟通安置，直接支撑'体育局未主动启动/未办结'的时间起点。"
+     },
+     {
+      "para_id": "doc_048#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报确认经沟通提供组织安置方向、刘翔选择自主择业，与结论采信的程序记录一致。"
+     },
+     {
+      "para_id": "doc_048#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方记录9月1日申请、9月7日办结，直接支撑'至2026年9月7日才办结'。"
+     },
+     {
+      "para_id": "doc_048#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅讲安置政策两条途径及十年安置近千人，属背景，不直接涉及刘翔个案归因。"
+     },
+     {
+      "para_id": "doc_049#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "与doc_048#p2同源重复，支撑办结时点，但非最完整权威条。"
+     },
+     {
+      "para_id": "doc_049#p11",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "同doc_048#p3的政策背景重复，与个案归因无直接关系。"
+     },
+     {
+      "para_id": "doc_049#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "同doc_048#p1重复，支撑官方程序记录，非最完整条。"
+     },
+     {
+      "para_id": "doc_050#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "称人事关系挂竞体中心、属过渡安置、因编制清理才被重新处理，可推出此前未办结安置。"
+     },
+     {
+      "para_id": "doc_050#p11",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "引政策称安置原则上12个月内完成而刘翔流程一直搁置，支撑'未按时办结'。"
+     },
+     {
+      "para_id": "doc_050#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "讲刘翔公布捐款与买断结果，属结果与舆论反应，不直接判定归因。"
+     },
+     {
+      "para_id": "doc_050#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Credibility",
+      "why": "自媒体转述称体育局只给教练或买断两选项、无第三条路，是刘翔单方说法，与结论'不能证明零沟通/未出示要约'存在张力，且来源可信度低。"
+     },
+     {
+      "para_id": "doc_050#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "刘翔自述'不是我不想走，而是你没让我走'、退役时安置手续未办结，直接支撑B。"
+     },
+     {
+      "para_id": "doc_050#p7",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅述体育局表态继续沟通推进，属背景性官方回应。"
+     },
+     {
+      "para_id": "doc_050#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "9月3日仍称工作关系保留、方案待公告，可推出9月7日前尚未办结。"
+     },
+     {
+      "para_id": "doc_050#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "仅提出需弄清'在编不在岗'来龙去脉，属设问背景。"
+     },
+     {
+      "para_id": "doc_051#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "",
+      "why": "当事人公布买断金额与捐款，属结果事实，不直接判定拖延归因。"
+     },
+     {
+      "para_id": "doc_051#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "",
+      "resolution_type": "Credibility",
+      "why": "转述刘翔称体育局只让买断或当教练，是单方指控版本，与结论'不能证明零沟通'形成张力。"
+     },
+     {
+      "para_id": "doc_051#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方回应8月26日沟通、拟组织安置或自主择业，与doc_047#p4同源，支撑程序起点。"
+     },
+     {
+      "para_id": "doc_051#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "刘翔明确称'不是我不想走，而是你没让我走'、10年后突然要安置，直接支撑B并否定A。"
+     },
+     {
+      "para_id": "doc_051#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "9月3日工作人员称刘翔还在该单位、待公告，可推出当时尚未办结。"
+     },
+     {
+      "para_id": "doc_052#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "网友留言质问'11年对刘翔不公平'，是单方舆论指控，与结论'不能证明前11年零沟通'形成张力，且来源为自媒体评论区，可信度低。"
+     },
+     {
+      "para_id": "doc_053#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "权威媒体记录刘翔说明买断结果、体育局随后通报回应，印证安置手续至2026年才办结、此前未主动公开履行记录。"
+     },
+     {
+      "para_id": "doc_053#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "仅涉及刘翔表态不施压、希望公开讨论规定，与'谁未启动安置'的归因无直接关系。"
+     },
+     {
+      "para_id": "doc_053#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "讲刘翔拒绝教练岗位及呼吁善待退役运动员，属个人职业选择背景，不直接支撑或冲突安置责任归属。"
+     },
+     {
+      "para_id": "doc_053#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "泛论编制有限、普通运动员保障不足，属同一专题的宏观背景评论，未直接评价本案归因。"
+     }
+    ],
+    "review": {
+     "risks": [
+      {
+       "code": "R5",
+       "severity": "low",
+       "why": "“至2026年8月26日才沟通”仅能证明该日有沟通记录，不能排除此前存在沟通，且与结论末尾“不能证明前11年零沟通”存在口径不一致。"
+      }
+     ]
+    }
+   }
+  },
+  "q_003": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "在2026年9月7日人事关系手续基本办结前，多份报道一致称刘翔2015年退役后人事关系保留上海体育系统，挂任市体育局团委副书记，兼职、不坐班、无行政级别，属“在编不在岗”；巡视整改清理在编不在岗，刘翔因人事关系在系统却无实际岗位被要求二选一，9月3日竞体中心仍称其在单位。故“有编制（挂名岗位）且在编不在岗”在挂名口径下可成立；但“人事档案证实”仅有档案/人事关系留存之转述，无档案原件。",
+     "key_evidence": [
+      "doc_027#p3",
+      "doc_046#p3",
+      "doc_050#p10",
+      "doc_025#p3",
+      "doc_012#p5",
+      "doc_029#p7",
+      "doc_028#p3"
+     ],
+     "valid_under": "限定于2015年4月退役后至2026年9月7日人事关系手续基本办结前；且“岗位”指挂名团委副书记/过渡安置身份，非实际坐班职务；“在编不在岗”为媒体及整改语境，非官方直接档案认定。",
+     "weaknesses": "官方通报只称提供安置方向、选择自主择业并办结人事关系，未直接认定“在编不在岗”；无人事档案、编制卡或岗位任命文件；刘翔多次称未接到任何编制岗位（doc_006#p3、doc_008#p10、doc_029#p9），权威媒体称其不属体制内工作人员（doc_033#p5）；9月7日后“至今”不成立；“有岗位”与“无实际岗位/虚职”存在口径冲突。",
+     "self_assessment": "moderate"
+    },
+    {
+     "claim_id": "B",
+     "case": "B的成立点应限缩为：公开材料只能证明刘翔有挂名团委副书记/人事关系，不能证明存在可核查的实际岗位与“在编不在岗”档案结论。官方通报仅称提供安置方向、刘翔自主择业、9月7日办结手续（doc_002#p3、doc_042#p2），未出示编制卡、岗位任命、考勤或档案认定；刘翔本人称退役至今未接到任何编制及岗位（doc_006#p3、doc_008#p10、doc_029#p9），权威媒体亦称其不属于体制内工作人员（doc_033#p5），其团委副书记职位非公务员、无行政级别、不坐班（doc_033#p6）。故“在编不在岗”至多是媒体概括，缺乏可核查人事档案证实。",
+     "key_evidence": [
+      "doc_006#p3",
+      "doc_008#p10",
+      "doc_029#p9",
+      "doc_033#p5",
+      "doc_033#p6",
+      "doc_025#p3",
+      "doc_050#p10",
+      "doc_002#p3",
+      "doc_042#p2"
+     ],
+     "valid_under": "截至2026年9月7日人事关系手续办结前，且把“有编制与岗位”限缩为挂名团委副书记/人事关系保留，不指实际到岗履职；就公开可核查材料而言。",
+     "weaknesses": "最大弱点：多篇权威/主流报道明确称其挂任团委副书记、属事业编制、典型“在编不在岗”（doc_013#p3、doc_027#p3、doc_046#p3），与B“不属实”冲突；且B首句“有编制与岗位”与刘翔自述“未接到编制岗位”相互矛盾。若采信上述报道，B难成立。",
+     "self_assessment": "weak"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "刘翔2015年4月退役后至2026年9月7日人事关系手续基本办结前，在上海体育系统内是否有编制/岗位、是否属“在编不在岗”，以及能否由人事档案证实",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "A主张有编制与岗位、在编不在岗属实并可由人事档案证实；B按题面同样含“有编制与岗位”但主张官方“在编不在岗”不属实或无可核查证据。多数证据支持存在“人事关系保留/挂名团委副书记（虚职、不坐班、无行政级别）”的过渡状态，但不足以证明实际岗位、编制性质或档案认定。A与B在“能否由人事档案证实/在编不在岗是否属实”上真实对立；B内部“有编制与岗位”与“无可核查证据/不属实”之间亦存在表述矛盾。"
+     },
+     {
+      "group_id": "G2",
+      "caliber": "2026年9月7日人事关系手续基本办结后至今，刘翔是否仍有编制与岗位",
+      "claims": [
+       "A"
+      ],
+      "is_real_conflict": false,
+      "note": "A的“退役至今”若包含2026年9月7日之后，与官方通报“9月7日人事关系手续基本办理完结”及刘翔称“9月1日已经买断”冲突；该时段A不成立。B未明确主张该时段，故无同口径对立说法。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "A",
+      "superseded_by": "官方后续通报及刘翔本人说明（doc_002#p3、doc_042#p2、doc_051#p1）",
+      "evidence": "doc_002#p3",
+      "note": "2026年9月10日官方通报称9月7日人事关系手续基本办结；刘翔称9月1日已买断。故A“退役至今有编制与岗位”只能限缩至2026年9月7日前，办结后已被后续事实更新。"
+     },
+     {
+      "claim_id": "A",
+      "superseded_by": "官方后续通报（doc_002#p3、doc_039#p2、doc_042#p2）",
+      "evidence": "doc_027#p3",
+      "note": "doc_027#p3（2026-09-01）等早期报道称“在编不在岗11年/至今”，属办结前状态的报道；9月10日官方通报已确认人事关系办结，后续不宜再表述为“至今在编不在岗”。"
+     },
+     {
+      "claim_id": "B",
+      "superseded_by": "无（B的“无可核查证据”部分未被后续通报取代）",
+      "evidence": "doc_033#p5",
+      "note": "B关于“无人事档案等可核查证据”的质疑在9月7日办结后仍可成立，因为官方通报仍未公开人事档案、编制卡或岗位任命文件；但B若按字面主张“有编制与岗位”，则该部分被后续办结更新，不能再称“至今”。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "“可由人事档案证实”没有任何人事档案原件、编制卡、编制审批文件或岗位任命文件；仅有媒体/自媒体对“人事关系保留”“挂名团委副书记”的转述（doc_025#p3、doc_027#p3、doc_046#p3、doc_050#p10等）。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "“有编制与岗位/在编不在岗”多由自媒体同源簇反复转述（S25、S26、S46、S47、S48、S51、S93、S95、S96、S106等），内容高度重复，同源簇内多条只算一个独立来源，不能形成多源印证。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "官方“提供安置方向、刘翔自主择业、9月7日办结”来自S1/S2同一官方通稿的多个转载（doc_002、doc_024、doc_039、doc_042、doc_043、doc_048、doc_049等），只算一个独立官方来源；且官方未直接认定“在编不在岗”。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "9月3日“刘翔还在该单位”来自匿名工作人员电话回应（S64：doc_029#p7、doc_051#p5），只算一个匿名来源，不能证明编制性质、岗位任命或在编不在岗。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "“退役至今未接到任何编制及岗位”主要来自刘翔单方自述（S9、S11、S14、S66：doc_006#p3、doc_008#p10、doc_029#p9、doc_051#p1），属当事人单方声明；无体育局未安排岗位的书面通知或第三方档案记录。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_033#p5“不属于体制内工作人员”与同篇doc_033#p6“职位是上海体育局团委副书记”及多篇“人事关系保留/挂名”报道存在口径冲突；该句单独引用不足以否定挂名身份或证明“在编不在岗不属实”。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "49.4万元买断费、982934.67元/982935元工资补助等金额主要见媒体转述、自媒体转述及刘翔单方说明（S32、S33、S67、S72、S73等），官方通报未披露具体金额，多源转述不能替代财务凭证。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "人事档案原件、编制卡或编制审批文件",
+      "note": "A称“可由人事档案证实”，但证据清单中完全没有人事档案、编制卡或编制审批文件；仅有“人事关系/档案留存”的转述。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "岗位任命文件、聘用合同或团委副书记任职文件",
+      "note": "证据多称“挂任团委副书记”“虚职”“不坐班”“无行政级别”，但无任命文件、聘用合同或岗位职责文件，不能证明存在可核查的实际岗位。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "考勤记录、工资发放明细或在编不在岗认定/整改点名文件",
+      "note": "若“在编不在岗”属实，本应有单位认定、巡视整改清单点名、考勤或工资发放记录；证据只有媒体概括和“巡视批评体育系统管理宽松软”的转述（doc_011#p8、doc_012#p5、doc_027#p5），未点名刘翔，也无认定文件。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "9月3日“刘翔还在单位”的人事关系在册证明或官网统一公告",
+      "note": "仅有匿名工作人员口头回应（doc_029#p7、doc_051#p5），无在册记录或官网公告。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "体育局未安排岗位的书面通知、沟通记录或无岗位证明",
+      "note": "B依赖刘翔单方自述“未接到任何编制及岗位”；若从未安排，本应有沟通记录、未安置证明或相关书面材料，证据中均无。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "自主择业申请表、协议、经济补偿金发放凭证、人事关系办结文件",
+      "note": "官方通报仅称“递交申请表”“手续基本办结”“给予补偿金”，未提供申请表、协议、补偿金凭证或办结文件原件；买断金额49.4万元也无官方财务凭证。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "将“人事关系保留在体育系统”和“挂名团委副书记”直接等同于“有编制与岗位”，并进一步推出“在编不在岗属实”；证据多称虚职、不坐班、无行政级别、无实际岗位，恰说明不足以证明有实际岗位或编制性质。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "以匿名工作人员“刘翔目前还在该单位”（doc_029#p7、doc_051#p5）证明编制与岗位属于越权；该口头回应只能证明当时人事关系可能尚未转出，不能证明编制性质、岗位任命或在编不在岗。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "称“在编不在岗”可由人事档案证实，却未引用任何人事档案、编制卡、岗位任命或官方认定文件，把媒体/自媒体转述当作档案证据，证据不足。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "“退役至今”忽略9月7日人事关系手续基本办结和9月1日买断，把办结前状态延伸至办结后，属于时点越权。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "用刘翔单方自述“未接到任何编制及岗位”推出“官方称在编不在岗不属实”；单方陈述只能证明其主观未接到通知，不能证明客观无编制、无岗位或官方说法虚假。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "将“无人事档案证实”等同于“在编不在岗不属实/无可核查证据”；缺乏档案只能说明证据不足，不能反证事实不存在。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "引用doc_033#p5“不属于体制内工作人员”否定编制，但同篇doc_033#p6又称其职位为团委副书记、非公务员、无行政级别、不坐班；这是对“编制/岗位/体制内身份”概念的混用，不能推出无挂名身份。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B自身表述含“有编制与岗位”，却又以“未接到编制岗位”支持B，论证内部矛盾；若B主张无编制岗位，则与多篇挂名报道冲突；若主张有编制岗位，则后半“不属实”无法由单方自述推出。"
+     }
+    ]
+   },
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [],
+      "rejected": [],
+      "parallel": [
+       "A",
+       "B"
+      ],
+      "why_adopted": "该组核心争议为人事编制/档案记录；双方均无原始档案、编制卡、岗位任命或官方专门核查结论，仅有二手转述与单方自述，故整组并列。",
+      "intermediate_conclusion": "2015年4月至2026年9月7日前，公开材料只见人事关系保留、挂名团委副书记（虚职、不坐班、无行政级别）的转述；不能证实实际岗位、编制性质或“在编不在岗”可由人事档案证实。A、B均不可判定。",
+      "minority_opinion": "A方以多篇报道称其挂任团委副书记、属典型“在编不在岗”；B方以刘翔自述“未接到任何编制及岗位”及“不属体制内工作人员”称无可核查证据。两者均无原始凭据。",
+      "reopen_if": "出现人事档案原件、编制卡、岗位任命/聘用合同、巡视整改点名文件或官方专门核查结论时。"
+     },
+     {
+      "group_id": "G2",
+      "adopted": [],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Most_Recent",
+        "why_rejected": "官方通报称9月7日人事关系手续基本办理完结，刘翔称9月1日已买断、今后与体育局再无关联；A若将“有编制与岗位”延伸至9月7日后，不成立。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "该组无B同口径对立；A的“至今”部分被后续官方程序记录及刘翔本人买断说明更新，故排除该时段延伸。",
+      "intermediate_conclusion": "2026年9月7日人事关系手续基本办结后，A所称“退役至今仍有编制与岗位”不成立；9月7日前状态另见G1，不可判定。",
+      "minority_opinion": "A原主张退役至今持续有编制与岗位。",
+      "reopen_if": "出现2026年9月7日后仍在编在岗的人事在册记录、工资/社保关系证明或单位书面证明时。"
+     }
+    ],
+    "conclusion": "2015年4月至2026年9月7日前，公开材料只见人事关系保留、挂名团委副书记（虚职、不坐班、无行政级别）的转述；官方通报未直接认定“在编不在岗”，更无人事档案、编制卡或岗位任命文件，A、B均不可判定。9月7日人事关系手续基本办结后，A“至今有编制与岗位”不成立。",
+    "supporting_evidence": [
+     "doc_002#p2",
+     "doc_002#p3",
+     "doc_025#p3",
+     "doc_033#p6",
+     "doc_028#p3",
+     "doc_029#p9",
+     "doc_039#p1",
+     "doc_039#p2"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_027#p3",
+      "resolution_type": "Credibility",
+      "why": "该段直接称刘翔属典型在编不在岗，与结论认定官方未直接认定、A/B均不可判定相冲突，属被质疑的单方转述。"
+     },
+     {
+      "para_id": "doc_046#p3",
+      "resolution_type": "Credibility",
+      "why": "主流媒体称长期在编不在岗，是结论未采信、需说明为何不能证实的核心冲突说法。"
+     },
+     {
+      "para_id": "doc_006#p3",
+      "resolution_type": "Credibility",
+      "why": "刘翔单方称退役至今未接到任何编制及岗位，与A'有编制与岗位'相反，是冲突另一方。"
+     },
+     {
+      "para_id": "doc_016#p1",
+      "resolution_type": "Credibility",
+      "why": "引述刘翔称从未被告知拥有编制，与A'有编制'相反。"
+     },
+     {
+      "para_id": "doc_033#p5",
+      "resolution_type": "Credibility",
+      "why": "该段称刘翔在上海体育局工作但不属体制内工作人员，与A口径有编制岗位相冲突，属被排除说法。"
+     },
+     {
+      "para_id": "doc_045#p6",
+      "resolution_type": "Credibility",
+      "why": "称属事业编制、编制在，正是结论认定缺乏人事档案佐证的单方说法。"
+     },
+     {
+      "para_id": "doc_026#p3",
+      "resolution_type": "Credibility",
+      "why": "自媒体称人事关系档案一直留在体育局未办结，与结论'无档案证实'形成张力。"
+     },
+     {
+      "para_id": "doc_050#p8",
+      "resolution_type": "Most_Recent",
+      "why": "9月3日单位称工作关系仍保留，是9月7日办结前的早期状态，与最终结论口径不同。"
+     }
+    ],
+    "depends_on": [
+     "G1",
+     "G2"
+    ],
+    "causal": [
+     {
+      "cause": "刘翔于2026年9月1日递交自主择业申请表并签署协议，上海市体育局称9月7日人事关系手续基本办理完结",
+      "effect": "2026年9月7日后，A所称“退役至今仍有编制与岗位”不再成立",
+      "type": "直接因果",
+      "why": "官方程序记录与刘翔本人“9月1日已买断、再无关联”的说明相互印证。",
+      "evidence": [
+       "doc_002#p3",
+       "doc_051#p1"
+      ]
+     },
+     {
+      "cause": "公开材料中无人事档案、编制卡、岗位任命或官方专门核查结论",
+      "effect": "无法判定“在编不在岗”是否属实及能否由人事档案证实",
+      "type": "仅相关",
+      "why": "只能说明公开层面证据不足，不能反证事实不存在。",
+      "evidence": [
+       "doc_002#p3",
+       "doc_006#p3",
+       "doc_033#p6"
+      ]
+     },
+     {
+      "cause": "多篇二手报道与自媒体反复称其挂任团委副书记、属在编不在岗",
+      "effect": "形成A的公开印象，但不构成原始档案认定",
+      "type": "间接传导",
+      "why": "同源转述和自媒体不能替代人事档案或岗位任命文件。",
+      "evidence": [
+       "doc_027#p3",
+       "doc_013#p3",
+       "doc_046#p3"
+      ]
+     }
+    ],
+    "ranker": {
+     "support": [
+      "doc_002#p3",
+      "doc_051#p1",
+      "doc_033#p6",
+      "doc_025#p3",
+      "doc_029#p9",
+      "doc_029#p7",
+      "doc_019#p6"
+     ],
+     "conflict": [
+      "doc_027#p3",
+      "doc_046#p3",
+      "doc_006#p3",
+      "doc_016#p1",
+      "doc_033#p5",
+      "doc_045#p6",
+      "doc_026#p3",
+      "doc_050#p8"
+     ],
+     "why": "支撑侧按9月7日办结/买断、挂名虚职无岗位、官方未认定三层取最直接权威出处；冲突侧覆盖在编不在岗、无编制/无岗位、事业编制及档案留存、9月3日早期状态等主要对立版本。",
+     "pool": {
+      "support": 13,
+      "conflict": 28
+     }
+    },
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_002#p3",
+      "doc_051#p1",
+      "doc_006#p3",
+      "doc_033#p6",
+      "doc_019#p6",
+      "doc_028#p3"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_027#p3",
+       "resolution_type": "Credibility",
+       "why": "权威媒体称其挂任团委副书记、属典型“在编不在岗”，但仍属二手概括，无人事档案或岗位任命文件。"
+      },
+      {
+       "para_id": "doc_013#p3",
+       "resolution_type": "Source_Priority",
+       "why": "自媒体转述称其职位为团委副书记、在编不在岗11年，来源优先级低且无原始凭据。"
+      },
+      {
+       "para_id": "doc_046#p3",
+       "resolution_type": "Credibility",
+       "why": "主流媒体称公开资料显示其长期“在编不在岗”，但未出示档案、编制卡或岗位任命。"
+      },
+      {
+       "para_id": "doc_045#p6",
+       "resolution_type": "Source_Priority",
+       "why": "自媒体称其属事业编制、兼职不坐班但“编制在”，属转述性主张。"
+      },
+      {
+       "para_id": "doc_025#p3",
+       "resolution_type": "Source_Priority",
+       "why": "主流媒体称人事档案安置手续未决、未走买断流程，与官方9月7日办结及刘翔9月1日买断的后续程序记录冲突。"
+      },
+      {
+       "para_id": "doc_026#p11",
+       "resolution_type": "Source_Priority",
+       "why": "自媒体称无官方明文公开但人事编制关系保留、未完成买断，来源优先级低于官方程序记录和本人说明。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_002#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报确认提供安置方向、刘翔选择自主择业，直接支撑9月7日后无编制岗位的结论。"
+     },
+     {
+      "para_id": "doc_002#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报明确9月7日人事关系手续基本办结并给补偿金，直接支撑A在9月7日后不成立。"
+     },
+     {
+      "para_id": "doc_006#p3",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "刘翔单方称退役至今未接到任何编制及岗位，与A'有编制与岗位'相反，是冲突另一方。"
+     },
+     {
+      "para_id": "doc_007#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "评论转述刘翔'没有接到过任何编制及岗位'的疑问未解答，呈现与A相反的单方说法。"
+     },
+     {
+      "para_id": "doc_008#p10",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "刘翔称退役以来未被安排正式岗位，直接否定A的'有岗位'说法。"
+     },
+     {
+      "para_id": "doc_009#p9",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "质疑刘翔未到岗领工资涉吃空饷，隐含'在编不在岗'指控，与结论不可判定形成张力。"
+     },
+     {
+      "para_id": "doc_011#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "仅提供巡视整改背景，未直接涉及刘翔编制岗位事实。"
+     },
+     {
+      "para_id": "doc_012#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "称刘翔长期人事关系在体育系统却无实际岗位，与A'有岗位'相反。"
+     },
+     {
+      "para_id": "doc_013#p3",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体称挂名团委副书记属典型在编不在岗11年，与结论'仅见转述、不可判定'形成张力且来源为自媒体。"
+     },
+     {
+      "para_id": "doc_013#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "仅讲专项治理背景，未直接证实刘翔编制岗位。"
+     },
+     {
+      "para_id": "doc_016#p1",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "引述刘翔称从未被告知拥有编制，与A'有编制'相反。"
+     },
+     {
+      "para_id": "doc_017#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "称买断结束11年在编不在岗状态，隐含此前在编不在岗，与结论不可判定形成张力。"
+     },
+     {
+      "para_id": "doc_019#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "称刘翔为体育局下属工作人员但无明确职务头衔，支撑'挂名无实际岗位'的结论。"
+     },
+     {
+      "para_id": "doc_024#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报重复提供安置方向、选择自主择业，与结论一致。"
+     },
+     {
+      "para_id": "doc_025#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "明确仅保留团委副书记挂名身份、无具体岗位、未走买断，直接支撑结论'挂名虚职'。"
+     },
+     {
+      "para_id": "doc_025#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "仅讲2026年整改背景及刘翔质问，未直接证实编制岗位。"
+     },
+     {
+      "para_id": "doc_026#p11",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体称人事编制关系一直保留在体育系统，与结论'仅见转述、不可判定'形成张力。"
+     },
+     {
+      "para_id": "doc_026#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体称名义上仍在编制内属在编待安置，与结论不可判定形成张力。"
+     },
+     {
+      "para_id": "doc_026#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体称人事关系档案一直留在体育局未办结，与结论'无档案证实'形成张力。"
+     },
+     {
+      "para_id": "doc_026#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体称档案人事关系挂系统拖10年，与结论'无档案证实'形成张力。"
+     },
+     {
+      "para_id": "doc_027#p3",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "该段直接称刘翔属典型在编不在岗，与结论认定官方未直接认定、A/B均不可判定相冲突，属被质疑的单方转述。"
+     },
+     {
+      "para_id": "doc_027#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段称刘翔是专项清理中的在编不在岗存量，强化了A口径，与结论不可判定相冲突。"
+     },
+     {
+      "para_id": "doc_028#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "该段陈述刘翔任团委副书记但非公务员、无行政级别、不坐班，与结论采信的挂名虚职转述一致。"
+     },
+     {
+      "para_id": "doc_029#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段称媒体关注其退役11年长期在编不在岗，呈现了与结论不可判定相冲突的单方说法。"
+     },
+     {
+      "para_id": "doc_029#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "该段仅称刘翔目前还在该单位、后续统一发公告，未认定编制岗位，与结论不可判定一致。"
+     },
+     {
+      "para_id": "doc_029#p9",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "该段记录刘翔称退役11年从未接到任何具体岗位安排，直接支撑结论中无岗位任命文件的判断。"
+     },
+     {
+      "para_id": "doc_030#p12",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段转述刘翔称退役至今未接到编制岗位，属B口径单方说法，与结论不可判定形成张力。"
+     },
+     {
+      "para_id": "doc_030#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "why": "该段称人事关系仍挂上海体育系统、编制未闭环，与结论人事关系保留的转述一致。"
+     },
+     {
+      "para_id": "doc_030#p6",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段并列官方给方向与刘翔称没接到编制岗位，呈现B口径单方说法，与结论不可判定相冲突。"
+     },
+     {
+      "para_id": "doc_030#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段称一边说给方向一边说没岗位，呈现了与结论不可判定相冲突的争议表述。"
+     },
+     {
+      "para_id": "doc_030#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段称2026年清理在编不在岗时提出二选一，隐含此前在编不在岗，与结论不可判定相冲突。"
+     },
+     {
+      "para_id": "doc_033#p5",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "该段称刘翔在上海体育局工作但不属体制内工作人员，与A口径有编制岗位相冲突，属被排除说法。"
+     },
+     {
+      "para_id": "doc_033#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "该段陈述刘翔职位为团委副书记但非公务员、无行政级别、不坐班，与结论采信的挂名虚职一致。"
+     },
+     {
+      "para_id": "doc_038#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "该段官方通报称提供安置方向、刘翔选择自主择业并获补偿，直接支撑结论9月7日后A不成立。"
+     },
+     {
+      "para_id": "doc_038#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "该段官方称9月7日人事关系手续基本办结，直接支撑结论9月7日后A不成立。"
+     },
+     {
+      "para_id": "doc_039#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "该段官方通报称刘翔选择自主择业并签署协议，直接支撑结论9月7日后A不成立。"
+     },
+     {
+      "para_id": "doc_039#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "该段官方称9月7日人事关系手续基本办结并给予补偿，直接支撑结论9月7日后A不成立。"
+     },
+     {
+      "para_id": "doc_042#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "why": "该段官方通报称9月7日人事关系手续基本办结，直接支撑结论9月7日后A不成立。"
+     },
+     {
+      "para_id": "doc_043#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "why": "该段转述官方通报9月7日人事关系办结，与结论一致但为重复报道。"
+     },
+     {
+      "para_id": "doc_045#p11",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段称团委副书记名片有分量、体制身份有隐性价值，拔高其岗位性质，与结论挂名虚职相冲突。"
+     },
+     {
+      "para_id": "doc_045#p12",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体转述称刘翔11年来编制身份一直在、挂名团委副书记，属结论未采信的单方说法，且无档案佐证。"
+     },
+     {
+      "para_id": "doc_045#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "称退役后只保留团委副书记挂名身份，是结论判为不可核实的转述版本。"
+     },
+     {
+      "para_id": "doc_045#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "称属事业编制、编制在，正是结论认定缺乏人事档案佐证的单方说法。"
+     },
+     {
+      "para_id": "doc_046#p3",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "主流媒体称长期在编不在岗，是结论未采信、需说明为何不能证实的核心冲突说法。"
+     },
+     {
+      "para_id": "doc_048#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "官方通报9月7日人事关系手续基本办结并给补偿金，直接支撑9月7日后A不成立。"
+     },
+     {
+      "para_id": "doc_049#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "与doc_048同源官方表态的重复报道，支撑9月7日手续办结。"
+     },
+     {
+      "para_id": "doc_050#p10",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "自媒体称人事关系保留、挂虚职无行政级别，属结论判为不可核实的转述。"
+     },
+     {
+      "para_id": "doc_050#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "称刘翔公布买断后与体育局再无关联，经推理支撑9月7日后A不成立。"
+     },
+     {
+      "para_id": "doc_050#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Most_Recent",
+      "why": "9月3日单位称工作关系仍保留，是9月7日办结前的早期状态，与最终结论口径不同。"
+     },
+     {
+      "para_id": "doc_051#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "当事人自述9月1日已买断、今后与体育局再无关联，直接支撑A不成立。"
+     },
+     {
+      "para_id": "doc_051#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Most_Recent",
+      "why": "9月3日工作人员称刘翔还在该单位，属办结前早期说法，与最终状态冲突。"
+     },
+     {
+      "para_id": "doc_053#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "权威媒体确认49.4万元为自主择业补偿金即买断费，经推理支撑人事关系已了断。"
+     }
+    ],
+    "review": {
+     "risks": []
+    }
+   }
+  }
+ },
+ "llm_usage": {
+  "parse": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 1,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "screen": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 8,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "extract": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 41,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "advocate": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 6,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "checker": {
+   "model": "deepseek-flash",
+   "calls": 0,
+   "cached": 3,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "arbiter": {
+   "model": "deepseek-flash",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 53270,
+   "completion_tokens": 20301,
+   "errors": 0
+  },
+  "selector": {
+   "model": "deepseek-flash",
+   "calls": 14,
+   "cached": 0,
+   "prompt_tokens": 53390,
+   "completion_tokens": 13515,
+   "errors": 0
+  },
+  "ranker": {
+   "model": "deepseek-flash",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 15187,
+   "completion_tokens": 16914,
+   "errors": 0
+  },
+  "reviewer": {
+   "model": "deepseek-flash",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 13748,
+   "completion_tokens": 12344,
+   "errors": 0
+  }
+ }
+}

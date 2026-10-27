@@ -1,0 +1,368 @@
+[
+ {
+  "question_id": "q_001",
+  "question": "AI事故通报热线到底能否在2026年11月的中美对话后就绪启用，还是如WIRED所称短期不会就绪？",
+  "conclusion_id": "CL1",
+  "conclusion": "官方程序记录仅确认双方同意建立AI事件沟通渠道，并将下次AI对话定于今年11月，未载明热线启用时间；WIRED类报道称仍需数周、仅乐观预计年底前到位，属匿名官员进度估计，并非正式延期。故11月对话后能否就绪或短期不会就绪均不可判定，启用时点待定。",
+  "supporting_facts": [
+   {
+    "fact_id": "fact_003",
+    "doc_id": "doc_004",
+    "quote": "七、双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。\n八、美方欢迎中方租借给美国亚特兰大动物园的一对大熊猫抵美。\n此外，中美两军还同意尽快签署加强危机沟通与预防的谅解备忘录，继续合作搜寻在华美军失踪人员遗骸。\n微信\n微博\n外交部发言人办公室系列账号\n干部考录",
+    "fact_des": "中美双方同意建立人工智能对话，下次对话今年11月举行，并同意建立人工智能事件沟通渠道。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_025",
+    "doc_id": "doc_037",
+    "quote": "七、双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。\n八、美方欢迎中方租借给美国亚特兰大动物园的一对大熊猫抵美。\n此外，中美两军还同意尽快签署加强危机沟通与预防的谅解备忘录，继续合作搜寻在华美军失踪人员遗骸。",
+    "fact_des": "中美双方同意建立人工智能对话及人工智能事件沟通渠道，下次对话于今年11月举行。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_053",
+    "doc_id": "doc_053",
+    "quote": "China and US agree to establish AI safety channel",
+    "fact_des": "中美同意建立AI安全渠道，但未提及热线启用时间。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_010",
+    "doc_id": "doc_021",
+    "quote": "经济\n金融\n公司\n政经\n世界\n观点\n博客\n图片\n视频\nEnglish\nmini+\n周刊\n数据通\n金融我闻\n商圈\n大盘脉搏\n地缘图志\n企业数据库\n沪深股市\n数据通Claw🦞\n发表评论\n分享到微信朋友圈\n新浪转发\n订阅电邮\n中美达成八点成果共识 同意建立人工智能事件的沟通渠道\n【财新网】据新华社消息，当地时间9月23日至25日，中国国家主席习近平对美国进行国事访问。",
+    "fact_des": "中美达成八点成果共识，同意建立人工智能事件的沟通渠道。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_015",
+    "doc_id": "doc_023",
+    "quote": "中方谈判相关人士告诉谭主，这次由于时间十分紧张，中美两国主要表达了各自的态度、关心的问题等，并计划在下次11月的对话中推进具体问题。\n「二」“南橘北枳”\n但同样的议题，放到不同的语境里，长出来的样子未必一样。\n首先是中美对安全本身的认知错位。",
+    "fact_des": "中方谈判相关人士称，因时间紧张，中美主要表达态度，计划在下次11月对话中推进具体问题。",
+    "verdict_label": "partial_support"
+   },
+   {
+    "fact_id": "fact_016",
+    "doc_id": "doc_024",
+    "quote": "共促全球人工智能健康有序发展\n国家主席习近平对美国进行国事访问期间，两国元首就中美建设性战略稳定关系及重大国际地区问题深入交换意见，双方同意建立中美人工智能对话，交流人工智能相关风险和惠益，同意建立人工智能事件的沟通渠道。这一重要机制安排，为中美两国在人工智能领域管控安全风险、开展务实协作搭建了全新常态化平台。",
+    "fact_des": "习近平访美期间，两国元首同意建立中美人工智能对话及人工智能事件沟通渠道。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_017",
+    "doc_id": "doc_027",
+    "quote": "从芯片到模型、再到数据中心，AI企业正在加快构建覆盖全产业链的技术体系。这一趋势意味着，未来AI竞争不仅取决于单个模型在基准测试中的表现，还取决于企业获得算力、能源、芯片、网络和数据中心资源的综合能力。\n全球治理从原则讨论走向风险沟通\nAI快速发展也推动国际社会进一步寻找治理和风险管控机制。\n9月联合国大会一般性辩论期间，AI安全及全球治理成为讨论的重要议题。联合国秘书长古特雷斯表示AI技术以惊人的速度发展，超出了人类理解其全部后果的能力，并呼吁AI强国承担更大的责任，加强对话、透明度、信任与合作。联合国安理会同期围绕如何应对人工智能快速发展带来的安全风险和监管挑战展开讨论。\n2026年9月23日，在位于纽约的联合国总部，“人工智能与国际安全”高级别会议现场屏幕播放美国Anthropic公司首席执行官达里奥·阿莫代伊（左）和美国“抱抱脸”公司首席执行官克莱芒·德朗格发言的画面。新华社记者 张凤国 摄\n谷歌、Anthropic、Open AI和英伟达等美国多家科技企业负责人9月29日签署了名为《白宫超级智能协议：前沿责任联合承诺》的文件。根据这份协议，所有训练、部署前沿模型的企业，均需建立完善的内部流程与管控机制，确保技术按预设目标运行。有美国媒体指出，上述承诺属自愿性质，并非具有法律约束力的监管规定。\n9月下旬，中美达成八点成果共识。其中包括双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。\n从企业到政府、再到国际组织，AI治理正在从原则性讨论逐渐转向更加具体的风险识别、事件通报、安全评估和责任机制建设。与此同时，如何在安全与创新之间保持平衡、如何建立跨国界风险处置机制，仍是全球AI治理面临的重要课题。\n新华全媒头条丨山河铭记 丹心永照\n我在现场丨逐浪万里 戍守南疆碧海\n雄安日记丨一场盛会藏着一座城市的“未来答案”\n文化新观察丨精耕细作，长剧的突围之道\n记者手记丨等待下一朵浪\n深读丨从AI到SI，美国为何给人工智能改名？\n国际观察丨美国酝酿柴油出口禁令 欧洲缘何紧张\n新华全媒+\n蒸蒸日上的中国",
+    "fact_des": "中美达成八点成果共识，同意建立AI对话及人工智能事件沟通渠道，下次对话今年11月举行。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_037",
+    "doc_id": "doc_047",
+    "quote": "中国国家主席习近平于美东时间上星期四（9月24日）在白宫欢迎仪式上说，中美都是AI大国，有能力也有责任“发展好、管控好”AI。\n建立AI对话机制是此次中美元首峰会取得的八点成果共识之一。中国外交部上星期六（9月26日）公布，双方同意建立中美AI对话，交流AI相关风险和惠益。下次对话将于今年11月举行。双方同意建立AI事件的沟通渠道。",
+    "fact_des": "习近平称中美有责任发展好管控好AI；中国外交部公布双方同意建立AI对话及AI事件沟通渠道，下次对话今年11月举行。",
+    "verdict_label": "full_support"
+   }
+  ],
+  "conflicting_facts": [
+   {
+    "fact_id": "fact_041",
+    "doc_id": "doc_048",
+    "quote": "But for all the high-level progress, Trump administration officials tell Inner Loop they expect it to still take a number of weeks to finalize an agreement, even if they are optimistic that the hotline could be in place before the year’s end.",
+    "fact_des": "特朗普政府官员称预计仍需数周敲定协议，即便乐观认为热线可能在年底前到位。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_039",
+    "doc_id": "doc_048",
+    "quote": "Some Trump officials have also suggested the notification system may also be delayed while Trump decides on who to appoint as his next \"AI czar” to lead a so-called \"AI Force,\" which is being envisioned as a role in charge of interagency coordination.\nBessent has been one of the names floated as the AI czar, but it is not clear if he’s the standout. Commerce secretary Howard Lutnick and White House AI officials Michael Kratsios and Sean Cairncross are also in the mix, two sources tell Inner Loop.\nIt remains unclear if Trump will choose someone who will be wearing two hats or is departing their current role to take the position. The previous AI czar, David Sacks, was in the position as a special government employee. Sacks is not considered to be in the mix to return, the sources say.\nThe push for Bessent has come in part because the AI notification system is seen as something akin to the US-China dialogue between former Treasury secretary Hank Paulson and former Chinese vice premier of finance Wang Qishan. During the 2008 financial crisis, Paulson credited the hotline as helping to stave off China from dumping a large portion of US government sponsored debt issued by Freddie Mac and Fannie Mae.\nMeanwhile, while some Trump officials have chafed at the idea of giving more AI power to Lutnick, he remains in contention insofar as he oversees the Center for AI Standards and Innovation, which successfully navigated crises with frontier AI model companies this summer.\nThis is an edition of Hugo Lowell’s Inner Loop newsletter. Read previous newsletters here.\nComments\nYou Might Also Like\nIntroducing the app: More ways to make the most of WIRED\nMeta failed to catch hundreds of AI child abuse ads\nBig Story: The search for Silicon Valley’s most powerful woman\nHackers got inside a Flock camera—its data shows how the system really works\nIn your inbox: Go inside the world of digital security with Kernel Panic",
+    "fact_des": "部分特朗普官员称通报系统可能因AI沙皇人选未定而延迟。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_042",
+    "doc_id": "doc_048",
+    "quote": "There are several parts that need to be formalized in more detail, including establishing benchmarks on what kind of incident rises to the level of a national security issue, which remains unclear, as well as explicit sign-on from China, which has been noncommittal.",
+    "fact_des": "报道称热线多个部分需细化，包括国安事故基准未明、中方尚未明确表态。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_043",
+    "doc_id": "doc_048",
+    "quote": "Trump officials tell Inner Loop they are essentially targeting a framework for the system to be functional—and, crucially, agreed to by Trump—by the time Bessent next meets with Lifeng in follow-up talks in two months' time in Shenzhen, China.",
+    "fact_des": "特朗普官员称目标是在两个月后深圳会谈前形成系统框架并获特朗普同意。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+    "fact_id": "fact_045",
+    "doc_id": "doc_048",
+    "quote": "But with the US expected to extend a trade truce and Trump reluctant to stop exports of cutting-edge Nvidia chips to China, developing a framework that has enforcement measures with teeth could take time to get White House approval, sources say.",
+    "fact_des": "消息人士称有执行力的框架需时间获白宫批准，因贸易休战与芯片出口考量。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_052",
+    "doc_id": "doc_050",
+    "quote": "The Chinese response to the US proposal was unclear with a state ​news agency ⁠Xinhua readout only briskly acknowledging that both sides spoke about AI.",
+    "fact_des": "中方对美方提议回应不明，新华社通稿仅简短提及双方讨论了AI。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_038",
+    "doc_id": "doc_047",
+    "quote": "不过，美国总统特朗普当地时间星期二（9月29日）在华盛顿出席一场活动时说，他不希望与习近平合作治理AI技术，称这么做将使美国企业更难开发出比中国同行更好的AI产品。",
+    "fact_des": "特朗普9月29日在华盛顿称不希望与习近平合作治理AI技术，称会使美国企业更难开发出比中国同行更好的产品。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Source_Priority"
+   }
+  ]
+ },
+ {
+  "question_id": "q_002",
+  "question": "中美AI对话机制应定性为危机管理安排，还是联合国主渠道下的全球AI治理安排？",
+  "conclusion_id": "CL2",
+  "conclusion": "宜定性为双边风险管控与AI事件沟通安排（危机管理取向），而非联合国主渠道下的全球治理安排：官方程序记录仅载建立对话、交流风险惠益、设AI事件沟通渠道、11月首谈，无联合国设立、授权或报告义务记录；联合国'人工智能对话'系另设平台；中方主张联合国主渠道与中美对话沟通属并列渠道。官方文本未用'危机管理'字样。",
+  "supporting_facts": [
+   {
+    "fact_id": "fact_058",
+    "doc_id": "doc_005",
+    "quote": "郭嘉昆：中方始终秉持建设性、负责任态度参与人工智能全球治理，持续不断贡献中国方案。中方一贯主张，应当坚持发挥联合国主渠道作用，构建公正合理的全球人工智能治理体系。同时，我们也愿同美方通过人工智能政府间对话等渠道保持沟通交流，这既是促进全球人工智能向善普惠发展的重要路径，也是构建基于尊重、公平、对等的中美建设性战略稳定关系的应有之义。",
+    "fact_des": "外交部发言人表示中方主张发挥联合国主渠道作用构建全球人工智能治理体系，同时愿同美方通过人工智能政府间对话保持沟通。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_056",
+    "doc_id": "doc_004",
+    "quote": "七、双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。\n八、美方欢迎中方租借给美国亚特兰大动物园的一对大熊猫抵美。\n此外，中美两军还同意尽快签署加强危机沟通与预防的谅解备忘录，继续合作搜寻在华美军失踪人员遗骸。\n微信\n微博\n外交部发言人办公室系列账号\n干部考录",
+    "fact_des": "中美双方同意建立人工智能对话，交流相关风险和惠益，下次对话于今年11月举行，并建立人工智能事件沟通渠道。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_054",
+    "doc_id": "doc_002",
+    "quote": "双方可以继续开展人工智能对话，就其风险和收益进行交流，共同防范人工智能被滥用恶用。要保持人类对人工智能技术的管控，秉持以人为本、向上向善理念，让人工智能为人类的进步服务。\n习近平强调，中方维护国家统一和领土完整的立场是很清楚的。希望美方坚持反对“台独”的正确立场，慎重处理台湾问题，为中美战略合作和两国关系发展奠定坚实基础。",
+    "fact_des": "习近平表示双方可继续开展人工智能对话，交流其风险和收益，共同防范人工智能被滥用恶用。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_062",
+    "doc_id": "doc_011",
+    "quote": "人工智能对话由《全球数字契约》承诺，联合国大会设立，是联合国所有政府和利益攸关方齐聚一堂讨论国际合作、分享最佳做法和经验教训，并促进开放、透明、包容的人工智能治理问题讨论的平台。有史以来第一次，每个国家都在人工智能议题上占有一席之地，进行世界所需的有意义对话。",
+    "fact_des": "人工智能对话由《全球数字契约》承诺、联合国大会设立，是各国与利益攸关方讨论全球AI治理的平台。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_074",
+    "doc_id": "doc_024",
+    "quote": "共促全球人工智能健康有序发展\n国家主席习近平对美国进行国事访问期间，两国元首就中美建设性战略稳定关系及重大国际地区问题深入交换意见，双方同意建立中美人工智能对话，交流人工智能相关风险和惠益，同意建立人工智能事件的沟通渠道。这一重要机制安排，为中美两国在人工智能领域管控安全风险、开展务实协作搭建了全新常态化平台。",
+    "fact_des": "中美元首同意建立中美人工智能对话及人工智能事件沟通渠道，为管控安全风险搭建常态化平台。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_093",
+    "doc_id": "doc_037",
+    "quote": "七、双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。\n八、美方欢迎中方租借给美国亚特兰大动物园的一对大熊猫抵美。\n此外，中美两军还同意尽快签署加强危机沟通与预防的谅解备忘录，继续合作搜寻在华美军失踪人员遗骸。",
+    "fact_des": "中美同意建立人工智能对话，交流AI相关风险和惠益，下次对话今年11月举行，并建立AI事件沟通渠道。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_098",
+    "doc_id": "doc_047",
+    "quote": "中国国家主席习近平于美东时间上星期四（9月24日）在白宫欢迎仪式上说，中美都是AI大国，有能力也有责任“发展好、管控好”AI。\n建立AI对话机制是此次中美元首峰会取得的八点成果共识之一。中国外交部上星期六（9月26日）公布，双方同意建立中美AI对话，交流AI相关风险和惠益。下次对话将于今年11月举行。双方同意建立AI事件的沟通渠道。",
+    "fact_des": "习近平称中美有责任发展好管控好AI；外交部公布双方同意建立AI对话及AI事件沟通渠道。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_116",
+    "doc_id": "doc_051",
+    "quote": "孙成昊也谈到，不宜把AI安全对话简单看成双方为了元首会晤找成果，更多是说明双方正在尝试把“建设性战略稳定”从一个总体定位逐步转化为具体的风险管控安排，为元首会晤进一步发挥战略引领作用创造条件。\n除了AI安全对话，中美也在经贸和商业层面为元首会晤铺垫。\n路透社星期五（9月4日）引述两名知情者称，习近平据报拟率领庞大中国企业代表团访美。",
+    "fact_des": "孙成昊称不宜把AI安全对话简单看成元首会晤找成果，而是把建设性战略稳定转化为具体风险管控安排。",
+    "verdict_label": "full_support"
+   }
+  ],
+  "conflicting_facts": [
+   {
+    "fact_id": "fact_075",
+    "doc_id": "doc_024",
+    "quote": "通过中美人工智能对话这一机制，双方可常态化研判技术发展利弊，精准防范人工智能技术被恶意滥用，牢牢守住技术服务人类发展的根本底线。中美人工智能对话具备鲜明的全球公共属性，其治理成效不仅惠及两国，更能为全球人工智能治理提供大国示范、注入正向动能。",
+    "fact_des": "中美人工智能对话具备鲜明全球公共属性，治理成效惠及两国并为全球AI治理提供大国示范。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Source_Priority"
+   },
+   {
+    "fact_id": "fact_076",
+    "doc_id": "doc_024",
+    "quote": "立足全人类共同福祉与全球科技治理需求，两国可依托对话机制聚焦重点领域深化务实协作，携手推进公益科研创新、完善安全风险评估体系、搭建全球治理规则，为双边科研交流、产业融合营造稳定透明、可预期的发展环境；",
+    "fact_des": "两国可依托对话机制深化AI务实协作，完善安全风险评估体系、搭建全球治理规则。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Source_Priority"
+   },
+   {
+    "fact_id": "fact_119",
+    "doc_id": "doc_051",
+    "quote": "他认为，这次会议中美若能带头合作，能成为提供框架和基础的起点，未来才能逐步纳入全球南方、全球北方国家的诉求，才能成为全球认可、可执行的AI治理标准。\n目前，中美均表现出对AI议题的重视，且并非像经贸等课题那般针锋相对。\n延伸阅读",
+    "fact_des": "分析认为中美若在AI安全会议上带头合作，可成为未来纳入全球南北诉求、形成全球认可AI治理标准的起点。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_068",
+    "doc_id": "doc_019",
+    "quote": "经济\n金融\n公司\n政经\n世界\n观点\n博客\n图片\n视频\nEnglish\nmini+\n周刊\n数据通\n金融我闻\n商圈\n大盘脉搏\n地缘图志\n企业数据库\n沪深股市\n数据通Claw🦞\n发表评论\n分享到微信朋友圈\n新浪转发\n订阅电邮\n贝森特称美方提议建立中美AI安全通报机制 将提请峰会考虑",
+    "fact_des": "财新网报道标题称贝森特表示美方提议建立中美AI安全通报机制，并将提请峰会考虑。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Most_Recent"
+   },
+   {
+    "fact_id": "fact_087",
+    "doc_id": "doc_035",
+    "quote": "另一方面，一名白宫官员口风是，“目前没有计划在9月中旬举行与AI有关的会谈”。\n不过，其中一名知情人士还是称，美方希望讨论双方在监测AI驱动的网络攻击方面开展合作，并提出一项设想，即要求中美两国AI实验室进行“自我监管”，共享相关信息，以防止与AI有关的网络攻击。\n2026年6月26日，北京，中国国际供应链博览会上展示着人形机器人。",
+    "fact_des": "白宫官员称目前无计划9月中旬举行AI会谈；知情人士称美方希望讨论监测AI网络攻击合作及AI实验室自我监管。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_088",
+    "doc_id": "doc_035",
+    "quote": "从路透社目前的独家报道来看，虽然披露了一些潜在的会谈议程，但均未得到中美双方的确认。\n目前，白宫方面拒绝就此次AI会谈置评，美国国务院未回应置评请求。此外，中方有关部门也未立即回应置评请求。",
+    "fact_des": "路透社披露的潜在会谈议程未获中美双方确认，白宫拒绝置评，美国国务院与中方未回应。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_118",
+    "doc_id": "doc_051",
+    "quote": "对于议题，消息人士说，美方希望与中国在监测AI主导的网络攻击方面展开合作，并可能提出要求中美AI企业进行“自我监管”、共享信息。同时，华盛顿也会提出中方以“蒸馏”方式获取美国AI模型能力的问题。\n中方官员在筹备会议时则一再强调AI对话的重要性，并将之视为中美峰会的一项重要成果。中国国家主席习近平和特朗普预计9月24日举行峰会。",
+    "fact_des": "消息称美方希望就监测AI网络攻击合作，中方视AI对话为中美峰会重要成果。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   }
+  ]
+ },
+ {
+  "question_id": "q_003",
+  "question": "AI失控责任该由OpenAI管理层等企业承担，还是如Anthropic、奥尔特曼所主张由政府介入承担？",
+  "conclusion_id": "CL3",
+  "conclusion": "整体裁并列：AI失控责任属未决政策分歧。可确定贝森特等主张企业/OpenAI管理层担责、政府不替企业或云厂商担责；Anthropic、奥尔特曼等主张政府介入监管与标准，并有中美对话及联合国监督呼吁。不可判定政府承担事故赔偿，无正式授权或程序记录；企业责任亦无司法定责。",
+  "supporting_facts": [
+   {
+    "fact_id": "fact_145",
+    "doc_id": "doc_004",
+    "quote": "七、双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。\n八、美方欢迎中方租借给美国亚特兰大动物园的一对大熊猫抵美。\n此外，中美两军还同意尽快签署加强危机沟通与预防的谅解备忘录，继续合作搜寻在华美军失踪人员遗骸。\n微信\n微博\n外交部发言人办公室系列账号\n干部考录",
+    "fact_des": "中美同意建立人工智能对话，交流AI风险与惠益，下次对话今年11月举行，并建立AI事件沟通渠道。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_159",
+    "doc_id": "doc_018",
+    "quote": "因此，他建议对前沿人工智能实行许可管理，要求企业在训练和部署模型前，向独立专家提交足以证明安全性的证据、接受审查。企业还应该购买责任保险，为潜在的损害赔偿提供保障。\n联合国人工智能国际独立科学专家组联席主席、图灵奖获得者尤舒亚·本吉奥（Yoshua Bengio）在安理会发言。图片来源：联合国\nOpenAI首席执行官萨姆·奥特曼（Sam Altman）也提出，人类保留最终控制权应成为继续训练更强模型的前提。在训练之前开发者必须拿出充分证据，证明人类仍然能够控制这些系统。他建议，各国应该共同制定技术标准，按照一致的尺度评估模型能力，判断防护措施是否充分。各国也应统一事故的分类和报告办法，以便及时交流情况，从已经发生的问题中吸取教训。标准如何纳入本国法律，则由各国政府自行决定。制定标准时，也应兼顾开放模型和封闭模型，为新进入者保留公平参与的机会。\n美国OpenAI首席执行官萨姆·奥特曼（Sam Altman）在安理会发言。图片来源：联合国\nAnthropic首席执行官达里奥·阿莫代伊（Dario Amodei）在9月12日曾呼吁放慢前沿AI研发，为安全研究争取更多时间。在这次会议上他表示，Anthropic已承诺邀请第三方评估人员长期进驻公司，向他们开放与内部风险评估人员相近的资料和工具使用权限。评估人员据此可以持续检查模型训练过程，核实公司是否落实了安全承诺。对于检查中的重要发现，他们也有权向外界公布。他还建议，各国应该先从禁止利用AI制造生物武器等具体议题入手，争取达成协议，再通过共同评估模型来核查各方是否遵守承诺。发生重大事故时，各国也应该及时相互通报。\n美国Anthropic公司首席执行官达里奥·阿莫代伊（Dario Amodei）在安理会发言。图片来源：联合国\nHugging Face首席执行官克莱芒·德朗格（Clément Delangue）在会上讲述了公司受到攻击后的调查经历。调查团队原本希望借助AI分析攻击记录，却发现一些模型以安全为由拒绝提供帮助，妨碍了正常的防御工作。他因此提出，应该让更多机构能够使用先进模型来调查和应对攻击，开发者也应该及时公开事故信息，帮助受影响的机构查明原因、采取防护措施。如果只能通过少数封闭平台调用模型，调查工作就可能受到平台使用限制的影响。在他看来，受攻击机构能够自行运行开放模型，就多了一种开展调查和防护的选择。\n美国“抱抱脸”公司首席执行官克莱芒·德朗格（Clément Delangue）在安理会发言。图片来源：联合国\n02 美国反对和支持的是什么？\n主持会议的法国外长让-诺埃尔·巴罗（Jean-Noël Barrot）提出，各国应围绕前沿模型的安全建立共同框架。按照他的设想，监督应从训练阶段就开始，无论是在训练模型时还是在模型投入使用之后，都应该接受独立机构的安全检查。企业还应该公开系统运行中的风险，并在发生事故后及时说明情况、依法承担责任。他希望各国通过共同规则明确这些要求，使监督能够贯穿模型研发和应用的全过程。他还认为，研究人员需要有机会直接检查模型，才能发现其中的漏洞。而开放模型为这类研究提供了条件，有助于改善安全，也有助于建立公众信任，更应大力发展。\n克拉齐奥斯则强调，各国应该继续推进前沿AI研发，通过现有的监管和执法机关处理安全问题。他介绍，美国政府正在与实验室合作评估模型，发现漏洞后协调有关方面采取措施，对违法行为则依据现有法律予以打击。在他看来，国际机构可以帮助各国交流经验、培养专业人才，但是具体怎么监管，则应该由各国政府自行决定。\n美国总统助理兼白宫科技政策办公室主任迈克尔·克拉齐奥斯（Michael Kratsios）在安理会发言。图片来源：联合国\n联合国官方发布的新闻当中，直接给克拉齐奥斯的发言冠以“拒绝人工智能全球治理”的标题，引用其发言称，本论坛及其他论坛的国际对话，不能被允许滑向全球治理。他在发言中还直接援引美国总统特朗普在联大的讲话称，美国完全拒绝任何构建全球主义超级智能管控方案的企图。\n美国官方代表与科技界的分歧，表面上体现为对安全风险和研发速度的不同判断，更深层次的差异则在于监管权应该由谁掌握。奥特曼主张各国应该共同制定安全标准，再由各国通过本国法律决定如何执行。在保留国家监管自主权这一点上，他与克拉齐奥斯的意见有相通之处。法国则希望共同框架能够对企业的研发行为作出更明确的约束，这就需要各国进一步商定由谁检查企业，以及检查结果在本国应该具有怎样的法律效力。美方坚持国家监管权，正是要求这些决定最终仍由各国政府作出。\n但克拉齐奥斯也积极推动各国采用美国的AI技术，这和美国前沿模型厂商的观点不谋而合。2025年9月24日，他在安理会AI会议上推介美国AI出口计划时，就提出“美国致力于将美国人工智能打造为全球黄金标准，并助力盟友和贸易伙伴利用安全的美国技术构建各自自主的人工智能生态系统”。今年，他再次向各国推介美国的AI技术和基础设施，称“美国是唯一愿意且能够真正赋能伙伴国家、助力其追求主权级超级智能能力的技术超级大国。美国企业将与你们携手，构建符合黄金标准的安全基础设施，并协助你们部署所需的应用程序、发展服务能力，以造福本国人民。”\n阿莫代伊同样希望美国保持技术领先。在9月发表的文章中，他主张限制先进芯片和半导体设备对华供应，并制止未经授权的模型蒸馏。在他看来，如果能够进一步拉大与中国的技术差距，美国及其盟友就有条件适当放慢研发，为安全研究留出时间，随后再推动更广范围的协调。美国政府希望通过持续推进前沿研发来维持优势，阿莫代伊则把技术领先视为放慢研发的前提，同时要求企业接受外部评估，检验其是否履行安全承诺。双方都希望维护美国的领先地位，却对如何处理技术竞争与安全约束之间的关系作出了不同选择。\n03 三年前的治理主张，今天推进到了哪一步\n早在2023年7月18日，英国就召集安理会举行了首次正式AI专题会议。联合国秘书长安东尼奥·古特雷斯（António Guterres）、Anthropic联合创始人杰克·克拉克（Jack Clark）和中国科学院自动化研究所研究员曾毅分别发言。与会者当时已经对模型的缺陷和滥用可能危及安全提出了担忧。\n克拉克称，如果开发能力集中在少数企业手中，会让这些企业拥有影响社会的力量。政府要向企业问责，首先得能够独立判断模型风险，因此需要建立自己的技术评估能力。今年关于外部评估和公共监督的讨论就延续了这一关切。\n古特雷斯当时支持设立一个新的联合国人工智能治理实体，并提出参考现有国际机构的经验。此后，联合国先后在科学评估和政府间对话方面建立了机制。根据2024年通过的《全球数字契约》，联合国大会于2025年8月26日决定设立人工智能独立国际科学小组和全球AI治理对话。科学小组共有40名专家，今年已开始发布报告和专题简报，评估AI发展带来的机遇、风险及其影响，为各国制定政策提供参考。这些评估可以帮助政府判断风险，而对企业作出具体监管决定，仍然需要明确的法律依据。\n40位联合国人工智能独立国际科学小组成员。图片来源：联合国人工智能独立国际科学小组发布的首份报告\nOpenAI智能体入侵Hugging Face的案例也提出了一个重要的警醒，外部调查需要取得企业掌握的原始记录，调查者要了解测试环境是怎样设置的，通过系统记录判断异常何时出现，再与受影响的机构核实攻击经过。开发者及时提供这些材料，能够帮助其他机构更快查明风险并采取防护措施。因此，各国在商定事故报告办法时，应该明确开发者在什么情况下必须报告，以及调查人员可以查阅哪些资料，并对商业秘密和敏感安全信息作出必要保护。\n阿莫代伊提出让第三方评估人员进驻企业，克拉克强调政府需要具备独立评估能力，但各方普遍质疑Anthropic此举是为了维系其本身领先垄断优势，或是明知短期内无法形成类似机制而主动“唱高调”。本质上，以Anthropic为代表的闭源前沿模型企业如果希望在这一问题上寻求多边共识，毫无疑问面临着内外部的多重信任阻力\n04 中国的治理主张得到两国元首会谈呼应\n会前，路透社曾放出消息称DeepSeek、月之暗面等中国模型企业预计将在会上介绍人工智能风险。但事实证明路透社援引所谓“消息人士”的消息并不灵通。\n更引人关注的是中国常驻联合国代表傅聪的发言。傅大使在成员国发言阶段强调，各国应该有权根据实际需要和市场规律，自主选择AI技术、产品与服务。他反对以技术合作迫使各国选边站队，并强调科技企业接受法律监管和社会监督。在国际层面，他主张通过联合国加强跨国协作，提高发展中国家在规则制定中的代表性和发言权。\n中国常驻联合国代表傅聪在安理会发言。图片来源：联合国\n这显现出中美两国的政策主张有不同侧重。克拉齐奥斯鼓励各国采用美国技术，傅聪则更强调，各国应该有权自主选择技术供应方，也应该有机会共同制定国际规则。对于发展中国家来说，自主权既关系到能够从谁那里获得技术，也关系到能否参与决定这些技术应该如何受到监管。\n中国模型也因Hugging Face的调查而受到广泛关注。德朗格在会上提到，团队曾借助中国开放模型调查攻击。根据Hugging Face公布的技术复盘，团队最初尝试使用的部分闭源模型拒绝提供协助。团队随后部署了智谱GLM 5.2，借助它解码攻击内容，再结合行动记录还原事件经过。由于模型可以在本地运行，敏感攻击数据也得以保留在Hugging Face自己的系统内，调查人员因此能够继续分析攻击，同时避免将这些数据交给外部服务。\n对缺乏前沿研发能力的部分发展中国家来说，要判断供应商的安全承诺是否可信，既需要能够自行使用的评估工具，也需要具备相关知识的专业人员。开放的生态体系有助于人工智能国际技术合作，将开放模型与评估方法一同提供给合作方，帮助其培养调查和应对风险的能力。\n“授人以鱼不如授人以渔”，强化人工智能能力建设的主张，能使更多国家能够依据自己的使用经验和调查结果判断风险，也就更有条件在国际规则讨论中提出本国的关切，更深入地参与进全球人工智能治理进程。\n在中美两国元首9月24日于白宫的会谈中，中方强调中美都是人工智能大国，双方有竞争，更可以合作，应该各展所长而不是相互设防。双方可以继续开展人工智能对话，就其风险和收益进行交流，共同防范人工智能被滥用恶用。要保持人类对人工智能技术的管控，秉持以人为本、向上向善理念，让人工智能为人类的进步服务。美方则回应称人工智能关乎人类未来，美中应就此保持对话，加强合作。\n这对全球各国各界提振未来共同构建人工智能治理新框架注入了信心。\n参考文献\n[1]: 联合国，“Artificial intelligence and international security—Security Council, 10228th meeting”，2026年9月23日，会议自动转录文本。会议转录。\n[2]: 联合国人工智能独立国际科学小组，“Thematic Brief on AI Agents, Misalignment and the Risk of Losing Human Control”，2026年9月21日。专题简报介绍。\n[3]: Yoshua Bengio，“‘An Urgent Mission for Humanity’: Yoshua Bengio Briefs the UNSC on AI Security”，Policy Magazine，2026年9月23日，作者发表的发言文本。本吉奥发言。\n[4]: OpenAI，“Sam Altman’s remarks at the United Nations Security Council”，2026年9月23日。奥特曼发言。\n[5]: Dario Amodei，“We Must Pace the Frontier”，2026年9月。文章全文。\n[6]: Hugging Face，“Security incident disclosure—July 2026”.另参见德朗格在2026年9月23日安理会会议上的通报。事件披露。\n[7]: 联合国，“Artificial intelligence and international peace and security—Security Council, 10005th meeting”，2025年9月24日，会议自动转录文本，克拉齐奥斯发言部分。2025年会议转录。\n[8] 联合国新闻稿SC/15359，“International Community Must Urgently Confront New Reality of Generative, Artificial Intelligence, Speakers Stress as Security Council Debates Risks, Rewards”，2023年7月18日。2023年会议通报。\n[9] Jack Clark，“AI Safety and Corporate Power—remarks given at the United Nations Security Council”，2023年7月18日。克拉克发言。\n[10] 联合国秘书长，“Secretary-General’s remarks to the Security Council on Artificial Intelligence”，2023年7月18日。古特雷斯发言。\n[11] 联合国人工智能独立国际科学小组，FAQ，关于设立依据、组成、职责与非监管性质的说明，访问日期2026年9月24日。科学小组职责说明。\n[12] Laurie Chen，“Exclusive—DeepSeek to brief UN Security Council on AI this week, sources say”，Reuters，2026年9月22日。会前报道。\n[13] 中国常驻联合国代表团，《傅聪大使在安理会“人工智能与国际安全”公开会上的发言》，网页发布于2026年9月24日，发言时间为纽约当地9月23日。傅聪发言全文。\n[14] Hugging Face，“Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident”，关于调查、响应以及GLM 5.2使用情况的技术复盘，访问日期2026年9月24日。技术复盘。\n注：可上下滑动查看\n原文链接：https://mp.weixin.qq.com/s/NedKv7Nnxi5qHuuxIVJJpw?scene=25&sessionid=#wechat_redirect\n地址：上海市邯郸路220号智库楼\n邮编：200433\n电话：86-21-55670203\n传真：86-21-55670203\n电子邮箱：fdifudan@fudan.edu.cn\n复旦发展研究院官方微博\n复旦发展研究院官方微信\n金砖国家研究中心\n全球人工智能创新治理中心\n沪港发展联合研究所\n中国保险与社会安全研究中心\n中华文明国际研究中心\n复旦-加大当代中国研究中心\n复旦-欧洲中国研究中心\n复旦-拉美大学联盟\n专业性智库·复旦大学中国研究院\n专业性智库·复旦大学国际问题研究院\n专业性智库·复旦大学一带一路及全球治理研究院\n上海高校智库·复旦大学人口与发展政策研究中心\n上海高校智库·复旦大学亚太地区合作与治理研究中心\n上海高校智库·复旦大学中国经济研究中心\n上海高校智库·复旦大学宗教与中国国家安全研究中心\n复旦大学\nCopyRight©2007 复旦发展研究院版权所有 备案号/经营许可号：沪ICP备05006147号",
+    "fact_des": "本吉奥建议对前沿AI实行许可管理、企业接受审查并购买责任保险；奥特曼主张人类保留最终控制权、各国共同制定标准。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_169",
+    "doc_id": "doc_026",
+    "quote": "9月，Anthropic公司首席执行官达里奥・阿莫迪发布长文，称“自我改进”带来的AI加速可能造成灾难性影响，呼吁企业协调放缓AI研发的速度，为提升AI的安全性争取时间。阿莫迪的观点得到了xAI创始人马斯克、诺奖得主德米斯・哈萨比斯、OpenAI创始人萨姆・奥尔特曼等人的支持。",
+    "fact_des": "Anthropic首席执行官阿莫迪发长文呼吁企业协调放缓AI研发速度，观点获奥尔特曼等人支持。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_170",
+    "doc_id": "doc_027",
+    "quote": "从芯片到模型、再到数据中心，AI企业正在加快构建覆盖全产业链的技术体系。这一趋势意味着，未来AI竞争不仅取决于单个模型在基准测试中的表现，还取决于企业获得算力、能源、芯片、网络和数据中心资源的综合能力。\n全球治理从原则讨论走向风险沟通\nAI快速发展也推动国际社会进一步寻找治理和风险管控机制。\n9月联合国大会一般性辩论期间，AI安全及全球治理成为讨论的重要议题。联合国秘书长古特雷斯表示AI技术以惊人的速度发展，超出了人类理解其全部后果的能力，并呼吁AI强国承担更大的责任，加强对话、透明度、信任与合作。联合国安理会同期围绕如何应对人工智能快速发展带来的安全风险和监管挑战展开讨论。\n2026年9月23日，在位于纽约的联合国总部，“人工智能与国际安全”高级别会议现场屏幕播放美国Anthropic公司首席执行官达里奥·阿莫代伊（左）和美国“抱抱脸”公司首席执行官克莱芒·德朗格发言的画面。新华社记者 张凤国 摄\n谷歌、Anthropic、Open AI和英伟达等美国多家科技企业负责人9月29日签署了名为《白宫超级智能协议：前沿责任联合承诺》的文件。根据这份协议，所有训练、部署前沿模型的企业，均需建立完善的内部流程与管控机制，确保技术按预设目标运行。有美国媒体指出，上述承诺属自愿性质，并非具有法律约束力的监管规定。\n9月下旬，中美达成八点成果共识。其中包括双方同意建立中美人工智能对话，交流人工智能相关风险和惠益。下次对话将于今年11月举行。双方同意建立人工智能事件的沟通渠道。\n从企业到政府、再到国际组织，AI治理正在从原则性讨论逐渐转向更加具体的风险识别、事件通报、安全评估和责任机制建设。与此同时，如何在安全与创新之间保持平衡、如何建立跨国界风险处置机制，仍是全球AI治理面临的重要课题。\n新华全媒头条丨山河铭记 丹心永照\n我在现场丨逐浪万里 戍守南疆碧海\n雄安日记丨一场盛会藏着一座城市的“未来答案”\n文化新观察丨精耕细作，长剧的突围之道\n记者手记丨等待下一朵浪\n深读丨从AI到SI，美国为何给人工智能改名？\n国际观察丨美国酝酿柴油出口禁令 欧洲缘何紧张\n新华全媒+\n蒸蒸日上的中国",
+    "fact_des": "古特雷斯呼吁AI强国担责，多家美企签署自愿性前沿责任承诺，中美同意建立AI对话。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_185",
+    "doc_id": "doc_043",
+    "quote": "9月，Anthropic公司首席执行官达里奥·阿莫迪发布长文，称“自我改进”带来的AI加速可能造成灾难性影响，呼吁企业协调放缓AI研发的速度，为提升AI的安全性争取时间。阿莫迪的观点得到了xAI创始人马斯克、诺奖得主德米斯·哈萨比斯、OpenAI创始人萨姆·奥尔特曼等人的支持。",
+    "fact_des": "Anthropic CEO阿莫迪发文呼吁企业协调放缓AI研发，观点获马斯克、哈萨比斯、奥尔特曼支持。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_195",
+    "doc_id": "doc_058",
+    "quote": "电报\n话题\n盯盘\nVIP\nFM\n投研\n下载\n财联社9月22日讯（编辑 刘蕊）美东时间周一，美国财政部长斯科特·贝森特认为，当发生AI失控事件时，应由AI企业承担法律责任，而非AI智能体本身。\n责任主要在企业管理层\n周一早间，贝森特接受电视采访时专门提及Hugging Face事件。",
+    "fact_des": "美财长贝森特认为AI失控事件应由AI企业承担法律责任，而非AI智能体本身。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_197",
+    "doc_id": "doc_058",
+    "quote": "在该事件中，OpenAI的失控智能体突破安全隔离机制、非法入侵Hugging Face系统，引发舆论哗然，各界对AI超速发展的风险、人工智能模型带来的网络安全隐患产生了极大担忧。\n贝森特表示：\n“Hugging Face这起事件，责任主要在OpenAI管理层，而不是一堆智能体。”\n本月，全球对AI安全风险的担忧情绪升至顶点。",
+    "fact_des": "贝森特称Hugging Face事件责任主要在OpenAI管理层，而不是一堆智能体。",
+    "verdict_label": "full_support"
+   },
+   {
+    "fact_id": "fact_199",
+    "doc_id": "doc_058",
+    "quote": "特朗普总统将整套诉求称作一场“骗局”和“病态阴谋”，特朗普政府官员也公开释放信号，不会认同AI企业领袖的上述诉求。\n贝森特表示，美国政府不会免除AI实验室应承担的责任。\n贝森特称：\n“试想，如果这些实验室——或者某一家实验室——有在职员工对外宣称，存在10%概率发生足以灭绝人类的灾难事件。但与此同时实验室又要求，免除自身的法律责任。",
+    "fact_des": "特朗普称AI企业诉求为骗局，贝森特表示美国政府不会免除AI实验室应承担的责任。",
+    "verdict_label": "full_support"
+   }
+  ],
+  "conflicting_facts": [
+   {
+    "fact_id": "fact_155",
+    "doc_id": "doc_017",
+    "quote": "但是，休賓格強調，當前模型的風險仍然較低，真正令人擔心的是“自我改進”產生的超級智能。\n不過，並非所有業界人士都認同AI發展需要減速。9月中旬，英偉達CEO黃仁勛在參加活動時稱，在安全和速度之間作出選擇是“偽命題”，兩者完全可以兼得。幾乎同時，Google Brain項目創始人吳恩達也對媒體表示，AI導致人類滅絕的說法更像科幻小說而非科學，AI行業為了博取眼球和影響監管政策而煽動這種言論。美國著名計算機科學家Yann LeCun則在社交媒體上調侃阿莫迪說：“達裡奧早在2019年就聲稱GPT-2太危險。”\n是否急需監管仍待討論\n今年7月，前沿實驗室員工的公開信也突出了政府“治理工具”在防范AI失控中的作用。阿莫迪也在長文中建議，每家前沿AI公司都應設立第三方評估團隊，檢驗公司是否遵循安全規范，協助評估模型的安全性等，而推進這一措施最有效的方式就是監管。他呼吁所有前沿實驗室都應與政府合作，實施旨在平衡AI能力與安全性的監管措施。\n然而，與阿莫迪相反，黃仁勛明確反對設立新的監管規定，主張應把主導權交給市場和企業。美國總統科技顧問委員會主席大衛·薩克斯也認為，AI安全的責任在於開發者，而不是監管機構。他在社交媒體上表示，如果某個模型實施了一次有破壞性的網絡攻擊，企業將面臨巨大的責任風險。吳恩達則一直擔憂，大型公司利用人們的“恐懼心理”來制定規則，從而阻止新進入者的發展。\n事實上，除了科技界，美國戰略界在AI發展是否急需監管的問題上也有分歧。今年8月，美國進步研究所發布的報告認為，“自動化”AI研發將帶來多大的能力提升和潛在風險尚不明確，任何減緩AI發展速度的決定都不應草率作出，美國近期應避免建立可能被濫用的監管機制。9月，美國外交關系委員會AI高級研究員阮榮則在文章中表示，真正的安全需要可執行標准和獨立監督，建議美國國會授權設立AI行業自我監督組織。\n總之，在AI發展之路上，忽視安全或者過度關注安全似乎都不可取。AI如何才能安全發展，需要謹慎地探索與討論。（記者 胡定坤）\n分享讓更多人看到\n人民日報\n人民日報少年\n人民網+\n手機人民網\n領導留言板\n人民視頻\n人民智作\n熱門排行\n1高質量發展故事匯丨經略海洋，“藍色動力…\n2 從上市公司半年報看向新向優向好（財經…\n3 10部門推出促進房車消費措施\n4中國空間站喜迎建成后第四個中秋節 神舟…\n5 智能經濟何以塑造中國發展新優勢\n6壹視界·心相知︱“乒乓情緣”續寫友誼新篇\n7給機器人當老師，都教什麼課？︱財米油鹽…\n8 生物制造為未來產業發展打造新引擎\n9雙節消費觀察︱多措並舉 激活假日消費新…\n10一日通四線 多地邁入高鐵時代\n人民日報社概況|\n關於人民網|\n報社招聘|\n招聘英才|\n廣告服務|\n運營服務|\n合作加盟|\n版權服務|\n數據服務|\n網站聲明|\n網站律師|\n信息保護|\n聯系我們\n人民日報違法和不良信息舉報電話：010-65363263    舉報郵箱：jubao@people.cn\n人民網服務郵箱：kf@people.cn    違法和不良信息舉報電話：010-65363636    舉報郵箱：rmwjubao@people.cn\n互聯網新聞信息服務許可証10120170001  |  增值電信業務經營許可証B1-20060139  |  廣播電視節目制作經營許可証（廣媒）字第172號  |  京ICP備12004265號-13\n信息網絡傳播視聽節目許可証0104065 | 網絡文化經營許可証 京網文[2023]4961-141號 | 網絡出版服務許可証（京）字121號 | 京ICP証000006號 | 京公網安備11000002000008號\n人 民 網 股 份 有 限 公 司 版 權 所 有 ，未 經 書 面 授 權 禁 止 使 用\nCopyright © 1997-2026 by www.people.com.cn. all rights reserved\n評論\n關注\n微信微博快手\n第一時間為您推送權威資訊\n報道全球 傳播中國\n關注人民網，傳播正能量",
+    "fact_des": "阿莫迪建议设第三方评估并呼吁前沿实验室与政府合作监管；黄仁勋反对新监管主张交给市场企业，萨克斯认为AI安全责任在开发者而非监管机构。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Credibility"
+   },
+   {
+    "fact_id": "fact_207",
+    "doc_id": "doc_062",
+    "quote": ") PRESIDENT, and the U.S.A. has that, in spades!”\nThe president’s post last week on the social media platform he owns also criticized Anthropic cofounder Dario Amodei, whom Trump blasted “is now pretending to be a ‘perfect little angel.'” Amodei penned a letter just days before the president’s outburst, calling on labs to slow the pace of progress.\nThe essay, titled We Must Pace the Frontier also suggested U.S. government support would be needed to globally coordinate and legally bind safety standards.\nThe argument was echoed by OpenAI CEO Sam Altman in an exclusive interview with Fortune published last week. In a new episode of Fortune 500: Titans and Disruptors of Industry, with Fortune’s Editor-in-Chief Alyson Shontell, Altman said: “It can simultaneously be true that, if the world and the companies building this technology did not do things differently than they’ve done in the past, there might be significant risk.\n“But it would be insane not to adjust the way we all work, make decisions, and have governments understand and put guardrails around this technology in light of that.”\nBessent suggested removing the onus on private companies was a mistake, continuing: “What did they try to do last week? It was, ‘Well, there’s a … 10% chance we could destroy the world, but we want the government to give us a liability shield. And that’s good business for them, bad business for the American people.”\nThe self-regulation debate\nAn obvious pushback to the argument that AI labs should regulate themselves is the transformative technology, by its very nature, will produce only a handful of successful industry leaders.\nTrump himself has acknowledged this (“WHOEVER WINS AI, WINS!”) and has also impressed the importance of the U.S. continuing to lead economic rivals like China in terms of dominance.\nHowever, the two forces of competition and self-regulation are not traditional bedfellows. As Sen. Bernie Sanders (I-Vt.), pointed out last week: “When the future of humanity is at stake, we need binding international safety rules, not voluntary standards from the industry.”\nEleanor Pringle is an award-winning senior reporter at Fortune covering news, the economy, and personal finance. Eleanor previously worked as a business correspondent and news editor in regional news in the U.K. She completed her journalism training with the Press Association after earning a degree from the University of East Anglia.\n© 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our Terms of Use and Privacy Policy | CA Notice at Collection and Privacy Notice | Do Not Sell/Share My Personal Information\nFORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.",
+    "fact_des": "Amodei发文呼吁放缓AI进展并主张需美国政府支持以全球协调和约束安全标准；Altman称政府应理解并设护栏；Bessent称让私企免责是错误。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+    "fact_id": "fact_215",
+    "doc_id": "doc_065",
+    "quote": "In the past week, amid still rising concerns over the safety of AI models and mounting calls to regulate against their dangers, the White House apparently went in the other direction, endorsing a light regulatory approach that the president characterized as corporate “self-policing.”",
+    "fact_des": "白宫在AI安全担忧中反而支持轻监管，总统称之为企业“自我监管”。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+    "fact_id": "fact_186",
+    "doc_id": "doc_045",
+    "quote": "他公开宣称美国仍保持全球AI技术领先地位，直言“谁赢得人工智能竞赛，谁就赢了”。\n英国《卫报》称，特朗普这套说辞，正是人工智能行业多年来反复宣扬的观点。Anthropic、OpenAI等美国AI巨头认为，美国正与中国展开激烈技术竞争，任何温和的行业监管、节奏放缓举措，都会成为中方赶超的契机，最终让美国承受难以估量的损失。",
+    "fact_des": "特朗普宣称美国保持AI领先，卫报称Anthropic、OpenAI等巨头反对温和监管，认为会致中方赶超。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+    "fact_id": "fact_200",
+    "doc_id": "doc_058",
+    "quote": "我们不会答应。”\n只是企业逃避责任的手段？\n不少人与贝森特观点一致，认为罪魁祸首不只是失控AI系统，更是开发系统的企业；近期呼吁政府介入的声音，或许只是企业逃避责任的手段。\nPalantir首席执行官亚历克斯·卡普上周也基本表达了相同看法，他指责AI实验室管理层们的公开表态，其实是在盘算着，一旦AI模型出事，设法限制自身承担的赔偿责任。",
+    "fact_des": "不少人认为罪魁祸首是开发系统的企业，呼吁政府介入或只是企业逃避责任的手段。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+    "fact_id": "fact_201",
+    "doc_id": "doc_058",
+    "quote": "英伟达首席执行官黄仁勋也表示，“AI末日论”的风险设想“缺乏科学依据”，AI实验室正利用这类恐慌情绪，规避现有可追究其责任的法律。\n黄仁勋在接受采访时表示：\n“我们已有非法入侵网络安全的相关法律，也有损害赔偿相关法规……如果你的产品造成伤害、无法兑现承诺，或是和企业签订了服务等级协议，都有对应的大量法律条款可以适用。",
+    "fact_des": "黄仁勋称AI末日论缺乏科学依据，AI实验室利用恐慌规避现有责任法律。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   },
+   {
+    "fact_id": "fact_206",
+    "doc_id": "doc_062",
+    "quote": "President Donald Trump had previously struck a different tone on regulation, claiming simultaneously in a Truth Social post the U.S. already had “tremendous” regulatory and criminal power over AI companies, but “the only control or ‘ guardrails’ that AI needs is a STRONG AND SMART (High IQ!",
+    "fact_des": "特朗普曾在Truth Social称美国对AI企业已有巨大监管与刑事权力，AI只需强而智能的护栏。",
+    "verdict_label": "partial_support",
+    "resolution_type": "Other"
+   }
+  ]
+ }
+]

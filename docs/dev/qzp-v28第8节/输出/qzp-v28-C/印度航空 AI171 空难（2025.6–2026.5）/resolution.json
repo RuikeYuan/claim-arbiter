@@ -1,0 +1,163 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "截至2026年5月，AI171空难死亡人数应以机上241人为准。 ⟷ 截至2026年5月，AI171空难死亡人数应以全部242人为准。",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "截至2026年5月，AI171空难死亡人数应以机上241人为准。"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "截至2026年5月，AI171空难死亡人数应以全部242人为准。"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "A获印航官方确认、警方发现幸存者及2026-05高可信报道多源支持；B被后续事实取代。",
+  "why_rejected": "2025-06-13凌晨起印航及2026-05-09高可信报道确认机上242人中仅1人生还、241人遇难；B依赖早期未确认生还者的“242人全部遇难”口径，且无242人全死最终记录。",
+  "adopted_key_evidence": [
+   "doc_001#p3",
+   "doc_001#p1",
+   "doc_005#p3",
+   "doc_002#p8",
+   "doc_020#p17",
+   "doc_030#p2",
+   "doc_035#p4"
+  ],
+  "rejected_key_evidence": [
+   "doc_002#p46",
+   "doc_003#p1",
+   "doc_018#p21",
+   "doc_040#p1"
+  ],
+  "evidence_count": {
+   "adopted_linked": 15,
+   "rejected_linked": 13
+  },
+  "intermediate_conclusion": "机上口径：241人遇难、1人生还。",
+  "minority_opinion": "B主张机上242人全部遇难（早期报道口径）。",
+  "reopen_if": "出现官方最终遇难者名单或调查局报告确认242名机上人员全部死亡且无生还者，或修正机上死亡数。"
+ },
+ {
+  "question_id": "q_001",
+  "group_id": "G2",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 截至2026年5月，AI171空难死亡人数应以含地面共274人为准。",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "C",
+   "text": "截至2026年5月，AI171空难死亡人数应以含地面共274人为准。"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "不采纳C；按Most_Recent采用2026-05-09高可信报道的260人总死亡口径（机上241+地面19）。",
+  "why_rejected": "C的274人（含地面33人）主要为2025年7月印度媒体及转述口径；2026-05-09高可信报道称总死亡260人，并拆分机上241人、地面19人，274已被更新口径取代。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_007#p3",
+   "doc_012#p8",
+   "doc_025#p2",
+   "doc_034#p4"
+  ],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 19
+  },
+  "intermediate_conclusion": "含地面总死亡口径截至2026年5月最新高可信为260人（机上241+地面19）；C的274为2025年7月媒体/转述口径，已被取代；最终官方报告尚未发布。",
+  "minority_opinion": "C主张含地面共274人，其中地面33人。",
+  "reopen_if": "印度航空事故调查局最终报告或官方伤亡汇总明确总死亡274人（含地面33人），或确认/修正260人口径。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 官方调查已认定AI171坠机系机组关闭燃油开关所致。",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "官方调查已认定AI171坠机系机组关闭燃油开关所致。"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "A、B均称“官方已认定”，但现有最高层级材料仅为AAIB初步报告及AAIB“调查未完成、结论为时过早”的声明；初步报告只确认燃油开关从“运行”切至“切断”并断油，未认定谁操作、为何切换，也未认定波音设计缺陷。故A、B均不采纳，结论为官方尚未作出最终认定。",
+  "why_rejected": "所称“官方已认定机组关闭”核心依据为美方匿名初步评估及《华尔街日报》转述，doc_006#p3自注“尚待官方确认”；AAIB后续明确调查未完成、任何确切结论为时尚早，且初步报告未点名操作者。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_006#p3",
+   "doc_014#p1",
+   "doc_014#p2",
+   "doc_036#p14",
+   "doc_043#p1",
+   "doc_036#p16"
+  ],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 17
+  },
+  "intermediate_conclusion": "官方调查尚未最终认定A或B；仅初步确认燃油开关断油，未定操作者与原因。",
+  "minority_opinion": "A方称美方匿名评估及WSJ报道指向机长关闭开关；B方称家属诉讼、专家意见及监管检查指向锁定装置或芯片故障。",
+  "reopen_if": "若AAIB最终调查报告或FAA适航指令、波音承认等正式文件明确认定机组操作或燃油开关设计缺陷时，应重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 官方调查已认定AI171坠机系波音燃油开关设计缺陷所致，而非机组关闭燃油开关。",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "官方调查已认定AI171坠机系波音燃油开关设计缺陷所致，而非机组关闭燃油开关。"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "A、B均称“官方已认定”，但现有最高层级材料仅为AAIB初步报告及AAIB“调查未完成、结论为时过早”的声明；初步报告只确认燃油开关从“运行”切至“切断”并断油，未认定谁操作、为何切换，也未认定波音设计缺陷。故A、B均不采纳，结论为官方尚未作出最终认定。",
+  "why_rejected": "所称“官方已认定设计缺陷”主要依据家属诉讼、专家个人意见及DGCA检查行动，均非官方缺陷认定；AAIB未排除设计缺陷、设备故障或维护疏忽，FAA不认为构成不安全情况，波音否认设计问题。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 13
+  },
+  "intermediate_conclusion": "官方调查尚未最终认定A或B；仅初步确认燃油开关断油，未定操作者与原因。",
+  "minority_opinion": "A方称美方匿名评估及WSJ报道指向机长关闭开关；B方称家属诉讼、专家意见及监管检查指向锁定装置或芯片故障。",
+  "reopen_if": "若AAIB最终调查报告或FAA适航指令、波音承认等正式文件明确认定机组操作或燃油开关设计缺陷时，应重新评估。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "11A座位靠近紧急出口与AI171幸存者生还概率提高无关，纯属侥幸。 ⟷ 11A座位靠近紧急出口确实提高了AI171幸存者的生还概率。",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "11A座位靠近紧急出口与AI171幸存者生还概率提高无关，纯属侥幸。"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "11A座位靠近紧急出口确实提高了AI171幸存者的生还概率。"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "多名航空专家明确认定极端坠毁下幸存与座位位置无关、纯属侥幸；B获得更具体且一致的专家共识支持，A的佐证多为推测或不可比的一般统计。",
+  "why_rejected": "11A紧邻舱门属实，但无官方调查或个案数据证明其提高生还概率；A依赖匿名分析、一般统计及混合专家意见，不能证明AI171个案因果，且多名专家明确否定座位作用。",
+  "adopted_key_evidence": [
+   "doc_004#p3",
+   "doc_004#p8",
+   "doc_044#p19",
+   "doc_044#p22",
+   "doc_044#p25",
+   "doc_055#p15",
+   "doc_055#p14"
+  ],
+  "rejected_key_evidence": [
+   "doc_004#p5",
+   "doc_054#p6"
+  ],
+  "evidence_count": {
+   "adopted_linked": 16,
+   "rejected_linked": 2
+  },
+  "intermediate_conclusion": "11A紧邻舱门属实，但无证据证明该座位提高AI171幸存者生还概率；按专家共识应认定为偶然/侥幸，本口径组采B。",
+  "minority_opinion": "A方认为11A靠近紧急出口、区域结构更结实，并有ASDB及火灾逃生统计支持出口附近生存率更高。",
+  "reopen_if": "若官方事故调查报告、黑匣子疏散时间线或AI171座位级统计证明11A对生还有因果作用，应重新评估。"
+ }
+]

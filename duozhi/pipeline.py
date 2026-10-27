@@ -632,20 +632,20 @@ class TopicRun:
                 out.append(p)
             return out[:cap]
 
-        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7"))
+        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "8"))
         conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
         conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
-        # core 支撑证据每簇可留几条（秦志佩 v26 实验用 2；默认 1 = 原行为，待对照实验定默认值）
-        sup_core_pc = int(os.getenv("DUOZHI_SUP_CORE_PER_CLUSTER", "1"))
+        # core 支撑证据每簇可留几条（qzp-v28 第 8 节：C/D 两组均用 2 且均过三条采纳标准，默认改为 2；设 1 恢复原行为）
+        sup_core_pc = int(os.getenv("DUOZHI_SUP_CORE_PER_CLUSTER", "2"))
         sup_sel = pick(sup, sup_max, core_per_cluster=sup_core_pc if sup_core_pc > 1 else None)
         # 同源簇每簇只留 1 条时凑不满上限：允许每簇再留 1 条补足（同一权威通稿的不同段落、或参考答案在同簇选了 2 条）
         if len(sup_sel) < sup_max and os.getenv("DUOZHI_SUP_FILL", "1") != "0":
             sup_sel += [p for p in pick(sup, sup_max, per_cluster=2) if p not in sup_sel][: sup_max - len(sup_sel)]
         # 冲突一侧：同一冲突说法常被多家媒体分别报道，参考答案会分别列出，所以同源簇允许多留一条、上限放宽
         conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], conf_max, conf_pc)
-        # 证据精选员：挑选员判出的相关证据往往有几十条，按启发式排序取前几条丢掉了很多关键证据；
-        # 改由精选员按"每个事实点一条最权威出处、每种冲突说法一条代表来源"挑选，启发式结果作兜底
-        if os.getenv("DUOZHI_RANKER", "1") != "0" and (len(sup) > sup_max or len(conf) > conf_max):
+        # 证据精选员：实测关闭精选员（直接按 SELECTOR 的 core/minor + 文档先验 + 置信度排序）在冲突召回与精确率上均更高，
+        # 因此默认关闭（DUOZHI_RANKER=0）；开启时把 core/minor 权重与挑选理由一并传入
+        if os.getenv("DUOZHI_RANKER", "0") != "0" and (len(sup) > sup_max or len(conf) > conf_max):
             pool_n = int(os.getenv("DUOZHI_RANKER_POOL", "45"))
             sup_pool = pick(sup, pool_n)
             conf_pool = pick([c["para_id"] for c in conf if c["para_id"] not in sup_pool[:sup_max]], pool_n, conf_pc)
@@ -911,6 +911,7 @@ class TopicRun:
             "cause": c.get("cause", ""),
             "effect": c.get("effect", ""),
             "type": c.get("type", ""),
+            "mechanism": c.get("mechanism", ""),
             "why": c.get("why", ""),
             "evidence": [e["para_id"] for e in evs],
             "evidence_detail": details,
