@@ -632,11 +632,13 @@ class TopicRun:
                 out.append(p)
             return out[:cap]
 
-        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7"))
+        # 默认采用 C 组参数（qzp-v28 第 8 节提议）：支撑上限 8、core 每簇 2、关精选员。样例集冲突召回 0.488→0.534，
+        # 练习集有效冲突证据 34→42 条（冲突有效率 72%→65%，仍高于 55%）
+        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "8"))
         conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
         conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
-        # core 支撑证据每簇可留几条（秦志佩 v26 实验用 2；默认 1 = 原行为，待对照实验定默认值）
-        sup_core_pc = int(os.getenv("DUOZHI_SUP_CORE_PER_CLUSTER", "1"))
+        # core 支撑证据每簇可留几条；设 1 恢复原行为
+        sup_core_pc = int(os.getenv("DUOZHI_SUP_CORE_PER_CLUSTER", "2"))
         sup_sel = pick(sup, sup_max, core_per_cluster=sup_core_pc if sup_core_pc > 1 else None)
         # 同源簇每簇只留 1 条时凑不满上限：允许每簇再留 1 条补足（同一权威通稿的不同段落、或参考答案在同簇选了 2 条）
         if len(sup_sel) < sup_max and os.getenv("DUOZHI_SUP_FILL", "1") != "0":
@@ -644,8 +646,9 @@ class TopicRun:
         # 冲突一侧：同一冲突说法常被多家媒体分别报道，参考答案会分别列出，所以同源簇允许多留一条、上限放宽
         conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], conf_max, conf_pc)
         # 证据精选员：挑选员判出的相关证据往往有几十条，按启发式排序取前几条丢掉了很多关键证据；
-        # 改由精选员按"每个事实点一条最权威出处、每种冲突说法一条代表来源"挑选，启发式结果作兜底
-        if os.getenv("DUOZHI_RANKER", "1") != "0" and (len(sup) > sup_max or len(conf) > conf_max):
+        # 改由精选员按"每个事实点一条最权威出处、每种冲突说法一条代表来源"挑选，启发式结果作兜底。
+        # 默认关闭（C 组）：关闭后冲突召回更高；DUOZHI_RANKER=1 开启
+        if os.getenv("DUOZHI_RANKER", "0") != "0" and (len(sup) > sup_max or len(conf) > conf_max):
             pool_n = int(os.getenv("DUOZHI_RANKER_POOL", "45"))
             sup_pool = pick(sup, pool_n)
             conf_pool = pick([c["para_id"] for c in conf if c["para_id"] not in sup_pool[:sup_max]], pool_n, conf_pc)
