@@ -507,7 +507,7 @@ class TopicRun:
             return
         dec = json.dumps(
             [
-                {k: d.get(k) for k in ("adopted", "rejected", "parallel", "intermediate_conclusion")}
+                {k: d.get(k) for k in ("group_id", "adopted", "rejected", "parallel", "intermediate_conclusion")}
                 for d in arbiter.get("decisions", [])
             ],
             ensure_ascii=False,
@@ -523,12 +523,37 @@ class TopicRun:
         if not new or unsupported_numbers(new, texts, q["question"]):
             arbiter["calibration"] = {"skipped": "校准结果为空或引入了原文不存在的数字，保留原结论", "risks": risks}
             return
+        # 结论改为并存时，相应口径组的裁决同步改为并列，否则消解记录、未消解冲突系数 U、推理图会与结论矛盾
+        by_gid = {d.get("group_id"): d for d in arbiter.get("decisions", []) if isinstance(d, dict)}
+        regrouped = []
+        for g in r.get("parallel_groups") or []:
+            d = by_gid.get(g.get("group_id")) if isinstance(g, dict) else None
+            if not d or len(d.get("parallel") or []) > 1:
+                continue
+            claims = list(
+                dict.fromkeys(
+                    (d.get("adopted") or [])
+                    + (d.get("parallel") or [])
+                    + [x.get("claim_id") for x in d.get("rejected") or [] if isinstance(x, dict)]
+                )
+            )
+            if len(claims) < 2:
+                continue
+            d["before_calibration"] = {k: d.get(k) for k in ("adopted", "rejected", "parallel", "why_adopted")}
+            d.update(adopted=[], rejected=[], parallel=claims, why_adopted=g.get("why") or d.get("why_adopted", ""))
+            if g.get("intermediate_conclusion"):
+                d["intermediate_conclusion"] = g["intermediate_conclusion"]
+            regrouped.append(d.get("group_id"))
         arbiter["calibration"] = {
             "before": arbiter.get("conclusion", ""),
             "risks": risks,
             "changes": r.get("changes", []),
+            "parallel_groups": regrouped,
         }
         arbiter["conclusion"] = new
+        # 证据按新结论重挑（例如原先被排除、现改为并存的一方，其证据应转为支撑），再重新审校
+        if os.getenv("DUOZHI_SELECTOR", "1") != "0":
+            self.select_evidence(q, head, arbiter)
         arbiter["review_before_calibration"] = arbiter["review"]
         arbiter["review"] = self.review(q, head, arbiter)
 
@@ -743,10 +768,14 @@ class TopicRun:
             except Exception as e:  # noqa: BLE001
                 logger.warning(f"[{qid}] 证据精选失败，沿用启发式排序：{str(e)[:120]}")
         conf_sel = [items[p] for p in conf_ids]
-        arbiter["arbiter_selected"] = {
-            "supporting_evidence": arbiter.get("supporting_evidence"),
-            "conflicting_evidence": arbiter.get("conflicting_evidence"),
-        }
+        # 校准后会再挑一次：只在第一次记录仲裁者自己挑的证据
+        arbiter.setdefault(
+            "arbiter_selected",
+            {
+                "supporting_evidence": arbiter.get("supporting_evidence"),
+                "conflicting_evidence": arbiter.get("conflicting_evidence"),
+            },
+        )
         arbiter["selector_items"] = list(items.values())
         if sup_sel or conf_sel:
             arbiter["supporting_evidence"] = sup_sel
