@@ -285,6 +285,7 @@ const AGENTS = {
   selector: {n: '证据挑选员', c: '#0891b2', i: '选', d: '逐条判定支撑 / 冲突'},
   ranker:   {n: '证据精选', c: '#2563eb', i: '精', d: '按核心度排序去重'},
   reviewer: {n: '审校员', c: '#ea580c', i: '审', d: '风险检查 → 风险系数 R'},
+  calibrator: {n: '结论校准员', c: '#b45309', i: '校', d: '审校员指出越界断言时改写结论'},
   single:   {n: '单智能体', c: '#475569', i: '单', d: '基线：一次完成全部判断'},
   external: {n: '第三方智能体', c: '#be185d', i: '外', d: '经 MCP / HTTP 接入，意见供仲裁参考'},
 };
@@ -651,8 +652,8 @@ function tabTrace(q, s) {
   return `<div class="card"><h3><span class="bar"></span>多智能体协同流程${single ? '（单智能体基线）' : ''}</h3><div class="flow">${flow}</div>
       <div class="rule"><div><b>独立研判</b>每个说法由一位辩护人独立立论，互不可见，避免单一视角的确认偏差</div>
         <div><b>交叉核查</b>核查员把可直接比较的说法归为口径组，口径不同的说法不视为冲突</div>
-        <div><b>仲裁汇总规则</b>仲裁者逐组裁决：采信 / 排除（须给出消解类型与理由）/ 并列不可判定；结论中的数字必须出自原文</div>
-        <div><b>审校与量化</b>审校员逐项检查风险，风险相乘得 R；置信度由确定性公式计算，可复算、可人工干预</div></div>${auditLine}</div>
+        <div><b>仲裁汇总规则</b>仲裁者逐个口径组裁决，按优先顺序适用：时效性（同一口径以最新为准）→ 来源优先级（官方程序记录 &gt; 官方表态 &gt; 权威媒体 &gt; 主流媒体 &gt; 当事人自述 &gt; 匿名信源 &gt; 自媒体转述）→ 多数投票（独立来源数，同源转载只算一个）→ 语义可信度（更具体、可核验）。双方都只有单方声明或口径不可比时裁为并列、不选边；被排除的说法须写明消解类型、排除理由、少数意见与重启条件。结论中的数字必须出自原文</div>
+        <div><b>审校与校准</b>审校员逐项检查风险，风险相乘得 R；指出越界选边、立场当事实、硬选数字等风险时，由结论校准员只改写越界的断言。置信度 C = B × R × U（U 为未消解冲突系数），可复算、可人工干预</div></div>${auditLine}</div>
     <div class="card tl">
       ${step('parse', '问题解析', '拆成可比较的说法', claims)}
       ${single ? step('single', '单智能体', '一次完成结论与证据挑选', '<div class="empty">基线模式无辩护、核查环节</div>') : step('advocate', '辩护人', `每个说法一位，共 ${q.advocates.length} 位，独立论证`, adv)}
@@ -661,6 +662,7 @@ function tabTrace(q, s) {
       ${step('arbiter', '仲裁者', '逐组裁决、给出结论', dec + votes + nc)}
       ${step('selector', '证据挑选员', '逐条判定候选证据', `<div class="sub">候选 ${q.cands.length} 条：支撑 ${selCount('support')}、冲突 ${selCount('conflict')}、无关 ${selCount('none')}；按核心度、置信度排序并同源去重后入选。</div>`)}
       ${step('reviewer', '审校员', '风险检查 → 置信度风险系数 R', risks)}
+      ${q.calibration && q.calibration.before ? step('calibrator', '结论校准员', '改写越界的断言', `<div class="sub"><span class="k">校准前：</span>${esc(q.calibration.before)}</div>${(q.calibration.changes || []).map(x => `<div class="small">· ${esc(x)}</div>`).join('')}`) : ''}
       <div class="step"><span class="av" style="background:var(--brand)">结</span><div class="who">最终结论</div><div class="concl" style="margin-top:4px">${esc(conclOf(q, s))}</div></div>
     </div>`;
 }

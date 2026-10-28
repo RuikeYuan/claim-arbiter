@@ -166,7 +166,18 @@ class TopicRun:
         # 每个角色可配置不同模型（见 llm.get_llm），未单独配置的角色共用默认模型；每次调用都记入审计链
         self.llms = {
             r: AuditedLLM(get_llm(r), self.audit, r)
-            for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector", "ranker", "reviewer")
+            for r in (
+                "parse",
+                "screen",
+                "extract",
+                "advocate",
+                "checker",
+                "arbiter",
+                "selector",
+                "ranker",
+                "reviewer",
+                "calibrator",
+            )
         }
         # 冲突证据单独用另一个模型挑选（DUOZHI_CONFLICT_SELECTOR_MODEL 等，见 select_evidence）
         if os.getenv("DUOZHI_CONFLICT_SELECTOR_MODEL"):
@@ -479,7 +490,47 @@ class TopicRun:
         if os.getenv("DUOZHI_SELECTOR", "1") != "0":
             self.select_evidence(q, head, arbiter)
         arbiter["review"] = self.review(q, head, arbiter)
+        if os.getenv("DUOZHI_CALIBRATE", "1") != "0":
+            self.calibrate(q, head, ev, arbiter)
         return {"advocates": advocates, "checker": checker, "external": external, "arbiter": arbiter}
+
+    # 审校员指出这些风险（中、高）时，由结论校准员改写越界的断言：在不可判定的子问题上选边是结论"部分一致"的主要原因
+    CALIBRATE_RISKS = ("R1", "R2", "R3", "R6")
+
+    def calibrate(self, q: Dict, head: str, ev: str, arbiter: Dict) -> None:
+        risks = [
+            r
+            for r in (arbiter.get("review") or {}).get("risks", [])
+            if isinstance(r, dict) and r.get("code") in self.CALIBRATE_RISKS and r.get("severity") in ("high", "medium")
+        ]
+        if not risks:
+            return
+        dec = json.dumps(
+            [
+                {k: d.get(k) for k in ("adopted", "rejected", "parallel", "intermediate_conclusion")}
+                for d in arbiter.get("decisions", [])
+            ],
+            ensure_ascii=False,
+        )
+        r = self.llms["calibrator"].json(
+            "calibrator",
+            P.CALIBRATOR,
+            f"{head}\n\n===原结论===\n{arbiter.get('conclusion', '')}\n\n===裁决===\n{dec}\n\n"
+            f"===审校员指出的风险===\n{json.dumps(risks, ensure_ascii=False)}\n\n===证据===\n{ev}",
+        )
+        new = (r.get("conclusion") or "").strip() if isinstance(r, dict) else ""
+        texts = [e["quote"] for e in self.evidence[q["question_id"]]]
+        if not new or unsupported_numbers(new, texts, q["question"]):
+            arbiter["calibration"] = {"skipped": "校准结果为空或引入了原文不存在的数字，保留原结论", "risks": risks}
+            return
+        arbiter["calibration"] = {
+            "before": arbiter.get("conclusion", ""),
+            "risks": risks,
+            "changes": r.get("changes", []),
+        }
+        arbiter["conclusion"] = new
+        arbiter["review_before_calibration"] = arbiter["review"]
+        arbiter["review"] = self.review(q, head, arbiter)
 
     def review(self, q: Dict, head: str, arbiter: Dict) -> Dict:
         """审校员：检查结论的风险项，结果用于置信度的风险系数"""
@@ -565,7 +616,7 @@ class TopicRun:
             other = label_all(self.llms["conflict_selector"])
             merged = {}
             for p in set(items) | set(other):
-                if items.get(p, {}).get("label") == "support":
+                if items.get(p, {}).get("label") in ("support", "both"):
                     merged[p] = items[p]
                 elif other.get(p, {}).get("label") == "conflict":
                     merged[p] = other[p]
@@ -573,8 +624,9 @@ class TopicRun:
                     merged[p] = {**(items.get(p) or other[p]), "label": "none"}
             items = merged
         valid = {e["para_id"] for e in cands}
-        sup = [p for p, it in items.items() if p in valid and it.get("label") == "support"]
-        conf = [it for p, it in items.items() if p in valid and it.get("label") == "conflict"]
+        # both：同一段既支撑结论、又把结论质疑的内容当作定论（参考答案中约 8% 的冲突证据同时列为支撑），两侧都可入选
+        sup = [p for p, it in items.items() if p in valid and it.get("label") in ("support", "both")]
+        conf = [it for p, it in items.items() if p in valid and it.get("label") in ("conflict", "both")]
         # 排序：core 优先，其次证据置信度；同源簇只留一条；每题设上限
         by_pid = {e["para_id"]: e for e in cands}
 
@@ -644,7 +696,9 @@ class TopicRun:
         if len(sup_sel) < sup_max and os.getenv("DUOZHI_SUP_FILL", "1") != "0":
             sup_sel += [p for p in pick(sup, sup_max, per_cluster=2) if p not in sup_sel][: sup_max - len(sup_sel)]
         # 冲突一侧：同一冲突说法常被多家媒体分别报道，参考答案会分别列出，所以同源簇允许多留一条、上限放宽
-        conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], conf_max, conf_pc)
+        conf_ids = pick(
+            [c["para_id"] for c in conf if c["para_id"] not in sup_sel or c.get("label") == "both"], conf_max, conf_pc
+        )
         # 证据精选员：挑选员判出的相关证据往往有几十条，按启发式排序取前几条丢掉了很多关键证据；
         # 改由精选员按"每个事实点一条最权威出处、每种冲突说法一条代表来源"挑选，启发式结果作兜底。
         # 默认关闭（C 组）：关闭后冲突召回更高；DUOZHI_RANKER=1 开启

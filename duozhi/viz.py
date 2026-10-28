@@ -65,6 +65,7 @@ def topic_data(topic_dir: Path, out_dir: Path) -> dict:
                 "checker": d.get("checker", {}),
                 "external": d.get("external", []),
                 "review": arb.get("review", {}),
+                "calibration": arb.get("calibration"),
                 "selector": arb.get("selector_items", []),
                 "number_check": arb.get("number_check"),
                 "votes": arb.get("votes"),
