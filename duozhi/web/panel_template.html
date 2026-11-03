@@ -891,11 +891,11 @@ document.getElementById('export').onclick = () => {
     const fact = p => q.cands.find(e => e.para_id === p) || {};
     const sel = p => (q.selector || []).find(i => i.para_id === p) || {};
     return {question_id: q.qid, question: q.question, conclusion: conclOf(q, s),
-      supporting_facts: [...s.support].map(p => ({fact_id: fact(p).fact_id, doc_id: fact(p).doc_id, quote: fact(p).quote, fact_des: fact(p).fact_des,
+      supporting_facts: [...s.support].map(p => ({fact_id: fact(p).fact_id, doc_id: fact(p).doc_id, para_id: p, quote: fact(p).quote, fact_des: fact(p).fact_des,
         verdict_label: s.strength[p] !== undefined ? (s.strength[p] === 'full' ? 'full_support' : 'partial_support')
           : sel(p).directness === 'direct' ? 'full_support' : sel(p).directness === 'inferred' ? 'partial_support'
           : fact(p).strength === 'full' ? 'full_support' : 'partial_support'})),
-      conflicting_facts: [...s.conflict].map(([p, rt]) => ({fact_id: fact(p).fact_id, doc_id: fact(p).doc_id, quote: fact(p).quote, fact_des: fact(p).fact_des,
+      conflicting_facts: [...s.conflict].map(([p, rt]) => ({fact_id: fact(p).fact_id, doc_id: fact(p).doc_id, para_id: p, quote: fact(p).quote, fact_des: fact(p).fact_des,
         verdict_label: 'partial_support', resolution_type: rt})),
       decisions: decisionsOf(q, s), conclusion_confidence: c, manual_edits: s.log};
   })}));

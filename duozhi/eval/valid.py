@@ -35,94 +35,109 @@ def _quote(ev_by_fid: dict, f: dict) -> str:
     return (e.get("quote") or f.get("quote") or "")[:500]
 
 
+def _work_topic(td: Path, out: Path, judge) -> dict | None:
+    """单个专题：召回/匹配、有效率、结论一致性。各专题互不依赖，可并发。"""
+    od = out / td.name
+    if not (od / "conclusions.json").exists():
+        return None
+    # 召回 / 匹配（修订版参考答案，精确 + 语义）
+    s = score(td, od, judge)
+    ev = {e["fact_id"]: e for e in json.loads((od / "evidence.json").read_text(encoding="utf-8"))}
+    mine = json.loads((od / "conclusions.json").read_text(encoding="utf-8"))
+    gold = {q["question_id"]: q for q in json.loads((td / "conclusions.json").read_text(encoding="utf-8"))}
+
+    # 有效率：每题一次判定
+    def judge_q(q):
+        items = [("S", f) for f in q.get("supporting_facts", [])] + [
+            ("C", f) for f in q.get("conflicting_facts", [])
+        ]
+        ids, lines, n = [], [], {"S": 0, "C": 0}
+        for side, f in items:
+            n[side] += 1
+            iid = f"{side}{n[side]}"
+            ids.append((iid, side, f))
+            lines.append(f"{iid}【{f['fact_id']}】{_quote(ev, f)}")
+        if not ids:
+            return []
+        r = judge.json(
+            "validjudge", VALID_JUDGE, f"问题：{q['question']}\n结论：{q['conclusion']}\n\n" + "\n\n".join(lines)
+        )
+        got = {it.get("id"): it for it in (r.get("items", []) if isinstance(r, dict) else r) if isinstance(it, dict)}
+        return [(iid, side, f, got.get(iid, {"verdict": "invalid", "why": "评测未给出判断"})) for iid, side, f in ids]
+
+    judged = pmap(judge_q, mine)
+    t_valid = {"valid": 0, "partial": 0, "invalid": 0}
+    t_side = {"支撑": {"valid": 0, "partial": 0, "invalid": 0}, "冲突": {"valid": 0, "partial": 0, "invalid": 0}}
+    rows = []
+    for q, res in zip(mine, judged, strict=True):
+        for _iid, side, f, v in res:
+            vd = v.get("verdict") if v.get("verdict") in t_valid else "invalid"
+            sd = "支撑" if side == "S" else "冲突"
+            t_valid[vd] += 1
+            t_side[sd][vd] += 1
+            rows.append(
+                {
+                    "专题": td.name,
+                    "题号": q["question_id"],
+                    "类别": sd,
+                    "fact_id": f["fact_id"],
+                    "原文": _quote(ev, f).replace("\n", " ")[:300],
+                    "模型判定": vd,
+                    "理由": v.get("why", ""),
+                    "人工判定": "",
+                }
+            )
+
+    # 结论一致性（修订版参考结论），逐题并发
+    def concl_one(q):
+        g = gold.get(q["question_id"])
+        if not g:
+            return None
+        r = judge.json(
+            "concljudge",
+            CONCL_PROMPT,
+            f"问题：{g['question']}\n\n标准结论：{g['conclusion']}\n\n系统结论：{q.get('conclusion', '')}",
+        )
+        return {"question_id": q["question_id"], "label": r.get("label"), "why": r.get("why")}
+
+    labels = [x for x in pmap(concl_one, mine) if x]
+    n_items = sum(t_valid.values())
+    entry = {
+        "match_points_of_32": s.get("exact_match_points_of_32"),
+        "matching": s.get("matching"),
+        "evidence": s["evidence"],
+        "supporting": {k: s["supporting"][k] for k in ("P", "R")},
+        "conflicting": {k: s["conflicting"][k] for k in ("P", "R")},
+        "validity": t_valid,
+        "valid_rate": round(t_valid["valid"] / n_items, 3) if n_items else None,
+        "conclusions": labels,
+    }
+    return {"name": td.name, "entry": entry, "rows": rows, "valid": t_valid, "side": t_side, "labels": labels}
+
+
 def main(root: str, out: str):
     root, out = Path(root), Path(out)
     judge = get_llm("judge")
+    topics = sorted(p for p in root.iterdir() if (p / "evidence_samples.json").exists())
+    done = [r for r in pmap(lambda td: _work_topic(td, out, judge), topics, workers=3) if r]
+
     report, rows = {"topics": {}}, []
     tot = {"valid": 0, "partial": 0, "invalid": 0}
     tot_side = {s: {"valid": 0, "partial": 0, "invalid": 0} for s in ("支撑", "冲突")}
     concl_pts, concl_n = 0.0, 0
-    for td in sorted(p for p in root.iterdir() if (p / "evidence_samples.json").exists()):
-        od = out / td.name
-        if not (od / "conclusions.json").exists():
-            continue
-        # 召回 / 匹配（修订版参考答案，精确 + 语义）
-        s = score(td, od, judge)
-        ev = {e["fact_id"]: e for e in json.loads((od / "evidence.json").read_text(encoding="utf-8"))}
-        mine = json.loads((od / "conclusions.json").read_text(encoding="utf-8"))
-        gold = {q["question_id"]: q for q in json.loads((td / "conclusions.json").read_text(encoding="utf-8"))}
-
-        # 有效率：每题一次判定
-        def judge_q(q, ev=ev):
-            items = [("S", f) for f in q.get("supporting_facts", [])] + [
-                ("C", f) for f in q.get("conflicting_facts", [])
-            ]
-            ids, lines, n = [], [], {"S": 0, "C": 0}
-            for side, f in items:
-                n[side] += 1
-                iid = f"{side}{n[side]}"
-                ids.append((iid, side, f))
-                lines.append(f"{iid}【{f['fact_id']}】{_quote(ev, f)}")
-            if not ids:
-                return []
-            r = judge.json(
-                "validjudge", VALID_JUDGE, f"问题：{q['question']}\n结论：{q['conclusion']}\n\n" + "\n\n".join(lines)
-            )
-            got = {
-                it.get("id"): it for it in (r.get("items", []) if isinstance(r, dict) else r) if isinstance(it, dict)
-            }
-            return [
-                (iid, side, f, got.get(iid, {"verdict": "invalid", "why": "评测未给出判断"})) for iid, side, f in ids
-            ]
-
-        judged = pmap(judge_q, mine)
-        t_valid = {"valid": 0, "partial": 0, "invalid": 0}
-        for q, res in zip(mine, judged, strict=True):
-            for _iid, side, f, v in res:
-                vd = v.get("verdict") if v.get("verdict") in t_valid else "invalid"
-                sd = "支撑" if side == "S" else "冲突"
-                t_valid[vd] += 1
-                tot[vd] += 1
-                tot_side[sd][vd] += 1
-                rows.append(
-                    {
-                        "专题": td.name,
-                        "题号": q["question_id"],
-                        "类别": sd,
-                        "fact_id": f["fact_id"],
-                        "原文": _quote(ev, f).replace("\n", " ")[:300],
-                        "模型判定": vd,
-                        "理由": v.get("why", ""),
-                        "人工判定": "",
-                    }
-                )
-        # 结论一致性（修订版参考结论）
-        labels = []
-        for q in mine:
-            g = gold.get(q["question_id"])
-            if not g:
-                continue
-            r = judge.json(
-                "concljudge",
-                CONCL_PROMPT,
-                f"问题：{g['question']}\n\n标准结论：{g['conclusion']}\n\n系统结论：{q.get('conclusion', '')}",
-            )
-            labels.append({"question_id": q["question_id"], "label": r.get("label"), "why": r.get("why")})
-            concl_pts += {"一致": 1.0, "部分一致": 0.5}.get(r.get("label"), 0.0)
+    for r in done:
+        report["topics"][r["name"]] = r["entry"]
+        rows.extend(r["rows"])
+        for k in tot:
+            tot[k] += r["valid"][k]
+            tot_side["支撑"][k] += r["side"]["支撑"][k]
+            tot_side["冲突"][k] += r["side"]["冲突"][k]
+        for lab in r["labels"]:
+            concl_pts += {"一致": 1.0, "部分一致": 0.5}.get(lab.get("label"), 0.0)
             concl_n += 1
-        n_items = sum(t_valid.values())
-        report["topics"][td.name] = {
-            "match_points_of_32": s.get("exact_match_points_of_32"),
-            "matching": s.get("matching"),
-            "evidence": s["evidence"],
-            "supporting": {k: s["supporting"][k] for k in ("P", "R")},
-            "conflicting": {k: s["conflicting"][k] for k in ("P", "R")},
-            "validity": t_valid,
-            "valid_rate": round(t_valid["valid"] / n_items, 3) if n_items else None,
-            "conclusions": labels,
-        }
+
     n_all = sum(tot.values())
-    tp = report["topics"].values()
+    tp = list(report["topics"].values())
     avg = lambda f: round(sum(f(t) for t in tp) / len(tp), 3) if tp else None  # noqa: E731
     report["summary"] = {
         "有效率": round(tot["valid"] / n_all, 3) if n_all else None,

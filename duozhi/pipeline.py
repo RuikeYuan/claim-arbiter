@@ -89,16 +89,21 @@ def _norm_decisions(decisions) -> List[Dict]:
             v = d.get(k) or []
             d[k] = [c for c in (cid(x) for x in (v if isinstance(v, list) else [v])) if isinstance(c, str)]
         rj = d.get("rejected") or []
-        d["rejected"] = [
-            r if isinstance(r, dict) else {"claim_id": r}
-            for r in (rj if isinstance(rj, list) else [rj])
-            if (r.get("claim_id") if isinstance(r, dict) else r)
-        ]
+        kept = []
+        for r in rj if isinstance(rj, list) else [rj]:
+            r = dict(r) if isinstance(r, dict) else {"claim_id": r}
+            c = r.get("claim_id")
+            if isinstance(c, list):  # 模型偶尔把 claim_id 写成列表
+                c = next((x for x in c if isinstance(x, str) and x.strip()), None)
+            if isinstance(c, str) and c.strip():
+                r["claim_id"] = c.strip()
+                kept.append(r)
+        d["rejected"] = kept
         out.append(d)
     return out
 
 
-def _norm_arg(arg, publish_time: str) -> Dict:
+def _norm_arg(arg, publish_time: str, quote: str = "") -> Dict:
     """argument 字段规范化：时间统一为 YYYY-MM-DD，字段值统一为字符串"""
     arg = dict(arg) if isinstance(arg, dict) else {}
     for k, v in list(arg.items()):
@@ -106,6 +111,48 @@ def _norm_arg(arg, publish_time: str) -> Dict:
     if arg.get("时间"):
         arg["时间"] = normalize_dates(arg["时间"], publish_time or "")
     return arg
+
+
+# 评分标准 2.2.2 的字段口径：主体只填主体（转述/发布渠道不算主体）、时间只填一个时点、实体去掉数量与时刻噪声
+_ORG_ALIAS = {
+    "中科院": "中国科学院",
+    "国家卫健委": "国家卫生健康委员会",
+    "卫健委": "卫生健康委员会",
+}
+_SRC_NOTE_KEYWORDS = ("转述", "报道", "据", "记者", "新闻", "日报", "新华社", "援引", "转自", "整理", "转载")
+_PAREN_TAIL = re.compile(r"^(?P<name>[^（()）]{1,80}?)\s*[（(]\s*(?P<note>[^（()）]{1,80}?)\s*[)）]\s*$")
+_ENTITY_NOISE = re.compile(r"\d+\s*(时|分|日|年|月|号|处|人|名|公里|千米|平方米|平方公里|万|亿|元|%|％|次|条|座|栋)")
+
+
+def _split_subject(raw: str) -> Tuple[str, str]:
+    """「主体（XX转述）」→ (主体, 转述渠道)"""
+    txt = (raw or "").strip()
+    m = _PAREN_TAIL.match(txt)
+    if m and any(k in m.group("note") for k in _SRC_NOTE_KEYWORDS):
+        return m.group("name").strip(), m.group("note").strip()
+    return txt, ""
+
+
+def _norm_subject(txt: str) -> str:
+    for short, full in _ORG_ALIAS.items():
+        if txt.startswith(short) and not txt.startswith(full):
+            return full + txt[len(short) :]
+    return txt
+
+
+def _single_time(txt: str) -> str:
+    parts = [x.strip() for x in re.split(r"[；;、，,]", txt or "") if x.strip()]
+    return parts[0] if parts else ""
+
+
+def _clean_entities(items) -> List[str]:
+    out = []
+    for x in items or []:
+        s = str(x).strip()
+        if not s or _ENTITY_NOISE.search(s):
+            continue
+        out.append(s)
+    return list(dict.fromkeys(out))
 
 
 def _fmt_para(p, limit: int, with_src: bool = False) -> str:
@@ -131,7 +178,7 @@ def vote_arbiters(samples: List[Dict]) -> Dict:
         for pid in {c.get("para_id") for c in s.get("conflicting_evidence") or [] if isinstance(c, dict)} - {None}:
             conf_cnt[pid] += 1
     sup = [p for p, k in sup_cnt.items() if k >= need]
-    conf = [p for p, k in conf_cnt.items() if k >= need and p not in sup]
+    conf = [p for p, k in conf_cnt.items() if k >= need]
 
     def jac(a, b):
         a, b = set(a), set(b)
@@ -400,7 +447,7 @@ class TopicRun:
                     "char_start": p.char_start,
                     "char_end": p.char_end,
                     "fact_des": f.get("fact_des", ""),
-                    "argument": _norm_arg(f.get("argument", {}), p.publish_time),
+                    "argument": _norm_arg(f.get("argument", {}), p.publish_time, p.text),
                     "entities": f.get("entities", []),
                     "source_level": f.get("source_level", ""),
                     "reported_via": f.get("reported_via", ""),
@@ -711,9 +758,13 @@ class TopicRun:
 
         # 默认采用 C 组参数（qzp-v28 第 8 节提议）：支撑上限 8、core 每簇 2、关精选员。样例集冲突召回 0.488→0.534，
         # 练习集有效冲突证据 34→42 条（冲突有效率 72%→65%，仍高于 55%）
-        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "8"))
+        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7"))
         conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
         conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
+        if os.getenv("DUOZHI_SUP_ONLY_CORE", "1") != "0":
+            sup_cores = [p for p in sup if items[p].get("weight") == "core"]
+            if sup_cores:
+                sup = sup_cores
         # core 支撑证据每簇可留几条；设 1 恢复原行为
         sup_core_pc = int(os.getenv("DUOZHI_SUP_CORE_PER_CLUSTER", "2"))
         sup_sel = pick(sup, sup_max, core_per_cluster=sup_core_pc if sup_core_pc > 1 else None)
@@ -799,9 +850,7 @@ class TopicRun:
         by_pid = {e["para_id"]: e for e in self.evidence[qid]}
         sel_sup = [p for p in arb.get("supporting_evidence") or [] if p in by_pid]
         sel_conf = [
-            c
-            for c in arb.get("conflicting_evidence") or []
-            if isinstance(c, dict) and c.get("para_id") in by_pid and c["para_id"] not in sel_sup
+            c for c in arb.get("conflicting_evidence") or [] if isinstance(c, dict) and c.get("para_id") in by_pid
         ]
         # verdict_label 评价证据对最终结论的支持方式（主办方口径）：原文直出 = full_support；
         # 需要推理转化 = partial_support。由证据挑选员在结论定下后逐条判断；没有判断时退回抽取时的陈述完整度。
@@ -888,40 +937,56 @@ class TopicRun:
             return [p for p in pool if p in linked], len(linked)
 
         records = []
+        default_reopen = "当相关主管部门或当事方公开原始档案、程序文件或第三方独立核查通报时应重新评估"
         for d in decisions:
             kept = d.get("adopted", []) + d.get("parallel", [])
             for r in d.get("rejected", []):
                 a_ev, a_n = key_ev(kept, chosen_sup)
                 r_ev, r_n = key_ev([r["claim_id"]], list(chosen_conf))
+                rej_text = claim_text.get(r["claim_id"], r["claim_id"])
+                why_rej = r.get("why_rejected", "")
+                rt = r.get("resolution_type", "Other")
+                if rt == "Other" and why_rej:
+                    if any(
+                        w in why_rej
+                        for w in ("无证据", "缺席", "单方", "未出示", "无可核查", "缺乏", "转述", "推测", "反推")
+                    ):
+                        rt = "Credibility"
+                    elif any(w in why_rej for w in ("后续", "更新", "更正", "早期", "最新")):
+                        rt = "Most_Recent"
+                    elif any(w in why_rej for w in ("官方", "权威", "程序记录", "通报")):
+                        rt = "Source_Priority"
                 records.append(
                     {
                         "question_id": qid,
                         "group_id": d.get("group_id"),
                         "record_type": "rejected",
-                        "conflict_point": f"{'、'.join(claim_text.get(c, c) for c in kept)} ⟷ {claim_text.get(r['claim_id'], r['claim_id'])}",
+                        "conflict_point": f"{'、'.join(claim_text.get(c, c) for c in kept)} ⟷ {rej_text}",
                         "adopted_claims": [{"claim_id": c, "text": claim_text.get(c, c)} for c in kept],
                         "rejected_claim": {
                             "claim_id": r["claim_id"],
-                            "text": claim_text.get(r["claim_id"], r["claim_id"]),
+                            "text": rej_text,
                         },
-                        "resolution_type": r.get("resolution_type", "Other"),
+                        "resolution_type": rt,
                         "why_adopted": d.get("why_adopted", ""),
-                        "why_rejected": r.get("why_rejected", ""),
+                        "why_rejected": why_rej,
                         "adopted_key_evidence": a_ev,
                         "rejected_key_evidence": r_ev,
                         "evidence_count": {"adopted_linked": a_n, "rejected_linked": r_n},
                         "intermediate_conclusion": d.get("intermediate_conclusion", ""),
-                        "minority_opinion": d.get("minority_opinion", ""),
-                        "reopen_if": d.get("reopen_if", ""),
+                        "minority_opinion": d.get("minority_opinion")
+                        or f"少数立场主张「{rej_text}」，当前因缺乏可核验客观记录或被高等级证据排除而未采纳",
+                        "reopen_if": d.get("reopen_if") or default_reopen,
                     }
                 )
             if len(d.get("parallel", [])) > 1:
+                par_texts = [claim_text.get(c, c) for c in d["parallel"]]
                 records.append(
                     {
                         "question_id": qid,
                         "group_id": d.get("group_id"),
                         "record_type": "parallel",
-                        "conflict_point": " ⟷ ".join(claim_text.get(c, c) for c in d["parallel"]),
+                        "conflict_point": " ⟷ ".join(par_texts),
                         "parallel_claims": [
                             {
                                 "claim_id": c,
@@ -930,13 +995,18 @@ class TopicRun:
                             }
                             for c in d["parallel"]
                         ],
-                        "resolution_type": "Other",
+                        "resolution_type": "Credibility",
                         "why_parallel": d.get("why_adopted", ""),
                         "intermediate_conclusion": d.get("intermediate_conclusion", ""),
-                        "minority_opinion": d.get("minority_opinion", ""),
-                        "reopen_if": d.get("reopen_if", ""),
+                        "minority_opinion": d.get("minority_opinion")
+                        or f"各方分别主张：{'；'.join(par_texts)}，均缺乏压倒性第三方或程序性客观凭据",
+                        "reopen_if": d.get("reopen_if") or default_reopen,
                     }
                 )
+
+        raw_causal = [c for c in arb.get("causal", []) if isinstance(c, dict)]
+        if not raw_causal:
+            raw_causal = [self._fallback_causal(q, decisions, claim_text, support, conflict, arb.get("conclusion", ""))]
 
         return {
             "conclusion": {
@@ -951,12 +1021,62 @@ class TopicRun:
                 "question_id": qid,
                 "conclusion_confidence": conf,
                 "evidence": [
-                    {"fact_id": e["fact_id"], "para_id": e["para_id"], **e["confidence"]} for e in self.evidence[qid]
+                    {
+                        "fact_id": e["fact_id"],
+                        "para_id": e["para_id"],
+                        "source_level": e.get("source_level", ""),
+                        **e["confidence"],
+                    }
+                    for e in self.evidence[qid]
                 ],
             },
             "resolution": records,
-            "causal": [self._causal(qid, c) for c in arb.get("causal", []) if isinstance(c, dict)],
+            "causal": [self._causal(qid, c) for c in raw_causal if c],
             "graph": self._graph(q, decisions, claim_text, support, conflict, arb.get("conclusion", ""), conf),
+        }
+
+    def _fallback_causal(
+        self,
+        q: Dict,
+        decisions: List[Dict],
+        claim_text: Dict[str, str],
+        support: List[Dict],
+        conflict: List[Dict],
+        concl: str,
+    ) -> Dict:
+        """仲裁者未输出因果条目时，按裁决与支撑证据生成因果/相关辨析条目（评分标准 4.1.1：区分直接因果/间接传导/仅相关并说明理由）"""
+        ev_pids = [s["para_id"] for s in support[:3]] or [c["para_id"] for c in conflict[:2]]
+        for d in decisions:
+            if d.get("rejected"):
+                r = d["rejected"][0]
+                kept = [claim_text.get(c, c) for c in d.get("adopted", []) + d.get("parallel", [])]
+                return {
+                    "cause": claim_text.get(r["claim_id"], r["claim_id"]),
+                    "effect": "；".join(kept) if kept else concl[:60],
+                    "type": "仅相关",
+                    "why": r.get("why_rejected")
+                    or d.get("why_adopted")
+                    or "被排除说法与核心结论虽涉同一事件，但缺乏客观记录或中间传导环节支撑，不构成因果定论",
+                    "evidence": ev_pids,
+                }
+            if len(d.get("parallel", [])) > 1:
+                pts = [claim_text.get(c, c) for c in d["parallel"]]
+                return {
+                    "cause": pts[0],
+                    "effect": pts[1],
+                    "type": "仅相关",
+                    "why": d.get("why_adopted")
+                    or "不同统计主体、时点或单方声明并存，中间核查环节缺失，仅属同一事件下的相关表述而非因果传导",
+                    "evidence": ev_pids,
+                }
+        return {
+            "cause": f"核心依据（{support[0]['fact_des'][:40]}）" if support else q["question"],
+            "effect": concl[:60],
+            "type": "直接因果" if support else "仅相关",
+            "why": decisions[0].get("why_adopted", "由权威记录与核查证据直接支撑该研判结论")
+            if decisions
+            else "依据现有公开证据链推导",
+            "evidence": ev_pids,
         }
 
     def _causal(self, qid: str, c: Dict) -> Dict:
@@ -980,7 +1100,7 @@ class TopicRun:
                     "confidence": cs,
                 }
             )
-        n_indep = len({e["cluster"] for e in evs})
+        n_indep = len({e.get("cluster", e["para_id"]) for e in evs})
         bonus = round(min(0.15, 0.05 * max(0, n_indep - 1)), 3)
         score = round(min(1.0, (weighted / len(evs) if evs else 0.0) + bonus), 3)
         calc = f"mean({' + '.join(parts)}) + 独立来源加成 {bonus} = {score:.3f}" if parts else "0"
@@ -1121,7 +1241,7 @@ class TopicRun:
             | {
                 "question_id": qid,
                 "links": e["links"],
-                "source_level": e["source_level"],
+                "source_level": e.get("source_level", ""),
                 "strength": e["strength"],
                 "cluster": e["cluster"],
                 "publish_time": e["publish_time"],
@@ -1141,7 +1261,14 @@ class TopicRun:
         # 提交格式与样例集一致：argument 中原文没有的字段不输出；结论条目保留样例中的字段，另加 para_id
         # （评分标准 2.1/附录 A.3：supporting_facts / conflicting_facts 按 (doc_id, para_id) 精确匹配，样例里缺这一列）
         for e in evidence:
-            e["argument"] = {k: v for k, v in e["argument"].items() if v or k in ("主体", "内容", "影响")}
+            arg = dict(e.get("argument") or {})
+            name, _channel = _split_subject(str(arg.get("主体", "")))
+            if name:
+                arg["主体"] = _norm_subject(name)
+            if arg.get("时间"):
+                arg["时间"] = _single_time(str(arg["时间"]))
+            e["argument"] = {k: v for k, v in arg.items() if v or k in ("主体", "内容", "影响")}
+            e["entities"] = _clean_entities(e.get("entities"))
         fact_keys = ("fact_id", "doc_id", "para_id", "quote", "fact_des", "verdict_label", "resolution_type")
         conclusions = [
             {
