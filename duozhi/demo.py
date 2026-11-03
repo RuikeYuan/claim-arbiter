@@ -31,7 +31,7 @@ CODE = HERE.parent
 PAGE = HERE / "web" / "demo.html"
 DEFAULT_TOPIC = "柬泰边境争端（2025.12–2026.9）"
 DEFAULT_Q = "q_002"
-PREFERRED_RUNS = ("boost-g2-s1", "deleak-sample", "d-v28", "boost-1103e")
+PREFERRED_RUNS = ("qzp-v28-C", "boost-g2-s1", "deleak-sample", "d-v28", "boost-1103e")
 
 
 # ---------------------------------------------------------------- 定位案例

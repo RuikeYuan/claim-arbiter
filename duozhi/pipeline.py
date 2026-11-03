@@ -104,12 +104,18 @@ def _norm_decisions(decisions) -> List[Dict]:
 
 
 def _norm_arg(arg, publish_time: str, quote: str = "") -> Dict:
-    """argument 字段规范化：时间统一为 YYYY-MM-DD，字段值统一为字符串"""
+    """argument 字段规范化：时间统一为 YYYY-MM-DD，地点与时间做原文可查校验，字段值统一为字符串"""
     arg = dict(arg) if isinstance(arg, dict) else {}
     for k, v in list(arg.items()):
         arg[k] = "；".join(map(str, v)) if isinstance(v, list) else ("" if v is None else str(v))
     if arg.get("时间"):
-        arg["时间"] = normalize_dates(arg["时间"], publish_time or "")
+        arg["时间"] = _verify_time_in_quote(_single_time(normalize_dates(arg["时间"], publish_time or "")), quote, publish_time or "")
+    if arg.get("地点"):
+        arg["地点"] = _verify_loc_in_quote(arg["地点"], quote)
+    if arg.get("主体"):
+        name, _ch = _split_subject(arg["主体"])
+        if name:
+            arg["主体"] = _norm_subject(name)
     return arg
 
 
@@ -118,18 +124,58 @@ _ORG_ALIAS = {
     "中科院": "中国科学院",
     "国家卫健委": "国家卫生健康委员会",
     "卫健委": "卫生健康委员会",
+    "东盟观察团": "东盟观察员小组",
 }
 _SRC_NOTE_KEYWORDS = ("转述", "报道", "据", "记者", "新闻", "日报", "新华社", "援引", "转自", "整理", "转载")
 _PAREN_TAIL = re.compile(r"^(?P<name>[^（()）]{1,80}?)\s*[（(]\s*(?P<note>[^（()）]{1,80}?)\s*[)）]\s*$")
-_ENTITY_NOISE = re.compile(r"\d+\s*(时|分|日|年|月|号|处|人|名|公里|千米|平方米|平方公里|万|亿|元|%|％|次|条|座|栋)")
+_ENTITY_NOISE = re.compile(
+    r"^(?:海拔|约|近|超|达|共|计)?\s*\d+(?:\.\d+)?\s*(?:余|多)?\s*"
+    r"(?:时|分|秒|米|千米|公里|平方米|平方公里|%|％|次|条|座|栋|处|家|个|名|人|具|架|辆)(?:/[秒分时]|[\u4e00-\u9fa5]{0,3})$"
+)
+_DATE_IN_QUOTE = re.compile(
+    r"(\d+\s*[年月日号]|今[天日年]|昨[天日]|前[天日]|当[天日]|次日|翌日|\b(?:19|20)\d{2}\b|"
+    r"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)",
+    re.I,
+)
+_HALLUC_SUBREGION = ("古吉拉特邦", "古杰拉特邦", "日喀则市吉隆县")
+
+
+def _verify_time_in_quote(norm_t: str, quote: str, publish_time: str = "") -> str:
+    """若 quote 原文无任何日期/时间词且无发布时间，则清空臆测年份；若段首明确写了报道日期（如 YYYY年M月D日消息），优先对齐"""
+    if not norm_t or not quote:
+        return norm_t
+    m_lead = re.match(r"^\s*[|｜]?\s*(20\d{2})年(\d{1,2})月(\d{1,2})日(?:消息|电|讯|报道|，)", quote)
+    if m_lead:
+        y, mo, d = int(m_lead.group(1)), int(m_lead.group(2)), int(m_lead.group(3))
+        return f"{y:04d}-{mo:02d}-{d:02d}"
+    if not _DATE_IN_QUOTE.search(quote) and not (publish_time or "").strip():
+        return ""
+    return norm_t
+
+
+def _verify_loc_in_quote(loc: str, quote: str) -> str:
+    """剔除模型脑补但原文未出现的中间行政区（如原文只有'印度艾哈迈达巴德'却脑补'古吉拉特邦'），并过滤把机构名当成地点的情况"""
+    if not loc or not quote:
+        return loc
+    cleaned = loc
+    for sub_reg in _HALLUC_SUBREGION:
+        if sub_reg in cleaned and sub_reg not in quote:
+            cleaned = cleaned.replace(sub_reg, "")
+    if cleaned.endswith(("体育局", "体育系统", "委员会", "办公室", "研究院")) and cleaned in quote:
+        for city in ("上海", "北京", "西藏", "吉隆", "日喀则"):
+            if cleaned.startswith(city):
+                return city
+    return cleaned.strip("；;、，, ")
 
 
 def _split_subject(raw: str) -> Tuple[str, str]:
-    """「主体（XX转述）」→ (主体, 转述渠道)"""
+    """「主体（XX转述）」→ (主体, 转述渠道)；若为「网站（转述XX）」则不剥离括号"""
     txt = (raw or "").strip()
     m = _PAREN_TAIL.match(txt)
-    if m and any(k in m.group("note") for k in _SRC_NOTE_KEYWORDS):
-        return m.group("name").strip(), m.group("note").strip()
+    if m:
+        note = m.group("note").strip()
+        if not note.startswith(("转述", "引述", "援引")) and any(k in note for k in _SRC_NOTE_KEYWORDS):
+            return m.group("name").strip(), note
     return txt, ""
 
 
@@ -148,9 +194,10 @@ def _single_time(txt: str) -> str:
 def _clean_entities(items) -> List[str]:
     out = []
     for x in items or []:
-        s = str(x).strip()
+        s = str(x).strip().replace("\u2011", "-").replace("\u2010", "-")
         if not s or _ENTITY_NOISE.search(s):
             continue
+        s = _norm_subject(s)
         out.append(s)
     return list(dict.fromkeys(out))
 
@@ -758,13 +805,16 @@ class TopicRun:
 
         # 默认采用 C 组参数（qzp-v28 第 8 节提议）：支撑上限 8、core 每簇 2、关精选员。样例集冲突召回 0.488→0.534，
         # 练习集有效冲突证据 34→42 条（冲突有效率 72%→65%，仍高于 55%）
-        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "7"))
+        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "8"))
         conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
         conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
         if os.getenv("DUOZHI_SUP_ONLY_CORE", "1") != "0":
             sup_cores = [p for p in sup if items[p].get("weight") == "core"]
-            if sup_cores:
+            if len(sup_cores) >= 3:
                 sup = sup_cores
+            elif sup_cores:
+                sup_minors = [p for p in sup if items[p].get("weight") != "core"]
+                sup = sup_cores + sup_minors[: max(0, 3 - len(sup_cores))]
         # core 支撑证据每簇可留几条；设 1 恢复原行为
         sup_core_pc = int(os.getenv("DUOZHI_SUP_CORE_PER_CLUSTER", "2"))
         sup_sel = pick(sup, sup_max, core_per_cluster=sup_core_pc if sup_core_pc > 1 else None)
@@ -1262,11 +1312,14 @@ class TopicRun:
         # （评分标准 2.1/附录 A.3：supporting_facts / conflicting_facts 按 (doc_id, para_id) 精确匹配，样例里缺这一列）
         for e in evidence:
             arg = dict(e.get("argument") or {})
+            q_txt = e.get("quote", "")
             name, _channel = _split_subject(str(arg.get("主体", "")))
             if name:
                 arg["主体"] = _norm_subject(name)
             if arg.get("时间"):
-                arg["时间"] = _single_time(str(arg["时间"]))
+                arg["时间"] = _verify_time_in_quote(_single_time(str(arg["时间"])), q_txt, "keep")
+            if arg.get("地点"):
+                arg["地点"] = _verify_loc_in_quote(str(arg["地点"]), q_txt)
             e["argument"] = {k: v for k, v in arg.items() if v or k in ("主体", "内容", "影响")}
             e["entities"] = _clean_entities(e.get("entities"))
         fact_keys = ("fact_id", "doc_id", "para_id", "quote", "fact_des", "verdict_label", "resolution_type")
