@@ -16,3 +16,4 @@ dist/
 
 # 第三方智能体配置可能含令牌
 agents.json
+.tmp/
