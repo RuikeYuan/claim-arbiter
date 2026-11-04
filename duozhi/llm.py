@@ -27,6 +27,32 @@ from loguru import logger
 CACHE_DIR = Path(os.getenv("DUOZHI_CACHE_DIR", Path(__file__).parent / ".cache"))
 
 
+def _ensure_no_proxy(*urls: str) -> None:
+    """把 base_url 的主机名与 DUOZHI_NO_PROXY 里的地址并入 NO_PROXY。
+
+    局域网/虚拟网（ZeroTier 等）的网关如果经本机代理转发会连不上，这里统一兜住；
+    只追加、不覆盖用户已有的 NO_PROXY。
+    """
+    parts = [p.strip() for p in (os.environ.get("NO_PROXY") or "").split(",") if p.strip()]
+    hosts = []
+    for url in urls:
+        if not url:
+            continue
+        host = url.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0]
+        if host:
+            hosts.append(host)
+    hosts += [p.strip() for p in (os.getenv("DUOZHI_NO_PROXY") or "").split(",") if p.strip()]
+    changed = False
+    for host in hosts:
+        if host not in parts:
+            parts.append(host)
+            changed = True
+    if changed and parts:
+        joined = ",".join(parts)
+        os.environ["NO_PROXY"] = joined
+        os.environ["no_proxy"] = joined
+
+
 class OutputTruncated(RuntimeError):
     """输出连续被截断（思考过程占满 max_tokens）：再重试也多半一样，由调用方拆小批量重做"""
 
@@ -110,6 +136,7 @@ class LLM:
         self.role = role
         self.model = model or os.environ["DUOZHI_LLM_MODEL"]
         self.base_url = base_url or os.getenv("DUOZHI_LLM_BASE_URL") or ""
+        _ensure_no_proxy(self.base_url)
         self.client = OpenAI(
             api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
             base_url=self.base_url or None,

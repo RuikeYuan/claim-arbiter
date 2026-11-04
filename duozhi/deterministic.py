@@ -55,7 +55,10 @@ STRENGTH_WEIGHT = {"full": 1.0, "partial": 0.6}
 
 def evidence_confidence(source_credibility: float | None, source_level: str, strength: str) -> Dict:
     """单条证据置信度 = 0.4×信源可信度 + 0.4×来源等级权重 + 0.2×陈述完整度"""
-    c = source_credibility if source_credibility is not None else 0.5
+    try:  # 语料里偶尔把信源可信度写成字符串（"0.9"），统一转成数值
+        c = float(source_credibility) if source_credibility not in (None, "") else 0.5
+    except (TypeError, ValueError):
+        c = 0.5
     lw = LEVEL_WEIGHT.get(source_level, 0.5)
     sw = STRENGTH_WEIGHT.get(strength, 0.6)
     score = 0.4 * c + 0.4 * lw + 0.2 * sw
