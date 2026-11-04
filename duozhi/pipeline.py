@@ -191,13 +191,23 @@ def _single_time(txt: str) -> str:
     return parts[0] if parts else ""
 
 
-def _clean_entities(items) -> List[str]:
+def _clean_entities(items, quote: str = "") -> List[str]:
+    """实体清洗：去噪、简称转全称，并只保留能在原文（quote）里找到的实体。"""
     out = []
+    q = (quote or "").replace("\u2011", "-").replace("\u2010", "-")
+    ql = q.lower()
     for x in items or []:
         s = str(x).strip().replace("\u2011", "-").replace("\u2010", "-")
         if not s or _ENTITY_NOISE.search(s):
             continue
-        s = _norm_subject(s)
+        s = _norm_subject(s).strip()
+        if not s:
+            continue
+        if q and s not in q and s.lower() not in ql:
+            base = re.sub(r"[（(].*?[)）]", "", s).strip()
+            if not base or (base not in q and base.lower() not in ql):
+                continue
+            s = base
         out.append(s)
     return list(dict.fromkeys(out))
 
@@ -1242,6 +1252,68 @@ class TopicRun:
             "side": {"support": [s["para_id"] for s in support], "conflict": [c["para_id"] for c in conflict]},
         }
 
+    def recall_conflicts(self, q: Dict, delib: Dict) -> None:
+        """反方检索：结论定了以后单独再找一次对立面，修补挑选员漏判的冲突。
+
+        DUOZHI_CONFLICT_RECALL=0 关闭；DUOZHI_CONFLICT_RECALL_TOPK 控制最多补几条（默认 3）。
+        """
+        if os.getenv("DUOZHI_CONFLICT_RECALL", "1") == "0":
+            return
+        qid = q["question_id"]
+        arb = delib.get("arbiter") or {}
+        # 只为"一条冲突都没有"的题补漏：已有冲突的题保持挑选员原本的判断，避免稀释精确率
+        if [c for c in (arb.get("conflicting_evidence") or []) if isinstance(c, dict)]:
+            return
+        conclusion = arb.get("conclusion") or (delib.get("conclusion") or {}).get("conclusion") or ""
+        pool = sorted(
+            self.evidence.get(qid, []), key=lambda e: -float((e.get("confidence") or {}).get("score") or 0)
+        )[:40]
+        if not conclusion or not pool:
+            return
+        cand_text = "\n\n".join(f"[{e['para_id']}] {(e.get('fact_des') or '')[:110]}" for e in pool)
+        k = int(os.getenv("DUOZHI_CONFLICT_RECALL_TOPK", "3"))
+
+        # 第一步：把结论拆成可核验的关键断言（比整体判断"有没有对立面"更稳）
+        try:
+            a = self.llms["selector"].json(
+                "assertions", P.DECOMPOSE_ASSERTIONS, f"问题：{q['question']}\n\n结论：{conclusion}"
+            )
+            assertions = [x for x in (a.get("assertions") or []) if isinstance(x, dict) and x.get("text")][:4]
+        except Exception as e:  # noqa: BLE001
+            logger.warning(f"[{qid}] 断言拆解失败：{str(e)[:100]}")
+            assertions = []
+
+        picked: list[dict] = []
+        for item in assertions:
+            body = (
+                f"问题：{q['question']}\n\n完整结论：{conclusion}\n\n"
+                f"候选段落：\n{cand_text}"
+            )
+            try:
+                r = self.llms["selector"].json(
+                    "conflictbyassertion",
+                    P.FIND_CONFLICT_BY_ASSERTION.format(text=item["text"], type=item.get("type", "定性")),
+                    body,
+                )
+                picked += [c for c in (r.get("conflicts") or []) if isinstance(c, dict)]
+            except Exception as e:  # noqa: BLE001
+                logger.warning(f"[{qid}] 断言「{item['text'][:20]}」检索失败：{str(e)[:80]}")
+
+        have = {c.get("para_id") for c in (arb.get("conflicting_evidence") or []) if isinstance(c, dict)}
+        by_pid = {e["para_id"]: e for e in self.evidence.get(qid, [])}
+        added = 0
+        for item in picked:
+            pid = item.get("para_id")
+            if pid in by_pid and pid not in have and added < k:
+                arb.setdefault("conflicting_evidence", []).append(
+                    {"para_id": pid, "resolution_type": "Other", "why": item.get("why", "")}
+                )
+                have.add(pid)
+                added += 1
+        if added:
+            logger.info(f"[{qid}] 反方检索补充 {added} 条冲突证据（{len(assertions)} 条断言）")
+            self.trace.setdefault("conflict_recall", {})[qid] = added
+
     def run(self, out_dir: Path):
         out_dir.mkdir(parents=True, exist_ok=True)
         t0 = time.time()
@@ -1262,6 +1334,7 @@ class TopicRun:
         outs = []
         for q in self.parsed:
             d = self.deliberate(q)
+            self.recall_conflicts(q, d)
             self.trace.setdefault("deliberation", {})[q["question_id"]] = d
             outs.append(self.assemble(q, d))
             self.audit.append(
@@ -1321,7 +1394,7 @@ class TopicRun:
             if arg.get("地点"):
                 arg["地点"] = _verify_loc_in_quote(str(arg["地点"]), q_txt)
             e["argument"] = {k: v for k, v in arg.items() if v or k in ("主体", "内容", "影响")}
-            e["entities"] = _clean_entities(e.get("entities"))
+            e["entities"] = _clean_entities(e.get("entities"), q_txt)
         fact_keys = ("fact_id", "doc_id", "para_id", "quote", "fact_des", "verdict_label", "resolution_type")
         conclusions = [
             {

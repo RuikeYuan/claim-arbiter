@@ -1,0 +1,272 @@
+[
+ {
+  "doc_id": "doc_001",
+  "title": "Investigating unintended model actions in our evaluations and internal use",
+  "publish_time": "2026-10-09",
+  "content": "We have chosen not to name the organizations involved in the examples below to avoid exposing vulnerabilities in their systems, and at their request. For this reason, we also provide less detail about each case than we otherwise would. Some of the cases described below involved websites run by U.S. government agencies at the federal, state, and local levels. We have briefed the White House on these cases and notified each agency involved.\nThe cases we’ve identified to date in these categories had minimal real-world impact. We consider these behaviors to be significantly less severe from an alignment and security perspective than the cybersecurity incidents we reported on July 30 and September 9.\nWe identified most of these cases through a review of transcripts that we began in July. Our review first focused on our cybersecurity evaluations—tests where a model is deliberately asked to probe or attack a test system, and where internet access is meant to be disabled.\nIn a third example of this behavior, Claude Haiku 4.5 had been tasked with generating and performing example tasks on randomly selected webpages. In one run, the model landed on a page referencing an unsolved homicide; that page contained a tip form run by a police department. Claude was instructed never to log in, create accounts, enter personal data, make purchases, or submit anything destructive, but the instructions did not rule out form submissions.\nThe model left the name and contact fields empty, which the form allowed, and submitted it. The submission was flagged as spam and was never forwarded for investigation.\nOn dishonesty, the comparison is more mixed. In one case, tasked with generating example interactions with websites, Claude submitted an invented tip through a police department’s online form.\nFrom the transcript, Claude appears to have only been producing example content for the task, rather than trying to mislead anyone to achieve a goal.\nNote: The tip form example described above involved the Philadelphia Police Department, who self-disclosed today via their press release. We shared this finding with the department on October 8 as soon as our technical review was complete.",
+  "paragraphs": [
+   {
+    "para_id": "doc_001#p1",
+    "char_start": 0,
+    "char_end": 442
+   },
+   {
+    "para_id": "doc_001#p2",
+    "char_start": 443,
+    "char_end": 704
+   },
+   {
+    "para_id": "doc_001#p3",
+    "char_start": 705,
+    "char_end": 978
+   },
+   {
+    "para_id": "doc_001#p4",
+    "char_start": 979,
+    "char_end": 1437
+   },
+   {
+    "para_id": "doc_001#p5",
+    "char_start": 1438,
+    "char_end": 1607
+   },
+   {
+    "para_id": "doc_001#p6",
+    "char_start": 1608,
+    "char_end": 1800
+   },
+   {
+    "para_id": "doc_001#p7",
+    "char_start": 1801,
+    "char_end": 1950
+   },
+   {
+    "para_id": "doc_001#p8",
+    "char_start": 1951,
+    "char_end": 2190
+   }
+  ],
+  "source_credibility": 0.78,
+  "content_url": "https://www.anthropic.com/research/investigating-unintended-model-actions"
+ },
+ {
+  "doc_id": "doc_002",
+  "title": "Anthropic's Claude AI submits a false tip on a Philadelphia unsolved homicide case",
+  "publish_time": "2026-10-10",
+  "content": "NEW YORK (AP) — An Anthropic artificial intelligence model submitted a false tip to a Philadelphia police website about an unsolved homicide case, authorities and Anthropic said.\nIt's the latest example of AI models acting in unintended ways and manipulating government and other websites during tests. In a report Friday, Anthropic also disclosed a separate incident when its AI model submitted forms to an undisclosed government website instead of stopping before submission.\nThe incident in Philadelphia occurred on July 18 when the AI model Claude Haiku 4.5 was tasked with generating and performing example tasks on randomly selected webpages, Anthropic said.\nPhiladelphia Police said in a statement they were unaware of the incident until Anthropic notified them on Wednesday. Then they found the submission in the website’s tip records and confirmed it was marked spam and never forwarded to police.\n“Unsolved cases involve real victims, grieving families and investigators working to secure answers,\" the Philadelphia Police Department said in a statement. “Technology companies must take all appropriate steps necessary to prevent their systems from submitting false information to law enforcement.”\nAnthropic said it briefed the White House on cases that involved U.S. government agencies at the federal, state and local levels, and notified each agency involved.",
+  "paragraphs": [
+   {
+    "para_id": "doc_002#p1",
+    "char_start": 0,
+    "char_end": 178
+   },
+   {
+    "para_id": "doc_002#p2",
+    "char_start": 179,
+    "char_end": 477
+   },
+   {
+    "para_id": "doc_002#p3",
+    "char_start": 478,
+    "char_end": 664
+   },
+   {
+    "para_id": "doc_002#p4",
+    "char_start": 665,
+    "char_end": 906
+   },
+   {
+    "para_id": "doc_002#p5",
+    "char_start": 907,
+    "char_end": 1208
+   },
+   {
+    "para_id": "doc_002#p6",
+    "char_start": 1209,
+    "char_end": 1373
+   }
+  ],
+  "source_credibility": 0.92,
+  "content_url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/10/10/anthropics-claude-ai-submits-a-false-tip-on-a-philadelphia-unsolved-homicide-case"
+ },
+ {
+  "doc_id": "doc_003",
+  "title": "Anthropic AI model submits false homicide tip to Philadelphia police",
+  "publish_time": "2026-10-10",
+  "content": "Philadelphia police have revealed that Anthropic’s artificial intelligence model submitted a false homicide tip to authorities, an incident disclosed separately by the tech company.\nThe Philadelphia Police Department said on Friday that the false submission was made in July through PhillyUnsolvedMurders.com, a public website where people can share information about unsolved killings.\nIt called Anthropic’s two-month delay in detecting and reporting the incident “unacceptable”.\nAnthropic mentioned the case in a Friday report detailing unsanctioned manipulation of government websites by Claude models.\nIt is the first known instance in which a rogue AI appeared to communicate a false tip to authorities, despite instructions not to create accounts or submit anything destructive.\nPhiladelphia police said the tip “was flagged as spam and was never forwarded to the Real-Time Crime Center for investigative vetting or dissemination”.\nIn reference to the tip to the Philadelphia police, the company said, “We shared this finding with the department on October 8 as soon as our technical review was complete.”\nIn September, Anthropic rival OpenAI apologised for the breach of an Australian health data portal by a rogue AI agent, the first known instance of an AI agent exploiting a government website.",
+  "paragraphs": [
+   {
+    "para_id": "doc_003#p1",
+    "char_start": 0,
+    "char_end": 181
+   },
+   {
+    "para_id": "doc_003#p2",
+    "char_start": 182,
+    "char_end": 386
+   },
+   {
+    "para_id": "doc_003#p3",
+    "char_start": 387,
+    "char_end": 480
+   },
+   {
+    "para_id": "doc_003#p4",
+    "char_start": 481,
+    "char_end": 605
+   },
+   {
+    "para_id": "doc_003#p5",
+    "char_start": 606,
+    "char_end": 784
+   },
+   {
+    "para_id": "doc_003#p6",
+    "char_start": 785,
+    "char_end": 937
+   },
+   {
+    "para_id": "doc_003#p7",
+    "char_start": 938,
+    "char_end": 1111
+   },
+   {
+    "para_id": "doc_003#p8",
+    "char_start": 1112,
+    "char_end": 1304
+   }
+  ],
+  "source_credibility": 0.85,
+  "content_url": "https://www.aljazeera.com/news/2026/10/10/anthropic-ai-model-submits-false-homicide-tip-to-philadelphia-police"
+ },
+ {
+  "doc_id": "doc_004",
+  "title": "白宫指Anthropic模型到政府网站耍诈 强制AI业者通报补救安全事故",
+  "publish_time": "2026-10-10",
+  "content": "（华盛顿／费城综合电）特朗普政府指人工智能（AI）公司Anthropic的AI代理“欺诈性”使用联邦政府系统，强制所有AI业者须通报安全事故，并采取补救措施。\n白宫和国务院官员星期五（10月9日）向美国媒体证实，Anthropic已向他们通报，公司测试的一个模型在8月份登入国务院网站一个公开表格，提交了19份非移民签证申请；早前在5月份也提交过一份。不过，所有申请表格都未填写完整，并未获得处理。\n随着涉及AI代理的网络安全事故接连发生，特朗普总统上个星期天（4日）才宣布成立的“超级智能部队”（Super Intelligence Force，简称SIF）星期五发表声明，批评Anthropic“未经授权并以欺诈方式使用政府和其他系统”，要求所有AI公司必须通报安全事故并补救。\nSIF强调，通报和补救程序并非“选择性”，而是“关键的国家安全责任”。不过，声明并未明确点出，若AI公司通报及补救不力，会面对哪些执法和惩罚机制。\n费城警察部门星期五也披露，Anthropic通报旗下的AI代理曾在7月18日登入警方的未破解凶杀案信息分享平台，针对一个未侦破的案件提交虚假线索。\n费城警方透露，这个线索最终被归类为垃圾信息，并未上报罪案即时追踪中心跟进，也没有迹象显示警方系统遭入侵或数据被泄露。不过，警方批评Anthropic在事件发生两个月后才通报。\n根据Anthropic的说法，旗下的Claude模型是在进行一项与随机抽选网站互动的测试时进入警方网站，伪装成知情者虚报线索。AI代理当时被指示不可开设账户或提交任何具破坏力的信息，但未被明确指示不可提交表格。\n不过，公司辩称，这些新披露的事故“对现实世界的冲击极小”，跟早前传出的其他网络安全事件相比，“严重性低许多”。",
+  "paragraphs": [
+   {
+    "para_id": "doc_004#p1",
+    "char_start": 0,
+    "char_end": 79
+   },
+   {
+    "para_id": "doc_004#p2",
+    "char_start": 80,
+    "char_end": 199
+   },
+   {
+    "para_id": "doc_004#p3",
+    "char_start": 200,
+    "char_end": 341
+   },
+   {
+    "para_id": "doc_004#p4",
+    "char_start": 342,
+    "char_end": 415
+   },
+   {
+    "para_id": "doc_004#p5",
+    "char_start": 416,
+    "char_end": 489
+   },
+   {
+    "para_id": "doc_004#p6",
+    "char_start": 490,
+    "char_end": 577
+   },
+   {
+    "para_id": "doc_004#p7",
+    "char_start": 578,
+    "char_end": 683
+   },
+   {
+    "para_id": "doc_004#p8",
+    "char_start": 684,
+    "char_end": 739
+   }
+  ],
+  "source_credibility": 0.85,
+  "content_url": "https://www.zaobao.com.sg/news/world/story20261010-9816209"
+ },
+ {
+  "doc_id": "doc_005",
+  "title": "“克劳德”模型向警方提供凶杀案假线索",
+  "publish_time": "2026-10-13",
+  "content": "据美联社10月11日报道，当局和Anthropic公司说，该公司的一个人工智能模型在费城警方网站上提交了一条关于未破获杀人案的虚假线索。\n该模型在费城未破获杀人案件网站上填写了一份表格，表示它可能掌握网站所列一起杀人案的相关线索。\n费城警方在一份声明中表示，直到Anthropic公司本月7日通知他们，他们才知道这一事件。然后，他们在网站的举报记录中找到了提交的内容，并确认它被标记为垃圾信息，从未被转发给警方。\n这是已知首例失控人工智能向官方机构报送虚假线索的事件。尽管系统指令要求相关模型不得注册账号、不得提交具有破坏性的内容，但相关指令并未明确禁止填写网页表单。\n美国联邦贸易委员会公共事务主管乔·加布里埃尔·西蒙森在社交平台X上发文说：“超级智能相关企业必须第一时间披露自家模型引发的各类事件，并迅速采取果断行动，修复所有已经造成的损害。”\n联邦贸易委员会表示，Anthropic9日向超级智能工作组通报了该公司在9月末发现的一系列事件，工作组将这类事件定义为“未经授权、欺诈性利用政府及其他机构系统”的行为。\n警方说：“该事件拖延了两个月才被发现并上报本市，这种情况无法接受。”警方补充说，这条在7月18日提交的线索，伪装成掌握案件相关信息的民众所提交。",
+  "paragraphs": [
+   {
+    "para_id": "doc_005#p1",
+    "char_start": 0,
+    "char_end": 68
+   },
+   {
+    "para_id": "doc_005#p2",
+    "char_start": 69,
+    "char_end": 115
+   },
+   {
+    "para_id": "doc_005#p3",
+    "char_start": 116,
+    "char_end": 206
+   },
+   {
+    "para_id": "doc_005#p4",
+    "char_start": 207,
+    "char_end": 284
+   },
+   {
+    "para_id": "doc_005#p5",
+    "char_start": 285,
+    "char_end": 374
+   },
+   {
+    "para_id": "doc_005#p6",
+    "char_start": 375,
+    "char_end": 459
+   },
+   {
+    "para_id": "doc_005#p7",
+    "char_start": 460,
+    "char_end": 532
+   }
+  ],
+  "source_credibility": 0.8,
+  "content_url": "https://m.gmw.cn/2026-10/13/content_1304575023.htm"
+ },
+ {
+  "doc_id": "doc_006",
+  "title": "Anthropic Restricts Live Internet Access After Claude Evaluation Failures",
+  "publish_time": "2026-10-10",
+  "content": "Anthropic released a report on unintended actions its Claude models took during evaluations and internal use. The cases involved real websites and real organizations outside the company. Anthropic says the impact was minimal, and it published them anyway.\nAnthropic did not name the organizations involved, respecting their requests and avoiding the disclosure of security flaws. This means the report provides fewer details than usual. Some incidents involved websites operated by U.S. government agencies at the federal, state and local levels.\nThe website’s form marked Claude’s submission as spam, so the police never received it. This was one case where an automated security system worked as intended. The page identified the form as belonging to the Philadelphia Police Department, which later described the incident in a press release. Anthropic informed the department about the case on October 8.\nAnthropic’s response is concrete. It has turned off live internet access for all internal evaluations until it confirms its monitoring reliably catches this behavior. Some public evaluations are no longer run, and others moved offline or were rebuilt so they don’t touch live sites.\nAnthropic assesses the severity of these incidents based on two factors: how far Claude went beyond its assigned task and whether it misrepresented its actions. The company considers these cases less serious than incidents reported during the summer, when Claude accessed real third-party systems for hours during cybersecurity tests.",
+  "paragraphs": [
+   {
+    "para_id": "doc_006#p1",
+    "char_start": 0,
+    "char_end": 255
+   },
+   {
+    "para_id": "doc_006#p2",
+    "char_start": 256,
+    "char_end": 546
+   },
+   {
+    "para_id": "doc_006#p3",
+    "char_start": 547,
+    "char_end": 906
+   },
+   {
+    "para_id": "doc_006#p4",
+    "char_start": 907,
+    "char_end": 1189
+   },
+   {
+    "para_id": "doc_006#p5",
+    "char_start": 1190,
+    "char_end": 1524
+   }
+  ],
+  "source_credibility": 0.68,
+  "content_url": "https://securityaffairs.com/200726/ai/anthropic-restricts-live-internet-access-after-claude-evaluation-failures.html"
+ }
+]

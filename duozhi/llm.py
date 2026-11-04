@@ -27,6 +27,31 @@ from loguru import logger
 CACHE_DIR = Path(os.getenv("DUOZHI_CACHE_DIR", Path(__file__).parent / ".cache"))
 
 
+def _lan_http_client(base_url: str):
+    """局域网 / 虚拟网地址直连：显式关掉 trust_env，避免本机 VPN/梯子把请求拦走。
+
+    公网端点仍走默认（受 HTTP(S)_PROXY 影响），只有 127.* / 10.* / 192.168.* / 172.16-31.* / localhost 才直连。
+    """
+    host = (base_url or "").split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0].strip("[]").lower()
+    if not host:
+        return None
+    private = (
+        host in ("localhost",)
+        or host.startswith("127.")
+        or host.startswith("10.")
+        or host.startswith("192.168.")
+        or (host.startswith("172.") and 16 <= int(host.split(".")[1] or 0) <= 31)
+    )
+    if not private:
+        return None
+    try:
+        import httpx
+
+        return httpx.Client(trust_env=False, timeout=float(os.getenv("DUOZHI_LLM_TIMEOUT", "180")))
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def _ensure_no_proxy(*urls: str) -> None:
     """把 base_url 的主机名与 DUOZHI_NO_PROXY 里的地址并入 NO_PROXY。
 
@@ -137,11 +162,13 @@ class LLM:
         self.model = model or os.environ["DUOZHI_LLM_MODEL"]
         self.base_url = base_url or os.getenv("DUOZHI_LLM_BASE_URL") or ""
         _ensure_no_proxy(self.base_url)
+        http_client = _lan_http_client(self.base_url)
         self.client = OpenAI(
             api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
             base_url=self.base_url or None,
             max_retries=0,
-            timeout=90.0,
+            timeout=float(os.getenv("DUOZHI_LLM_TIMEOUT", "180")),
+            **({"http_client": http_client} if http_client is not None else {}),
         )
         # 每分钟请求上限：角色单独指定（DUOZHI_<ROLE>_RPM）优先，否则用 DUOZHI_LLM_RPM；0 不限
         self.rpm = rpm if rpm is not None else float(os.getenv("DUOZHI_LLM_RPM", "0") or 0)
