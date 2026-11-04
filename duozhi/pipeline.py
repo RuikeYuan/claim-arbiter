@@ -1273,31 +1273,14 @@ class TopicRun:
         cand_text = "\n\n".join(f"[{e['para_id']}] {(e.get('fact_des') or '')[:110]}" for e in pool)
         k = int(os.getenv("DUOZHI_CONFLICT_RECALL_TOPK", "3"))
 
-        # 第一步：把结论拆成可核验的关键断言（比整体判断"有没有对立面"更稳）
+        # 整体判断版：实测比"逐断言"更稳（巴阿冲突召回 0.429 vs 0.286）
+        body = f"问题：{q['question']}\n\n结论：{conclusion}\n\n候选段落：\n{cand_text}"
         try:
-            a = self.llms["selector"].json(
-                "assertions", P.DECOMPOSE_ASSERTIONS, f"问题：{q['question']}\n\n结论：{conclusion}"
-            )
-            assertions = [x for x in (a.get("assertions") or []) if isinstance(x, dict) and x.get("text")][:4]
+            r = self.llms["selector"].json("conflictfind", P.FIND_CONFLICT.format(k=k), body)
+            picked = [c for c in (r.get("conflicts") or []) if isinstance(c, dict)]
         except Exception as e:  # noqa: BLE001
-            logger.warning(f"[{qid}] 断言拆解失败：{str(e)[:100]}")
-            assertions = []
-
-        picked: list[dict] = []
-        for item in assertions:
-            body = (
-                f"问题：{q['question']}\n\n完整结论：{conclusion}\n\n"
-                f"候选段落：\n{cand_text}"
-            )
-            try:
-                r = self.llms["selector"].json(
-                    "conflictbyassertion",
-                    P.FIND_CONFLICT_BY_ASSERTION.format(text=item["text"], type=item.get("type", "定性")),
-                    body,
-                )
-                picked += [c for c in (r.get("conflicts") or []) if isinstance(c, dict)]
-            except Exception as e:  # noqa: BLE001
-                logger.warning(f"[{qid}] 断言「{item['text'][:20]}」检索失败：{str(e)[:80]}")
+            logger.warning(f"[{qid}] 反方检索失败：{str(e)[:120]}")
+            return
 
         have = {c.get("para_id") for c in (arb.get("conflicting_evidence") or []) if isinstance(c, dict)}
         by_pid = {e["para_id"]: e for e in self.evidence.get(qid, [])}
@@ -1311,7 +1294,7 @@ class TopicRun:
                 have.add(pid)
                 added += 1
         if added:
-            logger.info(f"[{qid}] 反方检索补充 {added} 条冲突证据（{len(assertions)} 条断言）")
+            logger.info(f"[{qid}] 反方检索补充 {added} 条冲突证据")
             self.trace.setdefault("conflict_recall", {})[qid] = added
 
     def run(self, out_dir: Path):
