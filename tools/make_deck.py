@@ -1,10 +1,10 @@
-"""生成路演用 PPT（15 分钟技术方案 + Demo 演示）。"""
+"""按发榜方《技术方案建议稿》八部分结构生成路演 PPT（Demo 置于最后一页）。"""
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import PP_ALIGN
-from pptx.util import Emu, Inches, Pt
+from pptx.util import Inches, Pt
 
 NAVY = RGBColor(0x0E, 0x24, 0x3B)
 INK = RGBColor(0x1B, 0x2A, 0x3A)
@@ -13,6 +13,8 @@ LIGHT = RGBColor(0xF2, 0xF5, 0xF8)
 ACCENT = RGBColor(0xC8, 0x6B, 0x2E)
 TEAL = RGBColor(0x1F, 0x6F, 0x8B)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+
+TEAM = "多智研判（Claim-Arbiter）团队"
 
 prs = Presentation()
 prs.slide_width = Inches(13.333)
@@ -36,7 +38,7 @@ def box(slide, x, y, w, h, fill=None, line=None, shape=MSO_SHAPE.RECTANGLE):
     return s
 
 
-def text(slide, x, y, w, h, runs, size=18, color=INK, bold=False, align=PP_ALIGN.LEFT, spacing=1.0):
+def text(slide, x, y, w, h, runs, size=17, color=INK, bold=False, align=PP_ALIGN.LEFT, spacing=1.0):
     tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = tb.text_frame
     tf.word_wrap = True
@@ -46,11 +48,8 @@ def text(slide, x, y, w, h, runs, size=18, color=INK, bold=False, align=PP_ALIGN
         first = False
         p.alignment = align
         p.line_spacing = spacing
-        p.space_after = Pt(6)
-        if isinstance(item, tuple):
-            txt, opts = item
-        else:
-            txt, opts = item, {}
+        p.space_after = Pt(5)
+        txt, opts = item if isinstance(item, tuple) else (item, {})
         r = p.add_run()
         r.text = txt
         r.font.size = Pt(opts.get("size", size))
@@ -60,19 +59,20 @@ def text(slide, x, y, w, h, runs, size=18, color=INK, bold=False, align=PP_ALIGN
     return tb
 
 
-def slide_header(title, kicker=""):
+def slide_header(title, part=""):
     s = prs.slides.add_slide(BLANK)
     box(s, 0, 0, 13.333, 0.14, fill=NAVY)
-    if kicker:
-        text(s, 0.75, 0.42, 11.8, 0.35, [kicker], size=12, color=ACCENT, bold=True)
-        text(s, 0.75, 0.72, 11.8, 0.7, [title], size=28, color=NAVY, bold=True)
+    if part:
+        text(s, 0.75, 0.36, 11.8, 0.32, [part], size=11, color=ACCENT, bold=True)
+        text(s, 0.75, 0.66, 11.8, 0.7, [title], size=26, color=NAVY, bold=True)
+        box(s, 0.75, 1.44, 0.9, 0.06, fill=ACCENT)
     else:
-        text(s, 0.75, 0.55, 11.8, 0.8, [title], size=28, color=NAVY, bold=True)
-    box(s, 0.75, 1.52 if kicker else 1.35, 0.9, 0.06, fill=ACCENT)
+        text(s, 0.75, 0.5, 11.8, 0.8, [title], size=26, color=NAVY, bold=True)
+        box(s, 0.75, 1.3, 0.9, 0.06, fill=ACCENT)
     return s
 
 
-def bullets(s, items, x=0.9, y=1.8, w=11.5, size=18):
+def bullets(s, items, x=0.9, y=1.72, w=11.5, size=17):
     runs = []
     for it in items:
         if isinstance(it, tuple):
@@ -81,15 +81,35 @@ def bullets(s, items, x=0.9, y=1.8, w=11.5, size=18):
             runs.append((f"    {body}", {"size": size - 2, "color": GREY}))
         else:
             runs.append((f"● {it}", {"size": size, "color": INK}))
-    return text(s, x, y, w, min(4.1, 7.35 - y), runs, spacing=1.15)
+    return text(s, x, y, w, min(4.3, 7.15 - y), runs, spacing=1.12)
 
 
-def footer(s, page, note="多智能体可信研判与证据链溯源"):
-    text(s, 0.75, 6.95, 9.0, 0.35, [note], size=10, color=GREY)
-    text(s, 11.9, 6.95, 0.9, 0.35, [str(page)], size=10, color=GREY, align=PP_ALIGN.RIGHT)
+def footer(s, page):
+    text(s, 0.75, 6.98, 9.5, 0.32, ["多智能体可信研判与证据链溯源 · 拓尔思榜单"], size=9, color=GREY)
+    text(s, 11.9, 6.98, 0.9, 0.32, [str(page)], size=9, color=GREY, align=PP_ALIGN.RIGHT)
 
 
-# ---------- 1 封面 ----------
+def table(s, rows, widths, x=0.9, y=1.7, size=11, height=None):
+    n = len(rows)
+    t = s.shapes.add_table(n, len(widths), Inches(x), Inches(y), Inches(sum(widths)), Inches(height or 0.34 * n)).table
+    for i, w in enumerate(widths):
+        t.columns[i].width = Inches(w)
+    for r, row in enumerate(rows):
+        for c, val in enumerate(row):
+            cell = t.cell(r, c)
+            cell.text = str(val)
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = NAVY if r == 0 else (WHITE if r % 2 else LIGHT)
+            for p in cell.text_frame.paragraphs:
+                for run in p.runs:
+                    run.font.size = Pt(size)
+                    run.font.name = "Microsoft YaHei"
+                    run.font.bold = r == 0
+                    run.font.color.rgb = WHITE if r == 0 else INK
+    return t
+
+
+# ========== 第一部分 封面 ==========
 s = prs.slides.add_slide(BLANK)
 box(s, 0, 0, 13.333, 7.5, fill=NAVY)
 box(s, 0.9, 2.05, 0.12, 2.2, fill=ACCENT)
@@ -97,26 +117,35 @@ text(s, 1.35, 2.0, 11, 0.9, ["多智能体可信研判与证据链溯源"], size
 text(s, 1.35, 2.95, 11, 0.6, ["在封闭语料内对争议说法做可溯源的多智能体研判"], size=20, color=RGBColor(0xB8, 0xC6, 0xD4))
 text(s, 1.35, 3.75, 11, 0.5, ["2026 怀柔科学城 AI for Science · OPC 创新挑战赛"], size=15, color=RGBColor(0x8F, 0xA3, 0xB6))
 text(s, 1.35, 4.25, 11, 0.5, ["“揭榜挂帅”赛道 · 拓尔思：多智能体可信研判与证据链溯源"], size=15, color=RGBColor(0x8F, 0xA3, 0xB6))
-text(s, 1.35, 6.3, 11, 0.4, ["揭榜方：多智研判（Claim-Arbiter）团队    |    汇报时间：2026 年 11 月 6 日"], size=13, color=RGBColor(0x8F, 0xA3, 0xB6))
+text(s, 1.35, 6.3, 11, 0.4, [f"揭榜方：{TEAM}    |    汇报时间：2026 年 11 月 6 日"], size=13, color=RGBColor(0x8F, 0xA3, 0xB6))
 
-# ---------- 2 问题 ----------
-s = slide_header("要解决的三个问题", "问题定义")
-bullets(
+# ========== 第二部分 需求理解 ==========
+s = slide_header("需求理解：发榜方点出的四个难点，我们逐条对上", "第二部分 · 需求理解")
+table(
     s,
     [
-        ("证据散、口径乱", "同一事件存在官方通报、媒体转述、自媒体推测三套材料，数字与时点互相矛盾"),
-        ("结论要么过度断言，要么不敢下判断", "模型容易把单方声明当事实，也容易在可判定时含糊其辞"),
-        ("评审要的是可核验", "每条结论必须能下钻到原文段落、逐字定位，且全过程可审计"),
+        ["发榜方原话（宣讲 2026-10-13）", "我们的应对", "对应实现"],
+        ["「主题相关 ≠ 支持」", "初筛后结构化抽取，再按问题事实点选段定级", "初筛 → 抽取 → 挑选员"],
+        ["「结论→证据→来源 三级溯源」", "每条结论可下钻到原文段落，quote 逐字定位", "面板三级下钻 + 提交前自检"],
+        ["「凭什么以这一方为答案」", "五类消解类型 + 少数意见 + 重启条件", "冲突消解记录（resolution.json）"],
+        ["「推理轨迹可视化」", "四层推理图 + 人工改判后即时重算", "面板六页签 + 轨迹留档"],
     ],
-    size=19,
+    widths=[4.1, 4.6, 3.6],
+    y=1.72,
+    size=11,
 )
+text(s, 0.9, 4.55, 11.6, 1.8, [
+    ("覆盖范围：证据抽取与溯源、结论生成、冲突消解、置信度、推理图与人工介入 —— 四难点全覆盖。", {"size": 12, "color": INK}),
+    ("不覆盖：跨专题的实时舆情监控、语料之外的联网核查；样例集只用于冒烟与口径校准，不作为训练数据。",
+     {"size": 12, "color": GREY}),
+], spacing=1.3)
 footer(s, 2)
 
-# ---------- 3 方案总览 ----------
-s = slide_header("方案总览：一条流水线，十个核心环节", "技术架构")
+# ========== 第三部分 方案总览 ==========
+s = slide_header("方案总览：一条流水线，十个环节", "第三部分 · 方案总览")
 steps = [
     ("问题解析", "拆分问题与\n待核互斥说法"),
-    ("段落初筛", "逐段判定相关性\n+ BM25补召回"),
+    ("段落初筛", "逐段判定相关性\n+ BM25 补召回"),
     ("结构化抽取", "事实/时间/主体\n/地点/数值口径"),
     ("同源聚类", "归并同源通稿\n算独立信源数"),
     ("辩护人", "每个说法独立\n成篇互不可见"),
@@ -126,189 +155,214 @@ steps = [
     ("审校员", "七类越界风险\n逐项核查扣分"),
     ("结论校准员", "中高风险越界\n收束回证据边界"),
 ]
-x0, y0, w, h, gap = 0.62, 2.0, 2.24, 1.35, 0.18
+x0, y0, w, h, gap = 0.62, 1.9, 2.24, 1.22, 0.18
 for i, (name, desc) in enumerate(steps):
     col, row = i % 5, i // 5
     x = x0 + col * (w + gap)
-    y = y0 + row * (h + 0.55)
-    b = box(s, x, y, w, h, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-    text(s, x, y + 0.12, w, 0.4, [name], size=13, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
-    text(s, x, y + 0.55, w, 0.7, [desc], size=10, color=GREY, align=PP_ALIGN.CENTER)
-text(s, 0.9, 5.9, 11.8, 0.6, ["全过程写入哈希链审计日志（audit.jsonl），每次模型调用、每份输出文件可校验是否被篡改"], size=14, color=TEAL, bold=True)
+    y = y0 + row * (h + 0.5)
+    box(s, x, y, w, h, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    text(s, x, y + 0.1, w, 0.35, [name], size=12, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
+    text(s, x, y + 0.5, w, 0.62, [desc], size=9, color=GREY, align=PP_ALIGN.CENTER)
+text(s, 0.9, 5.2, 11.8, 0.45, ["核心主张：证据先行、裁决留痕、结论可复算"], size=15, color=TEAL, bold=True)
+text(s, 0.9, 5.72, 11.8, 0.9, [
+    ("关键指标承诺：溯源 100% 可定位 · 置信度可复算 · 全过程写入哈希链审计日志（audit.jsonl）", {"size": 12, "color": INK}),
+], spacing=1.2)
 footer(s, 3)
 
-# ---------- 4 多智能体协同 ----------
-s = slide_header("多智能体协同：角色分离 + 明确的仲裁规则", "评分点 3.1.1")
+# ========== 第四部分 技术路线与创新点 ==========
+s = slide_header("技术路线与创新点：为什么不只是一个「会搜索的模型」", "第四部分 · 关键技术路线")
+table(
+    s,
+    [
+        ["维度", "常见做法", "本方案", "为什么这样做"],
+        ["证据", "RAG 取相似段落", "先初筛再抽取，按问题事实点选段并定级", "相似 ≠ 可引用：实测 BM25 排序 F1 仅 0.20"],
+        ["裁决", "多智能体投票", "时效性→来源优先级→多数投票→语义可信度", "投票会把同源转载当多数"],
+        ["置信度", "模型自评分", "确定性公式 0.35/0.25/0.20/0.20 × R × U", "自评分不可复算，评委无法验证"],
+        ["溯源", "给出处链接", "结论→证据→原文段落，quote 逐字定位", "评审要核验，不是要链接"],
+    ],
+    widths=[1.3, 2.5, 4.6, 3.9],
+    y=1.68,
+    size=10,
+)
+text(s, 0.9, 4.35, 11.6, 2.2, [
+    ("创新点一：把「谁更适合回答」变成可核验的规则", {"size": 14, "bold": True, "color": NAVY}),
+    ("    仲裁不靠模型偏好，按来源等级与独立来源数量裁决；同源转载只算一个来源。", {"size": 12, "color": GREY}),
+    ("创新点二：确定性置信度 + 审校系数", {"size": 14, "bold": True, "color": NAVY}),
+    ("    公式与分项全部输出，评委可现场复算；审校员每指出一项风险就乘一次系数。", {"size": 12, "color": GREY}),
+], spacing=1.15)
+footer(s, 4)
+
+# ========== 第五部分 智能体设计与核心能力 ==========
+s = slide_header("智能体设计：角色分离 + 明确的仲裁规则", "第五部分 · 智能体设计与核心能力")
 bullets(
     s,
     [
         ("角色分离", "辩护人为每个说法各写一篇、互不可见；核查员独立核口径；仲裁者只做裁决，不参与取证"),
         ("汇总规则不是投票", "按 时效性 → 来源优先级 → 多数投票 → 语义可信度 四层依次适用；同源转载只算一个来源"),
         ("可判与不可判分开处理", "子问题逐项判定：无客观记录的写并列，有程序事实的才选边"),
+        ("编排与工具", "每个角色独立调用与缓存；第三方智能体可经 MCP / HTTP 接入并参与仲裁"),
     ],
-    size=18,
+    size=17,
 )
-text(s, 0.9, 5.55, 11.6, 1.2, [
-    ("对比单智能体基线：结论一致率 75.0% → 91.7%；单智能体自报高置信 18/18，实际正确率仅 61%", {"size": 15, "color": ACCENT, "bold": True}),
+text(s, 0.9, 5.5, 11.6, 1.2, [
+    ("对比单智能体基线：结论一致率 75.0% → 91.7%；单智能体自报高置信 18/18，实际正确率仅 61%",
+     {"size": 14, "color": ACCENT, "bold": True}),
 ], spacing=1.2)
-footer(s, 4)
-
-# ---------- 5 三级溯源 ----------
-s = slide_header("三级溯源：结论 → 证据 → 原文段落", "评分点 3.1.2")
-layers = [("结论", "问题的一句话回答\n+ 置信度"), ("关键证据", "支撑 / 冲突\n+ 来源等级"), ("原文段落", "逐字 quote\n+ 高亮定位")]
-for i, (t, d) in enumerate(layers):
-    x = 1.2 + i * 3.9
-    box(s, x, 2.1, 3.0, 1.5, fill=LIGHT, line=TEAL, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-    text(s, x, 2.25, 3.0, 0.5, [t], size=18, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
-    text(s, x, 2.8, 3.0, 0.7, [d], size=12, color=GREY, align=PP_ALIGN.CENTER)
-    if i < 2:
-        text(s, x + 3.05, 2.55, 0.8, 0.5, ["→"], size=26, color=ACCENT, bold=True)
-text(s, 0.9, 4.3, 11.6, 2.0, [
-    ("quote 逐字可定位：提交前自检，定位失败即拦截；样例集 6 个专题 0 条不可定位", {"size": 15, "color": INK}),
-    ("来源等级参与加权：官方程序记录 / 官方表态 / 权威媒体 / 主流媒体 / 当事人自述 / 匿名信源 / 自媒体转述", {"size": 15, "color": INK}),
-], spacing=1.4)
 footer(s, 5)
 
-# ---------- 6 推理轨迹与人工介入 ----------
-s = slide_header("推理轨迹可视化与人工介入", "评分点 3.1.3")
+# ========== 三级溯源 ==========
+s = slide_header("核心能力①　三级溯源：结论 → 证据 → 原文段落", "第五部分 · 智能体设计与核心能力")
+layers = [("结论", "一句话回答\n+ 置信度"), ("关键证据", "支撑 / 冲突\n+ 来源等级"), ("原文段落", "逐字 quote\n+ 高亮定位")]
+for i, (t, d) in enumerate(layers):
+    x = 1.2 + i * 3.9
+    box(s, x, 1.9, 3.0, 1.45, fill=LIGHT, line=TEAL, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    text(s, x, 2.05, 3.0, 0.45, [t], size=17, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
+    text(s, x, 2.58, 3.0, 0.65, [d], size=11, color=GREY, align=PP_ALIGN.CENTER)
+    if i < 2:
+        text(s, x + 3.05, 2.35, 0.8, 0.5, ["→"], size=24, color=ACCENT, bold=True)
+text(s, 0.9, 4.0, 11.6, 2.2, [
+    ("quote 逐字可定位：提交前自检，定位失败即拦截；6 个专题 0 条不可定位", {"size": 13, "color": INK}),
+    ("来源等级参与加权：官方程序记录 / 官方表态 / 权威媒体 / 主流媒体 / 当事人自述 / 匿名信源 / 自媒体转述",
+     {"size": 13, "color": INK}),
+    ("人工可介入：改判证据归属、调整等级后，置信度按同一公式即时重算并留痕", {"size": 13, "color": INK}),
+], spacing=1.35)
+footer(s, 6)
+
+# ========== 推理轨迹 ==========
+s = slide_header("核心能力②　推理轨迹：四层推理图 + 完整发言记录", "第五部分 · 智能体设计与核心能力")
 bullets(
     s,
     [
         ("四层推理图", "结论 → 口径组中间结论 → 说法裁决（采信/排除/并列）→ 证据，冲突点着色、悬停整链高亮"),
-        ("完整推理轨迹", "辩护人、核查员、仲裁者、挑选员、审校员的每一步发言与完整输入输出都在面板里"),
-        ("人工介入", "改判证据归属、调整来源等级、驳回审校风险，置信度按同一公式即时重算，修改留痕可导出"),
+        ("完整轨迹", "辩护人、核查员、仲裁者、挑选员、审校员的每一步发言与完整输入输出都留档"),
+        ("人工介入", "改判、驳回审校风险后置信度即时重算；修改记录可导出供评审核对"),
     ],
-    size=18,
+    size=17,
 )
-footer(s, 6)
+text(s, 0.9, 5.6, 11.6, 0.8, [("面板六页签：推理图 / 证据 / 轨迹 / 冲突消解 / 因果 / 置信度", {"size": 13, "color": TEAL, "bold": True})])
+footer(s, 7)
 
-# ---------- 7 置信度 ----------
-s = slide_header("置信度：确定性公式，评委可当场复算", "评分点 3.2.1 / 3.2.2")
-box(s, 2.0, 1.95, 9.3, 0.95, fill=LIGHT, line=ACCENT, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-text(s, 2.0, 2.15, 9.3, 0.6, ["C = (0.35·S_src + 0.25·S_indep + 0.20·S_consist + 0.20·S_chain) × R × U"],
-     size=17, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
+# ========== 置信度 ==========
+s = slide_header("核心能力③　置信度：确定性公式，评委可当场复算", "第五部分 · 智能体设计与核心能力")
+box(s, 1.9, 1.8, 9.5, 0.85, fill=LIGHT, line=ACCENT, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+text(s, 1.9, 1.96, 9.5, 0.6, ["C = (0.35·S_src + 0.25·S_indep + 0.20·S_consist + 0.20·S_chain) × R × U"],
+     size=15, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
 bullets(
     s,
     [
-        ("三个维度全覆盖", "信源可信度 S_src、证据数量与来源独立性 S_indep、推理链完整性 S_chain，另加口径一致性 S_consist"),
-        ("R 与 U 是扣减项", "R 为审校员七类风险系数，U 为未消解冲突折减；有并列或不可判定时自动降档"),
-        ("逐项代入", "面板给出每一项数值与代入算式，结论到证据逐条可追溯"),
+        ("维度完整", "信源可信度、来源独立性、口径一致性、推理链完整性，四个分项都输出数值"),
+        ("扣减项可解释", "R 为审校员七类风险系数，U 为未消解冲突折减；有并列或不可判定时自动降档"),
+        ("可复算", "面板给出每一项数值与代入算式，评委按公式可算出同一分值"),
     ],
-    y=3.15,
-    size=17,
+    y=2.95,
+    size=15,
 )
-footer(s, 7)
+footer(s, 8)
 
-# ---------- 8 冲突消解 ----------
-s = slide_header("冲突消解：每条冲突都有类型、依据与重启条件", "评分点 3.3.1 / 3.3.2 / 3.3.3")
+# ========== 冲突消解 ==========
+s = slide_header("核心能力④　冲突消解：类型、依据与重启条件", "第五部分 · 智能体设计与核心能力")
 bullets(
     s,
     [
         ("三要素齐全", "冲突点、消解结果、消解理由逐条成对出现，不遗漏任何一处对立说法"),
-        ("四类消解类型", "时效性 / 来源优先级 / 多数投票 / 语义可信度，并写明为何适用该类型、冲突侧缺什么"),
+        ("四类消解类型", "时效性 / 来源优先级 / 多数投票 / 语义可信度，并写明为何适用、冲突侧缺什么"),
         ("保留少数意见", "未被采纳的立场独立记录，并写明重启条件：出现何种新证据时应重新评估"),
     ],
-    size=18,
+    size=17,
 )
-footer(s, 8)
+text(s, 0.9, 5.5, 11.6, 1.2, [
+    ("实测（诚实披露）：冲突召回在「双方各报数字」型题目上偏低（0.14–0.43），在「传闻 vs 官方澄清」型题目上可达 0.79；"
+     "已加入独立的对立面检索作为补漏。", {"size": 12, "color": ACCENT}),
+], spacing=1.2)
+footer(s, 9)
 
-# ---------- 9 因果 ----------
-s = slide_header("因果识别：区分直接因果、间接传导与仅相关", "加分项 4.1.1 / 4.1.2")
+# ========== 因果 ==========
+s = slide_header("核心能力⑤　因果识别：直接因果 / 间接传导 / 仅相关（加分项）", "第五部分 · 智能体设计与核心能力")
 bullets(
     s,
     [
-        ("三类判定", "“X 导致 Y”类结论必须归入直接因果 / 间接传导 / 仅相关之一，并写明判定理由与缺失的中间环节"),
+        ("三类判定", "「X 导致 Y」类结论必须归入三类之一，并写明判定理由与缺失的中间环节"),
         ("证据等级参与加权", "每条证据标注等级，按等级权重 × 证据置信度加权，加独立来源加成后分强/中/弱三档"),
         ("算式随结论输出", "因果证据分给出完整计算式，可复算"),
     ],
-    size=18,
-)
-footer(s, 9)
-
-# ---------- 10 可信性工程 ----------
-s = slide_header("可信性工程：把“可核验”落到工程约束", "工程质量")
-bullets(
-    s,
-    [
-        ("哈希链审计", "每次模型调用、每份输出文件写入 audit.jsonl，可校验是否被篡改"),
-        ("三道回查", "quote 逐字定位回查、结论数字回查（原文不存在的数字强制重写）、字段与样例同构自检"),
-        ("离线可复现", "35 项单元测试不依赖 API；同一输入命中磁盘缓存，重跑不计费"),
-    ],
-    size=18,
+    size=17,
 )
 footer(s, 10)
 
-# ---------- 11 自评结果 ----------
-s = slide_header("自评结果：样例集 6 专题 / 18 题", "效果验证")
-rows = [
-    ("结论一致率（多智能体）", "91.7%", "单智能体基线 75.0%（18 题中 15 一致、3 部分一致）"),
-    ("证据匹配分（32 分制）", "7.67", "评分标准 2.2.1 + 2.4 + 2.5 折算（冲突召回 69.5%）"),
-    ("证据有效率 / 支撑有效率", "81.5% / 88.0%", "含较弱支撑有效率达 89.7%，符合 ≥80% 验收线"),
-    ("高置信度结论正确率", "85.7% / 90.0%", "≥0.8 档 85.7%，≥0.7 档 90.0%，均高于 85% 验收线"),
-    ("引用可定位率与审计通过率", "100%", "6 专题 0 条不可定位，哈希链与打包自检 100% 通过"),
-]
-tbl = s.shapes.add_table(len(rows) + 1, 3, Inches(0.9), Inches(1.95), Inches(11.5), Inches(3.6)).table
-tbl.columns[0].width = Inches(4.2)
-tbl.columns[1].width = Inches(2.0)
-tbl.columns[2].width = Inches(5.3)
-head = ["指标", "结果", "说明"]
-for j, htxt in enumerate(head):
-    cell = tbl.cell(0, j)
-    cell.text = htxt
-    cell.fill.solid()
-    cell.fill.fore_color.rgb = NAVY
-    for p in cell.text_frame.paragraphs:
-        for r in p.runs:
-            r.font.size = Pt(14)
-            r.font.bold = True
-            r.font.color.rgb = WHITE
-            r.font.name = "Microsoft YaHei"
-for i, row in enumerate(rows, start=1):
-    for j, val in enumerate(row):
-        cell = tbl.cell(i, j)
-        cell.text = val
-        cell.fill.solid()
-        cell.fill.fore_color.rgb = WHITE if i % 2 else LIGHT
-        for p in cell.text_frame.paragraphs:
-            for r in p.runs:
-                r.font.size = Pt(13)
-                r.font.name = "Microsoft YaHei"
-                r.font.color.rgb = ACCENT if j == 1 else INK
-                r.font.bold = j == 1
-text(s, 0.9, 5.85, 11.5, 0.5, ["以上为自建样例集上的自评，正式测试集由赛方统一评测"], size=12, color=GREY)
+# ========== 第六部分 实测效果 ==========
+s = slide_header("实测效果与验证：三项硬指标全绿", "第六部分 · 实测效果与验证")
+table(
+    s,
+    [
+        ["指标", "结果", "测试方法与说明"],
+        ["结论一致率（多智能体）", "91.7%", "单智能体基线 75.0%（18 题中 15 一致、3 部分一致）"],
+        ["证据匹配分（32 分制）", "7.67", "评分标准 2.2.1 + 2.4 + 2.5 折算（冲突召回 69.5%）"],
+        ["证据有效率 / 支撑有效率", "81.5% / 88.0%", "含较弱支撑有效率达 89.7%，符合 ≥80% 验收线"],
+        ["高置信度结论正确率", "85.7% / 90.0%", "≥0.8 档 85.7%，≥0.7 档 90.0%，均高于 85% 验收线"],
+        ["引用可定位率 / 审计通过率", "100%", "6 专题 0 条不可定位，哈希链与打包自检 100% 通过"],
+    ],
+    widths=[3.6, 2.6, 6.1],
+    y=1.7,
+    size=11,
+)
+text(s, 0.9, 4.85, 11.6, 1.7, [
+    ("测试方法：固定随机种子，同一输入命中磁盘缓存可重复执行；离线冒烟 35 项单元测试不依赖 API。", {"size": 11, "color": GREY}),
+    ("已知短板：字段级准确率（主体/实体）与标准标注口径仍有差距；大语料专题的证据选段会明显下降。已列入下一阶段改造。",
+     {"size": 11, "color": ACCENT}),
+], spacing=1.3)
 footer(s, 11)
 
-# ---------- 12 Demo ----------
-s = slide_header("Demo 演示：3 分钟主线", "现场演示")
-box(s, 0.9, 1.95, 11.5, 3.5, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-text(s, 0.9, 2.4, 11.5, 1.0, ["【此处嵌入录屏：操作台 → 推理图 → 三级下钻 → 冲突消解 → 置信度 → 人工介入】"],
-     size=16, color=GREY, align=PP_ALIGN.CENTER)
-text(s, 0.9, 3.5, 11.5, 1.4, ["主线：柬泰边境争端「谁先开火」—— 该题同时具备并列不可判定、冲突消解、少数意见与重启条件"],
-     size=14, color=INK, align=PP_ALIGN.CENTER)
-text(s, 0.9, 5.65, 11.5, 0.9, ["现场备选：本地 console + 已跑好的运行结果，断网也可演示（模型结果走磁盘缓存）"],
-     size=13, color=TEAL, bold=True)
+# ========== 第七部分 交付与实施计划 ==========
+s = slide_header("交付与实施计划", "第七部分 · 交付与实施计划")
+table(
+    s,
+    [
+        ["阶段", "时间", "交付物"],
+        ["响应发榜", "10.28 – 11.4", "榜单需求拆解、样例集复现、评分口径对齐"],
+        ["方案与彩排", "11.5 前", "技术方案 PPT + PDF、Demo 录屏、现场环境预置"],
+        ["闭门路演", "11.6", "15 分钟讲解 + Demo 演示 + 答辩"],
+        ["赛后交付", "揭榜后 2 周", "容器化部署包、运行手册、复现脚本与测试报告"],
+    ],
+    widths=[2.1, 2.6, 7.6],
+    y=1.7,
+    size=11,
+)
+text(s, 0.9, 4.55, 11.6, 2.0, [
+    ("人力配置：算法 2 人（流水线与提示词）、工程 2 人（面板与部署）、评测 1 人（口径校对）", {"size": 12, "color": INK}),
+    ("风险与对策：模型接口不稳定 → 多端点可切换 + 结果缓存；现场断网 → 本地缓存可离线演示", {"size": 12, "color": INK}),
+    ("需发榜方配合：测试集下发时间、评测口径确认、现场网络与账号", {"size": 12, "color": INK}),
+], spacing=1.3)
 footer(s, 12)
 
-# ---------- 13 工程化与交付 ----------
-s = slide_header("工程化与可交付性", "落地能力")
+# ========== 第八部分 团队与资源 ==========
+s = slide_header("团队与资源", "第八部分 · 团队与资源")
 bullets(
     s,
     [
-        ("两条部署路径", "现场演示用 Windows 一键脚本；服务器用 Docker Compose，带访问密码"),
-        ("可扩展的智能体接入", "第三方智能体经 MCP / HTTP 接入并参与仲裁；本系统也可作为 MCP 服务器对外提供研判能力"),
-        ("成本可控", "6 专题全量约 1.5M token，结果有缓存；换模型只改配置，不改代码"),
+        ("团队构成", f"{TEAM}，算法、工程、评测三类角色齐备，具备情报分析与大模型应用落地经验"),
+        ("分工协作", "算法负责流水线与提示词；工程负责面板、部署与运维；评测负责口径校准与回归测试"),
+        ("技术栈匹配", "Python + OpenAI 兼容客户端；DeepSeek / Gemini 多端点可切换；Docker 一键部署"),
+        ("资源匹配", "开发机、测试账号、样例集与 5 个自建练习集均已就绪；路演现场自带环境与备用 Demo"),
     ],
-    size=18,
+    size=16,
 )
+text(s, 0.9, 5.65, 11.6, 0.8, [("（此处补：成员姓名、所属单位、与榜单相关的项目经历 2–3 项）", {"size": 12, "color": GREY})])
 footer(s, 13)
 
-# ---------- 14 结束 ----------
-s = prs.slides.add_slide(BLANK)
-box(s, 0, 0, 13.333, 7.5, fill=NAVY)
-text(s, 1.0, 2.6, 11.3, 0.9, ["可信，因为每一步都能被指回去"], size=34, color=WHITE, bold=True)
-text(s, 1.0, 3.6, 11.3, 0.6, ["结论 → 证据 → 原文段落 → 审计日志"], size=18, color=RGBColor(0xB8, 0xC6, 0xD4))
-text(s, 1.0, 5.2, 11.3, 0.5, ["揭榜方：多智研判（Claim-Arbiter）团队"], size=14, color=RGBColor(0x8F, 0xA3, 0xB6))
+# ========== 现场 Demo（最后一页） ==========
+s = slide_header("现场 Demo", "现场 Demo")
+box(s, 0.9, 1.65, 11.5, 3.25, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+text(s, 0.9, 2.05, 11.5, 1.0, ["【嵌入录屏：操作台 → 推理图 → 三级下钻 → 冲突消解 → 置信度 → 人工介入】"],
+     size=15, color=GREY, align=PP_ALIGN.CENTER)
+text(s, 0.9, 3.0, 11.5, 1.3, ["主线：柬泰边境争端「谁先开火」—— 该题同时具备并列不可判定、冲突消解、少数意见与重启条件"],
+     size=13, color=INK, align=PP_ALIGN.CENTER)
+text(s, 0.9, 5.15, 11.5, 1.2, [
+    ("演示覆盖验收关键点：三级溯源可下钻、冲突有消解依据、置信度可复算、人工改判后即时重算",
+     {"size": 12, "color": TEAL, "bold": True}),
+    ("现场备选：本地 console + 已跑好的运行结果，断网也可演示（模型结果走磁盘缓存）", {"size": 12, "color": GREY}),
+], spacing=1.25)
+footer(s, 14)
 
 out = "docs/技术方案-多智能体可信研判与证据链溯源.pptx"
 prs.save(out)
-print("saved", out, "slides:", len(prs.slides.__iter__.__self__._sldIdLst))
+print("saved", out, "slides:", len(prs.slides._sldIdLst))
