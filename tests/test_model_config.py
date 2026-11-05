@@ -39,9 +39,13 @@ class ModelConfigTest(unittest.TestCase):
 
     def test_provider_without_thinking_sends_no_vendor_params(self):
         # 写 {} 而不是留空：留空会回落到 DUOZHI_LLM_EXTRA，把 DeepSeek 的参数发给别家
-        mc.apply({"keys": {"openai": "sk-o"}, "roles": [{"role": "SCREEN", "provider": "openai", "thinking": True}]})
+        mc.apply({"keys": {"anthropic": "sk-a"}, "roles": [{"role": "SCREEN", "provider": "anthropic", "thinking": True}]})
         self.assertEqual(os.environ["DUOZHI_SCREEN_EXTRA"], "{}")
         self.assertEqual(os.environ["DUOZHI_SCREEN_MAX_TOKENS"], "16384")
+        mc.apply({"keys": {"openai": "sk-o"}, "roles": [{"role": "SCREEN", "provider": "openai", "thinking": False}]})
+        self.assertEqual(os.environ["DUOZHI_SCREEN_EXTRA"], "{}")
+        mc.apply({"keys": {"openai": "sk-o"}, "roles": [{"role": "SCREEN", "provider": "openai", "thinking": True}]})
+        self.assertEqual(json.loads(os.environ["DUOZHI_SCREEN_EXTRA"]), {"reasoning_effort": "medium"})
 
     def test_missing_key_reported_and_not_borrowed(self):
         mc.KEYS["deepseek"] = "sk-d"

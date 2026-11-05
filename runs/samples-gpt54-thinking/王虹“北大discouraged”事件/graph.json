@@ -1,0 +1,2180 @@
+[
+ {
+  "question_id": "q_001",
+  "nodes": [
+   {
+    "id": "q_001",
+    "type": "question",
+    "label": "王虹说的 discouraged 原意指什么？是北大的教学环境/特定教师让她气馁？"
+   },
+   {
+    "id": "q_001/C",
+    "type": "conclusion",
+    "label": "王虹所说discouraged，公开证据更支持其原意是大学阶段数学‘突然变难’、需长期努力与自律带来的受挫，并非明指北大的教学环境或特定教师。公众把它归因于环境，现属推测。",
+    "confidence": 0.939,
+    "tier": "高"
+   },
+   {
+    "id": "q_001/G1",
+    "type": "intermediate",
+    "label": "就IMU原话原意看，discouraged主要指大学阶段面对数学变难与长期学习过程的受挫，不足以认定是北大的教学环境或特定教师让她气馁。",
+    "status": "decided"
+   },
+   {
+    "id": "q_001/B",
+    "type": "claim",
+    "label": "王虹所说的 discouraged 原意并非指北大的教学环境或特定教师让她气馁",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/A",
+    "type": "claim",
+    "label": "王虹所说的 discouraged 原意指北大的教学环境或特定教师让她气馁",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "适用来源优先：B有IMU原始引语与王虹后续本人专访，来源高于A侧的媒体语义分析、公众推测和转述。A被排除是因缺少王虹本人或原始记录把discouraged直接归因于北大教学环境或特定教师；且现有一手材料反而显示北大师兄老师曾给予支持、学习氛围‘特别好’。"
+   },
+   {
+    "id": "q_001/doc_001#p1",
+    "type": "evidence",
+    "para_id": "doc_001#p1",
+    "doc_id": "doc_001",
+    "label": "王虹在国际数学联盟官方访谈视频中用英语分享了自己早期求学阶段面对困难时的真实感受，是“discouraged”言论的原始出处之一。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_003#p3",
+    "type": "evidence",
+    "para_id": "doc_003#p3",
+    "doc_id": "doc_003",
+    "label": "王虹转系到北大数院时得到了师兄和老师的支持和鼓励，特别是宋春伟老师的鼓励增强了她转系信心。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_003#p4",
+    "type": "evidence",
+    "para_id": "doc_003#p4",
+    "doc_id": "doc_003",
+    "label": "王虹认为北大数院07级学习氛围特别好，大家互相帮助，组织讨论班，学习环境积极。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_004#p10",
+    "type": "evidence",
+    "para_id": "doc_004#p10",
+    "doc_id": "doc_004",
+    "label": "discouraged是被动动词，语境关系性强，容易让人联想到特定人或环境在discourage你。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_004#p5",
+    "type": "evidence",
+    "para_id": "doc_004#p5",
+    "doc_id": "doc_004",
+    "label": "王虹本科时数学变难，需要努力和自律才能学会，过程花费时间让她感到有点discouraged。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_004#p7",
+    "type": "evidence",
+    "para_id": "doc_004#p7",
+    "doc_id": "doc_004",
+    "label": "社交媒体对王虹本科时期discouraged的归因产生了不同解读，部分人推测可能与学习环境有关。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_007#p1",
+    "type": "evidence",
+    "para_id": "doc_007#p1",
+    "doc_id": "doc_007",
+    "label": "王虹表示北大数院的训练让她有扎实基本功和好的学习习惯，增强了学习底气。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_007#p3",
+    "type": "evidence",
+    "para_id": "doc_007#p3",
+    "doc_id": "doc_007",
+    "label": "王虹称北大数院学习氛围好，老师宋春伟鼓励她，增加了转入数院的信心。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_007#p7",
+    "type": "evidence",
+    "para_id": "doc_007#p7",
+    "doc_id": "doc_007",
+    "label": "王虹认为长时间没有满意成果是常态，迷茫焦虑是普遍经历。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_010#p4",
+    "type": "evidence",
+    "para_id": "doc_010#p4",
+    "doc_id": "doc_010",
+    "label": "王虹回忆大学时数学变难，感到有点气馁（discouraged），引发网络热议。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_012#p3",
+    "type": "evidence",
+    "para_id": "doc_012#p3",
+    "doc_id": "doc_012",
+    "label": "王虹在北大数学学院转系时得到了师兄和老师的支持与鼓励，特别是宋春伟老师的鼓励增强了她转系信心。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_015#p10",
+    "type": "evidence",
+    "para_id": "doc_015#p10",
+    "doc_id": "doc_015",
+    "label": "discouraged是动词被动语态，语境关系性强，容易让人联想到特定人或环境导致气馁，引发讨论。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_015#p12",
+    "type": "evidence",
+    "para_id": "doc_015#p12",
+    "doc_id": "doc_015",
+    "label": "讨论指出理科院系存在厌女环境，北大数学研究机构女性比例极低，教育系统被认为是主要讨论对象，有观点认为王虹是在国外环境才被鼓励。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_015#p5",
+    "type": "evidence",
+    "para_id": "doc_015#p5",
+    "doc_id": "doc_015",
+    "label": "王虹在大学本科阶段数学变难，需要努力和自律，过程中感到有些气馁（discouraged），该词被媒体引用说明她也会感到沮丧。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_015#p7",
+    "type": "evidence",
+    "para_id": "doc_015#p7",
+    "doc_id": "doc_015",
+    "label": "公众推测王虹本科时期的discouraged可能不仅源于数学难度，也可能与学习环境有关，引发更多讨论。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_017#p1",
+    "type": "evidence",
+    "para_id": "doc_017#p1",
+    "doc_id": "doc_017",
+    "label": "王虹在获奖采访中提及在北大求学期间感到有点受挫，该言论引发对中国高等教育环境及唯成绩论的讨论，与北大官方宣传存在张力。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_029#p12",
+    "type": "evidence",
+    "para_id": "doc_029#p12",
+    "doc_id": "doc_029",
+    "label": "王虹在北大有压力和沮丧，但这与被埋没无关，多位老师为她写推荐信，她选择出国深造是合适选择。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_029#p6",
+    "type": "evidence",
+    "para_id": "doc_029#p6",
+    "doc_id": "doc_029",
+    "label": "王虹在北大感到discouraged是面对高难度数学的正常情绪表达，不是北大教学环境或教师导致。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_034#p2",
+    "type": "evidence",
+    "para_id": "doc_034#p2",
+    "doc_id": "doc_034",
+    "label": "王虹在北大面临全方位碾压的环境，陷入严重自我怀疑，毕业后选择远赴国外。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_001/doc_035#p1",
+    "type": "evidence",
+    "para_id": "doc_035#p1",
+    "doc_id": "doc_035",
+    "label": "王虹获奖后“discouraged”被部分人过度解读，成为公共话题。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_001/doc_035#p10",
+    "type": "evidence",
+    "para_id": "doc_035#p10",
+    "doc_id": "doc_035",
+    "label": "王虹表示大学时数学变难，感到discouraged，但未指明是北大教学环境导致。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_001/doc_035#p11",
+    "type": "evidence",
+    "para_id": "doc_035#p11",
+    "doc_id": "doc_035",
+    "label": "王虹描述自己在大学时数学学习困难，感到气馁，但并未指明是北大的教学环境或教师导致。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_035#p12",
+    "type": "evidence",
+    "para_id": "doc_035#p12",
+    "doc_id": "doc_035",
+    "label": "王虹强调北大数学训练对她坚定选择数学研究方向的支撑，未指责北大教学环境或教师。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_035#p9",
+    "type": "evidence",
+    "para_id": "doc_035#p9",
+    "doc_id": "doc_035",
+    "label": "王虹在国际数学联盟短片中没有提及任何学校。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_001/doc_037#p12",
+    "type": "evidence",
+    "para_id": "doc_037#p12",
+    "doc_id": "doc_037",
+    "label": "王虹所说的discouraged引发了广泛讨论，涉及教育系统和社会环境，但并未明确指北大教学环境或特定教师让她气馁。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_037#p2",
+    "type": "evidence",
+    "para_id": "doc_037#p2",
+    "doc_id": "doc_037",
+    "label": "王虹在得奖采访中提到在北大学习期间感到discouraged一词引发广泛关注。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_037#p5",
+    "type": "evidence",
+    "para_id": "doc_037#p5",
+    "doc_id": "doc_037",
+    "label": "王虹说大学时数学变难，感到有些气馁，媒体引用此说明她和大多数人一样会感到沮丧。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_037#p6",
+    "type": "evidence",
+    "para_id": "doc_037#p6",
+    "doc_id": "doc_037",
+    "label": "王虹在巴黎综合理工学院采访中说导师鼓励她遇到问题可求助，感到安心。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_037#p7",
+    "type": "evidence",
+    "para_id": "doc_037#p7",
+    "doc_id": "doc_037",
+    "label": "有人推测王虹本科时期discouraged可能部分源于学习环境，引发讨论。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_038#p10",
+    "type": "evidence",
+    "para_id": "doc_038#p10",
+    "doc_id": "doc_038",
+    "label": "discouraged是被动动词，语境关系性强，容易让人联想到特定人或环境的影响。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_038#p12",
+    "type": "evidence",
+    "para_id": "doc_038#p12",
+    "doc_id": "doc_038",
+    "label": "讨论指出理科院系存在厌女环境，北大数学研究中心女性比例极低，教育系统被认为是主要discouraged来源之一。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_038#p5",
+    "type": "evidence",
+    "para_id": "doc_038#p5",
+    "doc_id": "doc_038",
+    "label": "王虹在大学本科时感到数学变难，需要努力和自律，感到有些discouraged。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_038#p7",
+    "type": "evidence",
+    "para_id": "doc_038#p7",
+    "doc_id": "doc_038",
+    "label": "王虹强调“第一次”感到discouraged，引发对其discouraged原因的讨论，包括是否与学习环境有关。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_046#p6",
+    "type": "evidence",
+    "para_id": "doc_046#p6",
+    "doc_id": "doc_046",
+    "label": "王虹在北大感到discouraged是面对高难度数学的正常情绪，但被流量逻辑放大解读为北大让她丧失兴趣。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_051#p2",
+    "type": "evidence",
+    "para_id": "doc_051#p2",
+    "doc_id": "doc_051",
+    "label": "王虹进入北大数院后感到边缘，长期觉得自己能生存下来就不错了。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_051#p4",
+    "type": "evidence",
+    "para_id": "doc_051#p4",
+    "doc_id": "doc_051",
+    "label": "王虹意识到选择的道路并不意味着自己属于这里。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_054#p1",
+    "type": "evidence",
+    "para_id": "doc_054#p1",
+    "doc_id": "doc_054",
+    "label": "公众对王虹“discouraged”感受强烈代入，反映普通学生对顶尖学府竞争压力的焦虑。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_056#p1",
+    "type": "evidence",
+    "para_id": "doc_056#p1",
+    "doc_id": "doc_056",
+    "label": "王虹“discouraged”言论引发关于精英教育和心理健康的辩论，官方试图淡化冲突。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_059#p10",
+    "type": "evidence",
+    "para_id": "doc_059#p10",
+    "doc_id": "doc_059",
+    "label": "王虹说大学数学变难，学习需努力和纪律，感到气馁，但未指北大或教师。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_059#p9",
+    "type": "evidence",
+    "para_id": "doc_059#p9",
+    "doc_id": "doc_059",
+    "label": "王虹未提及任何学校与“discouraged”相关。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_064#p6",
+    "type": "evidence",
+    "para_id": "doc_064#p6",
+    "doc_id": "doc_064",
+    "label": "王虹表示北大给予了她很多数学训练，虽然同学很厉害，但她没有因此气馁。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_073#p2",
+    "type": "evidence",
+    "para_id": "doc_073#p2",
+    "doc_id": "doc_073",
+    "label": "澄清谣言称王虹在北大成绩平平、被冷遇、老师不愿写推荐信等说法不实。",
+    "confidence": 0.7
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_001/C",
+    "to": "q_001",
+    "type": "answers"
+   },
+   {
+    "from": "q_001/G1",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/B",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/A",
+    "to": "q_001/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_001/doc_001#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_003#p3",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_003#p4",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_004#p10",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_004#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_004#p7",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_004#p7",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_007#p1",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_007#p3",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_007#p7",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_012#p3",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_015#p10",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_015#p12",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_015#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_015#p7",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_017#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_029#p12",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_029#p6",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_034#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p10",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p11",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p12",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_035#p9",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_037#p12",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_037#p2",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_037#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_037#p6",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_037#p7",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_038#p10",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_038#p12",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_038#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_038#p7",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_046#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_051#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_051#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_054#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_056#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_059#p10",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_059#p9",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_064#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_073#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_003#p4",
+    "doc_004#p5",
+    "doc_001#p1",
+    "doc_015#p5",
+    "doc_010#p4",
+    "doc_029#p6",
+    "doc_046#p6",
+    "doc_035#p10",
+    "doc_059#p10",
+    "doc_064#p6"
+   ],
+   "conflict": [
+    "doc_017#p1",
+    "doc_015#p12",
+    "doc_037#p7",
+    "doc_038#p7",
+    "doc_034#p2"
+   ]
+  }
+ },
+ {
+  "question_id": "q_002",
+  "nodes": [
+   {
+    "id": "q_002",
+    "type": "question",
+    "label": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等是否属实？"
+   },
+   {
+    "id": "q_002/C",
+    "type": "conclusion",
+    "label": "不属实或至少无可核查证据支持：公开信息显示王虹获数院多位教师推荐信，成绩具备保研资格但因计划出国未参加保研，且参加了2011届毕业合照。",
+    "confidence": 0.807,
+    "tier": "中"
+   },
+   {
+    "id": "q_002/G1",
+    "type": "intermediate",
+    "label": "‘北大无人肯写推荐信’不属实。现有公开信息显示，王虹赴法留学至少获得北大数院多位教师及地空学院雷军的推荐信。",
+    "status": "decided"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法不属实或无可核查证据",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法属实",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "适用来源优先：A主要依据网传、‘有消息称’与网友发帖，B有北大数院原院长采访及学院口径。被排除方缺少任何原始拒写记录、申请材料链条或具名被拒证言，且被后续具名推荐人信息直接反驳。"
+   },
+   {
+    "id": "q_002/G2",
+    "type": "intermediate",
+    "label": "‘因绩点不足未保研’不属实。可确定的是，王虹以其成绩具备保研资格，未参加保研的公开解释是计划出国学习。",
+    "status": "decided"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法不属实或无可核查证据",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法属实",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "适用来源优先：B有原院长就保研规则与王虹情况的明确说明，并有2011年优秀毕业生表彰决定旁证；A仅是网友关于‘绩点不足未保研’的传言。被排除方缺少推免资格审核结果、排名或院系不具资格记录。"
+   },
+   {
+    "id": "q_002/G3",
+    "type": "intermediate",
+    "label": "‘缺席毕业合照’不属实。公开证据显示，王虹参加了北大数院2011届毕业相关合影。",
+    "status": "decided"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法不属实或无可核查证据",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法属实",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "适用来源优先：B有前院长接受采访的明确表述，以及毕业班级合影、与校领导分批合影的照片指认；A仅为网传。被排除方缺少缺席名单、现场记录或任何客观材料证明其未参加。"
+   },
+   {
+    "id": "q_002/G4",
+    "type": "intermediate",
+    "label": "流传的‘北大无人肯写推荐信’‘因绩点不足未保研’‘缺席毕业合照’整体上不属实，或至少无可核查证据支持其属实。",
+    "status": "decided"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法不属实或无可核查证据",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法属实",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "适用来源优先：三项具体传言均被后续学院/原院长口径、权威媒体采访及部分程序性材料反驳；A整体建立在网传叙事上。被排除方同时缺少拒写推荐信记录、未获保研资格记录、缺席合照记录。"
+   },
+   {
+    "id": "q_002/doc_004#p2",
+    "type": "evidence",
+    "para_id": "doc_004#p2",
+    "doc_id": "doc_004",
+    "label": "王虹在北大学习期间感到灰心泄气，该情绪引发公众广泛讨论。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_004#p9",
+    "type": "evidence",
+    "para_id": "doc_004#p9",
+    "doc_id": "doc_004",
+    "label": "高考状元进入北大后面临较大挫折感，竞赛出身学生更受瞩目。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_007#p1",
+    "type": "evidence",
+    "para_id": "doc_007#p1",
+    "doc_id": "doc_007",
+    "label": "北大数院专访中王虹称北大数院训练扎实，养成良好学习习惯。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_007#p3",
+    "type": "evidence",
+    "para_id": "doc_007#p3",
+    "doc_id": "doc_007",
+    "label": "宋春伟老师鼓励王虹，增强其转入北大数院的信心。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_007#p4",
+    "type": "evidence",
+    "para_id": "doc_007#p4",
+    "doc_id": "doc_007",
+    "label": "王虹称北大数院训练让她有扎实基本功和良好学习习惯。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_007#p5",
+    "type": "evidence",
+    "para_id": "doc_007#p5",
+    "doc_id": "doc_007",
+    "label": "王虹介绍北大数院学生大三开始选研究生课，基础扎实。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_010#p5",
+    "type": "evidence",
+    "para_id": "doc_010#p5",
+    "doc_id": "doc_010",
+    "label": "有消息称王虹在北大数学科学学院遭冷落，无人肯写推荐信，缺席毕业合照，因绩点不足未保研等传闻真假难辨。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_010#p7",
+    "type": "evidence",
+    "para_id": "doc_010#p7",
+    "doc_id": "doc_010",
+    "label": "北大数学科学学院至少三名教师为王虹写了推荐信，王虹成绩符合保研但选择出国深造。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_010#p8",
+    "type": "evidence",
+    "para_id": "doc_010#p8",
+    "doc_id": "doc_010",
+    "label": "王虹是北大数学科学学院2011年49名优秀毕业生之一，北大回应显示她得到相当多支持。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_011#p1",
+    "type": "evidence",
+    "para_id": "doc_011#p1",
+    "doc_id": "doc_011",
+    "label": "北大数院原院长陈大岳澄清王虹在北大数学科学学院的求学经历中不存在不实传言。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_011#p10",
+    "type": "evidence",
+    "para_id": "doc_011#p10",
+    "doc_id": "doc_011",
+    "label": "雷军帮王虹协调选课并写了赴法留学推荐信，王虹后来赴美读博并获得菲尔兹奖。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_011#p2",
+    "type": "evidence",
+    "para_id": "doc_011#p2",
+    "doc_id": "doc_011",
+    "label": "王虹赴法留学获得北大数学科学学院多位教师推荐信，且申请出国时也得到其他老师推荐。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_011#p3",
+    "type": "evidence",
+    "para_id": "doc_011#p3",
+    "doc_id": "doc_011",
+    "label": "王虹具备保研资格，但因选择出国学习未参加保研。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_011#p6",
+    "type": "evidence",
+    "para_id": "doc_011#p6",
+    "doc_id": "doc_011",
+    "label": "北大地空学院班主任雷军为王虹撰写赴法留学推荐信，王虹毕业前曾感谢雷军老师。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_029#p2",
+    "type": "evidence",
+    "para_id": "doc_029#p2",
+    "doc_id": "doc_029",
+    "label": "网络上流传王虹在北大数院成绩平平、老师不愿写推荐信、缺席毕业合照等传言，但这些传言被质疑为不实。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_029#p7",
+    "type": "evidence",
+    "para_id": "doc_029#p7",
+    "doc_id": "doc_029",
+    "label": "北大数学科学学院的王立中、田青春、王福正三位老师都为王虹写了推荐信。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_030#p1",
+    "type": "evidence",
+    "para_id": "doc_030#p1",
+    "doc_id": "doc_030",
+    "label": "北大数院原院长澄清王虹曾获评优秀毕业生，数院多位教师为她写留学推荐信。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_030#p3",
+    "type": "evidence",
+    "para_id": "doc_030#p3",
+    "doc_id": "doc_030",
+    "label": "北大地空学院披露王虹班主任雷军为其本科毕业前写赴法国留学推荐信。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_030#p7",
+    "type": "evidence",
+    "para_id": "doc_030#p7",
+    "doc_id": "doc_030",
+    "label": "雷军称自己帮王虹协调选课并写赴法留学推荐信，王虹硕士毕业后回校告知将赴美读博。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_035#p2",
+    "type": "evidence",
+    "para_id": "doc_035#p2",
+    "doc_id": "doc_035",
+    "label": "王虹拍了本科毕业照，照片中有她的身影，反驳其缺席毕业合照的说法。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_035#p4",
+    "type": "evidence",
+    "para_id": "doc_035#p4",
+    "doc_id": "doc_035",
+    "label": "王虹赴法留学的推荐信由北大地空学院雷军及数院王立中、王福正等老师提供。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_035#p7",
+    "type": "evidence",
+    "para_id": "doc_035#p7",
+    "doc_id": "doc_035",
+    "label": "北大数院2011届269名毕业生中，王虹是49名优秀毕业生之一，具备保研资格但因出国未参加保研。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_039#p1",
+    "type": "evidence",
+    "para_id": "doc_039#p1",
+    "doc_id": "doc_039",
+    "label": "北大数院原院长陈大岳证实王虹是2011届优秀毕业生，且获得多位老师推荐信赴法留学。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_039#p2",
+    "type": "evidence",
+    "para_id": "doc_039#p2",
+    "doc_id": "doc_039",
+    "label": "王虹申请出国时得到了北大数院多位老师的推荐信。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_039#p3",
+    "type": "evidence",
+    "para_id": "doc_039#p3",
+    "doc_id": "doc_039",
+    "label": "王虹以成绩具备保研资格，但选择出国学习未参加保研。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_046#p3",
+    "type": "evidence",
+    "para_id": "doc_046#p3",
+    "doc_id": "doc_046",
+    "label": "网络传言称王虹成绩平平、老师不愿写推荐信、缺席毕业合照等均为断章取义。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_046#p7",
+    "type": "evidence",
+    "para_id": "doc_046#p7",
+    "doc_id": "doc_046",
+    "label": "王虹申请法国留学时，地空学院大一班主任写了推荐信。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_046#p8",
+    "type": "evidence",
+    "para_id": "doc_046#p8",
+    "doc_id": "doc_046",
+    "label": "北大数院多位老师为王虹写了推荐信，她具备保研资格但选择出国。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_048#p1",
+    "type": "evidence",
+    "para_id": "doc_048#p1",
+    "doc_id": "doc_048",
+    "label": "北大数学科学学院前院长陈大岳称王虹如期参加毕业合照，且有三位老师为其写过留学推荐信。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_048#p2",
+    "type": "evidence",
+    "para_id": "doc_048#p2",
+    "doc_id": "doc_048",
+    "label": "王虹曾获北大数院2011届优秀毕业生，赴法留学时获多位老师推荐信，未参加保研因计划出国。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_048#p3",
+    "type": "evidence",
+    "para_id": "doc_048#p3",
+    "doc_id": "doc_048",
+    "label": "网友曾发帖称王虹成绩不突出、绩点末位、无人写推荐信、缺席毕业合照等言论引发争议。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_048#p4",
+    "type": "evidence",
+    "para_id": "doc_048#p4",
+    "doc_id": "doc_048",
+    "label": "王虹2007年入北大地球与空间科学学院，后转入数学科学学院，2011年获数学学士学位。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_048#p5",
+    "type": "evidence",
+    "para_id": "doc_048#p5",
+    "doc_id": "doc_048",
+    "label": "北大地球与空间科学学院雷军老师为王虹撰写过推荐信。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_048#p7",
+    "type": "evidence",
+    "para_id": "doc_048#p7",
+    "doc_id": "doc_048",
+    "label": "陈大岳介绍王虹成绩具备保研资格，但她选择出国学习未参加保研。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_048#p8",
+    "type": "evidence",
+    "para_id": "doc_048#p8",
+    "doc_id": "doc_048",
+    "label": "2011年7月4日，北京大学数学科学学院表彰王虹为优秀毕业生。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_002/doc_050#p1",
+    "type": "evidence",
+    "para_id": "doc_050#p1",
+    "doc_id": "doc_050",
+    "label": "北大数院原院长陈大岳接受专访，否认网络上关于王虹求学经历的不实传言。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_050#p2",
+    "type": "evidence",
+    "para_id": "doc_050#p2",
+    "doc_id": "doc_050",
+    "label": "王虹赴法留学获得数学科学学院多位教师推荐信，并曾跟随王立中老师进行本科科研。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_050#p3",
+    "type": "evidence",
+    "para_id": "doc_050#p3",
+    "doc_id": "doc_050",
+    "label": "王虹申请出国时得到北大多位老师推荐信，陈大岳称老师们对其有充分了解和认可。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_050#p4",
+    "type": "evidence",
+    "para_id": "doc_050#p4",
+    "doc_id": "doc_050",
+    "label": "北大数院介绍王虹具备保研资格，因计划出国学习未参加保研。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_050#p5",
+    "type": "evidence",
+    "para_id": "doc_050#p5",
+    "doc_id": "doc_050",
+    "label": "北大数院2011届毕业班级合影中有王虹。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_050#p6",
+    "type": "evidence",
+    "para_id": "doc_050#p6",
+    "doc_id": "doc_050",
+    "label": "北大数院2011届毕业生与校领导合影中有王虹。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_059#p2",
+    "type": "evidence",
+    "para_id": "doc_059#p2",
+    "doc_id": "doc_059",
+    "label": "王虹参加了本科毕业合照，照片中有她的身影。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_059#p3",
+    "type": "evidence",
+    "para_id": "doc_059#p3",
+    "doc_id": "doc_059",
+    "label": "本科毕业留学推荐信通常需要多封，且老师一般不会为难学生。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_059#p4",
+    "type": "evidence",
+    "para_id": "doc_059#p4",
+    "doc_id": "doc_059",
+    "label": "王虹赴法留学推荐信由北大地空学院和数院多位老师撰写。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_059#p5",
+    "type": "evidence",
+    "para_id": "doc_059#p5",
+    "doc_id": "doc_059",
+    "label": "田青春老师给袁新意、张伟等人写过推荐信，王虹绩点具体情况不明但至少中上水平。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_059#p6",
+    "type": "evidence",
+    "para_id": "doc_059#p6",
+    "doc_id": "doc_059",
+    "label": "王虹毕业时被评为院级优秀毕业生，成绩有大幅提升，选择出国留学未占保研名额。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_059#p7",
+    "type": "evidence",
+    "para_id": "doc_059#p7",
+    "doc_id": "doc_059",
+    "label": "北大数院2011届269名毕业生中，王虹是49名优秀毕业生之一，具备保研资格但因计划出国未参加保研，获奖感言无感谢北大属假。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_063#p3",
+    "type": "evidence",
+    "para_id": "doc_063#p3",
+    "doc_id": "doc_063",
+    "label": "北大回应称王虹并非绩点末位，数学系未拒绝写推荐信，未缺席毕业合照，得到过相当多支持。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_064#p1",
+    "type": "evidence",
+    "para_id": "doc_064#p1",
+    "doc_id": "doc_064",
+    "label": "北大数学科学学院原院长回应王虹成绩不突出、未参与毕业照、数学系不给写推荐信等传闻。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_064#p2",
+    "type": "evidence",
+    "para_id": "doc_064#p2",
+    "doc_id": "doc_064",
+    "label": "2011年7月4日北大数学科学学院表彰决定显示王虹获优秀毕业生称号，否认绩点末位、数学系拒写推荐信、缺席毕业照传言。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_064#p3",
+    "type": "evidence",
+    "para_id": "doc_064#p3",
+    "doc_id": "doc_064",
+    "label": "王虹参与了北大数学科学学院2011届毕业生分批与校领导合影。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_064#p4",
+    "type": "evidence",
+    "para_id": "doc_064#p4",
+    "doc_id": "doc_064",
+    "label": "王虹具备保研资格，但选择出国学习，因此未参加保研。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_071#p3",
+    "type": "evidence",
+    "para_id": "doc_071#p3",
+    "doc_id": "doc_071",
+    "label": "北大数院原院长澄清王虹曾获优秀毕业生，具备保研资格，多位数学系教师为其写推荐信。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_072#p3",
+    "type": "evidence",
+    "para_id": "doc_072#p3",
+    "doc_id": "doc_072",
+    "label": "北大数学科学学院前院长陈大岳称王虹获得多位教师推荐信。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_072#p4",
+    "type": "evidence",
+    "para_id": "doc_072#p4",
+    "doc_id": "doc_072",
+    "label": "王虹是2011年北大数学学院49名优秀毕业生之一，并被巴黎综合理工学院录取。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_072#p7",
+    "type": "evidence",
+    "para_id": "doc_072#p7",
+    "doc_id": "doc_072",
+    "label": "前院长回应了关于王虹保研资格的质疑。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_072#p8",
+    "type": "evidence",
+    "para_id": "doc_072#p8",
+    "doc_id": "doc_072",
+    "label": "王虹成绩符合保研资格，选择出国未参加保研。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_072#p9",
+    "type": "evidence",
+    "para_id": "doc_072#p9",
+    "doc_id": "doc_072",
+    "label": "网络流传王虹成绩平庸，数学系老师拒绝写推荐信的传言。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_073#p1",
+    "type": "evidence",
+    "para_id": "doc_073#p1",
+    "doc_id": "doc_073",
+    "label": "北大数学科学学院澄清王虹是优秀毕业生，获得多位老师推荐信，成绩具备保研资格但选择出国。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_073#p2",
+    "type": "evidence",
+    "para_id": "doc_073#p2",
+    "doc_id": "doc_073",
+    "label": "北大数院否认王虹成绩平平、老师不愿写推荐信的传言，称此为虚构故事。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_073#p5",
+    "type": "evidence",
+    "para_id": "doc_073#p5",
+    "doc_id": "doc_073",
+    "label": "王虹成绩优异，获得优秀毕业生荣誉，多名老师为她写推荐信，并选择出国深造，且参加了北大数院2011届毕业生合影。",
+    "confidence": 0.76
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_002/C",
+    "to": "q_002",
+    "type": "answers"
+   },
+   {
+    "from": "q_002/G1",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_002/G2",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G2",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G2",
+    "type": "rejected"
+   },
+   {
+    "from": "q_002/G3",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G3",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G3",
+    "type": "rejected"
+   },
+   {
+    "from": "q_002/G4",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G4",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G4",
+    "type": "rejected"
+   },
+   {
+    "from": "q_002/doc_004#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_004#p9",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_007#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_007#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_007#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_007#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p5",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p7",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_010#p8",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_011#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_011#p10",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_011#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_011#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_011#p6",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_029#p2",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_029#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_029#p7",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_029#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_030#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_030#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_030#p7",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p4",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p7",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_039#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_039#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_039#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_046#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_046#p7",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_046#p8",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_048#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_048#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_048#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_048#p4",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_048#p5",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_048#p7",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_048#p8",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_050#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_050#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_050#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_050#p4",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_050#p5",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_050#p6",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_059#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_059#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_059#p4",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_059#p5",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_059#p6",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_059#p7",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_063#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_064#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_064#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_064#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_064#p4",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_071#p3",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_071#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_072#p3",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_072#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_072#p4",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_072#p7",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_072#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_072#p9",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_073#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_073#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_073#p5",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_011#p2",
+    "doc_011#p3",
+    "doc_011#p6",
+    "doc_010#p7",
+    "doc_011#p10",
+    "doc_035#p4",
+    "doc_035#p7",
+    "doc_039#p1",
+    "doc_048#p8",
+    "doc_035#p2"
+   ],
+   "conflict": [
+    "doc_010#p5",
+    "doc_029#p2",
+    "doc_048#p3"
+   ]
+  }
+ },
+ {
+  "question_id": "q_003",
+  "nodes": [
+   {
+    "id": "q_003",
+    "type": "question",
+    "label": "王虹本人对北大的评价是正面还是负面？"
+   },
+   {
+    "id": "q_003/C",
+    "type": "conclusion",
+    "label": "王虹本人对北大的公开评价整体偏正面。可确定的是，她多次肯定北大数院的支持、学习氛围和基础训练；被排除的“负面”说法主要依据其一度“沮丧”“压力非常大”的求学感受，缺少她对北大整体作出负面定性的原话。",
+    "confidence": 0.905,
+    "tier": "高"
+   },
+   {
+    "id": "q_003/G1",
+    "type": "intermediate",
+    "label": "就王虹本人公开表述看，她对北大尤其北大数院的整体评价偏正面；‘沮丧、压力大’反映的是学习过程中的困难感受，不足以构成对北大的整体负面评价。",
+    "status": "decided"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "王虹本人对北大的评价是正面",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "王虹本人对北大的评价是负面",
+    "status": "rejected",
+    "resolution_type": "Credibility",
+    "why": "适用“语义可信度”，因为争点是‘整体评价’而非求学中的瞬时情绪，需看是否有王虹本人对北大作出直接负面定性。被排除说法缺少这类原始负面表述，现有主要只是‘一度沮丧’‘压力非常大’等学习感受，且部分证据为转述/自媒体，无法直接推出她对北大整体评价为负面。"
+   },
+   {
+    "id": "q_003/doc_003#p3",
+    "type": "evidence",
+    "para_id": "doc_003#p3",
+    "doc_id": "doc_003",
+    "label": "王虹表示转系到北大数院时得到了师兄和老师的支持和鼓励，特别是宋春伟老师的鼓励增加了她转入数院的信心。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_003#p4",
+    "type": "evidence",
+    "para_id": "doc_003#p4",
+    "doc_id": "doc_003",
+    "label": "王虹觉得07级北大数院的学习氛围特别好，大家互相帮助，组织讨论班，学习氛围积极。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_003#p5",
+    "type": "evidence",
+    "para_id": "doc_003#p5",
+    "doc_id": "doc_003",
+    "label": "王虹表示在北大数院接受的训练让她有扎实基本功和好的学习习惯，增强了课程学习的底气。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_005#p3",
+    "type": "evidence",
+    "para_id": "doc_005#p3",
+    "doc_id": "doc_005",
+    "label": "王虹表示北大数学为她打下了数学基础，有助于进入数学前沿领域。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_007#p1",
+    "type": "evidence",
+    "para_id": "doc_007#p1",
+    "doc_id": "doc_007",
+    "label": "王虹回忆在北大数院接受的训练让她有扎实基本功和好的学习习惯，增强了课程学习的底气。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_007#p3",
+    "type": "evidence",
+    "para_id": "doc_007#p3",
+    "doc_id": "doc_007",
+    "label": "王虹称宋春伟老师的鼓励增加了她转入北大数院的信心，北大数院学习氛围特别好，大家互相讨论和帮助。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_007#p4",
+    "type": "evidence",
+    "para_id": "doc_007#p4",
+    "doc_id": "doc_007",
+    "label": "王虹表示北大数院的训练让她有扎实的基本功和良好的学习习惯。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_009#p4",
+    "type": "evidence",
+    "para_id": "doc_009#p4",
+    "doc_id": "doc_009",
+    "label": "王虹说北大数学系学习氛围浓厚，同学们自发组织讨论班。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_012#p4",
+    "type": "evidence",
+    "para_id": "doc_012#p4",
+    "doc_id": "doc_012",
+    "label": "王虹认为北大数学学院07级学习氛围特别好，大家互相帮助，组织讨论班，学习氛围浓厚。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_023#p2",
+    "type": "evidence",
+    "para_id": "doc_023#p2",
+    "doc_id": "doc_023",
+    "label": "王虹认为北大同级同学非常想做数学和学术，大家互相鼓舞，老师和同学们都有很高的数学品位。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_023#p3",
+    "type": "evidence",
+    "para_id": "doc_023#p3",
+    "doc_id": "doc_023",
+    "label": "王虹认为北大的学术氛围很好，学习氛围也非常好，对她帮助很大。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_026#p3",
+    "type": "evidence",
+    "para_id": "doc_026#p3",
+    "doc_id": "doc_026",
+    "label": "王虹表示转系时得到北大数学学院师兄和老师的支持和鼓励。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_003/doc_026#p4",
+    "type": "evidence",
+    "para_id": "doc_026#p4",
+    "doc_id": "doc_026",
+    "label": "王虹觉得北大数学学院学习氛围特别好，大家互相帮助讨论。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_003/doc_029#p12",
+    "type": "evidence",
+    "para_id": "doc_029#p12",
+    "doc_id": "doc_029",
+    "label": "王虹本人对北大的评价是正面的，她认为北大的本科教育给了她扎实的基础。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_029#p6",
+    "type": "evidence",
+    "para_id": "doc_029#p6",
+    "doc_id": "doc_029",
+    "label": "王虹曾说在北大感到沮丧，但这是面对难题的正常情绪，不代表对北大的负面评价。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_032#p4",
+    "type": "evidence",
+    "para_id": "doc_032#p4",
+    "doc_id": "doc_032",
+    "label": "王虹回忆北大时感到沮丧但调整心态，认为优秀同学带来好的学习习惯。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_034#p2",
+    "type": "evidence",
+    "para_id": "doc_034#p2",
+    "doc_id": "doc_034",
+    "label": "王虹在北大感到压力大，长期处于被碾压的环境中，陷入自我怀疑，毕业后离开北大。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_003/doc_035#p12",
+    "type": "evidence",
+    "para_id": "doc_035#p12",
+    "doc_id": "doc_035",
+    "label": "王虹在北大接受多年的数学训练支撑她坚定选择了数学作为研究方向，她多次返回北大做学术交流，心怀感恩。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_039#p1",
+    "type": "evidence",
+    "para_id": "doc_039#p1",
+    "doc_id": "doc_039",
+    "label": "北大数学科学学院原院长陈大岳称王虹是学院优秀毕业生，且获得多位教师推荐信支持出国深造。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_043#p3",
+    "type": "evidence",
+    "para_id": "doc_043#p3",
+    "doc_id": "doc_043",
+    "label": "王虹回忆在北大数院感受到浓厚学习氛围，得到师兄老师帮助，养成良好学习习惯。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_059#p12",
+    "type": "evidence",
+    "para_id": "doc_059#p12",
+    "doc_id": "doc_059",
+    "label": "王虹在北大接受多年的数学训练支撑她坚定选择数学研究方向，且心怀感恩。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_062#p4",
+    "type": "evidence",
+    "para_id": "doc_062#p4",
+    "doc_id": "doc_062",
+    "label": "王虹回忆在北大读书时感到压力大但学到了很多好习惯，调整心态坚持下来。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_003/doc_064#p6",
+    "type": "evidence",
+    "para_id": "doc_064#p6",
+    "doc_id": "doc_064",
+    "label": "王虹认为北大给予了她很多数学训练，尽管北大有很多厉害的同学。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_069#p12",
+    "type": "evidence",
+    "para_id": "doc_069#p12",
+    "doc_id": "doc_069",
+    "label": "王虹印象中北大数学系学习氛围浓厚，同学们很厉害，她也积极参与讨论班。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_071#p3",
+    "type": "evidence",
+    "para_id": "doc_071#p3",
+    "doc_id": "doc_071",
+    "label": "北大数学学院原院长澄清王虹在北大曾获优秀毕业生称号，具备保研资格，多位教师为她写推荐信。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_073#p1",
+    "type": "evidence",
+    "para_id": "doc_073#p1",
+    "doc_id": "doc_073",
+    "label": "王虹是北大数学科学学院2011届优秀毕业生，成绩优异并获得多位老师推荐信。",
+    "confidence": 0.72
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_003/C",
+    "to": "q_003",
+    "type": "answers"
+   },
+   {
+    "from": "q_003/G1",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_003/doc_003#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_003#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_003#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_005#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_007#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_007#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_007#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_009#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_012#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_023#p2",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_023#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_026#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_026#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_029#p12",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_029#p6",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_032#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_034#p2",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_035#p12",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_039#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_043#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_059#p12",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_062#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_064#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_069#p12",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_071#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_073#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_003#p4",
+    "doc_003#p5",
+    "doc_032#p4",
+    "doc_043#p3",
+    "doc_062#p4"
+   ],
+   "conflict": [
+    "doc_032#p4",
+    "doc_029#p6",
+    "doc_034#p2"
+   ]
+  }
+ }
+]

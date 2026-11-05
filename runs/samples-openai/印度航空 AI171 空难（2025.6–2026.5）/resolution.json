@@ -1,0 +1,200 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "AI171空难死亡人数为机上241人 ⟷ AI171空难死亡人数为全部242人",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "AI171空难死亡人数为机上241人"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "AI171空难死亡人数为全部242人"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "多份官方声明和权威媒体报道一致确认机上242人中241人遇难，1人生还，且官方未确认机上全部遇难，A口径为最新权威口径。",
+  "why_rejected": "后续官方及权威媒体明确确认有1名幸存者，撤回机上全部242人遇难的说法，B口径已被最新权威口径A取代。B缺乏最新官方确认的幸存者信息，且存在遗体重复清点问题。",
+  "adopted_key_evidence": [
+   "doc_002#p8",
+   "doc_022#p1",
+   "doc_020#p17",
+   "doc_030#p2",
+   "doc_035#p4"
+  ],
+  "rejected_key_evidence": [
+   "doc_002#p46",
+   "doc_003#p1",
+   "doc_040#p1"
+  ],
+  "evidence_count": {
+   "adopted_linked": 10,
+   "rejected_linked": 10
+  },
+  "intermediate_conclusion": "机上遇难人数应以241人为准。",
+  "minority_opinion": "部分报道及官方早期声明曾称机上全部242人遇难，但后续被撤回。",
+  "reopen_if": "出现官方最终调查报告明确机上全部242人遇难或幸存者信息有变。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "官方调查认定AI171坠机系机组关闭燃油开关所致、官方调查认定AI171坠机系波音燃油开关设计缺陷所致 ⟷ 官方调查认定AI171坠机系机组关闭燃油开关所致",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "官方调查认定AI171坠机系机组关闭燃油开关所致"
+   },
+   {
+    "claim_id": "B",
+    "text": "官方调查认定AI171坠机系波音燃油开关设计缺陷所致"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "官方调查认定AI171坠机系机组关闭燃油开关所致"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "双方均基于印度航空事故调查局及权威媒体的初步调查报告和黑匣子数据，均未有最终官方结论，存在争议和质疑。",
+  "why_rejected": "截至2025年7月中旬的官方初步调查报告未明确认定机组关闭燃油开关为事故原因，且飞行员否认关闭燃油开关，缺乏最终官方结论和完整证据链，相关信息多为匿名消息和初步评估，属于单方声明。",
+  "adopted_key_evidence": [
+   "doc_007#p3",
+   "doc_006#p3",
+   "doc_016#p10",
+   "doc_015#p6",
+   "doc_013#p5"
+  ],
+  "rejected_key_evidence": [
+   "doc_007#p3",
+   "doc_006#p3",
+   "doc_036#p16",
+   "doc_036#p14",
+   "doc_043#p1",
+   "doc_009#p9"
+  ],
+  "evidence_count": {
+   "adopted_linked": 40,
+   "rejected_linked": 34
+  },
+  "intermediate_conclusion": "官方调查尚未最终认定AI171坠机系机组关闭燃油开关所致，也未认定为波音燃油开关设计缺陷所致，相关说法均为初步报告和诉讼推测，缺乏最终结论。",
+  "minority_opinion": "A方认为机组关闭燃油开关导致事故，B方认为燃油开关设计缺陷是重要因素，均有部分权威媒体和调查报告支持，但均未最终确认。",
+  "reopen_if": "出现官方最终调查报告明确认定事故原因或关闭燃油开关责任归属时"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "官方调查认定AI171坠机系机组关闭燃油开关所致、官方调查认定AI171坠机系波音燃油开关设计缺陷所致 ⟷ 官方调查认定AI171坠机系波音燃油开关设计缺陷所致",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "官方调查认定AI171坠机系机组关闭燃油开关所致"
+   },
+   {
+    "claim_id": "B",
+    "text": "官方调查认定AI171坠机系波音燃油开关设计缺陷所致"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "官方调查认定AI171坠机系波音燃油开关设计缺陷所致"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "双方均基于印度航空事故调查局及权威媒体的初步调查报告和黑匣子数据，均未有最终官方结论，存在争议和质疑。",
+  "why_rejected": "关于燃油开关设计缺陷的指控主要来自遇难者家属诉讼和媒体报道，缺乏官方最终调查报告明确支持，存在推断过度，官方尚无最终结论。",
+  "adopted_key_evidence": [
+   "doc_007#p3",
+   "doc_006#p3",
+   "doc_016#p10",
+   "doc_015#p6",
+   "doc_013#p5"
+  ],
+  "rejected_key_evidence": [],
+  "evidence_count": {
+   "adopted_linked": 40,
+   "rejected_linked": 6
+  },
+  "intermediate_conclusion": "官方调查尚未最终认定AI171坠机系机组关闭燃油开关所致，也未认定为波音燃油开关设计缺陷所致，相关说法均为初步报告和诉讼推测，缺乏最终结论。",
+  "minority_opinion": "A方认为机组关闭燃油开关导致事故，B方认为燃油开关设计缺陷是重要因素，均有部分权威媒体和调查报告支持，但均未最终确认。",
+  "reopen_if": "出现官方最终调查报告明确认定事故原因或关闭燃油开关责任归属时"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "官方调查认定AI171坠机系机组关闭燃油开关所致 ⟷ 官方调查认定AI171坠机系波音燃油开关设计缺陷所致",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "官方调查认定AI171坠机系机组关闭燃油开关所致",
+    "key_evidence": [
+     "doc_007#p3",
+     "doc_006#p3",
+     "doc_016#p10",
+     "doc_015#p6",
+     "doc_013#p5",
+     "doc_007#p3",
+     "doc_006#p3",
+     "doc_036#p16",
+     "doc_036#p14",
+     "doc_043#p1",
+     "doc_009#p9"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "官方调查认定AI171坠机系波音燃油开关设计缺陷所致",
+    "key_evidence": []
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "双方均基于印度航空事故调查局及权威媒体的初步调查报告和黑匣子数据，均未有最终官方结论，存在争议和质疑。",
+  "intermediate_conclusion": "官方调查尚未最终认定AI171坠机系机组关闭燃油开关所致，也未认定为波音燃油开关设计缺陷所致，相关说法均为初步报告和诉讼推测，缺乏最终结论。",
+  "minority_opinion": "A方认为机组关闭燃油开关导致事故，B方认为燃油开关设计缺陷是重要因素，均有部分权威媒体和调查报告支持，但均未最终确认。",
+  "reopen_if": "出现官方最终调查报告明确认定事故原因或关闭燃油开关责任归属时"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "11A座位靠近紧急出口生还概率提高纯属侥幸 ⟷ 11A座位靠近紧急出口提高了AI171幸存者的生还概率",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "11A座位靠近紧急出口生还概率提高纯属侥幸"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "11A座位靠近紧急出口提高了AI171幸存者的生还概率"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "专家多次明确指出幸存原因复杂，主要因飞机解体、落点屏蔽物及个人行为，座位因素作用有限甚至纯属侥幸，且黑匣子数据强调安全带和逃生决断力为关键，缺乏直接证据证明11A座位决定生还。",
+  "why_rejected": "A方虽有多份权威媒体报道和专家分析支持，但缺乏官方事故调查和系统统计数据直接证实座位因素决定生还，属于合理推断而非确定事实；B方引用专家和黑匣子数据，虽部分为单方声明，但更接近官方调查结论，优先采纳。",
+  "adopted_key_evidence": [
+   "doc_004#p3",
+   "doc_004#p8",
+   "doc_004#p6",
+   "doc_044#p25",
+   "doc_044#p19",
+   "doc_055#p15",
+   "doc_055#p13"
+  ],
+  "rejected_key_evidence": [
+   "doc_054#p6",
+   "doc_004#p5",
+   "doc_044#p18",
+   "doc_044#p16",
+   "doc_044#p9"
+  ],
+  "evidence_count": {
+   "adopted_linked": 9,
+   "rejected_linked": 11
+  },
+  "intermediate_conclusion": "11A座位靠近紧急出口生还概率提高纯属侥幸，座位因素非决定性。",
+  "minority_opinion": "部分专家和分析认为11A座位靠近紧急出口及机身结构较结实可能提供一定逃生优势，推断其提高生还概率。",
+  "reopen_if": "出现官方事故调查详细报告或系统统计数据明确座位因素对生还概率影响时重新评估"
+ }
+]

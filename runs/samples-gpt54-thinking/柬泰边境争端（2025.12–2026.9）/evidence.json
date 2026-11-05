@@ -1,0 +1,354 @@
+[
+ {
+  "fact_id": "fact_013",
+  "doc_id": "doc_072",
+  "para_id": "doc_072#p2",
+  "quote": "7月24日，一段据称显示泰国空军对柬埔寨军事阵地实施空袭的视频在社交媒体疯传。视频中，爆炸火光冲天，配文称\"泰国F-16战机摧毁柬军第8、9轻步兵师指挥部\"。然而，经核实，该视频实为2023年俄罗斯对乌克兰的导弹袭击画面，与柬泰冲突毫无关联。柬埔寨国防部迅速辟谣，强调境内军事设施未遭空袭，并指责泰方媒体散布虚假信息。",
+  "char_start": 168,
+  "char_end": 327,
+  "fact_des": "柬埔寨国防部辟谣称境内军事设施未遭空袭，社交媒体流传的空袭视频为乌克兰导弹袭击画面。",
+  "argument": {
+   "时间": "2023-07-24",
+   "主体": "柬埔寨国防部",
+   "内容": "辟谣称境内军事设施未遭空袭，流传视频为乌克兰导弹袭击画面",
+   "影响": "支持柬方称境内军事设施未遭空袭的说法"
+  },
+  "entities": [
+   "柬埔寨国防部",
+   "泰国空军",
+   "乌克兰",
+   "俄罗斯"
+  ]
+ },
+ {
+  "fact_id": "fact_015",
+  "doc_id": "doc_074",
+  "para_id": "doc_074#p3",
+  "quote": "据法新社报道，双方均指责对方首先开火，这是因两座古庙附近边界划界问题长期争执的最新一次冲突。泰国军方称，柬埔寨的武器攻击造成9名平民死亡，14名平民受伤。当地时间上午10时58分，泰国军方宣布出动空军F-16战机，摧毁柬方两处军事设施。\n边界与领土争端一直是柬泰关系中的难题。这两个东南亚邻国数百年来不时发生军事冲突和民族主义对抗。",
+  "char_start": 335,
+  "char_end": 501,
+  "fact_des": "泰国军方宣布于当地时间上午10时58分出动F-16战机摧毁柬方两处军事设施。",
+  "argument": {
+   "主体": "泰国军方",
+   "内容": "宣布出动F-16战机摧毁柬方两处军事设施",
+   "影响": "支持泰方出动F-16打击柬军事目标的说法"
+  },
+  "entities": [
+   "泰国军方",
+   "F-16战机"
+  ]
+ },
+ {
+  "fact_id": "fact_016",
+  "doc_id": "doc_075",
+  "para_id": "doc_075#p3",
+  "quote": "然而，柬方坚称这是“假消息”。对比双方声明中的矛盾数据，这场边境冲突背后的信息战逐渐显现。\n泰国军方高调公布的空袭照片显示，4架F-16战机完成“摧毁多个军事目标”的任务后安全返航。但柬埔寨方面立即反驳，指出泰国媒体报道中所谓“摧毁第8、第9轻步兵师指挥部”纯属虚构。",
+  "char_start": 354,
+  "char_end": 488,
+  "fact_des": "柬埔寨方面反驳泰国媒体报道，称所谓摧毁第8、第9轻步兵师指挥部纯属虚构。",
+  "argument": {
+   "主体": "柬埔寨方面",
+   "内容": "反驳泰国媒体报道，称摧毁第8、第9轻步兵师指挥部纯属虚构",
+   "影响": "支持柬方称境内军事设施未遭空袭的说法"
+  },
+  "entities": [
+   "柬埔寨方面",
+   "第9轻步兵师指挥部"
+  ]
+ },
+ {
+  "fact_id": "fact_017",
+  "doc_id": "doc_075",
+  "para_id": "doc_075#p5",
+  "quote": "泰军方发布的空袭照片极具视觉冲击力，浓烟滚滚的画面配上“精准打击”的文字说明，构成完整的叙事闭环。但数字取证专家发现，这些照片缺乏地理坐标、时间水印等关键元数据，无法验证具体拍摄地点和时间。这让人想起克劳塞维茨的著名论断：“战争是政治的延续”。在社交媒体时代，一张照片可能比一枚导弹更具杀伤力。",
+  "char_start": 628,
+  "char_end": 775,
+  "fact_des": "泰军方发布的空袭照片缺乏地理坐标和时间水印，无法验证拍摄地点和时间。",
+  "argument": {
+   "主体": "数字取证专家",
+   "内容": "指出泰军方发布的空袭照片缺乏关键元数据，无法验证具体拍摄地点和时间",
+   "影响": "质疑泰方出动F-16打击柬军事目标的证据真实性"
+  },
+  "entities": [
+   "泰军方",
+   "数字取证专家"
+  ]
+ },
+ {
+  "fact_id": "fact_020",
+  "doc_id": "doc_085",
+  "para_id": "doc_085#p2",
+  "quote": "柬埔寨奥多棉吉省副省长梅密皮代25日称，24日泰方向柬埔寨境内发射炮弹，造成奥多棉吉省1名平民死亡，5人受伤。\n互相指责对方违反国际法\n泰国和柬埔寨互相指责对方违反国际法，两国外交关系恶化。\n泰国陆军发言人24日表示，泰国当天打击了柬埔寨的军事目标，包括两次出动F-16战机实施打击。",
+  "char_start": 159,
+  "char_end": 301,
+  "fact_des": "泰国陆军发言人称24日出动F-16两次打击柬埔寨军事目标。",
+  "argument": {
+   "时间": "2025-07-24",
+   "主体": "泰国陆军发言人",
+   "内容": "泰国陆军发言人称24日出动F-16两次打击柬埔寨军事目标。",
+   "影响": "支持泰方出动F-16打击柬军事目标的说法。"
+  },
+  "entities": [
+   "泰国陆军发言人",
+   "F-16",
+   "柬埔寨"
+  ]
+ },
+ {
+  "fact_id": "fact_021",
+  "doc_id": "doc_085",
+  "para_id": "doc_085#p6",
+  "quote": "或不会演变为大规模冲突\n杨丹志观察到，双方过去在摩擦中往往使用轻武器等交火，但此次冲突则有所不同。\n泰国陆军24日在社交媒体发文说，柬埔寨当天上午向泰国素林府一社区发射两枚火箭弹，泰国立即疏散该地区民众。泰国陆军第二军区说，当天泰国出动空军F－16战机摧毁柬埔寨两处军事设施。\n泰国代理总理普坦表示，柬埔寨率先对泰国开火，并使用重型武器。",
+  "char_start": 796,
+  "char_end": 965,
+  "fact_des": "泰国陆军第二军区称24日出动F-16摧毁柬埔寨两处军事设施。",
+  "argument": {
+   "时间": "2025-07-24",
+   "主体": "泰国陆军第二军区",
+   "内容": "泰国陆军第二军区称24日出动F-16摧毁柬埔寨两处军事设施。",
+   "影响": "支持泰方出动F-16打击柬军事目标的说法。"
+  },
+  "entities": [
+   "泰国陆军第二军区",
+   "柬埔寨"
+  ]
+ },
+ {
+  "fact_id": "fact_022",
+  "doc_id": "doc_088",
+  "para_id": "doc_088#p4",
+  "quote": "泰国军方表示，泰方当日出动F-16战机，摧毁柬方两处军事设施。\n泰国总理办公室在当日的一份声明中说：“一枚柬埔寨炮弹击中了一所住宅，造成一人死亡，一名5岁儿童重伤，另有两人受伤。”\n据美国有线电视新闻网(CNN)最新报道，泰国卫生部门表示，边境冲突已造成泰国11名平民和1名军事人员死亡。",
+  "char_start": 447,
+  "char_end": 591,
+  "fact_des": "泰国军方称当日出动F-16摧毁柬方两处军事设施。",
+  "argument": {
+   "时间": "2025-07-24",
+   "主体": "泰国军方",
+   "内容": "泰国军方称当日出动F-16摧毁柬方两处军事设施。",
+   "影响": "支持泰方出动F-16打击柬军事目标的说法。"
+  },
+  "entities": [
+   "泰国军方",
+   "F-16",
+   "柬埔寨"
+  ]
+ },
+ {
+  "fact_id": "fact_024",
+  "doc_id": "doc_098",
+  "para_id": "doc_098#p3",
+  "quote": "泰国方面投入多架F-16战机对柬埔寨两个军区司令部发起空袭，柬埔寨方面则使用BM-21“冰雹”火箭炮对泰国境内发起炮击。随后，泰柬两国均指责对方率先挑起了此次冲突。在当天的外交部例行记者会上，发言人郭嘉昆表示：泰国和柬埔寨都是中国的友好邻邦，也是东盟重要成员，睦邻友好、妥处分歧符合双方根本和长远利益。",
+  "char_start": 350,
+  "char_end": 501,
+  "fact_des": "泰国出动多架F-16战机空袭柬埔寨两个军区司令部。",
+  "argument": {
+   "主体": "military.china.com",
+   "内容": "泰国出动多架F-16战机对柬埔寨两个军区司令部发起空袭",
+   "影响": "支持泰方出动F-16打击柬军事目标的说法"
+  },
+  "entities": [
+   "泰国",
+   "柬埔寨",
+   "F-16战机",
+   "军区司令部"
+  ]
+ },
+ {
+  "fact_id": "fact_026",
+  "doc_id": "doc_006",
+  "para_id": "doc_006#p7",
+  "quote": "Cambodia’s actions clearly demonstrate a lack of sincerity in jointly maintaining peace. The use of heavy weapons against Thailand has resulted in injuries and deaths among Thai soldiers, as well as damage to civilian homes and property. This shows that the Cambodian military has failed to honor the Joint Declaration and has instead destr",
+  "char_start": 1269,
+  "char_end": 1609,
+  "fact_des": "泰国国防部长称柬埔寨使用重武器攻击泰国，造成泰军伤亡和民宅损毁。",
+  "argument": {
+   "时间": "2025-12-08",
+   "主体": "Statement of Minister of Defense Concern",
+   "内容": "柬埔寨军方使用重武器攻击泰国，导致泰军伤亡和民宅损毁，违反联合声明。",
+   "影响": "支持泰方率先开火的说法。"
+  },
+  "entities": []
+ },
+ {
+  "fact_id": "fact_027",
+  "doc_id": "doc_009",
+  "para_id": "doc_009#p12",
+  "quote": "Standing on the spirit of respecting all previous agreements and resolving conflicts peacefully according to international law, Cambodia did not retaliate at all during the two assaults and continues to monitor the situation vigilantly and with utmost caution. Additionally, Cambodia, for the second time, has informed the ASEAN Observer Team (AOT) about this incident and plans to request the AOT to conduct an investigation into the matter to ensure transparency, justice, and impartiality.\nThe Ministry of National Defence of the Kingdom of Cambodia condemns in the strongest possible terms the inhumane and brutal acts undertaken by the Thai side. Such action is a grave violation of the Joint Declaration between Cambodia and Thailand, signed by Prime Ministers of both countries on October 26, 2025, with the auspicious witness of the U.S. President Donald J. Trump and Malaysian Prime Minister, H.E. Anwar Ibrahim, in his capacity as the ASEAN rotating Chair.\nIn this sense, Cambodia calls on the international community to strongly condemn Thailand’s violations of the Joint Declaration and its repeated unlawful activities, as well as demands that Thailand take full responsibility for such brazen acts of aggression. Cambodia urges that Thailand immediately stop all hostile activities that threaten peace and stability in the region. At the same time, we call on the Thai side to turn to firmly honour the Ceasefire Agreement, the Joint Declaration, as well as the obligations under international law with sincerity, in good faith and goodwill.\nCambodia is firmly committed to respecting and implementing the terms of the Ceasefire Agreement, the Joint Declaration between Cambodia and Thailand, as well as all agreements previously reached by both parties with the highest sense of responsibility and goodwill.\nRather than resorting to acts of aggression or the use of force, Cambodia firmly adheres to resolving disputes through peaceful means in accordance with international law, the existing treaties, conventions and agreements, so as to seek solution that is just, fair, long-lasting, and in compliance with the international law.\nBased on the above information, the public, both national and international media outlets, are advised to be informed accordingly.\nDecember 08, 2025\n#CambodiaWantsPeace\n#JusticeForCambodia\nពត៌មានជាប់ទាក់ទង\nAOT Conducts Field Visit ...\nNew New Zealand Ambassado...\nStatement by His Excellen...\nEditorial 61 – Deco...\nPress OCM - អង្គភាពព័ត៌មាន និងប្រតិកម្មរហ័ស\nពត៌មានផ្សេងៗ\nNew New Zealand Ambassador Committed to Promoting and Strengthening New Zealand–...\nStatement by His Excellency PRAK Sokhonn Deputy Pr...\nEditorial 61 – Decomposers Return What Life ...\nEditorial 60 – Consumers: Energy on the Move...\nអង្គភាពពត៌មាន និងប្រតិកម្មរហ័ស\nPRESS AND QUICK REACTION UNIT\nPhone/Fax: (855) 23 212 490\nE-Mail: info@pressocm.gov.kh, pressocm@gmail.com\nAddress: OCM, Friendship Building, 41 Russian Federation Blvd Phnom Penh, Cambodia.\n© 2023 | អង្គភាព​ព័ត៌មាន​ និងប្រតិកម្មរហ័ស",
+  "char_start": 2054,
+  "char_end": 5074,
+  "fact_des": "2025年12月8日，柬埔寨国防部强烈谴责泰方发动野蛮攻击，违反双方联合声明。",
+  "argument": {
+   "时间": "2025-12-08",
+   "主体": "Press Release by Spokeswoman of the Mini",
+   "地点": "柬埔寨",
+   "内容": "柬埔寨国防部谴责泰方野蛮攻击，违反2025年10月26日签署的联合声明，呼吁国际社会谴责泰方并要求其承担责任。",
+   "影响": "支持柬方率先开火的说法。"
+  },
+  "entities": []
+ },
+ {
+  "fact_id": "fact_028",
+  "doc_id": "doc_011",
+  "para_id": "doc_011#p3",
+  "quote": "中方支持柬泰双方共同努力确保全面持久停火，为重建和平奠定基础。为此，三方支持柬泰联合边界委员会根据2025年12月27日两国边界总委员会第3次特别会议联合声明开展工作。中方愿提供一切必要支持，帮助柬泰通过联合协调工作组和其他双边安排推进人道主义扫雷，也愿为东盟观察团发挥实效提供实质性帮助。",
+  "char_start": 287,
+  "char_end": 432,
+  "fact_des": "中方支持柬泰双方共同努力确保全面持久停火，并支持柬泰联合边界委员会开展工作。",
+  "argument": {
+   "时间": "2025-12-27",
+   "主体": "中华人民共和国外交部",
+   "内容": "支持柬泰双方共同努力确保全面持久停火，为重建和平奠定基础，支持柬泰联合边界委员会根据2025年12月27日两国边界总委员会第3次特别会议联合声明开展工作。",
+   "影响": "提供了双方停火和和平重建的背景，但未明确谁先开火。"
+  },
+  "entities": [
+   "中方",
+   "柬泰双方",
+   "柬泰联合边界委员会"
+  ]
+ },
+ {
+  "fact_id": "fact_033",
+  "doc_id": "doc_012",
+  "para_id": "doc_012#p1",
+  "quote": "政府信息公开\n外交新媒体\n中柬泰外长举行三方会晤\n2025-12-29 14:16\n2025年12月29日，中柬泰外长会晤在云南玉溪成功举行。中共中央政治局委员、外交部长王毅和柬埔寨副首相兼外交大臣布拉索昆、泰国外长西哈萨以及三国军队的负责人出席。\n王毅表示，柬泰边境冲突爆发以来，中方秉持习近平主席提出的全球安全倡议精神，积极居间调停斡旋。",
+  "char_start": 0,
+  "char_end": 171,
+  "fact_des": "2025年12月29日，中柬泰外长会晤，王毅表示中方积极居间调停柬泰边境冲突。",
+  "argument": {
+   "时间": "2025-12-29",
+   "主体": "中华人民共和国外交部",
+   "地点": "云南玉溪",
+   "内容": "中柬泰外长会晤，王毅表示中方秉持全球安全倡议精神，积极居间调停柬泰边境冲突。",
+   "影响": "说明中方调停角色，但未提供谁先开火的证据。"
+  },
+  "entities": [
+   "中共中央政治局委员",
+   "外交部长王毅",
+   "柬埔寨副首相兼外交大臣布拉索昆",
+   "泰国外长西哈萨",
+   "云南玉溪"
+  ]
+ },
+ {
+  "fact_id": "fact_049",
+  "doc_id": "doc_054",
+  "para_id": "doc_054#p1",
+  "quote": "2025年12月7日，泰国第二军区透露，当天下午2点16分，柬埔寨军队在普帕莱克（Phu Pha Lek）和普兰欣帕孔（Phlan Hin Paet Kon）地区开火，造成2名泰国士兵受伤。泰军随即还击，双方爆发持续交火。柬埔寨军队开始使用反步兵武器。冲突于下午2点50分停止。但当地部队仍在密切关注局势。",
+  "char_start": 0,
+  "char_end": 153,
+  "fact_des": "2025年12月7日下午2点16分，柬埔寨军队在普帕莱克和普兰欣帕孔地区开火，导致泰军受伤，随后泰军还击。",
+  "argument": {
+   "时间": "2025-12-07",
+   "主体": "泰国第二军区",
+   "地点": "普帕莱克和普兰欣帕孔",
+   "内容": "柬埔寨军队率先开火，泰军随后还击",
+   "影响": "支持柬方率先开火的说法",
+   "数值口径": "泰国第二军区口径；仅涉及普帕莱克和普兰欣帕孔地区"
+  },
+  "entities": [
+   "泰国第二军区",
+   "柬埔寨军队",
+   "普帕莱克",
+   "普兰欣帕孔"
+  ]
+ },
+ {
+  "fact_id": "fact_050",
+  "doc_id": "doc_054",
+  "para_id": "doc_054#p3",
+  "quote": "泰国总理府也发布公告称，由于柬埔寨方面开火，导致泰国第二军区不得不进行反击，双方发生交火。\n当天稍晚，柬埔寨国防部发表声明称，泰国军方14时15分左右在柬泰边境地区向柬埔寨部队开火，事发时柬埔寨部队并未实施任何还击，并立即通过两军既定联络机制要求泰方停止射击。泰军随后于14时32分停止开火。",
+  "char_start": 325,
+  "char_end": 471,
+  "fact_des": "泰国总理府称柬方开火导致交火，柬国防部称泰军14时15分左右先开火，柬方未还击并要求停止射击。",
+  "argument": {
+   "时间": "2025-12-07",
+   "主体": "泰国总理府、柬埔寨国防部",
+   "地点": "柬泰边境地区",
+   "内容": "双方互相指责对方先开火，柬方称泰军先开火且柬方未还击",
+   "影响": "双方说法互相矛盾，难以判定谁先开火"
+  },
+  "entities": [
+   "泰国总理府",
+   "柬埔寨国防部",
+   "柬泰边境地区"
+  ]
+ },
+ {
+  "fact_id": "fact_068",
+  "doc_id": "doc_023",
+  "para_id": "doc_023#p3",
+  "quote": "郭嘉昆对此表示，柬泰边境冲突发生以来，作为柬埔寨和泰国的友好邻邦，中方秉持公正公允立场，积极劝和促谈，中柬泰外长达成“安宁共识”，中柬泰三方举行非正式会晤，中国外交部亚洲事务特使多次前往柬、泰穿梭调停。在中国、马来西亚等有关方面积极推动下，柬泰双方达成停火共识，正在通过双边机制保持沟通。有关各方对中方发挥的不可替代作用表示高度赞赏。",
+  "char_start": 273,
+  "char_end": 440,
+  "fact_des": "中国外交部发言人郭嘉昆称中国秉持公正立场，积极劝和促谈，发挥不可替代作用推动柬泰停火。",
+  "argument": {
+   "主体": "中国外交部",
+   "内容": "中国秉持公正立场，积极劝和促谈，推动柬泰双方达成停火共识",
+   "影响": "否定中国偏帮一方的说法"
+  },
+  "entities": [
+   "郭嘉昆",
+   "中国外交部",
+   "柬埔寨",
+   "泰国"
+  ]
+ },
+ {
+  "fact_id": "fact_069",
+  "doc_id": "doc_024",
+  "para_id": "doc_024#p1",
+  "quote": "关于柬泰边境争端，有媒体关注中柬军事装备合作，外交部：中方与柬泰双方的合作都不针对第三方，更与柬泰边境冲突无关\n上观新闻\n8月12日，据外交部网站：\n总台CGTN记者：关于柬泰边境争端，近来有媒体关注中柬军事装备合作，中方对此有何回应？中方对柬泰边境争端有何立场？\n郭嘉昆：中方多次重申，中国与柬埔寨、泰国都是友好邻邦，都开展正常军备合作。",
+  "char_start": 0,
+  "char_end": 170,
+  "fact_des": "外交部发言人郭嘉昆重申中国与柬埔寨、泰国开展正常军备合作。",
+  "argument": {
+   "时间": "2026-08-12",
+   "主体": "外交部",
+   "内容": "中国与柬埔寨、泰国开展正常军备合作",
+   "影响": "否定中国偏帮一方的说法"
+  },
+  "entities": [
+   "郭嘉昆",
+   "外交部",
+   "中国",
+   "柬埔寨",
+   "泰国"
+  ]
+ },
+ {
+  "fact_id": "fact_070",
+  "doc_id": "doc_024",
+  "para_id": "doc_024#p2",
+  "quote": "中方与柬泰双方的合作都不针对第三方，更与柬泰边境冲突无关。中方就此同柬泰双方都保持着坦诚沟通，柬泰双方对此也都是清楚的。\n柬泰两国是搬不走的邻居，尽快妥善处理边境争端符合柬泰两国人民共同和长远利益。作为柬泰双方的好朋友，中方始终以自己的方式积极劝和促谈，推动两国尽快实现停火、恢复双边接触。希望柬泰双方相向而行，通过友好协商和平解决边境争端。",
+  "char_start": 170,
+  "char_end": 341,
+  "fact_des": "外交部称中国与柬泰双方合作不针对第三方，与边境冲突无关，积极劝和促谈推动停火。",
+  "argument": {
+   "主体": "外交部",
+   "内容": "中国与柬泰双方合作不针对第三方，与边境冲突无关，积极劝和促谈推动停火",
+   "影响": "否定中国偏帮一方的说法"
+  },
+  "entities": []
+ },
+ {
+  "fact_id": "fact_072",
+  "doc_id": "doc_029",
+  "para_id": "doc_029#p2",
+  "quote": "2026年8月12日，外交部发言人郭嘉昆在答记者问时就柬泰边境争端及中柬军事装备合作问题作出回应。有记者询问关于中柬军事装备合作以及中方对柬泰边境争端的立场。\n郭嘉昆表示，中国与柬埔寨、泰国都是友好邻邦，开展正常的军备合作。这些合作不针对任何第三方，也与柬泰边境冲突无关。中国与柬泰双方保持坦诚沟通，两国对此情况也是清楚的。",
+  "char_start": 145,
+  "char_end": 307,
+  "fact_des": "2026年8月12日，外交部发言人郭嘉昆表示中国与柬埔寨开展正常军备合作，不针对任何第三方，与柬泰边境冲突无关。",
+  "argument": {
+   "时间": "2026-08-12",
+   "主体": "外交部发言人郭嘉昆",
+   "内容": "中国与柬埔寨开展正常军备合作，不针对任何第三方，与柬泰边境冲突无关",
+   "影响": "否定中国向柬埔寨提供大量武器援助偏帮一方的说法"
+  },
+  "entities": [
+   "外交部发言人郭嘉昆",
+   "中国",
+   "柬埔寨",
+   "柬泰边境冲突"
+  ]
+ }
+]

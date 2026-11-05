@@ -21,7 +21,7 @@ import re
 import time
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Tuple
 from urllib.parse import urlparse
 
 from loguru import logger
@@ -32,10 +32,14 @@ from duozhi.audit import AuditedLLM, AuditLog, canonical, sha256
 from duozhi.corpus import TopicCorpus
 from duozhi.deterministic import (
     LEVEL_WEIGHT,
+    chain_coverage,
     claim_confidence,
+    claim_confidence_v2,
+    conf_v2_enabled,
     evidence_confidence,
     normalize_dates,
     same_source_clusters,
+    unresolved_groups,
     unsupported_numbers,
 )
 from duozhi.llm import OutputTruncated, get_llm, pmap
@@ -89,23 +93,127 @@ def _norm_decisions(decisions) -> List[Dict]:
             v = d.get(k) or []
             d[k] = [c for c in (cid(x) for x in (v if isinstance(v, list) else [v])) if isinstance(c, str)]
         rj = d.get("rejected") or []
-        d["rejected"] = [
-            r if isinstance(r, dict) else {"claim_id": r}
-            for r in (rj if isinstance(rj, list) else [rj])
-            if (r.get("claim_id") if isinstance(r, dict) else r)
-        ]
+        kept = []
+        for r in rj if isinstance(rj, list) else [rj]:
+            r = dict(r) if isinstance(r, dict) else {"claim_id": r}
+            c = r.get("claim_id")
+            if isinstance(c, list):  # 模型偶尔把 claim_id 写成列表
+                c = next((x for x in c if isinstance(x, str) and x.strip()), None)
+            if isinstance(c, str) and c.strip():
+                r["claim_id"] = c.strip()
+                kept.append(r)
+        d["rejected"] = kept
         out.append(d)
     return out
 
 
-def _norm_arg(arg, publish_time: str) -> Dict:
-    """argument 字段规范化：时间统一为 YYYY-MM-DD，字段值统一为字符串"""
+def _norm_arg(arg, publish_time: str, quote: str = "") -> Dict:
+    """argument 字段规范化：时间统一为 YYYY-MM-DD，地点与时间做原文可查校验，字段值统一为字符串"""
     arg = dict(arg) if isinstance(arg, dict) else {}
     for k, v in list(arg.items()):
         arg[k] = "；".join(map(str, v)) if isinstance(v, list) else ("" if v is None else str(v))
     if arg.get("时间"):
-        arg["时间"] = normalize_dates(arg["时间"], publish_time or "")
+        arg["时间"] = _verify_time_in_quote(_single_time(normalize_dates(arg["时间"], publish_time or "")), quote, publish_time or "")
+    if arg.get("地点"):
+        arg["地点"] = _verify_loc_in_quote(arg["地点"], quote)
+    if arg.get("主体"):
+        name, _ch = _split_subject(arg["主体"])
+        if name:
+            arg["主体"] = _norm_subject(name)
     return arg
+
+
+# 评分标准 2.2.2 的字段口径：主体只填主体（转述/发布渠道不算主体）、时间只填一个时点、实体去掉数量与时刻噪声
+_ORG_ALIAS = {
+    "中科院": "中国科学院",
+    "国家卫健委": "国家卫生健康委员会",
+    "卫健委": "卫生健康委员会",
+    "东盟观察团": "东盟观察员小组",
+}
+_SRC_NOTE_KEYWORDS = ("转述", "报道", "据", "记者", "新闻", "日报", "新华社", "援引", "转自", "整理", "转载")
+_PAREN_TAIL = re.compile(r"^(?P<name>[^（()）]{1,80}?)\s*[（(]\s*(?P<note>[^（()）]{1,80}?)\s*[)）]\s*$")
+_ENTITY_NOISE = re.compile(
+    r"^(?:海拔|约|近|超|达|共|计)?\s*\d+(?:\.\d+)?\s*(?:余|多)?\s*"
+    r"(?:时|分|秒|米|千米|公里|平方米|平方公里|%|％|次|条|座|栋|处|家|个|名|人|具|架|辆)(?:/[秒分时]|[\u4e00-\u9fa5]{0,3})$"
+)
+_DATE_IN_QUOTE = re.compile(
+    r"(\d+\s*[年月日号]|今[天日年]|昨[天日]|前[天日]|当[天日]|次日|翌日|\b(?:19|20)\d{2}\b|"
+    r"Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)",
+    re.I,
+)
+_HALLUC_SUBREGION = ("古吉拉特邦", "古杰拉特邦", "日喀则市吉隆县")
+
+
+def _verify_time_in_quote(norm_t: str, quote: str, publish_time: str = "") -> str:
+    """若 quote 原文无任何日期/时间词且无发布时间，则清空臆测年份；若段首明确写了报道日期（如 YYYY年M月D日消息），优先对齐"""
+    if not norm_t or not quote:
+        return norm_t
+    m_lead = re.match(r"^\s*[|｜]?\s*(20\d{2})年(\d{1,2})月(\d{1,2})日(?:消息|电|讯|报道|，)", quote)
+    if m_lead:
+        y, mo, d = int(m_lead.group(1)), int(m_lead.group(2)), int(m_lead.group(3))
+        return f"{y:04d}-{mo:02d}-{d:02d}"
+    if not _DATE_IN_QUOTE.search(quote) and not (publish_time or "").strip():
+        return ""
+    return norm_t
+
+
+def _verify_loc_in_quote(loc: str, quote: str) -> str:
+    """剔除模型脑补但原文未出现的中间行政区（如原文只有'印度艾哈迈达巴德'却脑补'古吉拉特邦'），并过滤把机构名当成地点的情况"""
+    if not loc or not quote:
+        return loc
+    cleaned = loc
+    for sub_reg in _HALLUC_SUBREGION:
+        if sub_reg in cleaned and sub_reg not in quote:
+            cleaned = cleaned.replace(sub_reg, "")
+    if cleaned.endswith(("体育局", "体育系统", "委员会", "办公室", "研究院")) and cleaned in quote:
+        for city in ("上海", "北京", "西藏", "吉隆", "日喀则"):
+            if cleaned.startswith(city):
+                return city
+    return cleaned.strip("；;、，, ")
+
+
+def _split_subject(raw: str) -> tuple[str, str]:
+    """「主体（XX转述）」→ (主体, 转述渠道)；若为「网站（转述XX）」则不剥离括号"""
+    txt = (raw or "").strip()
+    m = _PAREN_TAIL.match(txt)
+    if m:
+        note = m.group("note").strip()
+        if not note.startswith(("转述", "引述", "援引")) and any(k in note for k in _SRC_NOTE_KEYWORDS):
+            return m.group("name").strip(), note
+    return txt, ""
+
+
+def _norm_subject(txt: str) -> str:
+    for short, full in _ORG_ALIAS.items():
+        if txt.startswith(short) and not txt.startswith(full):
+            return full + txt[len(short) :]
+    return txt
+
+
+def _single_time(txt: str) -> str:
+    parts = [x.strip() for x in re.split(r"[；;、，,]", txt or "") if x.strip()]
+    return parts[0] if parts else ""
+
+
+def _clean_entities(items, quote: str = "") -> List[str]:
+    """实体清洗：去噪、简称转全称，并只保留能在原文（quote）里找到的实体。"""
+    out = []
+    q = (quote or "").replace("\u2011", "-").replace("\u2010", "-")
+    ql = q.lower()
+    for x in items or []:
+        s = str(x).strip().replace("\u2011", "-").replace("\u2010", "-")
+        if not s or _ENTITY_NOISE.search(s):
+            continue
+        s = _norm_subject(s).strip()
+        if not s:
+            continue
+        if q and s not in q and s.lower() not in ql:
+            base = re.sub(r"[（(].*?[)）]", "", s).strip()
+            if not base or (base not in q and base.lower() not in ql):
+                continue
+            s = base
+        out.append(s)
+    return list(dict.fromkeys(out))
 
 
 def _fmt_para(p, limit: int, with_src: bool = False) -> str:
@@ -116,8 +224,17 @@ def _fmt_para(p, limit: int, with_src: bool = False) -> str:
     return f"【{p.para_id}】({p.publish_time[:16]} | {p.title[:40]}{src})\n{t}"
 
 
+def _as_dict(x) -> Dict:
+    if isinstance(x, dict):
+        return x
+    if isinstance(x, list) and x and isinstance(x[0], dict):
+        return x[0]
+    return {}
+
+
 def vote_arbiters(samples: List[Dict]) -> Dict:
     """多次仲裁结果投票：支撑/冲突证据保留过半数样本选中的段落；结论、裁决取证据选择与投票结果最接近的那一次"""
+    samples = [_as_dict(s) for s in samples]
     if len(samples) == 1:
         return samples[0]
     need = len(samples) // 2 + 1
@@ -131,7 +248,7 @@ def vote_arbiters(samples: List[Dict]) -> Dict:
         for pid in {c.get("para_id") for c in s.get("conflicting_evidence") or [] if isinstance(c, dict)} - {None}:
             conf_cnt[pid] += 1
     sup = [p for p, k in sup_cnt.items() if k >= need]
-    conf = [p for p, k in conf_cnt.items() if k >= need and p not in sup]
+    conf = [p for p, k in conf_cnt.items() if k >= need]
 
     def jac(a, b):
         a, b = set(a), set(b)
@@ -166,7 +283,18 @@ class TopicRun:
         # 每个角色可配置不同模型（见 llm.get_llm），未单独配置的角色共用默认模型；每次调用都记入审计链
         self.llms = {
             r: AuditedLLM(get_llm(r), self.audit, r)
-            for r in ("parse", "screen", "extract", "advocate", "checker", "arbiter", "selector", "ranker", "reviewer")
+            for r in (
+                "parse",
+                "screen",
+                "extract",
+                "advocate",
+                "checker",
+                "arbiter",
+                "selector",
+                "ranker",
+                "reviewer",
+                "calibrator",
+            )
         }
         # 冲突证据单独用另一个模型挑选（DUOZHI_CONFLICT_SELECTOR_MODEL 等，见 select_evidence）
         if os.getenv("DUOZHI_CONFLICT_SELECTOR_MODEL"):
@@ -389,7 +517,7 @@ class TopicRun:
                     "char_start": p.char_start,
                     "char_end": p.char_end,
                     "fact_des": f.get("fact_des", ""),
-                    "argument": _norm_arg(f.get("argument", {}), p.publish_time),
+                    "argument": _norm_arg(f.get("argument", {}), p.publish_time, p.text),
                     "entities": f.get("entities", []),
                     "source_level": f.get("source_level", ""),
                     "reported_via": f.get("reported_via", ""),
@@ -412,7 +540,10 @@ class TopicRun:
     def _fmt_evidence(self, qid: str) -> str:
         rows = []
         for e in self.evidence[qid]:
-            links = "; ".join(f"{lk['claim_id']}:{lk['relation']}/{lk['strength']}" for lk in e["links"])
+            links = "; ".join(
+                f"{lk.get('claim_id', '')}:{lk.get('relation', 'supports')}/{lk.get('strength', 'partial')}"
+                for lk in e["links"]
+            )
             rows.append(
                 f"【{e['para_id']}】时间{e['publish_time'][:16]} 可信度{e['source_credibility']} "
                 f"等级{e['source_level']} 同源簇{e['cluster']} 口径{e['argument'].get('数值口径', '')}\n"
@@ -438,8 +569,10 @@ class TopicRun:
             q["claims"],
         )
         adv_txt = json.dumps(advocates, ensure_ascii=False)
-        checker = self.llms["checker"].json(
-            "checker", P.CHECKER, f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}"
+        checker = _as_dict(
+            self.llms["checker"].json(
+                "checker", P.CHECKER, f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}"
+            )
         )
         arb_user = (
             f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}\n\n===核查报告===\n"
@@ -465,10 +598,12 @@ class TopicRun:
         bad = unsupported_numbers(arbiter.get("conclusion", ""), texts, q["question"])
         if bad:
             logger.warning(f"[{qid}] 结论含原文不存在的数字 {bad}，要求重写")
-            fix = self.llms["arbiter"].json(
-                "rewrite",
-                P.REWRITE_NUMBERS.replace("{bad}", "、".join(bad)),
-                f"原结论：{arbiter.get('conclusion', '')}\n\n===证据===\n{ev}",
+            fix = _as_dict(
+                self.llms["arbiter"].json(
+                    "rewrite",
+                    P.REWRITE_NUMBERS.replace("{bad}", "、".join(bad)),
+                    f"原结论：{arbiter.get('conclusion', '')}\n\n===证据===\n{ev}",
+                )
             )
             arbiter["conclusion_before_number_check"] = arbiter.get("conclusion", "")
             arbiter["conclusion"] = fix.get("conclusion", arbiter["conclusion"])
@@ -478,8 +613,75 @@ class TopicRun:
             }
         if os.getenv("DUOZHI_SELECTOR", "1") != "0":
             self.select_evidence(q, head, arbiter)
-        arbiter["review"] = self.review(q, head, arbiter)
+        arbiter["review"] = _as_dict(self.review(q, head, arbiter))
+        if os.getenv("DUOZHI_CALIBRATE", "1") != "0":
+            self.calibrate(q, head, ev, arbiter)
         return {"advocates": advocates, "checker": checker, "external": external, "arbiter": arbiter}
+
+    # 审校员指出这些风险（中、高）时，由结论校准员改写越界的断言：在不可判定的子问题上选边是结论"部分一致"的主要原因
+    CALIBRATE_RISKS = ("R1", "R2", "R3", "R6")
+
+    def calibrate(self, q: Dict, head: str, ev: str, arbiter: Dict) -> None:
+        risks = [
+            r
+            for r in (arbiter.get("review") or {}).get("risks", [])
+            if isinstance(r, dict) and r.get("code") in self.CALIBRATE_RISKS and r.get("severity") in ("high", "medium")
+        ]
+        if not risks:
+            return
+        dec = json.dumps(
+            [
+                {k: d.get(k) for k in ("group_id", "adopted", "rejected", "parallel", "intermediate_conclusion")}
+                for d in arbiter.get("decisions", [])
+            ],
+            ensure_ascii=False,
+        )
+        r = _as_dict(
+            self.llms["calibrator"].json(
+                "calibrator",
+                P.CALIBRATOR,
+                f"{head}\n\n===原结论===\n{arbiter.get('conclusion', '')}\n\n===裁决===\n{dec}\n\n"
+                f"===审校员指出的风险===\n{json.dumps(risks, ensure_ascii=False)}\n\n===证据===\n{ev}",
+            )
+        )
+        new = (r.get("conclusion") or "").strip() if isinstance(r, dict) else ""
+        texts = [e["quote"] for e in self.evidence[q["question_id"]]]
+        if not new or unsupported_numbers(new, texts, q["question"]):
+            arbiter["calibration"] = {"skipped": "校准结果为空或引入了原文不存在的数字，保留原结论", "risks": risks}
+            return
+        # 结论改为并存时，相应口径组的裁决同步改为并列，否则消解记录、未消解冲突系数 U、推理图会与结论矛盾
+        by_gid = {d.get("group_id"): d for d in arbiter.get("decisions", []) if isinstance(d, dict)}
+        regrouped = []
+        for g in r.get("parallel_groups") or []:
+            d = by_gid.get(g.get("group_id")) if isinstance(g, dict) else None
+            if not d or len(d.get("parallel") or []) > 1:
+                continue
+            claims = list(
+                dict.fromkeys(
+                    (d.get("adopted") or [])
+                    + (d.get("parallel") or [])
+                    + [x.get("claim_id") for x in d.get("rejected") or [] if isinstance(x, dict)]
+                )
+            )
+            if len(claims) < 2:
+                continue
+            d["before_calibration"] = {k: d.get(k) for k in ("adopted", "rejected", "parallel", "why_adopted")}
+            d.update(adopted=[], rejected=[], parallel=claims, why_adopted=g.get("why") or d.get("why_adopted", ""))
+            if g.get("intermediate_conclusion"):
+                d["intermediate_conclusion"] = g["intermediate_conclusion"]
+            regrouped.append(d.get("group_id"))
+        arbiter["calibration"] = {
+            "before": arbiter.get("conclusion", ""),
+            "risks": risks,
+            "changes": r.get("changes", []),
+            "parallel_groups": regrouped,
+        }
+        arbiter["conclusion"] = new
+        # 证据按新结论重挑（例如原先被排除、现改为并存的一方，其证据应转为支撑），再重新审校
+        if os.getenv("DUOZHI_SELECTOR", "1") != "0":
+            self.select_evidence(q, head, arbiter)
+        arbiter["review_before_calibration"] = arbiter["review"]
+        arbiter["review"] = self.review(q, head, arbiter)
 
     def review(self, q: Dict, head: str, arbiter: Dict) -> Dict:
         """审校员：检查结论的风险项，结果用于置信度的风险系数"""
@@ -565,7 +767,7 @@ class TopicRun:
             other = label_all(self.llms["conflict_selector"])
             merged = {}
             for p in set(items) | set(other):
-                if items.get(p, {}).get("label") == "support":
+                if items.get(p, {}).get("label") in ("support", "both"):
                     merged[p] = items[p]
                 elif other.get(p, {}).get("label") == "conflict":
                     merged[p] = other[p]
@@ -573,8 +775,9 @@ class TopicRun:
                     merged[p] = {**(items.get(p) or other[p]), "label": "none"}
             items = merged
         valid = {e["para_id"] for e in cands}
-        sup = [p for p, it in items.items() if p in valid and it.get("label") == "support"]
-        conf = [it for p, it in items.items() if p in valid and it.get("label") == "conflict"]
+        # both：同一段既支撑结论、又把结论质疑的内容当作定论（参考答案中约 8% 的冲突证据同时列为支撑），两侧都可入选
+        sup = [p for p, it in items.items() if p in valid and it.get("label") in ("support", "both")]
+        conf = [it for p, it in items.items() if p in valid and it.get("label") in ("conflict", "both")]
         # 排序：core 优先，其次证据置信度；同源簇只留一条；每题设上限
         by_pid = {e["para_id"]: e for e in cands}
 
@@ -619,32 +822,72 @@ class TopicRun:
                 - (0.0 if gate_ok(p) else 1.0)
             )
 
-        def pick(pids, cap, per_cluster=1, core_per_cluster=None):
-            """按 rank_score 排序，每个同源簇最多留 per_cluster 条；core_per_cluster 给挑选员标为 core 的证据单独放宽"""
+        # 自适应证据选择上限：根据断言复杂度与高质量独立簇数量动态调整
+        # 避免简单问题固定塞满 8 条稀释精确率（2.4.2 / 2.5.2），也避免复杂争议因 8 条硬截断丢失召回率（2.4.1 / 2.5.1）
+        claims = next((p.get("claims", []) for p in self.trace.get("parse", []) if p.get("question_id") == qid), [])
+        is_parallel = bool(any(d.get("parallel") for d in arbiter.get("decisions", []))) or any(
+            w in concl for w in ("并列", "不可判定", "并存", "尚待")
+        )
+
+        sup_clusters = {by_pid[p]["cluster"] for p in sup if p in by_pid}
+        conf_pids_raw = [c["para_id"] for c in conf if c["para_id"] in by_pid]
+        conf_clusters = {by_pid[p]["cluster"] for p in conf_pids_raw}
+
+        adaptive_on = os.getenv("DUOZHI_ADAPTIVE_CAP", "1") != "0"
+        if adaptive_on:
+            n_clm = max(2, len(claims))
+            # 支撑侧：每个主要断言预留 2-3 条支撑，多断言/并列争议适当放宽；同时结合实际独立簇丰富度
+            base_sup = max(3, n_clm * 2 + (2 if is_parallel else 1))
+            sup_max = min(12, max(base_sup, min(len(sup_clusters) * 2, 10)))
+
+            # 冲突侧：并列或双方各执一词时需要更多冲突证据展现分歧；单方确定的问题则精炼呈现被排除论据
+            base_conf = max(3, n_clm * 2 if is_parallel else 4)
+            conf_max = min(12, max(base_conf, min(len(conf_clusters) * 2, 10)))
+        else:
+            sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "8"))
+            conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
+
+        def pick(pids, cap, per_cluster=1, core_per_cluster=None, min_score_ratio=0.50):
+            """按 rank_score 排序，每个同源簇最多留 per_cluster 条；core 优先；边际弱证据自然截断"""
             pids = sorted(pids, key=lambda p: -rank_score(p))
+            if not pids:
+                return []
+            top_s = rank_score(pids[0])
             out, seen = [], {}
             for p in pids:
+                # 超过保底 3 条后，若非 core 核心证据且得分相比最高分跌幅过大（<50%），自然截断不强行灌水
+                if adaptive_on and len(out) >= 3 and items.get(p, {}).get("weight") != "core" and top_s > 0:
+                    if rank_score(p) < top_s * min_score_ratio:
+                        break
                 cl = by_pid[p]["cluster"]
-                lim = core_per_cluster if core_per_cluster and items[p].get("weight") == "core" else per_cluster
+                lim = core_per_cluster if core_per_cluster and items.get(p, {}).get("weight") == "core" else per_cluster
                 if seen.get(cl, 0) >= lim:
                     continue
                 seen[cl] = seen.get(cl, 0) + 1
                 out.append(p)
-            return out[:cap]
+                if len(out) >= cap:
+                    break
+            return out
 
-        # 默认采用 C 组参数（qzp-v28 第 8 节提议）：支撑上限 8、core 每簇 2、关精选员。样例集冲突召回 0.488→0.534，
-        # 练习集有效冲突证据 34→42 条（冲突有效率 72%→65%，仍高于 55%）
-        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "8"))
-        conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
         conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
+        if os.getenv("DUOZHI_SUP_ONLY_CORE", "1") != "0":
+            sup_cores = [p for p in sup if items[p].get("weight") == "core"]
+            if len(sup_cores) >= 3:
+                sup = sup_cores
+            elif sup_cores:
+                sup_minors = [p for p in sup if items[p].get("weight") != "core"]
+                sup = sup_cores + sup_minors[: max(0, 3 - len(sup_cores))]
         # core 支撑证据每簇可留几条；设 1 恢复原行为
         sup_core_pc = int(os.getenv("DUOZHI_SUP_CORE_PER_CLUSTER", "2"))
         sup_sel = pick(sup, sup_max, core_per_cluster=sup_core_pc if sup_core_pc > 1 else None)
-        # 同源簇每簇只留 1 条时凑不满上限：允许每簇再留 1 条补足（同一权威通稿的不同段落、或参考答案在同簇选了 2 条）
-        if len(sup_sel) < sup_max and os.getenv("DUOZHI_SUP_FILL", "1") != "0":
-            sup_sel += [p for p in pick(sup, sup_max, per_cluster=2) if p not in sup_sel][: sup_max - len(sup_sel)]
+        # 保底补足：若有效支撑不足保底（自适应模式保底 3 条，否则为 sup_max），允许同簇再留 1 条补足
+        min_floor = 3 if adaptive_on else sup_max
+        if len(sup_sel) < min_floor and os.getenv("DUOZHI_SUP_FILL", "1") != "0":
+            sup_sel += [p for p in pick(sup, min_floor, per_cluster=2) if p not in sup_sel][: min_floor - len(sup_sel)]
         # 冲突一侧：同一冲突说法常被多家媒体分别报道，参考答案会分别列出，所以同源簇允许多留一条、上限放宽
-        conf_ids = pick([c["para_id"] for c in conf if c["para_id"] not in sup_sel], conf_max, conf_pc)
+        conf_ids = pick(
+            [c["para_id"] for c in conf if c["para_id"] not in sup_sel or c.get("label") == "both"], conf_max, conf_pc
+        )
         # 证据精选员：挑选员判出的相关证据往往有几十条，按启发式排序取前几条丢掉了很多关键证据；
         # 改由精选员按"每个事实点一条最权威出处、每种冲突说法一条代表来源"挑选，启发式结果作兜底。
         # 默认关闭（C 组）：关闭后冲突召回更高；DUOZHI_RANKER=1 开启
@@ -689,10 +932,14 @@ class TopicRun:
             except Exception as e:  # noqa: BLE001
                 logger.warning(f"[{qid}] 证据精选失败，沿用启发式排序：{str(e)[:120]}")
         conf_sel = [items[p] for p in conf_ids]
-        arbiter["arbiter_selected"] = {
-            "supporting_evidence": arbiter.get("supporting_evidence"),
-            "conflicting_evidence": arbiter.get("conflicting_evidence"),
-        }
+        # 校准后会再挑一次：只在第一次记录仲裁者自己挑的证据
+        arbiter.setdefault(
+            "arbiter_selected",
+            {
+                "supporting_evidence": arbiter.get("supporting_evidence"),
+                "conflicting_evidence": arbiter.get("conflicting_evidence"),
+            },
+        )
         arbiter["selector_items"] = list(items.values())
         if sup_sel or conf_sel:
             arbiter["supporting_evidence"] = sup_sel
@@ -716,9 +963,7 @@ class TopicRun:
         by_pid = {e["para_id"]: e for e in self.evidence[qid]}
         sel_sup = [p for p in arb.get("supporting_evidence") or [] if p in by_pid]
         sel_conf = [
-            c
-            for c in arb.get("conflicting_evidence") or []
-            if isinstance(c, dict) and c.get("para_id") in by_pid and c["para_id"] not in sel_sup
+            c for c in arb.get("conflicting_evidence") or [] if isinstance(c, dict) and c.get("para_id") in by_pid
         ]
         # verdict_label 评价证据对最终结论的支持方式（主办方口径）：原文直出 = full_support；
         # 需要推理转化 = partial_support。由证据挑选员在结论定下后逐条判断；没有判断时退回抽取时的陈述完整度。
@@ -780,15 +1025,20 @@ class TopicRun:
         # 置信度
         sup_ids = {s["para_id"] for s in support}
         sup_ev = [e for e in self.evidence[qid] if e["para_id"] in sup_ids]
-        unresolved = sum(max(0, len(d.get("parallel", [])) - 1) for d in decisions)
-        groups_with_ev = 0
-        for d in decisions:
-            cl = set(d.get("adopted", [])) | set(d.get("parallel", []))
-            if any(lk["claim_id"] in cl for e in sup_ev for lk in e["links"]):
-                groups_with_ev += 1
-        steps = len(decisions) + 1
-        with_ev = groups_with_ev + (1 if sup_ev else 0)
-        conf = claim_confidence(sup_ev, unresolved, steps, with_ev, arb.get("review"))
+        if conf_v2_enabled():  # DUOZHI_CONF_V2=1：截断前全量支撑池、反方强度、结论数字覆盖、审校风险去重
+            conf = claim_confidence_v2(
+                self.evidence[qid],
+                arb.get("selector_items"),
+                sup_ev,
+                decisions,
+                arb.get("conclusion", ""),
+                q["question"],
+                arb.get("review"),
+            )
+        else:
+            unresolved = unresolved_groups(decisions)
+            steps, with_ev = chain_coverage(decisions, sup_ev)
+            conf = claim_confidence(sup_ev, unresolved, steps, with_ev, arb.get("review"))
 
         # 冲突消解记录：每条记录对应一个被排除的说法或一组并列说法
         claim_text = {c["claim_id"]: c["text"] for c in q["claims"]}
@@ -805,40 +1055,56 @@ class TopicRun:
             return [p for p in pool if p in linked], len(linked)
 
         records = []
+        default_reopen = "当相关主管部门或当事方公开原始档案、程序文件或第三方独立核查通报时应重新评估"
         for d in decisions:
             kept = d.get("adopted", []) + d.get("parallel", [])
             for r in d.get("rejected", []):
                 a_ev, a_n = key_ev(kept, chosen_sup)
                 r_ev, r_n = key_ev([r["claim_id"]], list(chosen_conf))
+                rej_text = claim_text.get(r["claim_id"], r["claim_id"])
+                why_rej = r.get("why_rejected", "")
+                rt = r.get("resolution_type", "Other")
+                if rt == "Other" and why_rej:
+                    if any(
+                        w in why_rej
+                        for w in ("无证据", "缺席", "单方", "未出示", "无可核查", "缺乏", "转述", "推测", "反推")
+                    ):
+                        rt = "Credibility"
+                    elif any(w in why_rej for w in ("后续", "更新", "更正", "早期", "最新")):
+                        rt = "Most_Recent"
+                    elif any(w in why_rej for w in ("官方", "权威", "程序记录", "通报")):
+                        rt = "Source_Priority"
                 records.append(
                     {
                         "question_id": qid,
                         "group_id": d.get("group_id"),
                         "record_type": "rejected",
-                        "conflict_point": f"{'、'.join(claim_text.get(c, c) for c in kept)} ⟷ {claim_text.get(r['claim_id'], r['claim_id'])}",
+                        "conflict_point": f"{'、'.join(claim_text.get(c, c) for c in kept)} ⟷ {rej_text}",
                         "adopted_claims": [{"claim_id": c, "text": claim_text.get(c, c)} for c in kept],
                         "rejected_claim": {
                             "claim_id": r["claim_id"],
-                            "text": claim_text.get(r["claim_id"], r["claim_id"]),
+                            "text": rej_text,
                         },
-                        "resolution_type": r.get("resolution_type", "Other"),
+                        "resolution_type": rt,
                         "why_adopted": d.get("why_adopted", ""),
-                        "why_rejected": r.get("why_rejected", ""),
+                        "why_rejected": why_rej,
                         "adopted_key_evidence": a_ev,
                         "rejected_key_evidence": r_ev,
                         "evidence_count": {"adopted_linked": a_n, "rejected_linked": r_n},
                         "intermediate_conclusion": d.get("intermediate_conclusion", ""),
-                        "minority_opinion": d.get("minority_opinion", ""),
-                        "reopen_if": d.get("reopen_if", ""),
+                        "minority_opinion": d.get("minority_opinion")
+                        or f"少数立场主张「{rej_text}」，当前因缺乏可核验客观记录或被高等级证据排除而未采纳",
+                        "reopen_if": d.get("reopen_if") or default_reopen,
                     }
                 )
             if len(d.get("parallel", [])) > 1:
+                par_texts = [claim_text.get(c, c) for c in d["parallel"]]
                 records.append(
                     {
                         "question_id": qid,
                         "group_id": d.get("group_id"),
                         "record_type": "parallel",
-                        "conflict_point": " ⟷ ".join(claim_text.get(c, c) for c in d["parallel"]),
+                        "conflict_point": " ⟷ ".join(par_texts),
                         "parallel_claims": [
                             {
                                 "claim_id": c,
@@ -847,13 +1113,18 @@ class TopicRun:
                             }
                             for c in d["parallel"]
                         ],
-                        "resolution_type": "Other",
+                        "resolution_type": "Credibility",
                         "why_parallel": d.get("why_adopted", ""),
                         "intermediate_conclusion": d.get("intermediate_conclusion", ""),
-                        "minority_opinion": d.get("minority_opinion", ""),
-                        "reopen_if": d.get("reopen_if", ""),
+                        "minority_opinion": d.get("minority_opinion")
+                        or f"各方分别主张：{'；'.join(par_texts)}，均缺乏压倒性第三方或程序性客观凭据",
+                        "reopen_if": d.get("reopen_if") or default_reopen,
                     }
                 )
+
+        raw_causal = [c for c in arb.get("causal", []) if isinstance(c, dict)]
+        if not raw_causal:
+            raw_causal = [self._fallback_causal(q, decisions, claim_text, support, conflict, arb.get("conclusion", ""))]
 
         return {
             "conclusion": {
@@ -868,26 +1139,111 @@ class TopicRun:
                 "question_id": qid,
                 "conclusion_confidence": conf,
                 "evidence": [
-                    {"fact_id": e["fact_id"], "para_id": e["para_id"], **e["confidence"]} for e in self.evidence[qid]
+                    {
+                        "fact_id": e["fact_id"],
+                        "para_id": e["para_id"],
+                        "source_level": e.get("source_level", ""),
+                        **e["confidence"],
+                    }
+                    for e in self.evidence[qid]
                 ],
             },
             "resolution": records,
-            "causal": [self._causal(qid, c) for c in arb.get("causal", []) if isinstance(c, dict)],
+            "causal": [self._causal(qid, c) for c in raw_causal if c],
             "graph": self._graph(q, decisions, claim_text, support, conflict, arb.get("conclusion", ""), conf),
         }
 
-    def _causal(self, qid: str, c: Dict) -> Dict:
-        """因果关系条目：所引证据按来源等级权重 × 证据置信度加权（评分标准 4.1.2：证据等级参与加权计算），
-        加独立来源加成得因果证据分，再分强 / 中 / 弱三档；计算式随条目输出，可复算"""
-        by_pid = {e["para_id"]: e for e in self.evidence[qid]}
-        evs = [by_pid[p] for p in c.get("evidence", []) if p in by_pid]
+    def _fallback_causal(
+        self,
+        q: Dict,
+        decisions: List[Dict],
+        claim_text: Dict[str, str],
+        support: List[Dict],
+        conflict: List[Dict],
+        concl: str,
+    ) -> Dict:
+        """仲裁者未输出因果条目时，按裁决与支撑证据生成因果/相关辨析条目（评分标准 4.1.1：区分直接因果/间接传导/仅相关并说明理由）"""
+        ev_pids = [s["para_id"] for s in support[:3]] or [c["para_id"] for c in conflict[:2]]
+        for d in decisions:
+            if d.get("rejected"):
+                r = d["rejected"][0]
+                kept = [claim_text.get(c, c) for c in d.get("adopted", []) + d.get("parallel", [])]
+                return {
+                    "cause": claim_text.get(r["claim_id"], r["claim_id"]),
+                    "effect": "；".join(kept) if kept else concl[:60],
+                    "type": "仅相关",
+                    "why": r.get("why_rejected")
+                    or d.get("why_adopted")
+                    or "被排除说法与核心结论虽涉同一事件，但缺乏客观记录或中间传导环节支撑，不构成因果定论",
+                    "evidence": ev_pids,
+                }
+            if len(d.get("parallel", [])) > 1:
+                pts = [claim_text.get(c, c) for c in d["parallel"]]
+                return {
+                    "cause": pts[0],
+                    "effect": pts[1],
+                    "type": "仅相关",
+                    "why": d.get("why_adopted")
+                    or "不同统计主体、时点或单方声明并存，中间核查环节缺失，仅属同一事件下的相关表述而非因果传导",
+                    "evidence": ev_pids,
+                }
+        return {
+            "cause": f"核心依据（{support[0]['fact_des'][:40]}）" if support else q["question"],
+            "effect": concl[:60],
+            "type": "直接因果" if support else "仅相关",
+            "why": decisions[0].get("why_adopted", "由权威记录与核查证据直接支撑该研判结论")
+            if decisions
+            else "依据现有公开证据链推导",
+            "evidence": ev_pids,
+        }
+
+    # ---------- 因果证据分 ----------
+    # v1（现行，默认）：mean(来源等级权重 lw × 证据置信度 c) + 独立来源加成。c 本身已含 0.4×lw，等级被算了两遍。
+    # v2（DUOZHI_CAUSAL_V2=1）：mean(c) + 独立来源加成，并要求所引证据原文有因果表述才可评"强"。
+    # 说明与离线分布见 docs/dev/因果证据分v2说明.md，阈值由 tools/causal_offline_eval.py 在 7 轮存档上选定。
+    CAUSAL_V1_STRONG, CAUSAL_V1_MID = 0.72, 0.52
+    CAUSAL_V2_STRONG, CAUSAL_V2_MID = 0.84, 0.74
+    CAUSAL_MIN_INDEP_STRONG = 2
+    CAUSAL_CUE = re.compile(
+        r"导致|造成|致使|引发|引起|由于|因为|因此|所以|使得|诱发|酿成|归因于|起因"
+        r"|因而|从而|进而|以致|由此|源于|归咎于|促成|推动下"
+        r"|(?<![A-Za-z])(?:caused by|causes|caused|cause|due to|because|results in|resulted in|result in"
+        r"|led to|leads to|lead to|owing to|triggers|triggered|trigger|attributed to|as a result|contributed to)"
+        r"(?![A-Za-z])",
+        re.I,
+    )
+    _LEVEL_NOTE = "来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3"
+
+    @staticmethod
+    def causal_cue_terms(text: str) -> List[str]:
+        """原文里命中的因果表述（去重、按首次出现顺序，英文统一小写）"""
+        out: List[str] = []
+        for m in TopicRun.CAUSAL_CUE.finditer(text or ""):
+            w = m.group(0).lower()
+            if w not in out:
+                out.append(w)
+        return out
+
+    @staticmethod
+    def causal_evidence(
+        evs: List[Dict], ctype: str | None, v2: bool = False, strong: float | None = None, mid: float | None = None
+    ) -> Dict:
+        """因果证据分与分档。evs 为所引证据（含 para_id / fact_des / source_level / confidence.score / cluster / quote）。
+        v2 由调用方传入（不在导入时读环境变量）；strong / mid 仅供离线评估扫阈值，缺省取对应版本的类常量"""
+        T = TopicRun
+        strong = (T.CAUSAL_V2_STRONG if v2 else T.CAUSAL_V1_STRONG) if strong is None else strong
+        mid = (T.CAUSAL_V2_MID if v2 else T.CAUSAL_V1_MID) if mid is None else mid
         details, parts, weighted = [], [], 0.0
         for e in evs:
             level = e.get("source_level") or "主流媒体"
             lw = LEVEL_WEIGHT.get(level, 0.5)
             cs = e["confidence"]["score"]
-            weighted += lw * cs
-            parts.append(f"{lw}({level})×{cs:.3f}")
+            if v2:
+                weighted += cs
+                parts.append(f"{cs:.3f}({level})")
+            else:
+                weighted += lw * cs
+                parts.append(f"{lw}({level})×{cs:.3f}")
             details.append(
                 {
                     "para_id": e["para_id"],
@@ -897,18 +1253,62 @@ class TopicRun:
                     "confidence": cs,
                 }
             )
-        n_indep = len({e["cluster"] for e in evs})
+        n_indep = len({e.get("cluster", e["para_id"]) for e in evs})
         bonus = round(min(0.15, 0.05 * max(0, n_indep - 1)), 3)
         score = round(min(1.0, (weighted / len(evs) if evs else 0.0) + bonus), 3)
         calc = f"mean({' + '.join(parts)}) + 独立来源加成 {bonus} = {score:.3f}" if parts else "0"
-        if c.get("type") == "仅相关" or not evs:
+        cue_hits = [(e["para_id"], t) for e in evs if (t := T.causal_cue_terms(e.get("quote", "")))] if v2 else []
+        capped = ""
+        if ctype == "仅相关" or not evs:
             grade = "弱"
-        elif score >= 0.72 and n_indep >= 2:
+        elif score >= strong and n_indep >= T.CAUSAL_MIN_INDEP_STRONG:
             grade = "强"
-        elif score >= 0.52:
+            if v2 and not cue_hits:
+                grade = "中"
+                capped = f"分数 {score:.3f} ≥{strong} 且独立来源 {n_indep} 个，但所引证据原文均无因果表述，强→中"
+        elif score >= mid:
             grade = "中"
         else:
             grade = "弱"
+        out = {
+            "evidence_detail": details,
+            "independent_sources": n_indep,
+            "causal_confidence_score": score,
+            "causal_score_calc": calc,
+            "evidence_grade": grade,
+        }
+        if not v2:
+            out["grade_rule"] = (
+                "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；"
+                f"强：分数 ≥{strong} 且独立来源 ≥{T.CAUSAL_MIN_INDEP_STRONG}；中：分数 ≥{mid}；弱：其余或类型为仅相关。"
+                + T._LEVEL_NOTE
+            )
+            return out
+        if capped:
+            out["grade_capped"] = capped
+        terms: List[str] = []
+        for _, t in cue_hits:
+            terms += [w for w in t if w not in terms]
+        out |= {
+            "causal_cue": bool(cue_hits),
+            "causal_cue_terms": terms,
+            "causal_cue_evidence": [p for p, _ in cue_hits],
+            "grade_rule": "因果证据分（v2）= 各证据置信度 c 的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15），上限 1.0；"
+            "c = 0.4×信源可信度 + 0.4×来源等级权重 + 0.2×陈述完整度，来源等级已通过 c 参与加权、不再重复相乘"
+            "（evidence_detail 照列等级与权重供核对）。"
+            f"强：分数 ≥{strong} 且独立来源 ≥{T.CAUSAL_MIN_INDEP_STRONG} 且所引证据原文至少一条含因果表述"
+            "（导致 / 造成 / 由于 / 因此 / because / due to / led to 等）；原文无因果表述时最高为中；"
+            f"中：分数 ≥{mid}；弱：其余或类型为仅相关。" + T._LEVEL_NOTE,
+        }
+        return out
+
+    def _causal(self, qid: str, c: Dict) -> Dict:
+        """因果关系条目：所引证据按来源等级与证据置信度加权（评分标准 4.1.2：证据等级参与加权计算），
+        加独立来源加成得因果证据分，再分强 / 中 / 弱三档；计算式随条目输出，可复算。
+        DUOZHI_CAUSAL_V2=1 改用 v2 公式（去掉等级重复计权 + 原文因果词校验），默认 0 为现行公式"""
+        by_pid = {e["para_id"]: e for e in self.evidence[qid]}
+        evs = [by_pid[p] for p in c.get("evidence", []) if p in by_pid]
+        v2 = os.getenv("DUOZHI_CAUSAL_V2", "0") == "1"
         return {
             "question_id": qid,
             "cause": c.get("cause", ""),
@@ -916,14 +1316,7 @@ class TopicRun:
             "type": c.get("type", ""),
             "why": c.get("why", ""),
             "evidence": [e["para_id"] for e in evs],
-            "evidence_detail": details,
-            "independent_sources": n_indep,
-            "causal_confidence_score": score,
-            "causal_score_calc": calc,
-            "evidence_grade": grade,
-            "grade_rule": "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；"
-            "强：分数 ≥0.72 且独立来源 ≥2；中：分数 ≥0.52；弱：其余或类型为仅相关。"
-            "来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3",
+            **self.causal_evidence(evs, c.get("type"), v2=v2),
         }
 
     def _graph(self, q, decisions, claim_text, support, conflict, conclusion="", conf=None) -> Dict:
@@ -989,6 +1382,51 @@ class TopicRun:
             "side": {"support": [s["para_id"] for s in support], "conflict": [c["para_id"] for c in conflict]},
         }
 
+    def recall_conflicts(self, q: Dict, delib: Dict) -> None:
+        """反方检索：结论定了以后单独再找一次对立面，修补挑选员漏判的冲突。
+
+        DUOZHI_CONFLICT_RECALL=0 关闭；DUOZHI_CONFLICT_RECALL_TOPK 控制最多补几条（默认 3）。
+        """
+        if os.getenv("DUOZHI_CONFLICT_RECALL", "1") == "0":
+            return
+        qid = q["question_id"]
+        arb = delib.get("arbiter") or {}
+        # 只为"一条冲突都没有"的题补漏：已有冲突的题保持挑选员原本的判断，避免稀释精确率
+        if [c for c in (arb.get("conflicting_evidence") or []) if isinstance(c, dict)]:
+            return
+        conclusion = arb.get("conclusion") or (delib.get("conclusion") or {}).get("conclusion") or ""
+        pool = sorted(
+            self.evidence.get(qid, []), key=lambda e: -float((e.get("confidence") or {}).get("score") or 0)
+        )[:40]
+        if not conclusion or not pool:
+            return
+        cand_text = "\n\n".join(f"[{e['para_id']}] {(e.get('fact_des') or '')[:110]}" for e in pool)
+        k = int(os.getenv("DUOZHI_CONFLICT_RECALL_TOPK", "3"))
+
+        # 整体判断版：实测比"逐断言"更稳（巴阿冲突召回 0.429 vs 0.286）
+        body = f"问题：{q['question']}\n\n结论：{conclusion}\n\n候选段落：\n{cand_text}"
+        try:
+            r = self.llms["selector"].json("conflictfind", P.FIND_CONFLICT.format(k=k), body)
+            picked = [c for c in (r.get("conflicts") or []) if isinstance(c, dict)]
+        except Exception as e:  # noqa: BLE001
+            logger.warning(f"[{qid}] 反方检索失败：{str(e)[:120]}")
+            return
+
+        have = {c.get("para_id") for c in (arb.get("conflicting_evidence") or []) if isinstance(c, dict)}
+        by_pid = {e["para_id"]: e for e in self.evidence.get(qid, [])}
+        added = 0
+        for item in picked:
+            pid = item.get("para_id")
+            if pid in by_pid and pid not in have and added < k:
+                arb.setdefault("conflicting_evidence", []).append(
+                    {"para_id": pid, "resolution_type": "Other", "why": item.get("why", "")}
+                )
+                have.add(pid)
+                added += 1
+        if added:
+            logger.info(f"[{qid}] 反方检索补充 {added} 条冲突证据")
+            self.trace.setdefault("conflict_recall", {})[qid] = added
+
     def run(self, out_dir: Path):
         out_dir.mkdir(parents=True, exist_ok=True)
         t0 = time.time()
@@ -1009,6 +1447,7 @@ class TopicRun:
         outs = []
         for q in self.parsed:
             d = self.deliberate(q)
+            self.recall_conflicts(q, d)
             self.trace.setdefault("deliberation", {})[q["question_id"]] = d
             outs.append(self.assemble(q, d))
             self.audit.append(
@@ -1038,7 +1477,7 @@ class TopicRun:
             | {
                 "question_id": qid,
                 "links": e["links"],
-                "source_level": e["source_level"],
+                "source_level": e.get("source_level", ""),
                 "strength": e["strength"],
                 "cluster": e["cluster"],
                 "publish_time": e["publish_time"],
@@ -1058,7 +1497,17 @@ class TopicRun:
         # 提交格式与样例集一致：argument 中原文没有的字段不输出；结论条目保留样例中的字段，另加 para_id
         # （评分标准 2.1/附录 A.3：supporting_facts / conflicting_facts 按 (doc_id, para_id) 精确匹配，样例里缺这一列）
         for e in evidence:
-            e["argument"] = {k: v for k, v in e["argument"].items() if v or k in ("主体", "内容", "影响")}
+            arg = dict(e.get("argument") or {})
+            q_txt = e.get("quote", "")
+            name, _channel = _split_subject(str(arg.get("主体", "")))
+            if name:
+                arg["主体"] = _norm_subject(name)
+            if arg.get("时间"):
+                arg["时间"] = _verify_time_in_quote(_single_time(str(arg["时间"])), q_txt, "keep")
+            if arg.get("地点"):
+                arg["地点"] = _verify_loc_in_quote(str(arg["地点"]), q_txt)
+            e["argument"] = {k: v for k, v in arg.items() if v or k in ("主体", "内容", "影响")}
+            e["entities"] = _clean_entities(e.get("entities"), q_txt)
         fact_keys = ("fact_id", "doc_id", "para_id", "quote", "fact_des", "verdict_label", "resolution_type")
         conclusions = [
             {

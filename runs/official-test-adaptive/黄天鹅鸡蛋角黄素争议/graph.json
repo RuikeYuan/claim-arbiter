@@ -1,0 +1,1741 @@
+[
+ {
+  "question_id": "q_001",
+  "nodes": [
+   {
+    "id": "q_001",
+    "type": "question",
+    "label": "王海方以蛋禽饲料8mg/kg上限指控黄天鹅鲜鸡蛋超标，该角黄素计量口径的适用范围应如何？"
+   },
+   {
+    "id": "q_001/C",
+    "type": "conclusion",
+    "label": "蛋禽饲料中角黄素最高添加限量8mg/kg仅适用于饲料添加剂限量标准，不适用于鲜鸡蛋角黄素计量口径。我国无针对鲜鸡蛋角黄素含量的具体限量标准，且鸡蛋中角黄素含量受多因素影响，天然存在，不能简单以饲料限量判定鸡蛋超标。",
+    "confidence": 0.885,
+    "tier": "高"
+   },
+   {
+    "id": "q_001/G1",
+    "type": "intermediate",
+    "label": "蛋禽饲料8mg/kg最高添加限量不适用于鲜鸡蛋角黄素计量口径。",
+    "status": "decided"
+   },
+   {
+    "id": "q_001/B",
+    "type": "claim",
+    "label": "蛋禽饲料8mg/kg上限不适用于黄天鹅鲜鸡蛋角黄素计量口径",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/A",
+    "type": "claim",
+    "label": "蛋禽饲料8mg/kg上限适用于黄天鹅鲜鸡蛋角黄素计量口径",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "A方依据虽为权威媒体和官方规范，但缺乏官方明确规定蛋禽饲料8mg/kg上限适用于鲜鸡蛋角黄素计量口径的具体标准，存在标准适用范围混淆，且官方表态及专家意见均支持B方观点。"
+   },
+   {
+    "id": "q_001/doc_001#p1",
+    "type": "evidence",
+    "para_id": "doc_001#p1",
+    "doc_id": "doc_001",
+    "label": "WHO食品安全评估报告涉及食品添加剂角黄素的再评价数据。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p1089",
+    "type": "evidence",
+    "para_id": "doc_001#p1089",
+    "doc_id": "doc_001",
+    "label": "2010年食品安全评估指出，角黄素的膳食暴露估计值因计算假设而被认为是高估，暗示蛋禽饲料8mg/kg上限不适用于鲜鸡蛋角黄素计量口径。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p583",
+    "type": "evidence",
+    "para_id": "doc_001#p583",
+    "doc_id": "doc_001",
+    "label": "该段为食品添加剂角黄素的安全评估文献引用，未直接涉及蛋禽饲料8mg/kg上限与鲜鸡蛋角黄素计量口径的适用关系。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p590",
+    "type": "evidence",
+    "para_id": "doc_001#p590",
+    "doc_id": "doc_001",
+    "label": "食品添加剂角黄素的安全评估涉及环境因素、地理差异及提纯工艺等影响。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p596",
+    "type": "evidence",
+    "para_id": "doc_001#p596",
+    "doc_id": "doc_001",
+    "label": "大鼠体内摄入的酯胶8BG大部分通过粪便排出，体内残留极少，表明其代谢和残留有限。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p660",
+    "type": "evidence",
+    "para_id": "doc_001#p660",
+    "doc_id": "doc_001",
+    "label": "食品安全评估报告中未将蛋禽饲料8mg/kg上限直接适用于鲜鸡蛋角黄素计量口径。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p680",
+    "type": "evidence",
+    "para_id": "doc_001#p680",
+    "doc_id": "doc_001",
+    "label": "2010年食品安全评估报告中提及角黄素的毒理学研究，未直接涉及蛋禽饲料8mg/kg上限的适用范围。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p757",
+    "type": "evidence",
+    "para_id": "doc_001#p757",
+    "doc_id": "doc_001",
+    "label": "2010年食品安全评估报告中未提及蛋禽饲料8mg/kg上限适用于黄天鹅鲜鸡蛋角黄素计量口径。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p765",
+    "type": "evidence",
+    "para_id": "doc_001#p765",
+    "doc_id": "doc_001",
+    "label": "2010年食品安全评估报告中未提及蛋禽饲料8mg/kg上限适用于鲜鸡蛋角黄素计量口径。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p768",
+    "type": "evidence",
+    "para_id": "doc_001#p768",
+    "doc_id": "doc_001",
+    "label": "食品添加剂中角黄素的剂量设计涉及不同剂量和配方，未直接适用蛋禽饲料8mg/kg上限。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p805",
+    "type": "evidence",
+    "para_id": "doc_001#p805",
+    "doc_id": "doc_001",
+    "label": "该段涉及角黄素的毒理学评估，未涉及蛋禽饲料8mg/kg上限的适用范围。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p842",
+    "type": "evidence",
+    "para_id": "doc_001#p842",
+    "doc_id": "doc_001",
+    "label": "该段描述了apo-12ƍ-lycopenal和Lycopene的剂量及实验设计，但未涉及蛋禽饲料8mg/kg上限与鲜鸡蛋角黄素计量口径的适用性。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p847",
+    "type": "evidence",
+    "para_id": "doc_001#p847",
+    "doc_id": "doc_001",
+    "label": "2010年食品安全评估报告中提及角黄素的毒理学研究数据，但未涉及蛋禽饲料8mg/kg上限与鲜鸡蛋角黄素计量口径的适用关系。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p870",
+    "type": "evidence",
+    "para_id": "doc_001#p870",
+    "doc_id": "doc_001",
+    "label": "研究显示每日摄入15mg合成或番茄来源的番茄红素28天无不良反应。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p894",
+    "type": "evidence",
+    "para_id": "doc_001#p894",
+    "doc_id": "doc_001",
+    "label": "食品安全评估数据中角黄素的计量涉及多种食品类别和摄入量，未明确蛋禽饲料8mg/kg上限适用于鲜鸡蛋。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_001#p895",
+    "type": "evidence",
+    "para_id": "doc_001#p895",
+    "doc_id": "doc_001",
+    "label": "2010年食品安全评估报告中涉及角黄素的摄入量数据，但未明确蛋禽饲料8mg/kg上限适用鲜鸡蛋。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_007#p6",
+    "type": "evidence",
+    "para_id": "doc_007#p6",
+    "doc_id": "doc_007",
+    "label": "《饲料添加剂安全使用规范》规定蛋禽饲料中角黄素最高添加限量为8mg/kg，但鸡蛋成品无具体标准限定。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_009#p2",
+    "type": "evidence",
+    "para_id": "doc_009#p2",
+    "doc_id": "doc_009",
+    "label": "王海团队援引农业农村部《饲料添加剂安全使用规范》中蛋禽饲料角黄素最大添加量8mg/kg标准，判定鸡蛋角黄素超标。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_015#p10",
+    "type": "evidence",
+    "para_id": "doc_015#p10",
+    "doc_id": "doc_015",
+    "label": "《食品安全国家标准 食品添加剂使用标准》（GB 2760-2024）规定色素不直接添加于鲜蛋，因此不适用于鲜蛋角黄素计量口径。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_015#p6",
+    "type": "evidence",
+    "para_id": "doc_015#p6",
+    "doc_id": "doc_015",
+    "label": "《饲料添加剂安全使用规范》规定蛋禽饲料角黄素最高限量为8mg/kg，但对鲜鸡蛋角黄素含量无要求。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_015#p9",
+    "type": "evidence",
+    "para_id": "doc_015#p9",
+    "doc_id": "doc_015",
+    "label": "我国暂无针对生蛋中角黄素残留的限量标准，蛋禽饲料中角黄素的8mg/kg上限不适用于鲜鸡蛋角黄素计量。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_024#p5",
+    "type": "evidence",
+    "para_id": "doc_024#p5",
+    "doc_id": "doc_024",
+    "label": "王海测评以蛋禽饲料中角黄素8mg/kg的最大添加量标准指控胖东来超市鸡蛋角黄素含量超标。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_029#p4",
+    "type": "evidence",
+    "para_id": "doc_029#p4",
+    "doc_id": "doc_029",
+    "label": "角黄素可通过饲料添加或天然食物摄入，鸡蛋中角黄素含量受多种因素影响。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_031#p2",
+    "type": "evidence",
+    "para_id": "doc_031#p2",
+    "doc_id": "doc_031",
+    "label": "王海测评依据蛋禽饲料中角黄素最大添加量8mg/kg标准检测多品牌鸡蛋角黄素含量。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_033#p5",
+    "type": "evidence",
+    "para_id": "doc_033#p5",
+    "doc_id": "doc_033",
+    "label": "黄天鹅鸡蛋中角黄素含量为0.399mg/kg，属于天然本底水平，非人工添加。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_037#p10",
+    "type": "evidence",
+    "para_id": "doc_037#p10",
+    "doc_id": "doc_037",
+    "label": "我国仅规定角黄素在饲料中的最大添加量，未对鸡蛋中残留量设限，因鸡蛋角黄素含量受多因素影响。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_037#p7",
+    "type": "evidence",
+    "para_id": "doc_037#p7",
+    "doc_id": "doc_037",
+    "label": "黄天鹅使用的万寿菊精华增加叶黄素含量，强调天然理念，未采用人工合成角黄素。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_039#p2",
+    "type": "evidence",
+    "para_id": "doc_039#p2",
+    "doc_id": "doc_039",
+    "label": "国家没有关于鲜鸡蛋产品角黄素限值的相关规定和要求。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_039#p3",
+    "type": "evidence",
+    "para_id": "doc_039#p3",
+    "doc_id": "doc_039",
+    "label": "胖东来回应称用饲料添加剂标准判定鸡蛋角黄素超标属于混淆饲料与食品标准。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_040#p4",
+    "type": "evidence",
+    "para_id": "doc_040#p4",
+    "doc_id": "doc_040",
+    "label": "黄天鹅鸡蛋中角黄素含量0.399mg/kg，属于天然本底水平，并非人工添加。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_040#p5",
+    "type": "evidence",
+    "para_id": "doc_040#p5",
+    "doc_id": "doc_040",
+    "label": "饲料中角黄素添加量需达到4mg/kg以上才有肉眼可见着色效果，黄天鹅鸡蛋对应饲料添加量远低于行业有效剂量。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_041#p6",
+    "type": "evidence",
+    "para_id": "doc_041#p6",
+    "doc_id": "doc_041",
+    "label": "角黄素天然存在于鸡蛋等食物中，检出不等于人工添加，黄天鹅检测值0.399mg/kg属于天然本底水平。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_045#p3",
+    "type": "evidence",
+    "para_id": "doc_045#p3",
+    "doc_id": "doc_045",
+    "label": "黄天鹅称0.1-0.5mg/kg角黄素为天然含量，王海团队检测到最高1.65mg/kg角黄素，超过天然含量范围。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_045#p6",
+    "type": "evidence",
+    "para_id": "doc_045#p6",
+    "doc_id": "doc_045",
+    "label": "常规检测只能测角黄素总含量，无法区分天然与人工合成，黄天鹅鸡蛋角黄素含量对应饲料添加量远低于行业有效剂量。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_054#p5",
+    "type": "evidence",
+    "para_id": "doc_054#p5",
+    "doc_id": "doc_054",
+    "label": "我国没有针对鸡蛋中角黄素的残留限量标准，蛋禽饲料中角黄素最高添加量限为8mg/kg。",
+    "confidence": 0.76
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_001/C",
+    "to": "q_001",
+    "type": "answers"
+   },
+   {
+    "from": "q_001/G1",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/B",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/A",
+    "to": "q_001/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_001/doc_001#p1",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p1089",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p583",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p590",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p590",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p596",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p660",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p680",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p757",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p765",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p768",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p805",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p842",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p847",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p870",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p894",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p895",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_007#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_009#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_015#p10",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_015#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_015#p9",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_024#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_029#p4",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_031#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_033#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_037#p10",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_037#p7",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_039#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_039#p3",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_040#p4",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_040#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_041#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_045#p3",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_045#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_054#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_007#p6",
+    "doc_015#p9",
+    "doc_015#p6",
+    "doc_015#p10"
+   ],
+   "conflict": [
+    "doc_009#p2",
+    "doc_024#p5",
+    "doc_031#p2"
+   ]
+  }
+ },
+ {
+  "question_id": "q_002",
+  "nodes": [
+   {
+    "id": "q_002",
+    "type": "question",
+    "label": "王海团队与黄天鹅就0.399mg/kg角黄素来源各执一说时，具体来源在哪？"
+   },
+   {
+    "id": "q_002/C",
+    "type": "conclusion",
+    "label": "公开信息层面不可判定。王海团队认为黄天鹅鸡蛋中0.399mg/kg角黄素来源于饲料添加的人工合成色素，依据其检测数据和对饲料添加成本及技术的分析。凤集集团及黄天鹅方面则称该含量属于天然本底水平，非人工添加，依据其官方声明、采购成本及行业标准。专家指出现有检测技术无法区分角黄素来源，需结合养殖背景、饲料记录与剂量水平综合判断。",
+    "confidence": 0.584,
+    "tier": "中"
+   },
+   {
+    "id": "q_002/G1",
+    "type": "intermediate",
+    "label": "0.399mg/kg角黄素来源公开信息层面不可判定，王海团队认为为饲料添加人工合成色素，凤集集团称为天然本底水平。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "0.399mg/kg角黄素来源于外部添加或其他非天然来源",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "0.399mg/kg角黄素来源于黄天鹅鲜鸡蛋中的天然成分",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/doc_005#p3",
+    "type": "evidence",
+    "para_id": "doc_005#p3",
+    "doc_id": "doc_005",
+    "label": "黄天鹅公布的京东销售鸡蛋检测未检出角黄素，王海团队称黄天鹅鸡蛋检出角黄素并质疑为人工合成色素，黄天鹅回应称角黄素为天然本底水平。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_006#p6",
+    "type": "evidence",
+    "para_id": "doc_006#p6",
+    "doc_id": "doc_006",
+    "label": "黄天鹅创始人称0.399mg/kg角黄素属于天然本底范围，王海团队认为角黄素来源于饲料添加，专家指出检测无法区分来源。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_007#p3",
+    "type": "evidence",
+    "para_id": "doc_007#p3",
+    "doc_id": "doc_007",
+    "label": "王海团队检测黄天鹅鸡蛋角黄素含量为0.399mg/kg及1.65mg/kg，认为角黄素来自饲料添加的人工合成色素。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_010#p6",
+    "type": "evidence",
+    "para_id": "doc_010#p6",
+    "doc_id": "doc_010",
+    "label": "王海认为鸡蛋中检出角黄素最常见来源是饲料添加，否认角黄素天然存在的说法。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_010#p7",
+    "type": "evidence",
+    "para_id": "doc_010#p7",
+    "doc_id": "doc_010",
+    "label": "专家称角黄素天然存在于藻类、鱼类、甲壳类及蛋类中，但工业添加是为了满足饲料需求。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_022#p5",
+    "type": "evidence",
+    "para_id": "doc_022#p5",
+    "doc_id": "doc_022",
+    "label": "检测报告显示黄天鹅鸡蛋角黄素含量为0.399mg/kg，王海团队检测为1.65mg/kg。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_029#p3",
+    "type": "evidence",
+    "para_id": "doc_029#p3",
+    "doc_id": "doc_029",
+    "label": "凤集食品集团称黄天鹅鸡蛋中0.399mg/kg角黄素属于天然本底水平，非人工添加。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_029#p4",
+    "type": "evidence",
+    "para_id": "doc_029#p4",
+    "doc_id": "doc_029",
+    "label": "角黄素可由饲料添加或天然食物摄入两种途径进入鸡蛋。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_031#p4",
+    "type": "evidence",
+    "para_id": "doc_031#p4",
+    "doc_id": "doc_031",
+    "label": "凤集食品集团称黄天鹅鸡蛋中0.399mg/kg角黄素为天然含量，非人工添加。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_037#p2",
+    "type": "evidence",
+    "para_id": "doc_037#p2",
+    "doc_id": "doc_037",
+    "label": "专家称难以仅凭角黄素含量判断其来源是天然还是人工合成。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_039#p1",
+    "type": "evidence",
+    "para_id": "doc_039#p1",
+    "doc_id": "doc_039",
+    "label": "王海团队检测称黄天鹅鸡蛋中0.399mg/kg角黄素为人工合成色素。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_045#p3",
+    "type": "evidence",
+    "para_id": "doc_045#p3",
+    "doc_id": "doc_045",
+    "label": "凤集集团称0.399mg/kg角黄素为天然含量，不属于人工添加。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_045#p6",
+    "type": "evidence",
+    "para_id": "doc_045#p6",
+    "doc_id": "doc_045",
+    "label": "专家称0.399mg/kg角黄素剂量低于行业着色剂量，属于天然本底范围。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_048#p5",
+    "type": "evidence",
+    "para_id": "doc_048#p5",
+    "doc_id": "doc_048",
+    "label": "王海团队指出黄天鹅鸡蛋中检测到0.399mg/kg角黄素为市场流通端真实数据。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_048#p6",
+    "type": "evidence",
+    "para_id": "doc_048#p6",
+    "doc_id": "doc_048",
+    "label": "黄天鹅官方直播承认鸡蛋中含有角黄素，提供2025年8月两份检测报告。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_051#p4",
+    "type": "evidence",
+    "para_id": "doc_051#p4",
+    "doc_id": "doc_051",
+    "label": "角黄素为天然存在于多种生物中的类胡萝卜素，争议在于是否人工添加。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_051#p5",
+    "type": "evidence",
+    "para_id": "doc_051#p5",
+    "doc_id": "doc_051",
+    "label": "黄天鹅技术总监称未添加人工合成角黄素，角黄素浓度极易来源于母鸡摄入的天然饲料。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_052#p2",
+    "type": "evidence",
+    "para_id": "doc_052#p2",
+    "doc_id": "doc_052",
+    "label": "权威实验数据证实鸡蛋中角黄素检出即大概率为人为添加。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_052#p6",
+    "type": "evidence",
+    "para_id": "doc_052#p6",
+    "doc_id": "doc_052",
+    "label": "鸡蛋中角黄素含量与饲料添加量呈线性关系，检出即大概率人为添加。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_054#p2",
+    "type": "evidence",
+    "para_id": "doc_054#p2",
+    "doc_id": "doc_054",
+    "label": "天然角黄素微量存在于蛋等多种食物中，角黄素广泛用于食品和饲料添加剂，消费者主要通过食用含角黄素的鸡蛋等间接摄入。",
+    "confidence": 0.68
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_002/C",
+    "to": "q_002",
+    "type": "answers"
+   },
+   {
+    "from": "q_002/G1",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/doc_005#p3",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_005#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_006#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_006#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_007#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_010#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_010#p7",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_022#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_029#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_029#p4",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_029#p4",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_031#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_037#p2",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_037#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_039#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_045#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_045#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_048#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_048#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_051#p4",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_051#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_052#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_052#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_054#p2",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_054#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_005#p3",
+    "doc_006#p6",
+    "doc_031#p4",
+    "doc_029#p3",
+    "doc_037#p2",
+    "doc_045#p6",
+    "doc_045#p3"
+   ],
+   "conflict": [
+    "doc_005#p3",
+    "doc_006#p6",
+    "doc_045#p3"
+   ]
+  }
+ },
+ {
+  "question_id": "q_003",
+  "nodes": [
+   {
+    "id": "q_003",
+    "type": "question",
+    "label": "王海方检出0.399和1.65mg/kg与黄天鹅方抽检自检均未检出的两类结果，其证明力与可比性应如何认定？"
+   },
+   {
+    "id": "q_003/C",
+    "type": "conclusion",
+    "label": "公开信息层面不可判定。王海方检测机构具备CMA和CNAS认证，检测出黄天鹅鸡蛋中角黄素含量为0.399和1.65mg/kg，认为量产鸡蛋中检出角黄素必然是饲料添加结果，且指出黄天鹅抽检报告未公布采样程序，样本真实性存疑。黄天鹅及三地监管部门抽检及企业自检均未检出角黄素，黄天鹅公司声明鸡蛋中角黄素含量为0.399mg/kg，属于天然本底水平，非人工添加。青岛元信检测技术有限公司因出具不实报告被处罚，影响王海检测结果公信力。各方对检测结果的可比性和证明力存在分歧。",
+    "confidence": 0.573,
+    "tier": "中"
+   },
+   {
+    "id": "q_003/G1",
+    "type": "intermediate",
+    "label": "公开信息层面不可判定王海方检测结果与黄天鹅及监管部门抽检结果的可比性和证明力。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "王海方检出的0.399和1.65mg/kg结果与黄天鹅方抽检自检结果不具备可比性和证明力",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "王海方检出的0.399和1.65mg/kg结果与黄天鹅方抽检自检结果具有可比性和证明力",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/doc_005#p4",
+    "type": "evidence",
+    "para_id": "doc_005#p4",
+    "doc_id": "doc_005",
+    "label": "王海方检测出黄天鹅鸡蛋中角黄素含量为0.399和1.65毫克/千克。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_006#p6",
+    "type": "evidence",
+    "para_id": "doc_006#p6",
+    "doc_id": "doc_006",
+    "label": "王海团队认为鸡蛋中检出角黄素必然是饲料添加，且黄天鹅自检未检出角黄素说明天然鸡蛋可不含该成分。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_007#p11",
+    "type": "evidence",
+    "para_id": "doc_007#p11",
+    "doc_id": "doc_007",
+    "label": "王海团队委托的检测机构为青岛元信检测技术有限公司，具备CMA和CNAS认证。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_010#p4",
+    "type": "evidence",
+    "para_id": "doc_010#p4",
+    "doc_id": "doc_010",
+    "label": "农业农村部公告规定蛋禽饲料中角黄素最大允许添加量为8mg/kg，黄天鹅公司称鸡蛋色素来源为天然植物提取物。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_011#p2",
+    "type": "evidence",
+    "para_id": "doc_011#p2",
+    "doc_id": "doc_011",
+    "label": "三地监管部门抽检及企业自检均未检出黄天鹅鸡蛋中的角黄素。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_003/doc_012#p3",
+    "type": "evidence",
+    "para_id": "doc_012#p3",
+    "doc_id": "doc_012",
+    "label": "王海认为量产鸡蛋中检出角黄素即为饲料添加结果，黄天鹅及监管部门抽检未检出角黄素。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_013#p10",
+    "type": "evidence",
+    "para_id": "doc_013#p10",
+    "doc_id": "doc_013",
+    "label": "王海方指出角黄素为人工合成色素，黄天鹅宣传与检测结果矛盾，涉嫌误导消费者。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_013#p4",
+    "type": "evidence",
+    "para_id": "doc_013#p4",
+    "doc_id": "doc_013",
+    "label": "黄天鹅公司声明鸡蛋中角黄素含量为0.399mg/kg，属于天然本底水平，非人工添加。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_015#p8",
+    "type": "evidence",
+    "para_id": "doc_015#p8",
+    "doc_id": "doc_015",
+    "label": "王海测评视频称胖东来超市鸡蛋角黄素含量9.54mg/kg，超出农业农村部允许最大添加量8mg/kg。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_003/doc_017#p5",
+    "type": "evidence",
+    "para_id": "doc_017#p5",
+    "doc_id": "doc_017",
+    "label": "三地监管部门抽检及企业自检均未检出黄天鹅鸡蛋中的角黄素。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_018#p5",
+    "type": "evidence",
+    "para_id": "doc_018#p5",
+    "doc_id": "doc_018",
+    "label": "王海质疑黄天鹅检测未公布抽检采样信息，怀疑样品真实性。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_020#p3",
+    "type": "evidence",
+    "para_id": "doc_020#p3",
+    "doc_id": "doc_020",
+    "label": "王海检测报告显示黄天鹅鸡蛋含0.399mg/kg和1.65mg/kg角黄素。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_021#p3",
+    "type": "evidence",
+    "para_id": "doc_021#p3",
+    "doc_id": "doc_021",
+    "label": "黄天鹅方及王海团队均指出王海检测结果与黄天鹅宣传不符，黄天鹅声明不添加人工合成色素。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_022#p6",
+    "type": "evidence",
+    "para_id": "doc_022#p6",
+    "doc_id": "doc_022",
+    "label": "王海团队回应检测机构曾受处罚不影响检测结果准确性，检测结果真实可靠，确认有人工色素角黄素。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_003/doc_025#p7",
+    "type": "evidence",
+    "para_id": "doc_025#p7",
+    "doc_id": "doc_025",
+    "label": "青岛元信检测技术有限公司因出具不实检测报告被处罚，影响王海检测结果公信力。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_025#p8",
+    "type": "evidence",
+    "para_id": "doc_025#p8",
+    "doc_id": "doc_025",
+    "label": "王海称检测机构问题为普通第三方机构通病，坚称检测结果准确。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_025#p9",
+    "type": "evidence",
+    "para_id": "doc_025#p9",
+    "doc_id": "doc_025",
+    "label": "胖东来指出王海测评未核实且无官方权威结论，误导公众且影响品牌声誉。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_026#p1",
+    "type": "evidence",
+    "para_id": "doc_026#p1",
+    "doc_id": "doc_026",
+    "label": "凤集食品发布声明称黄天鹅自检及监管部门抽检未检出角黄素。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_026#p2",
+    "type": "evidence",
+    "para_id": "doc_026#p2",
+    "doc_id": "doc_026",
+    "label": "浙江长兴县、宁夏原州区、四川盐亭县监管部门抽检及企业自检均未检出黄天鹅鸡蛋角黄素。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_003/doc_030#p4",
+    "type": "evidence",
+    "para_id": "doc_030#p4",
+    "doc_id": "doc_030",
+    "label": "王海认为监管部门从工厂抽检结果可信度低，超市货架抽检结果可信度高。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_030#p5",
+    "type": "evidence",
+    "para_id": "doc_030#p5",
+    "doc_id": "doc_030",
+    "label": "王海团队1月完成检测，3月15日前夕公布，流程包括自有实验室检测和第三方复检。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_033#p10",
+    "type": "evidence",
+    "para_id": "doc_033#p10",
+    "doc_id": "doc_033",
+    "label": "胖东来认为我国尚无鲜鸡蛋角黄素限值规定，博主用饲料添加剂标准判定鸡蛋超标缺乏法律依据。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_033#p9",
+    "type": "evidence",
+    "para_id": "doc_033#p9",
+    "doc_id": "doc_033",
+    "label": "胖东来商贸集团称其自有检测中心每周对鲜鸡蛋定期抽检，结果符合国家标准。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_036#p2",
+    "type": "evidence",
+    "para_id": "doc_036#p2",
+    "doc_id": "doc_036",
+    "label": "胖东来检测中心每周对鲜鸡蛋进行抽检，检测结果均合格且公示，符合国家标准。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_036#p4",
+    "type": "evidence",
+    "para_id": "doc_036#p4",
+    "doc_id": "doc_036",
+    "label": "胖东来指出王海测评用饲料添加剂标准判定鲜鸡蛋角黄素超标，标准适用错误，缺乏法律依据。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_040#p6",
+    "type": "evidence",
+    "para_id": "doc_040#p6",
+    "doc_id": "doc_040",
+    "label": "胖东来已开展自查，鲜鸡蛋通过正规渠道采购，且自有检测中心定期抽检结果合格。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_041#p10",
+    "type": "evidence",
+    "para_id": "doc_041#p10",
+    "doc_id": "doc_041",
+    "label": "胖东来称市场监管部门调查及第三方复检尚未出结果，将依法承担责任。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_041#p11",
+    "type": "evidence",
+    "para_id": "doc_041#p11",
+    "doc_id": "doc_041",
+    "label": "胖东来坚决否认王海测评结果，认为其标准适用错误，缺乏法律依据，将依法维权。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_048#p5",
+    "type": "evidence",
+    "para_id": "doc_048#p5",
+    "doc_id": "doc_048",
+    "label": "王海方面指出消费者送检的两批次黄天鹅鸡蛋角黄素含量分别为1.65mg/kg和0.399mg/kg，黄天鹅公布的抽检样本由厂家提供，存在人为干预风险，检测结果无法相互印证。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_048#p6",
+    "type": "evidence",
+    "para_id": "doc_048#p6",
+    "doc_id": "doc_048",
+    "label": "王海指出黄天鹅抽检报告未说明采样方式，存在“AB货应付检查”风险，黄天鹅官方直播承认鸡蛋中含角黄素。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_048#p7",
+    "type": "evidence",
+    "para_id": "doc_048#p7",
+    "doc_id": "doc_048",
+    "label": "王海测评称消费者委托检测机构具备CMA资质，黄天鹅公布的两份抽检报告未取得CMA资质，结果不具社会证明效力。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_051#p2",
+    "type": "evidence",
+    "para_id": "doc_051#p2",
+    "doc_id": "doc_051",
+    "label": "三地监管部门的抽检结果均显示黄天鹅产品中角黄素未检出，存在技术和舆论对含量的放大误解。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_051#p5",
+    "type": "evidence",
+    "para_id": "doc_051#p5",
+    "doc_id": "doc_051",
+    "label": "黄天鹅生产基地所在地监管部门3月25日抽检相关产品，结果均为未检出。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_052#p6",
+    "type": "evidence",
+    "para_id": "doc_052#p6",
+    "doc_id": "doc_052",
+    "label": "权威实验数据表明鸡蛋中角黄素含量与饲料添加量线性相关，检出角黄素大概率人为添加，黄天鹅鸡蛋两次检测分别为0.399mg/kg和1.65mg/kg。",
+    "confidence": 0.76
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_003/C",
+    "to": "q_003",
+    "type": "answers"
+   },
+   {
+    "from": "q_003/G1",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/doc_005#p4",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_006#p6",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_007#p11",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_010#p4",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_011#p2",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_012#p3",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_013#p10",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_013#p4",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_015#p8",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_017#p5",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_018#p5",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_020#p3",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_021#p3",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_022#p6",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_025#p7",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_025#p8",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_025#p9",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_026#p1",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_026#p2",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_030#p4",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_030#p5",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_033#p10",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_033#p9",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_036#p2",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_036#p4",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_040#p6",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_041#p10",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_041#p11",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_048#p5",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_048#p6",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_048#p7",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_051#p2",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_051#p5",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_052#p6",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_005#p4",
+    "doc_011#p2",
+    "doc_006#p6",
+    "doc_010#p4",
+    "doc_013#p4",
+    "doc_007#p11",
+    "doc_012#p3",
+    "doc_020#p3",
+    "doc_013#p10",
+    "doc_021#p3"
+   ],
+   "conflict": [
+    "doc_026#p2",
+    "doc_013#p4",
+    "doc_025#p7"
+   ]
+  }
+ },
+ {
+  "question_id": "q_004",
+  "nodes": [
+   {
+    "id": "q_004",
+    "type": "question",
+    "label": "黄天鹅“不含人工色素”宣传，但其年投千万采购万寿菊等天然提取物着色的事实，该如何定性？"
+   },
+   {
+    "id": "q_004/C",
+    "type": "conclusion",
+    "label": "公开信息层面不可判定。黄天鹅及凤集食品集团声明其‘不含人工色素’，采购万寿菊、辣椒等天然植物提取物着色，角黄素含量为天然本底水平，采购成本高且无人工添加能力。第三方检测及媒体报道指出检出角黄素引发争议，但缺乏官方监管部门最终认定和独立检测报告全文。",
+    "confidence": 0.307,
+    "tier": "低"
+   },
+   {
+    "id": "q_004/G1",
+    "type": "intermediate",
+    "label": "公开信息层面不可判定。黄天鹅及凤集食品集团声明其‘不含人工色素’，采购天然植物提取物着色，角黄素含量为天然本底水平。第三方检测及媒体报道指出检出角黄素引发争议，但缺乏官方监管部门最终认定和独立检测报告全文。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_004/A",
+    "type": "claim",
+    "label": "黄天鹅“不含人工色素”宣传与其使用天然提取物着色事实不矛盾",
+    "status": "adopted"
+   },
+   {
+    "id": "q_004/B",
+    "type": "claim",
+    "label": "黄天鹅“不含人工色素”宣传与其使用天然提取物着色事实存在矛盾",
+    "status": "adopted"
+   },
+   {
+    "id": "q_004/doc_003#p3",
+    "type": "evidence",
+    "para_id": "doc_003#p3",
+    "doc_id": "doc_003",
+    "label": "黄天鹅以“不含人工合成色素”为核心卖点，但被第三方检出角黄素引发虚假宣传争议。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_004/doc_009#p9",
+    "type": "evidence",
+    "para_id": "doc_009#p9",
+    "doc_id": "doc_009",
+    "label": "凤集食品披露每年采购万寿菊、辣椒等天然植物提取物成本超千万元，无需添加人工角黄素。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_004/doc_010#p4",
+    "type": "evidence",
+    "para_id": "doc_010#p4",
+    "doc_id": "doc_010",
+    "label": "凤集公司称黄天鹅蛋黄色素仅来源于玉米、万寿菊提取的叶黄素与辣椒提取的天然辣椒红，未添加人工合成色素。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_004/doc_010#p5",
+    "type": "evidence",
+    "para_id": "doc_010#p5",
+    "doc_id": "doc_010",
+    "label": "凤集公司声明角黄素天然存在，黄天鹅检测值为0.399mg/kg，采购天然植物提取物成本超千万元，未添加人工合成色素。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_004/doc_021#p4",
+    "type": "evidence",
+    "para_id": "doc_021#p4",
+    "doc_id": "doc_021",
+    "label": "黄天鹅否认人工添加角黄素，称鸡蛋中角黄素为天然本底水平，每年投入千万采购天然植物提取物着色。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_004/doc_024#p3",
+    "type": "evidence",
+    "para_id": "doc_024#p3",
+    "doc_id": "doc_024",
+    "label": "凤集食品集团声明黄天鹅鸡蛋不添加人工合成色素，角黄素天然存在于鸡蛋等食物中。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_004/doc_029#p5",
+    "type": "evidence",
+    "para_id": "doc_029#p5",
+    "doc_id": "doc_029",
+    "label": "凤集食品集团称黄天鹅采购天然植物提取物成本高达千万元，且无能力添加合成角黄素。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_004/doc_032#p3",
+    "type": "evidence",
+    "para_id": "doc_032#p3",
+    "doc_id": "doc_032",
+    "label": "黄天鹅承认每年投入千万采购天然植物提取物为蛋黄染色，否认人工添加角黄素。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_004/doc_032#p6",
+    "type": "evidence",
+    "para_id": "doc_032#p6",
+    "doc_id": "doc_032",
+    "label": "黄天鹅坚持天然植物饲料配方，投入千万采购天然植物提取物，杜绝人工色素添加。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_004/doc_049#p4",
+    "type": "evidence",
+    "para_id": "doc_049#p4",
+    "doc_id": "doc_049",
+    "label": "黄天鹅声明其鸡蛋不添加人工合成色素，采购万寿菊等天然植物提取物作为天然着色。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_004/doc_050#p3",
+    "type": "evidence",
+    "para_id": "doc_050#p3",
+    "doc_id": "doc_050",
+    "label": "黄天鹅声明鸡蛋、鱼虾等天然食物本身含有微量角黄素，否认检出即等于人工添加的说法。",
+    "confidence": 0.62
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_004/C",
+    "to": "q_004",
+    "type": "answers"
+   },
+   {
+    "from": "q_004/G1",
+    "to": "q_004/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_004/A",
+    "to": "q_004/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_004/B",
+    "to": "q_004/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_004/doc_003#p3",
+    "to": "q_004/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_009#p9",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_010#p4",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_010#p5",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_021#p4",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_024#p3",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_029#p5",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_032#p3",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_032#p6",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_049#p4",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_004/doc_050#p3",
+    "to": "q_004/A",
+    "type": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_009#p9",
+    "doc_010#p5",
+    "doc_010#p4",
+    "doc_021#p4",
+    "doc_024#p3",
+    "doc_029#p5",
+    "doc_032#p3",
+    "doc_032#p6",
+    "doc_049#p4",
+    "doc_050#p3"
+   ],
+   "conflict": [
+    "doc_003#p3",
+    "doc_010#p5",
+    "doc_032#p3"
+   ]
+  }
+ }
+]

@@ -1,0 +1,1718 @@
+[
+ {
+  "question_id": "q_001",
+  "conclusion_confidence": {
+   "score": 0.682,
+   "tier": "中",
+   "tier_rule": "高：C ≥ 0.85 且独立来源 ≥ 2（来源不足时降为中）；中：0.5–0.85；低：< 0.5",
+   "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U",
+   "terms": {
+    "S_src": 0.765,
+    "S_indep": 0.938,
+    "n_independent_sources": 4,
+    "S_consist": 0.5,
+    "unresolved_conflict_groups": 1,
+    "S_chain": 1.0,
+    "chain_steps": 2,
+    "chain_steps_with_evidence": 2,
+    "B": 0.802,
+    "R": 1.0,
+    "U": 0.85,
+    "risks": []
+   },
+   "calc": "(0.35×0.765 + 0.25×0.938 + 0.20×0.500 + 0.20×1.000) × 1.000 × 0.850 = 0.802 × 1.000 × 0.850 = 0.682"
+  },
+  "evidence": [
+   {
+    "fact_id": "fact_001",
+    "para_id": "doc_001#p1",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_002",
+    "para_id": "doc_001#p1089",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_003",
+    "para_id": "doc_001#p583",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_004",
+    "para_id": "doc_001#p590",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_005",
+    "para_id": "doc_001#p596",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_006",
+    "para_id": "doc_001#p660",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_007",
+    "para_id": "doc_001#p680",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_008",
+    "para_id": "doc_001#p757",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_009",
+    "para_id": "doc_001#p765",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_010",
+    "para_id": "doc_001#p768",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_011",
+    "para_id": "doc_001#p805",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_012",
+    "para_id": "doc_001#p842",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_013",
+    "para_id": "doc_001#p847",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_014",
+    "para_id": "doc_001#p870",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_015",
+    "para_id": "doc_001#p894",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_016",
+    "para_id": "doc_001#p895",
+    "source_level": "权威媒体",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_017",
+    "para_id": "doc_007#p6",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_018",
+    "para_id": "doc_009#p2",
+    "source_level": "主流媒体",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.85 + 0.4×0.65 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_019",
+    "para_id": "doc_015#p10",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_020",
+    "para_id": "doc_015#p6",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_021",
+    "para_id": "doc_015#p9",
+    "source_level": "权威媒体",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×1.0 = 0.760"
+   },
+   {
+    "fact_id": "fact_022",
+    "para_id": "doc_024#p5",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_023",
+    "para_id": "doc_029#p4",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_024",
+    "para_id": "doc_031#p2",
+    "source_level": "主流媒体",
+    "score": 0.72,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.85 + 0.4×0.65 + 0.2×0.6 = 0.720"
+   },
+   {
+    "fact_id": "fact_025",
+    "para_id": "doc_033#p5",
+    "source_level": "官方表态",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.9 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_026",
+    "para_id": "doc_037#p10",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_027",
+    "para_id": "doc_037#p7",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_028",
+    "para_id": "doc_039#p2",
+    "source_level": "官方表态",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.9 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_029",
+    "para_id": "doc_039#p3",
+    "source_level": "官方表态",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.9 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_030",
+    "para_id": "doc_040#p4",
+    "source_level": "官方表态",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.9 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_031",
+    "para_id": "doc_040#p5",
+    "source_level": "官方表态",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.9 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_032",
+    "para_id": "doc_041#p6",
+    "source_level": "官方表态",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.9 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_033",
+    "para_id": "doc_045#p3",
+    "source_level": "权威媒体",
+    "score": 0.72,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.7 + 0.4×0.8 + 0.2×0.6 = 0.720"
+   },
+   {
+    "fact_id": "fact_034",
+    "para_id": "doc_045#p6",
+    "source_level": "权威媒体",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.7 + 0.4×0.8 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_035",
+    "para_id": "doc_054#p5",
+    "source_level": "权威媒体",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×1.0 = 0.760"
+   }
+  ]
+ },
+ {
+  "question_id": "q_002",
+  "conclusion_confidence": {
+   "score": 0.549,
+   "tier": "中",
+   "tier_rule": "高：C ≥ 0.85 且独立来源 ≥ 2（来源不足时降为中）；中：0.5–0.85；低：< 0.5",
+   "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U",
+   "terms": {
+    "S_src": 0.69,
+    "S_indep": 0.875,
+    "n_independent_sources": 3,
+    "S_consist": 0.5,
+    "unresolved_conflict_groups": 1,
+    "S_chain": 1.0,
+    "chain_steps": 2,
+    "chain_steps_with_evidence": 2,
+    "B": 0.76,
+    "R": 0.85,
+    "U": 0.85,
+    "risks": [
+     {
+      "code": "R5",
+      "severity": "medium",
+      "why": "结论称A、B都“仅有单方口径”，但证据中还有doc_045与doc_052等第三方/高等级来源基于剂量或一般规律作出的相反推断；更准确的限定应是“缺少该样本直接溯源凭据，现有第三方判断也相互冲突，故仍不能判定”。"
+     }
+    ]
+   },
+   "calc": "(0.35×0.690 + 0.25×0.875 + 0.20×0.500 + 0.20×1.000) × 0.850 × 0.850 = 0.760 × 0.850 × 0.850 = 0.549"
+  },
+  "evidence": [
+   {
+    "fact_id": "fact_036",
+    "para_id": "doc_005#p3",
+    "source_level": "主流媒体",
+    "score": 0.72,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.85 + 0.4×0.65 + 0.2×0.6 = 0.720"
+   },
+   {
+    "fact_id": "fact_037",
+    "para_id": "doc_006#p6",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_038",
+    "para_id": "doc_007#p3",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_039",
+    "para_id": "doc_010#p6",
+    "source_level": "主流媒体",
+    "score": 0.74,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.7 + 0.4×0.65 + 0.2×1.0 = 0.740"
+   },
+   {
+    "fact_id": "fact_040",
+    "para_id": "doc_010#p7",
+    "source_level": "主流媒体",
+    "score": 0.66,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.7 + 0.4×0.65 + 0.2×0.6 = 0.660"
+   },
+   {
+    "fact_id": "fact_041",
+    "para_id": "doc_022#p5",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_042",
+    "para_id": "doc_029#p3",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_043",
+    "para_id": "doc_029#p4",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_044",
+    "para_id": "doc_031#p4",
+    "source_level": "主流媒体",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.85 + 0.4×0.65 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_045",
+    "para_id": "doc_037#p2",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_046",
+    "para_id": "doc_039#p1",
+    "source_level": "当事人自述",
+    "score": 0.66,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.55,
+     "source_level": "当事人自述",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.55 + 0.2×1.0 = 0.660"
+   },
+   {
+    "fact_id": "fact_047",
+    "para_id": "doc_045#p3",
+    "source_level": "官方表态",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.7 + 0.4×0.9 + 0.2×0.6 = 0.760"
+   },
+   {
+    "fact_id": "fact_048",
+    "para_id": "doc_045#p6",
+    "source_level": "官方表态",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.7 + 0.4×0.9 + 0.2×0.6 = 0.760"
+   },
+   {
+    "fact_id": "fact_049",
+    "para_id": "doc_048#p5",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_050",
+    "para_id": "doc_048#p6",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_051",
+    "para_id": "doc_051#p4",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_052",
+    "para_id": "doc_051#p5",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_053",
+    "para_id": "doc_052#p2",
+    "source_level": "权威媒体",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×1.0 = 0.760"
+   },
+   {
+    "fact_id": "fact_054",
+    "para_id": "doc_052#p6",
+    "source_level": "权威媒体",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×1.0 = 0.760"
+   },
+   {
+    "fact_id": "fact_055",
+    "para_id": "doc_054#p2",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   }
+  ]
+ },
+ {
+  "question_id": "q_003",
+  "conclusion_confidence": {
+   "score": 0.878,
+   "tier": "高",
+   "tier_rule": "高：C ≥ 0.85 且独立来源 ≥ 2（来源不足时降为中）；中：0.5–0.85；低：< 0.5",
+   "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U",
+   "terms": {
+    "S_src": 0.74,
+    "S_indep": 0.875,
+    "n_independent_sources": 3,
+    "S_consist": 1.0,
+    "unresolved_conflict_groups": 0,
+    "S_chain": 1.0,
+    "chain_steps": 2,
+    "chain_steps_with_evidence": 2,
+    "B": 0.878,
+    "R": 1.0,
+    "U": 1.0,
+    "risks": []
+   },
+   "calc": "(0.35×0.740 + 0.25×0.875 + 0.20×1.000 + 0.20×1.000) × 1.000 × 1.000 = 0.878 × 1.000 × 1.000 = 0.878"
+  },
+  "evidence": [
+   {
+    "fact_id": "fact_056",
+    "para_id": "doc_005#p4",
+    "source_level": "主流媒体",
+    "score": 0.72,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.85 + 0.4×0.65 + 0.2×0.6 = 0.720"
+   },
+   {
+    "fact_id": "fact_057",
+    "para_id": "doc_006#p6",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_058",
+    "para_id": "doc_007#p11",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_059",
+    "para_id": "doc_010#p4",
+    "source_level": "官方表态",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.7 + 0.4×0.9 + 0.2×0.6 = 0.760"
+   },
+   {
+    "fact_id": "fact_060",
+    "para_id": "doc_011#p2",
+    "source_level": "官方表态",
+    "score": 0.84,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.7 + 0.4×0.9 + 0.2×1.0 = 0.840"
+   },
+   {
+    "fact_id": "fact_061",
+    "para_id": "doc_012#p3",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_062",
+    "para_id": "doc_013#p10",
+    "source_level": "当事人自述",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.55,
+     "source_level": "当事人自述",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.85 + 0.4×0.55 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_063",
+    "para_id": "doc_013#p4",
+    "source_level": "官方表态",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.85 + 0.4×0.9 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_064",
+    "para_id": "doc_015#p8",
+    "source_level": "当事人自述",
+    "score": 0.58,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.55,
+     "source_level": "当事人自述",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.55 + 0.2×0.6 = 0.580"
+   },
+   {
+    "fact_id": "fact_065",
+    "para_id": "doc_017#p5",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_066",
+    "para_id": "doc_018#p5",
+    "source_level": "权威媒体",
+    "score": 0.72,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.7 + 0.4×0.8 + 0.2×0.6 = 0.720"
+   },
+   {
+    "fact_id": "fact_067",
+    "para_id": "doc_020#p3",
+    "source_level": "权威媒体",
+    "score": 0.86,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.85 + 0.4×0.8 + 0.2×1.0 = 0.860"
+   },
+   {
+    "fact_id": "fact_068",
+    "para_id": "doc_021#p3",
+    "source_level": "权威媒体",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.7 + 0.4×0.8 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_069",
+    "para_id": "doc_022#p6",
+    "source_level": "当事人自述",
+    "score": 0.58,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.55,
+     "source_level": "当事人自述",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.55 + 0.2×0.6 = 0.580"
+   },
+   {
+    "fact_id": "fact_070",
+    "para_id": "doc_025#p7",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_071",
+    "para_id": "doc_025#p8",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_072",
+    "para_id": "doc_025#p9",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_073",
+    "para_id": "doc_026#p1",
+    "source_level": "官方表态",
+    "score": 0.82,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.85 + 0.4×0.9 + 0.2×0.6 = 0.820"
+   },
+   {
+    "fact_id": "fact_074",
+    "para_id": "doc_026#p2",
+    "source_level": "官方表态",
+    "score": 0.9,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.85 + 0.4×0.9 + 0.2×1.0 = 0.900"
+   },
+   {
+    "fact_id": "fact_075",
+    "para_id": "doc_030#p4",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_076",
+    "para_id": "doc_030#p5",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   },
+   {
+    "fact_id": "fact_077",
+    "para_id": "doc_033#p10",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_078",
+    "para_id": "doc_033#p9",
+    "source_level": "官方表态",
+    "score": 0.72,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.9 + 0.2×0.6 = 0.720"
+   },
+   {
+    "fact_id": "fact_079",
+    "para_id": "doc_036#p2",
+    "source_level": "权威媒体",
+    "score": 0.78,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.85 + 0.4×0.8 + 0.2×0.6 = 0.780"
+   },
+   {
+    "fact_id": "fact_080",
+    "para_id": "doc_036#p4",
+    "source_level": "权威媒体",
+    "score": 0.78,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.85 + 0.4×0.8 + 0.2×0.6 = 0.780"
+   },
+   {
+    "fact_id": "fact_081",
+    "para_id": "doc_040#p6",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_082",
+    "para_id": "doc_041#p10",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_083",
+    "para_id": "doc_041#p11",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_084",
+    "para_id": "doc_048#p5",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_085",
+    "para_id": "doc_048#p6",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_086",
+    "para_id": "doc_048#p7",
+    "source_level": "主流媒体",
+    "score": 0.7,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×1.0 = 0.700"
+   },
+   {
+    "fact_id": "fact_087",
+    "para_id": "doc_051#p2",
+    "source_level": "权威媒体",
+    "score": 0.68,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×0.6 = 0.680"
+   },
+   {
+    "fact_id": "fact_088",
+    "para_id": "doc_051#p5",
+    "source_level": "官方程序记录",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 1.0,
+     "source_level": "官方程序记录",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×1.0 + 0.2×0.6 = 0.760"
+   },
+   {
+    "fact_id": "fact_089",
+    "para_id": "doc_052#p6",
+    "source_level": "权威媒体",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×1.0 = 0.760"
+   }
+  ]
+ },
+ {
+  "question_id": "q_004",
+  "conclusion_confidence": {
+   "score": 0.703,
+   "tier": "中",
+   "tier_rule": "高：C ≥ 0.85 且独立来源 ≥ 2（来源不足时降为中）；中：0.5–0.85；低：< 0.5",
+   "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U",
+   "terms": {
+    "S_src": 0.787,
+    "S_indep": 0.875,
+    "n_independent_sources": 3,
+    "S_consist": 1.0,
+    "unresolved_conflict_groups": 0,
+    "S_chain": 0.667,
+    "chain_steps": 3,
+    "chain_steps_with_evidence": 2,
+    "B": 0.827,
+    "R": 0.85,
+    "U": 1.0,
+    "risks": [
+     {
+      "code": "R4",
+      "severity": "medium",
+      "why": "结论中“按消费者对‘不含人工色素’的通常理解存在宣传张力”属于超出已载明证据的推断，现有材料并未给出具体广告原文语境、消费者调查或监管认定来直接支撑这一点。"
+     }
+    ]
+   },
+   "calc": "(0.35×0.787 + 0.25×0.875 + 0.20×1.000 + 0.20×0.667) × 0.850 × 1.000 = 0.827 × 0.850 × 1.000 = 0.703"
+  },
+  "evidence": [
+   {
+    "fact_id": "fact_090",
+    "para_id": "doc_003#p3",
+    "source_level": "权威媒体",
+    "score": 0.9,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.95,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.95 + 0.4×0.8 + 0.2×1.0 = 0.900"
+   },
+   {
+    "fact_id": "fact_091",
+    "para_id": "doc_009#p9",
+    "source_level": "权威媒体",
+    "score": 0.86,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.85,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.85 + 0.4×0.8 + 0.2×1.0 = 0.860"
+   },
+   {
+    "fact_id": "fact_092",
+    "para_id": "doc_010#p4",
+    "source_level": "权威媒体",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.7 + 0.4×0.8 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_093",
+    "para_id": "doc_010#p5",
+    "source_level": "权威媒体",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.7 + 0.4×0.8 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_094",
+    "para_id": "doc_021#p4",
+    "source_level": "权威媒体",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.7,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.7 + 0.4×0.8 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_095",
+    "para_id": "doc_024#p3",
+    "source_level": "权威媒体",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×1.0 = 0.760"
+   },
+   {
+    "fact_id": "fact_096",
+    "para_id": "doc_029#p5",
+    "source_level": "权威媒体",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×1.0 = 0.760"
+   },
+   {
+    "fact_id": "fact_097",
+    "para_id": "doc_032#p3",
+    "source_level": "权威媒体",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×1.0 = 0.760"
+   },
+   {
+    "fact_id": "fact_098",
+    "para_id": "doc_032#p6",
+    "source_level": "权威媒体",
+    "score": 0.76,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.8,
+     "source_level": "权威媒体",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.8 + 0.2×1.0 = 0.760"
+   },
+   {
+    "fact_id": "fact_099",
+    "para_id": "doc_049#p4",
+    "source_level": "官方表态",
+    "score": 0.8,
+    "tier": "高",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.9,
+     "source_level": "官方表态",
+     "strength_weight": 1.0,
+     "strength": "full"
+    },
+    "calc": "0.4×0.6 + 0.4×0.9 + 0.2×1.0 = 0.800"
+   },
+   {
+    "fact_id": "fact_100",
+    "para_id": "doc_050#p3",
+    "source_level": "主流媒体",
+    "score": 0.62,
+    "tier": "中",
+    "formula": "0.4×source_credibility + 0.4×level_weight + 0.2×strength_weight",
+    "terms": {
+     "source_credibility": 0.6,
+     "level_weight": 0.65,
+     "source_level": "主流媒体",
+     "strength_weight": 0.6,
+     "strength": "partial"
+    },
+    "calc": "0.4×0.6 + 0.4×0.65 + 0.2×0.6 = 0.620"
+   }
+  ]
+ }
+]

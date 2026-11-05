@@ -91,6 +91,12 @@ def check_topic(topic_dir: Path, out_dir: Path):
         warns.append("confidence.json 为空")
     if not data["resolution.json"]:
         warns.append("resolution.json 为空")
+    for r in data["resolution.json"]:
+        if not (r.get("minority_opinion") or "").strip() or not (r.get("reopen_if") or "").strip():
+            warns.append(f"消解记录 {r.get('question_id')}/{r.get('group_id')} 缺少少数意见或重启条件")
+            break
+    if not data["causal.json"]:
+        warns.append("causal.json 为空")
     ok, problems, _ = audit.verify(out_dir)
     if not ok:
         warns.append("审计链校验未通过：" + "；".join(problems[:3]))

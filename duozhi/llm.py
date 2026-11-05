@@ -27,6 +27,61 @@ from loguru import logger
 CACHE_DIR = Path(os.getenv("DUOZHI_CACHE_DIR", Path(__file__).parent / ".cache"))
 
 
+def _is_private_host(host: str) -> bool:
+    host = (host or "").strip("[]").lower()
+    if not host:
+        return False
+    if host == "localhost" or host.startswith("127.") or host.startswith("10.") or host.startswith("192.168."):
+        return True
+    if host.startswith("172."):
+        parts = host.split(".")
+        if len(parts) > 1 and parts[1].isdigit() and 16 <= int(parts[1]) <= 31:
+            return True
+    return False
+
+
+def _lan_http_client(base_url: str):
+    """局域网 / 虚拟网地址直连：显式关掉 trust_env，避免本机 VPN/梯子把请求拦走。
+
+    公网端点仍走默认（受 HTTP(S)_PROXY 影响），只有 127.* / 10.* / 192.168.* / 172.16-31.* / localhost 才直连。
+    """
+    host = (base_url or "").split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0].strip("[]").lower()
+    if not _is_private_host(host):
+        return None
+    try:
+        import httpx
+
+        return httpx.Client(trust_env=False, timeout=float(os.getenv("DUOZHI_LLM_TIMEOUT", "180")))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _ensure_no_proxy(*urls: str) -> None:
+    """把局域网 base_url 的主机名与 DUOZHI_NO_PROXY 里的地址并入 NO_PROXY。
+
+    局域网/虚拟网（ZeroTier 等）的网关如果经本机代理转发会连不上，这里统一兜住；
+    公网域名（如 api.openai.com）不并入 NO_PROXY，避免绕过 HTTP(S)_PROXY；只追加、不覆盖用户已有的 NO_PROXY。
+    """
+    parts = [p.strip() for p in (os.environ.get("NO_PROXY") or "").split(",") if p.strip()]
+    hosts = []
+    for url in urls:
+        if not url:
+            continue
+        host = url.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0]
+        if host and _is_private_host(host):
+            hosts.append(host)
+    hosts += [p.strip() for p in (os.getenv("DUOZHI_NO_PROXY") or "").split(",") if p.strip()]
+    changed = False
+    for host in hosts:
+        if host not in parts:
+            parts.append(host)
+            changed = True
+    if changed and parts:
+        joined = ",".join(parts)
+        os.environ["NO_PROXY"] = joined
+        os.environ["no_proxy"] = joined
+
+
 class OutputTruncated(RuntimeError):
     """输出连续被截断（思考过程占满 max_tokens）：再重试也多半一样，由调用方拆小批量重做"""
 
@@ -59,7 +114,9 @@ def parse_json(text: str) -> Any:
         return json.loads(t)
     except json.JSONDecodeError:
         pass
-    for open_c, close_c in (("{", "}"), ("[", "]")):
+    first_c = t.lstrip()[:1]
+    pairs = (("{", "}"),) if first_c == "{" else (("[", "]"),) if first_c == "[" else (("{", "}"), ("[", "]"))
+    for open_c, close_c in pairs:
         s, e = t.find(open_c), t.rfind(close_c)
         if s != -1 and e > s:
             try:
@@ -67,7 +124,7 @@ def parse_json(text: str) -> Any:
             except json.JSONDecodeError:
                 continue
     # 兜底修复：字符串内未转义的英文引号（如 "买断"）、尾逗号、截断等
-    if t.lstrip()[:1] in "{[":
+    if first_c in "{[":
         try:
             import json_repair
 
@@ -110,15 +167,20 @@ class LLM:
         self.role = role
         self.model = model or os.environ["DUOZHI_LLM_MODEL"]
         self.base_url = base_url or os.getenv("DUOZHI_LLM_BASE_URL") or ""
+        _ensure_no_proxy(self.base_url)
+        http_client = _lan_http_client(self.base_url)
         self.client = OpenAI(
             api_key=api_key or os.environ["DUOZHI_LLM_API_KEY"],
             base_url=self.base_url or None,
             max_retries=0,
-            timeout=90.0,
+            timeout=float(os.getenv("DUOZHI_LLM_TIMEOUT", "180")),
+            **({"http_client": http_client} if http_client is not None else {}),
         )
         # 每分钟请求上限：角色单独指定（DUOZHI_<ROLE>_RPM）优先，否则用 DUOZHI_LLM_RPM；0 不限
         self.rpm = rpm if rpm is not None else float(os.getenv("DUOZHI_LLM_RPM", "0") or 0)
         self.temperature = temperature
+        # 部分新模型（Claude 5 系 / GPT-5 系）不接受 temperature：先按配置尝试，报错后自动省略
+        self._omit_temperature = os.getenv("DUOZHI_OMIT_TEMPERATURE", "0") == "1"
         # 厂商专有参数，例：智谱 '{"thinking":{"type":"enabled","effort":"low"}}'
         self.extra_body = (
             extra_body if extra_body is not None else json.loads(os.getenv("DUOZHI_LLM_EXTRA", "{}") or "{}")
@@ -168,7 +230,8 @@ class LLM:
         max_tokens = max_tokens or self.max_tokens
         cp = self._cache_path(task, system, user)
         t0 = time.time()
-        if cp.exists():
+        no_cache = os.getenv("DUOZHI_NO_CACHE", "0") == "1"
+        if cp.exists() and not no_cache:
             self.usage["cached"] += 1
             data = json.loads(cp.read_text(encoding="utf-8"))
             self._dump(task, system, user, data, True)
@@ -179,10 +242,11 @@ class LLM:
             try:
                 # 流式接收：思考模型单次请求可能超过 5 分钟，非流式长连接会被网络中间层切断
                 _rate_wait(self.base_url, self.rpm)
-                stream = self.client.chat.completions.create(
+                is_oai_reasoning = self.model.startswith(("gpt-5", "o1", "o3", "o4"))
+                token_kw = {"max_completion_tokens": max_tokens} if is_oai_reasoning else {"max_tokens": max_tokens}
+                kwargs = dict(
                     model=self.model,
-                    temperature=self.temperature,
-                    max_tokens=max_tokens,
+                    **token_kw,
                     extra_body=self.extra_body or None,
                     stream=True,
                     stream_options={"include_usage": True},
@@ -191,6 +255,10 @@ class LLM:
                         {"role": "user", "content": user},
                     ],
                 )
+                # 新一代模型（如 Claude 5 系、GPT-5 系）不再接受 temperature，报错后自动去掉并记住
+                if not self._omit_temperature and not is_oai_reasoning:
+                    kwargs["temperature"] = self.temperature
+                stream = self.client.chat.completions.create(**kwargs)
                 parts, finish, pt, ct = [], None, 0, 0
                 for chunk in stream:
                     if getattr(chunk, "usage", None):
@@ -217,8 +285,14 @@ class LLM:
                 raise
             except Exception as e:  # noqa: BLE001
                 last_err = e
+                msg = str(e)
+                if "temperature" in msg and ("deprecated" in msg or "unsupported" in msg.lower() or "not support" in msg.lower()):
+                    if not self._omit_temperature:
+                        self._omit_temperature = True
+                        logger.warning(f"[{task}] 该模型不接受 temperature，后续请求将自动省略")
+                        continue  # 立刻重试一次，不计退避
                 self.usage["errors"] += 1
-                logger.warning(f"[{task}] 第 {attempt + 1} 次调用失败：{str(e)[:200]}")
+                logger.warning(f"[{task}] 第 {attempt + 1} 次调用失败：{msg[:200]}")
                 time.sleep(min(60, 3 * 2**attempt))  # 限流/过载时退避
         raise RuntimeError(f"[{task}] 调用失败：{last_err}")
 
@@ -229,7 +303,19 @@ def pmap(fn: Callable, items: List, workers: Optional[int] = None) -> List:
         return list(ex.map(fn, items))
 
 
-ROLES = ("PARSE", "SCREEN", "EXTRACT", "ADVOCATE", "CHECKER", "ARBITER", "SELECTOR", "RANKER", "REVIEWER", "JUDGE")
+ROLES = (
+    "PARSE",
+    "SCREEN",
+    "EXTRACT",
+    "ADVOCATE",
+    "CHECKER",
+    "ARBITER",
+    "SELECTOR",
+    "RANKER",
+    "REVIEWER",
+    "CALIBRATOR",
+    "JUDGE",
+)
 
 
 def get_llm(role: Optional[str] = None):

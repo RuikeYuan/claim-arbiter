@@ -1,0 +1,734 @@
+{
+ "2026·8·26 吉隆口岸泥石流灾害": {
+  "evidence": {
+   "P": 0.167,
+   "R": 0.368,
+   "F1": 0.23,
+   "points_of_7": 0.0
+  },
+  "supporting": {
+   "P": 0.146,
+   "R": 0.167,
+   "points_of_12": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 8,
+     "gold": 3,
+     "hit": 0
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.125,
+     "R": 0.111,
+     "pred": 8,
+     "gold": 9,
+     "hit": 1
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.25,
+     "R": 0.333,
+     "pred": 8,
+     "gold": 6,
+     "hit": 2
+    }
+   ]
+  },
+  "conflicting": {
+   "P": 0.043,
+   "R": 0.143,
+   "points_of_13": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 8,
+     "gold": 4,
+     "hit": 0
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 8,
+     "gold": 1,
+     "hit": 0
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.143,
+     "R": 0.5,
+     "pred": 7,
+     "gold": 2,
+     "hit": 1
+    }
+   ],
+   "counts": {
+    "hit_pred": 1,
+    "pred": 23,
+    "hit_gold": 1,
+    "gold": 7
+   }
+  },
+  "conflicting_weighted_legacy": {
+   "P": 0.041,
+   "R": 0.143,
+   "points_of_13": 0.0
+  },
+  "counting": {
+   "by_para": {
+    "evidence": {
+     "P": 0.167,
+     "R": 0.368,
+     "F1": 0.23,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.146,
+     "R": 0.167,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.043,
+     "R": 0.143,
+     "points_of_13": 0.0
+    }
+   },
+   "by_entry": {
+    "evidence": {
+     "P": 0.191,
+     "R": 0.4,
+     "F1": 0.259,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.146,
+     "R": 0.167,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.043,
+     "R": 0.091,
+     "points_of_13": 0.0
+    }
+   }
+  },
+  "exact_match_points_of_32": 0.0,
+  "matching": "仅精确",
+  "note": "字段准确率(3)、结论一致性(15)未计入；冲突为全量计数（旧逐题加权见 conflicting_weighted_legacy）；得分按段去重计数，按条目计数见 counting.by_entry，官方口径待向赛方确认"
+ },
+ "中美AI事故预警提议（2026.9）": {
+  "evidence": {
+   "P": 0.269,
+   "R": 0.333,
+   "F1": 0.298,
+   "points_of_7": 0.0
+  },
+  "supporting": {
+   "P": 0.143,
+   "R": 0.286,
+   "points_of_12": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 4,
+     "gold": 6,
+     "hit": 0
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.25,
+     "R": 0.5,
+     "pred": 8,
+     "gold": 4,
+     "hit": 2
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.25,
+     "R": 0.5,
+     "pred": 8,
+     "gold": 4,
+     "hit": 2
+    }
+   ]
+  },
+  "conflicting": {
+   "P": 0.125,
+   "R": 0.143,
+   "points_of_13": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.25,
+     "R": 0.5,
+     "pred": 4,
+     "gold": 2,
+     "hit": 1
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 1,
+     "gold": 2,
+     "hit": 0
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 3,
+     "gold": 3,
+     "hit": 0
+    }
+   ],
+   "counts": {
+    "hit_pred": 1,
+    "pred": 8,
+    "hit_gold": 1,
+    "gold": 7
+   }
+  },
+  "conflicting_weighted_legacy": {
+   "P": 0.071,
+   "R": 0.143,
+   "points_of_13": 0.0
+  },
+  "counting": {
+   "by_para": {
+    "evidence": {
+     "P": 0.269,
+     "R": 0.333,
+     "F1": 0.298,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.143,
+     "R": 0.286,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.125,
+     "R": 0.143,
+     "points_of_13": 0.0
+    }
+   },
+   "by_entry": {
+    "evidence": {
+     "P": 0.269,
+     "R": 0.333,
+     "F1": 0.298,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.143,
+     "R": 0.286,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.125,
+     "R": 0.143,
+     "points_of_13": 0.0
+    }
+   }
+  },
+  "exact_match_points_of_32": 0.0,
+  "matching": "仅精确",
+  "note": "字段准确率(3)、结论一致性(15)未计入；冲突为全量计数（旧逐题加权见 conflicting_weighted_legacy）；得分按段去重计数，按条目计数见 counting.by_entry，官方口径待向赛方确认"
+ },
+ "刘翔编制“二选一”事件": {
+  "evidence": {
+   "P": 0.469,
+   "R": 0.441,
+   "F1": 0.455,
+   "points_of_7": 0.0
+  },
+  "supporting": {
+   "P": 0.248,
+   "R": 0.357,
+   "points_of_12": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.4,
+     "R": 0.5,
+     "pred": 5,
+     "gold": 4,
+     "hit": 2
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.125,
+     "R": 0.2,
+     "pred": 8,
+     "gold": 5,
+     "hit": 1
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.25,
+     "R": 0.4,
+     "pred": 8,
+     "gold": 5,
+     "hit": 2
+    }
+   ]
+  },
+  "conflicting": {
+   "P": 0.308,
+   "R": 0.182,
+   "points_of_13": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.375,
+     "R": 0.429,
+     "pred": 8,
+     "gold": 7,
+     "hit": 3
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 2,
+     "gold": 7,
+     "hit": 0
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.333,
+     "R": 0.125,
+     "pred": 3,
+     "gold": 8,
+     "hit": 1
+    }
+   ],
+   "counts": {
+    "hit_pred": 4,
+    "pred": 13,
+    "hit_gold": 4,
+    "gold": 22
+   }
+  },
+  "conflicting_weighted_legacy": {
+   "P": 0.241,
+   "R": 0.182,
+   "points_of_13": 0.0
+  },
+  "counting": {
+   "by_para": {
+    "evidence": {
+     "P": 0.469,
+     "R": 0.441,
+     "F1": 0.455,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.248,
+     "R": 0.357,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.308,
+     "R": 0.182,
+     "points_of_13": 0.0
+    }
+   },
+   "by_entry": {
+    "evidence": {
+     "P": 0.441,
+     "R": 0.441,
+     "F1": 0.441,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.248,
+     "R": 0.357,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.308,
+     "R": 0.182,
+     "points_of_13": 0.0
+    }
+   }
+  },
+  "exact_match_points_of_32": 0.0,
+  "matching": "仅精确",
+  "note": "字段准确率(3)、结论一致性(15)未计入；冲突为全量计数（旧逐题加权见 conflicting_weighted_legacy）；得分按段去重计数，按条目计数见 counting.by_entry，官方口径待向赛方确认"
+ },
+ "印度航空 AI171 空难（2025.6–2026.5）": {
+  "evidence": {
+   "P": 0.429,
+   "R": 0.439,
+   "F1": 0.434,
+   "points_of_7": 0.0
+  },
+  "supporting": {
+   "P": 0.409,
+   "R": 0.375,
+   "points_of_12": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.25,
+     "R": 0.286,
+     "pred": 8,
+     "gold": 7,
+     "hit": 2
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.5,
+     "R": 0.364,
+     "pred": 8,
+     "gold": 11,
+     "hit": 4
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.429,
+     "R": 0.5,
+     "pred": 7,
+     "gold": 6,
+     "hit": 3
+    }
+   ]
+  },
+  "conflicting": {
+   "P": 0.381,
+   "R": 0.421,
+   "points_of_13": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.375,
+     "R": 0.6,
+     "pred": 8,
+     "gold": 5,
+     "hit": 3
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.25,
+     "R": 0.2,
+     "pred": 8,
+     "gold": 10,
+     "hit": 2
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.6,
+     "R": 0.75,
+     "pred": 5,
+     "gold": 4,
+     "hit": 3
+    }
+   ],
+   "counts": {
+    "hit_pred": 8,
+    "pred": 21,
+    "hit_gold": 8,
+    "gold": 19
+   }
+  },
+  "conflicting_weighted_legacy": {
+   "P": 0.357,
+   "R": 0.421,
+   "points_of_13": 0.0
+  },
+  "counting": {
+   "by_para": {
+    "evidence": {
+     "P": 0.429,
+     "R": 0.439,
+     "F1": 0.434,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.409,
+     "R": 0.375,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.381,
+     "R": 0.421,
+     "points_of_13": 0.0
+    }
+   },
+   "by_entry": {
+    "evidence": {
+     "P": 0.429,
+     "R": 0.429,
+     "F1": 0.429,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.409,
+     "R": 0.375,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.381,
+     "R": 0.4,
+     "points_of_13": 0.0
+    }
+   }
+  },
+  "exact_match_points_of_32": 0.0,
+  "matching": "仅精确",
+  "note": "字段准确率(3)、结论一致性(15)未计入；冲突为全量计数（旧逐题加权见 conflicting_weighted_legacy）；得分按段去重计数，按条目计数见 counting.by_entry，官方口径待向赛方确认"
+ },
+ "柬泰边境争端（2025.12–2026.9）": {
+  "evidence": {
+   "P": 0.094,
+   "R": 0.176,
+   "F1": 0.122,
+   "points_of_7": 0.0
+  },
+  "supporting": {
+   "P": 0.125,
+   "R": 0.188,
+   "points_of_12": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 8,
+     "gold": 5,
+     "hit": 0
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.125,
+     "R": 0.167,
+     "pred": 8,
+     "gold": 6,
+     "hit": 1
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.25,
+     "R": 0.4,
+     "pred": 8,
+     "gold": 5,
+     "hit": 2
+    }
+   ]
+  },
+  "conflicting": {
+   "P": 0.0,
+   "R": 0.0,
+   "points_of_13": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 4,
+     "gold": 3,
+     "hit": 0
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 8,
+     "gold": 4,
+     "hit": 0
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.0,
+     "R": 0.0,
+     "pred": 0,
+     "gold": 2,
+     "hit": 0
+    }
+   ],
+   "counts": {
+    "hit_pred": 0,
+    "pred": 12,
+    "hit_gold": 0,
+    "gold": 9
+   }
+  },
+  "conflicting_weighted_legacy": {
+   "P": 0.0,
+   "R": 0.0,
+   "points_of_13": 0.0
+  },
+  "counting": {
+   "by_para": {
+    "evidence": {
+     "P": 0.094,
+     "R": 0.176,
+     "F1": 0.122,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.125,
+     "R": 0.188,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.0,
+     "R": 0.0,
+     "points_of_13": 0.0
+    }
+   },
+   "by_entry": {
+    "evidence": {
+     "P": 0.091,
+     "R": 0.16,
+     "F1": 0.116,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.125,
+     "R": 0.188,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.0,
+     "R": 0.0,
+     "points_of_13": 0.0
+    }
+   }
+  },
+  "exact_match_points_of_32": 0.0,
+  "matching": "仅精确",
+  "note": "字段准确率(3)、结论一致性(15)未计入；冲突为全量计数（旧逐题加权见 conflicting_weighted_legacy）；得分按段去重计数，按条目计数见 counting.by_entry，官方口径待向赛方确认"
+ },
+ "王虹“北大discouraged”事件": {
+  "evidence": {
+   "P": 0.559,
+   "R": 0.514,
+   "F1": 0.535,
+   "points_of_7": 0.0
+  },
+  "supporting": {
+   "P": 0.408,
+   "R": 0.526,
+   "points_of_12": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.25,
+     "R": 0.4,
+     "pred": 8,
+     "gold": 5,
+     "hit": 2
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.625,
+     "R": 1.0,
+     "pred": 8,
+     "gold": 5,
+     "hit": 5
+    },
+    {
+     "question_id": "q_003",
+     "P": 0.375,
+     "R": 0.333,
+     "pred": 8,
+     "gold": 9,
+     "hit": 3
+    }
+   ]
+  },
+  "conflicting": {
+   "P": 0.462,
+   "R": 0.316,
+   "points_of_13": 0.0,
+   "per_question": [
+    {
+     "question_id": "q_001",
+     "P": 0.375,
+     "R": 0.5,
+     "pred": 8,
+     "gold": 6,
+     "hit": 3
+    },
+    {
+     "question_id": "q_002",
+     "P": 0.5,
+     "R": 0.286,
+     "pred": 4,
+     "gold": 7,
+     "hit": 2
+    },
+    {
+     "question_id": "q_003",
+     "P": 1.0,
+     "R": 0.167,
+     "pred": 1,
+     "gold": 6,
+     "hit": 1
+    }
+   ],
+   "counts": {
+    "hit_pred": 6,
+    "pred": 13,
+    "hit_gold": 6,
+    "gold": 19
+   }
+  },
+  "conflicting_weighted_legacy": {
+   "P": 0.618,
+   "R": 0.316,
+   "points_of_13": 2.0
+  },
+  "counting": {
+   "by_para": {
+    "evidence": {
+     "P": 0.559,
+     "R": 0.514,
+     "F1": 0.535,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.408,
+     "R": 0.526,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.462,
+     "R": 0.316,
+     "points_of_13": 0.0
+    }
+   },
+   "by_entry": {
+    "evidence": {
+     "P": 0.595,
+     "R": 0.514,
+     "F1": 0.551,
+     "points_of_7": 0.0
+    },
+    "supporting": {
+     "P": 0.408,
+     "R": 0.526,
+     "points_of_12": 0.0
+    },
+    "conflicting": {
+     "P": 0.462,
+     "R": 0.316,
+     "points_of_13": 0.0
+    }
+   }
+  },
+  "exact_match_points_of_32": 0.0,
+  "matching": "仅精确",
+  "note": "字段准确率(3)、结论一致性(15)未计入；冲突为全量计数（旧逐题加权见 conflicting_weighted_legacy）；得分按段去重计数，按条目计数见 counting.by_entry，官方口径待向赛方确认"
+ }
+}

@@ -1,0 +1,345 @@
+[
+  {
+    "fact_id": "fact_001",
+    "doc_id": "doc_002",
+    "para_id": "doc_002#p1",
+    "quote": "양국이 주장한 상대국 사망자 수의 합이 300명을 훨씬 넘겼다.",
+    "char_start": 54,
+    "char_end": 89,
+    "fact_des": "韩联社称两国自报的对方死亡人数合计远超300人",
+    "argument": {
+      "时间": "2026-02-28",
+      "主体": "韩联社（연합뉴스）",
+      "地点": "",
+      "内容": "韩联社综合双方公布数字，称各自主张的对方死亡人数合计已远超300人",
+      "影响": "说明两家数字只能并列引用，不能合并为统一伤亡总数",
+      "数值口径": "巴基斯坦与阿富汗各自公布的对方死亡人数之和（2月26日至28日）"
+    },
+    "entities": [
+      "파키스탄",
+      "아프가니스탄",
+      "연합뉴스",
+      "300명"
+    ]
+  },
+  {
+    "fact_id": "fact_002",
+    "doc_id": "doc_002",
+    "para_id": "doc_002#p2",
+    "quote": "아타울라 타라르 파키스탄 정보부 장관은 지난 26일부터 이날까지 사흘 동안 아프간 탈레반군 331명이 사망하고 500명 넘게 부상했다고 밝혔다.",
+    "char_start": 115,
+    "char_end": 195,
+    "fact_des": "巴基斯坦信息部长称三天内击毙331人、伤500余人",
+    "argument": {
+      "时间": "2026-02-28",
+      "主体": "巴基斯坦信息部长阿塔乌拉·塔拉尔",
+      "地点": "",
+      "内容": "塔拉尔称2月26日至28日击毙阿方武装人员331人、打伤500余人",
+      "影响": "构成巴方2月28日的官方伤亡口径，是后一数字的对照基准",
+      "数值口径": "巴基斯坦官方公布的阿方死亡人数（2月26日至28日，含武装人员）"
+    },
+    "entities": [
+      "아타울라 타라르",
+      "파키스탄 정보부",
+      "331명",
+      "탈레반"
+    ]
+  },
+  {
+    "fact_id": "fact_003",
+    "doc_id": "doc_002",
+    "para_id": "doc_002#p4",
+    "quote": "아프간 정부는 파키스탄 군인 55명이 사망하고 19개 초소를 점령했다며 자국 피해는 파키스탄이 주장한 수치보다 훨씬 적다고 반박했다.",
+    "char_start": 271,
+    "char_end": 345,
+    "fact_des": "阿方称击毙55名巴军、占领19个哨所并否认巴方数字",
+    "argument": {
+      "时间": "2026-02-28",
+      "主体": "阿富汗政府",
+      "地点": "",
+      "内容": "阿方称55名巴基斯坦军人死亡、阿军占领19个哨所，并称自身损失远低于巴方所宣称",
+      "影响": "给出与巴方完全不对称的伤亡口径，双方数字无法对应",
+      "数值口径": "阿富汗官方公布的巴基斯坦军人死亡人数（同期）"
+    },
+    "entities": [
+      "아프간 정부",
+      "파키스탄 군인",
+      "55명",
+      "19개 초소"
+    ]
+  },
+  {
+    "fact_id": "fact_004",
+    "doc_id": "doc_003",
+    "para_id": "doc_003#p1",
+    "quote": "The Afghan government reported Sunday that civilian casualties from clashes with Pakistani forces have climbed to 55, marking a significant escalation in hostilities along the Durand Line. Hamdullah Fitrat, a spokesman for Afghan authorities, stated on social media platform X that the death toll includes women and children, with an additional 69 individuals wounded across multiple provinces since Thursday.",
+    "char_start": 0,
+    "char_end": 409,
+    "fact_des": "阿方称冲突致55名平民死亡、69人受伤",
+    "argument": {
+      "时间": "2026-03-02",
+      "主体": "阿富汗当局发言人哈姆杜拉·菲特拉特",
+      "地点": "杜兰线沿线多省",
+      "内容": "菲特拉特称自周四起阿方平民死亡升至55人（含妇女儿童）、69人受伤",
+      "影响": "确立阿方以「平民伤亡」为主的统计口径，与巴方「武装人员」口径不可比",
+      "数值口径": "阿富汗官方公布的平民死亡与受伤人数（2月26日起，5省）"
+    },
+    "entities": [
+      "Hamdullah Fitrat",
+      "Durand Line",
+      "Paktika",
+      "Khost",
+      "Kunar"
+    ]
+  },
+  {
+    "fact_id": "fact_005",
+    "doc_id": "doc_003",
+    "para_id": "doc_003#p3",
+    "quote": "Pakistan's Information Minister Attaullah Tarar presented a dramatically different account on Sunday, claiming that 415 Afghan Taliban operatives and suspected militants have been killed, with more than 580 injured in airstrikes and ground clashes since Thursday.",
+    "char_start": 826,
+    "char_end": 1089,
+    "fact_des": "巴方3月2日改称击毙415人、伤580余人",
+    "argument": {
+      "时间": "2026-03-02",
+      "主体": "巴基斯坦信息部长阿塔乌拉·塔拉尔",
+      "地点": "",
+      "内容": "塔拉尔称自周四起空袭与地面交火击毙415名阿塔利班人员及嫌疑武装分子、伤580余人",
+      "影响": "同一主体两天内把死亡数从331提高到415，暴露巴方口径自身不一致",
+      "数值口径": "巴基斯坦官方公布的阿方死亡人数（3月2日版本，含嫌疑武装分子）"
+    },
+    "entities": [
+      "Attaullah Tarar",
+      "415",
+      "580",
+      "Afghan Taliban"
+    ]
+  },
+  {
+    "fact_id": "fact_006",
+    "doc_id": "doc_003",
+    "para_id": "doc_003#p4",
+    "quote": "According to a compilation of figures from both sides, the total confirmed deaths now stand at 81, including 12 Pakistani soldiers and one Pakistani civilian, while Afghan authorities report 13 of their soldiers killed alongside the 55 civilians. One Pakistani soldier remains missing, though the veracity of all casualty claims could not be independently verified.",
+    "char_start": 1177,
+    "char_end": 1542,
+    "fact_des": "双方数字汇编仅得可确认死亡81人，且注明无法核实",
+    "argument": {
+      "时间": "2026-03-02",
+      "主体": "耶尼沙法克报（Yeni Şafak）新闻编辑部",
+      "地点": "",
+      "内容": "该报汇编双方数字后得出可确认死亡81人，并称所有伤亡说法均无法独立核实",
+      "影响": "提供唯一「汇总口径」，其数值远低于双方各自宣称，说明宣传性数字不可直接采信",
+      "数值口径": "双方数字汇编的可确认死亡总数（12名巴军＋1名巴平民＋13名阿军＋55名平民）"
+    },
+    "entities": [
+      "Yeni Şafak",
+      "81",
+      "12 Pakistani soldiers",
+      "55 civilians"
+    ]
+  },
+  {
+    "fact_id": "fact_007",
+    "doc_id": "doc_001",
+    "para_id": "doc_001#p7",
+    "quote": "It claimed Pakistani soldiers were killed and wounded and military facilities damaged, while denying casualties among Afghan forces. It provided no precise casualty figures.",
+    "char_start": 1489,
+    "char_end": 1662,
+    "fact_des": "阿方称巴军有死伤但否认自身伤亡且不给数字",
+    "argument": {
+      "时间": "2026-10-28",
+      "主体": "阿富汗塔利班国防部",
+      "地点": "安古尔阿达（Angoor Adda）",
+      "内容": "阿方宣称巴方军人死伤、军事设施受损，同时否认阿方有伤亡，且未提供任何数字",
+      "影响": "说明阿方在10月事件中同样拒绝给出数字，双方均无可核对的伤亡数据",
+      "数值口径": "阿富汗官方公布的自身伤亡：未提供任何数字"
+    },
+    "entities": [
+      "Taliban-run defense ministry",
+      "Angoor Adda",
+      "casualty figures"
+    ]
+  },
+  {
+    "fact_id": "fact_008",
+    "doc_id": "doc_001",
+    "para_id": "doc_001#p1",
+    "quote": "Pakistan said on Wednesday its forces destroyed seven Afghan border posts after Taliban troops fired on civilians, rejecting Kabul’s account of the latest clash as relations deteriorate over cross-border militancy.",
+    "char_start": 11,
+    "char_end": 225,
+    "fact_des": "巴方称阿塔部队先向平民开火，巴军摧毁7个哨所",
+    "argument": {
+      "时间": "2026-10-28",
+      "主体": "巴基斯坦政府",
+      "地点": "安古尔阿达（Angoor Adda）",
+      "内容": "巴方称阿塔部队先向平民开火，巴军随后摧毁7个阿富汗边境哨所，并拒绝接受喀布尔的说法",
+      "影响": "构成「阿方先动手」的巴方版本，是判定责任归属的一造主张",
+      "数值口径": "巴基斯坦官方公布的被毁阿方哨所数：7个"
+    },
+    "entities": [
+      "Angoor Adda",
+      "Kabul",
+      "seven Afghan border posts"
+    ]
+  },
+  {
+    "fact_id": "fact_009",
+    "doc_id": "doc_001",
+    "para_id": "doc_001#p6",
+    "quote": "Afghanistan’s Taliban-run defense ministry offered a conflicting account, saying Pakistani forces launched four drone strikes against border facilities and nearby security installations at Angoor Adda, prompting Afghan troops to retaliate.",
+    "char_start": 1249,
+    "char_end": 1488,
+    "fact_des": "阿方称巴军先发动4次无人机打击，阿军才反击",
+    "argument": {
+      "时间": "2026-10-28",
+      "主体": "阿富汗塔利班国防部",
+      "地点": "安古尔阿达（Angoor Adda）",
+      "内容": "阿方称巴军先对边境设施与安全据点发动4次无人机打击，阿军被迫反击",
+      "影响": "构成「巴方先动手」的对立版本，与巴方叙述直接冲突",
+      "数值口径": "阿富汗官方公布的巴方无人机打击次数：4次"
+    },
+    "entities": [
+      "Taliban-run defense ministry",
+      "drone strikes",
+      "Angoor Adda"
+    ]
+  },
+  {
+    "fact_id": "fact_010",
+    "doc_id": "doc_001",
+    "para_id": "doc_001#p8",
+    "quote": "The competing accounts of who initiated the fighting, military casualties and damage to border posts could not be independently verified.",
+    "char_start": 1663,
+    "char_end": 1800,
+    "fact_des": "报道明确双方关于谁先动手的说法无法独立核实",
+    "argument": {
+      "时间": "2026-10-28",
+      "主体": "Arab News Pakistan（记者 Naimat Khan）",
+      "地点": "安古尔阿达（Angoor Adda）",
+      "内容": "报道指出双方关于谁先挑起战斗、军事伤亡与哨所损毁的说法均无法独立核实",
+      "影响": "为「10月事件谁先动手不可判定」提供直接的媒体核实结论",
+      "数值口径": ""
+    },
+    "entities": [
+      "Arab News Pakistan",
+      "Naimat Khan",
+      "Angoor Adda"
+    ]
+  },
+  {
+    "fact_id": "fact_011",
+    "doc_id": "doc_003",
+    "para_id": "doc_003#p5",
+    "quote": "The current outbreak of violence traces back to late February, when Pakistan launched airstrikes on what it termed \"terror targets,\" claiming to have killed 70 \"terrorists.\" Afghan officials and United Nations reports, however, documented civilian deaths in those strikes—allegations Islamabad continues to deny.",
+    "char_start": 1543,
+    "char_end": 1855,
+    "fact_des": "2月下旬巴方先空袭「恐怖目标」称毙70人，联合国记录平民死亡",
+    "argument": {
+      "时间": "2026-03-02",
+      "主体": "耶尼沙法克报（Yeni Şafak）新闻编辑部",
+      "地点": "",
+      "内容": "该报称冲突源于2月下旬巴方先对阿境内「恐怖目标」空袭并称击毙70人，阿方与联合国报告记录了平民死亡",
+      "影响": "在2月阶段确立「巴方先行打击」的时序，且指出巴方对平民死亡的否认",
+      "数值口径": "巴基斯坦官方公布的「恐怖分子」死亡数：70人"
+    },
+    "entities": [
+      "Yeni Safak",
+      "United Nations",
+      "70 terrorists",
+      "late February"
+    ]
+  },
+  {
+    "fact_id": "fact_012",
+    "doc_id": "doc_005",
+    "para_id": "doc_005#p1",
+    "quote": "Amman, March 18 (Petra) – The Ministry of Foreign Affairs and Expatriates welcomed the announcement of a ceasefire between Pakistan and Afghanistan on the occasion of Eid al-Fitr.",
+    "char_start": 0,
+    "char_end": 179,
+    "fact_des": "约旦外交部欢迎巴阿在开斋节之际宣布停火",
+    "argument": {
+      "时间": "2026-03-18",
+      "主体": "约旦外交与侨务部",
+      "地点": "安曼（Amman）",
+      "内容": "约旦外交部欢迎巴基斯坦与阿富汗在开斋节之际宣布停火",
+      "影响": "证明停火「已被宣布」，且时点与性质（开斋节）为限时安排提供依据",
+      "数值口径": ""
+    },
+    "entities": [
+      "Petra",
+      "Eid al-Fitr",
+      "Ministry of Foreign Affairs and Expatriates",
+      "Amman"
+    ]
+  },
+  {
+    "fact_id": "fact_013",
+    "doc_id": "doc_004",
+    "para_id": "doc_004#p1",
+    "quote": "外交部发言人林剑19日在例行记者会上答问时表示，中方欢迎巴基斯坦、阿富汗同意临时停火，希望两国保持冷静克制，尽快恢复和谈，尽早实现全面持久停火",
+    "char_start": 20,
+    "char_end": 91,
+    "fact_des": "中国外交部称两国同意「临时停火」并呼吁实现持久停火",
+    "argument": {
+      "时间": "2026-03-19",
+      "主体": "中国外交部发言人林剑",
+      "地点": "北京",
+      "内容": "林剑表示中方欢迎巴阿同意临时停火，希望两国尽快恢复和谈、尽早实现全面持久停火",
+      "影响": "官方表述用「临时停火」并要求「尽早实现全面持久停火」，说明当时并未达成全面协议",
+      "数值口径": ""
+    },
+    "entities": [
+      "外交部",
+      "林剑",
+      "临时停火",
+      "巴基斯坦",
+      "阿富汗"
+    ]
+  },
+  {
+    "fact_id": "fact_014",
+    "doc_id": "doc_006",
+    "para_id": "doc_006#p1",
+    "quote": "Afghanistan dan Pakistan sepakat untuk tidak meningkatkan konflik dan menjajaki solusi komprehensif.",
+    "char_start": 20,
+    "char_end": 120,
+    "fact_des": "4月乌鲁木齐会谈仅同意不升级冲突、探讨全面解决方案",
+    "argument": {
+      "时间": "2026-04-09",
+      "主体": "印尼国家广播电台（RRI，转引 AP）",
+      "地点": "乌鲁木齐（Urumqi）",
+      "内容": "巴阿同意不升级冲突并探讨全面解决方案，报道未提及签署任何停火或和平协议",
+      "影响": "说明4月时点的成果仍是「探讨方案」，而非已达成的书面协议",
+      "数值口径": ""
+    },
+    "entities": [
+      "RRI",
+      "AP News",
+      "Urumqi",
+      "solusi komprehensif"
+    ]
+  },
+  {
+    "fact_id": "fact_015",
+    "doc_id": "doc_006",
+    "para_id": "doc_006#p5",
+    "quote": "Meski demikian, selama proses dialog berlangsung, Afghanistan masih menuduh Pakistan beberapa kali melakukan penembakan lintas perbatasan. Sementara itu, Perserikatan Bangsa-Bangsa (PBB) melaporkan konflik telah menyebabkan sekitar 94.000 orang mengungsi.",
+    "char_start": 931,
+    "char_end": 1186,
+    "fact_des": "会谈期间阿方仍指责巴方越境炮击，联合国称9.4万人流离失所",
+    "argument": {
+      "时间": "2026-04-09",
+      "主体": "印尼国家广播电台（RRI，引联合国）",
+      "地点": "",
+      "内容": "报道称乌鲁木齐会谈期间阿方仍多次指责巴方越境炮击，联合国称冲突造成约9.4万人流离失所",
+      "影响": "与「停火已生效」的说法冲突，表明宣布停火后仍有交火指控",
+      "数值口径": "联合国统计的流离失所人数：约94,000人"
+    },
+    "entities": [
+      "Afghanistan",
+      "Pakistan",
+      "PBB",
+      "94.000 orang"
+    ]
+  }
+]

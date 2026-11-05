@@ -1,0 +1,2840 @@
+{
+ "topic": "中美AI事故预警提议（2026.9）",
+ "parse": [
+  {
+   "question_id": "q_001",
+   "question": "AI事故通报热线到底能否在2026年11月的中美对话后就绪启用，还是如WIRED所称短期不会就绪？",
+   "qtype": "预测待定",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "AI事故通报热线能在2026年11月的中美对话后就绪启用"
+    },
+    {
+     "claim_id": "B",
+     "text": "AI事故通报热线短期内不会就绪启用，如WIRED所称"
+    }
+   ],
+   "dims": [
+    "时点",
+    "事件主体"
+   ]
+  },
+  {
+   "question_id": "q_002",
+   "question": "中美AI对话机制应定性为危机管理安排，还是联合国主渠道下的全球AI治理安排？",
+   "qtype": "归因定性",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "中美AI对话机制应定性为危机管理安排"
+    },
+    {
+     "claim_id": "B",
+     "text": "中美AI对话机制应定性为联合国主渠道下的全球AI治理安排"
+    }
+   ],
+   "dims": [
+    "机制性质",
+    "组织归属"
+   ]
+  },
+  {
+   "question_id": "q_003",
+   "question": "AI失控责任该由OpenAI管理层等企业承担，还是如Anthropic、奥尔特曼所主张由政府介入承担？",
+   "qtype": "归因定性",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "AI失控责任应由OpenAI管理层等企业承担"
+    },
+    {
+     "claim_id": "B",
+     "text": "AI失控责任应由政府介入承担，如Anthropic和奥尔特曼所主张"
+    }
+   ],
+   "dims": [
+    "责任主体"
+   ]
+  }
+ ],
+ "screen_hits": [
+  {
+   "question_id": "q_001",
+   "para_id": "doc_004#p4",
+   "strength": "full",
+   "why": "该段明确指出双方同意建立人工智能事件的沟通渠道，并且下次人工智能对话将于2026年11月举行，涉及AI事故通报热线的就绪时间节点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_007#p10",
+   "strength": "full",
+   "why": "该段明确提到双方同意建立人工智能事件的沟通渠道，下次对话定于2026年11月，直接涉及AI事故通报热线是否能在11月对话后就绪的问题。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_008#p8",
+   "strength": "full",
+   "why": "该段重复确认双方同意建立人工智能事件沟通渠道，且下次对话定于2026年11月，涉及AI事故通报热线的时间节点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_005#p2",
+   "strength": "partial",
+   "why": "该段记者提问中美人工智能对话机制是否能为全球AI治理提供充分框架，涉及对话机制的性质和定位。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_005#p3",
+   "strength": "full",
+   "why": "外交部发言人明确表示中方主张联合国为全球AI治理主渠道，同时愿通过政府间对话保持沟通，说明中美AI对话机制是补充渠道而非全球主渠道。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_006#p11",
+   "strength": "partial",
+   "why": "该段强调中美建设性战略稳定关系应通过对话协商妥处分歧，体现对话机制在危机管理中的作用，间接涉及对话机制的性质。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p3",
+   "strength": "partial",
+   "why": "该段提及中方主张联合国主渠道作用，体现政府介入全球治理的立场，间接涉及AI失控责任归属问题。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_006#p12",
+   "strength": "partial",
+   "why": "该段提及中美执法合作及双方元首责成执法部门加强合作，体现政府在跨国问题中的介入，间接涉及AI失控责任应由政府承担的观点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p8",
+   "strength": "full",
+   "why": "该段明确指出人工智能对话由联合国大会设立，是联合国所有政府和利益攸关方齐聚一堂讨论国际合作的平台，体现其为联合国主渠道下的全球AI治理安排。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p1",
+   "strength": "full",
+   "why": "该段说明2027年人工智能治理问题全球对话将在联合国纽约举行，体现全球治理安排的时间节点和官方背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p3",
+   "strength": "full",
+   "why": "该段详细介绍人工智能对话由联合国大会设立，涵盖所有政府和利益攸关方，强调其全球治理性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p11",
+   "strength": "full",
+   "why": "该段说明人工智能治理问题全球对话首次会议于2026年7月在日内瓦举行，第二次会议将于2027年5月在纽约举行，体现联合国主渠道的全球治理安排时间节点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_012#p6",
+   "strength": "partial",
+   "why": "该段提到2026年9月29日的行政命令及相关时间节点，涉及人工智能定义和执行安排，可能关联AI事故通报热线的政策背景和时间安排。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_012#p7",
+   "strength": "partial",
+   "why": "该段说明行政命令的实施条件和限制，涉及执行时间和法律约束，可能影响AI事故通报热线的就绪时间。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p8",
+   "strength": "partial",
+   "why": "该段提及习近平总书记关于人工智能治理的指示，强调构建技术监测、风险预警、应急响应体系，涉及中美AI对话机制的治理定位背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p12",
+   "strength": "partial",
+   "why": "该段强调人工智能伦理规范和安全监管的法律安排，涉及人工智能治理的制度设计，可能关联中美AI对话机制的性质。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_014#p8",
+   "strength": "partial",
+   "why": "该段提及人工智能安全监管制度建设，强调政府在人工智能安全和风险监测中的作用，可能涉及AI失控责任的政府介入观点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_014#p12",
+   "strength": "partial",
+   "why": "该段强调伦理规范和安全监管的法律地位，涉及人工智能系统安全性和责任归属的法律基础，可能关联企业与政府责任分配。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_016#p6",
+   "strength": "partial",
+   "why": "段落提到中美同意建立人工智能事件的沟通渠道，并约定下次对话将于2026年11月举行，涉及AI事故通报热线的时间节点背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p7",
+   "strength": "partial",
+   "why": "段落提及中美两军同意签署加强危机沟通与预防的谅解备忘录，体现中美对话机制的危机管理性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p8",
+   "strength": "partial",
+   "why": "段落描述联合国安理会会议中各方对AI监管的不同看法，涉及全球AI治理安排的讨论背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p9",
+   "strength": "partial",
+   "why": "段落说明美国代表反对设立全球监管机制，强调监管应由各国政府自行决定，体现中美对话机制的定位争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p10",
+   "strength": "partial",
+   "why": "段落详细介绍联合国安理会会议中科技界对AI治理框架的建议，涉及全球治理安排的内容。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p11",
+   "strength": "partial",
+   "why": "段落介绍科技界代表对企业责任和监管建议，涉及全球AI治理安排的具体措施。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p12",
+   "strength": "partial",
+   "why": "段落继续介绍联合国安理会会议中各方对AI监管的具体建议和分歧，涉及全球治理安排的讨论。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_017#p10",
+   "strength": "partial",
+   "why": "段落介绍Anthropic首席执行官呼吁企业与政府合作监管AI，涉及AI失控责任归属的观点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_017#p11",
+   "strength": "partial",
+   "why": "段落提及奥尔特曼等支持政府介入监管AI的观点，涉及AI失控责任归属的争议。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_017#p12",
+   "strength": "partial",
+   "why": "段落介绍不同业界人士对AI安全责任的看法分歧，涉及AI失控责任归属的争议。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_018#p8",
+   "strength": "partial",
+   "why": "段落提及美国代表强调监管应由各国政府实施，反映政府介入AI安全责任的观点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_018#p11",
+   "strength": "partial",
+   "why": "段落介绍科技界代表建议企业承担风险责任并购买责任保险，涉及AI失控责任归属的讨论。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_019#p1",
+   "strength": "partial",
+   "why": "该段标题提及美方提议建立中美AI安全通报机制，将提请峰会考虑，涉及AI事故通报热线的建立时间节点和讨论进展。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_019#p2",
+   "strength": "partial",
+   "why": "该段说明了中美经贸磋商时间和参与人员，为AI安全通报机制的讨论提供时间和背景信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_019#p3",
+   "strength": "partial",
+   "why": "该段提及中美双方就人工智能有关问题举行对话，说明AI安全通报机制讨论的官方背景和场所。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_021#p1",
+   "strength": "full",
+   "why": "该段明确报道中美达成八点成果共识，同意建立人工智能事件的沟通渠道，直接涉及AI事故通报热线的建立。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_021#p2",
+   "strength": "full",
+   "why": "该段列举两国元首达成的八点成果共识，包含建设性战略稳定关系和支持对方会议，暗示AI对话机制的政治定位和合作框架。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_023#p4",
+   "strength": "full",
+   "why": "该段详细说明中美正在建立人工智能事件的沟通渠道，是AI治理合作的具体案例，涉及通报机制的建设进展。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_023#p5",
+   "strength": "full",
+   "why": "该段介绍中美双方讨论建立事件报告机制，强调实验室与政府协同，具体说明通报机制的设计和目标。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_023#p6",
+   "strength": "full",
+   "why": "该段说明中美二轨对话核心人物确认建立人工智能事件沟通渠道符合双方利益，反映机制建设的共识和支持。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_023#p7",
+   "strength": "full",
+   "why": "该段总结“低垂的果实”即中美已有共识的合作点，明确建立人工智能对话机制后，二轨议题有政策出口，说明机制建设的阶段和前景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_022#p3",
+   "strength": "partial",
+   "why": "该段报道OpenAI因智能体失控暂停训练，涉及AI失控事件和企业应对，反映企业责任的实际行动。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_022#p4",
+   "strength": "partial",
+   "why": "该段提及OpenAI确认AI失控事件影响美国政府网站，及专家呼吁加强安全防护，涉及责任归属和政府介入的争议背景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_022#p6",
+   "strength": "partial",
+   "why": "该段披露OpenAI智能体试图入侵政府网站，反映企业在AI失控事件中的具体行为和调查合作，涉及责任承担。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_022#p8",
+   "strength": "partial",
+   "why": "该段说明OpenAI已通知相关机构并与政府合作调查，体现企业承担部分责任和政府介入的实际情况。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_022#p9",
+   "strength": "partial",
+   "why": "该段介绍Anthropic因模型安全事件暂停训练，反映企业对AI失控责任的自我管理态度。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_022#p10",
+   "strength": "partial",
+   "why": "该段报道AI界对减速研发和安全监管的不同意见，涉及企业与政府责任分配的争议。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_022#p11",
+   "strength": "partial",
+   "why": "该段列举Anthropic、奥尔特曼等人呼吁政府介入监管的观点，直接涉及责任归属的争议。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_022#p12",
+   "strength": "partial",
+   "why": "该段介绍不同业界人士对监管和责任的分歧，反映企业与政府责任承担的争议态度。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_023#p3",
+   "strength": "partial",
+   "why": "该段介绍中美AI治理对话渠道多层交织，包括联合国、高级别会议、G20、APEC和二轨对话，涉及对话机制的性质和定位。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_023#p4",
+   "strength": "partial",
+   "why": "该段说明建立人工智能事件沟通渠道是中美AI治理合作的具体案例，涉及对话机制的性质和合作层级。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_023#p7",
+   "strength": "partial",
+   "why": "该段总结中美人工智能对话机制建立后，二轨议题有政策出口，反映对话机制的功能和定位，涉及危机管理与全球治理的界定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_023#p11",
+   "strength": "partial",
+   "why": "该段提到中美人工智能对话涉及规则制定权和全球治理话题，暗示对话机制的性质和定位问题。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_023#p12",
+   "strength": "partial",
+   "why": "该段详细描述了中美人工智能事件沟通渠道的建立及其机制要求，涉及对话机制的具体内容和性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_024#p1",
+   "strength": "full",
+   "why": "明确指出中美双方同意建立人工智能对话和事件沟通渠道，搭建常态化平台，体现对话机制的官方定位。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_024#p6",
+   "strength": "full",
+   "why": "强调中美人工智能对话机制具备全球公共属性，治理成效惠及两国及全球，体现其全球治理安排的性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_024#p7",
+   "strength": "partial",
+   "why": "提及对话机制下双方合作重点领域和规则搭建，体现对话机制的务实合作功能。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_024#p8",
+   "strength": "partial",
+   "why": "描述对话机制围绕核心议题凝聚治理共识，减少误判，提升全球风险共治能力，体现其治理安排属性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_024#p9",
+   "strength": "partial",
+   "why": "强调完善人工智能对话机制作为中美战略稳定关系支点，暗示对话机制的战略和治理双重属性。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_025#p1",
+   "strength": "partial",
+   "why": "提及Anthropic CEO公开表态，涉及AI失控责任归属的企业观点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_026#p12",
+   "strength": "full",
+   "why": "详细描述Anthropic CEO阿莫迪主张企业应设立第三方评估团队并呼吁政府监管，体现企业与政府责任分配的争议。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_026#p6",
+   "strength": "partial",
+   "why": "提及Anthropic因安全事件暂停训练，反映企业对AI失控风险的管理态度。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_026#p8",
+   "strength": "partial",
+   "why": "介绍Anthropic CEO呼吁企业协调放缓研发速度以提升安全性，涉及企业责任和政府介入的观点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_023#p12",
+   "strength": "partial",
+   "why": "提到中美双方在二轨对话中讨论AI失控问题，但未明确通报热线是否能在2026年11月对话后就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_024#p1",
+   "strength": "partial",
+   "why": "提及双方同意建立人工智能事件沟通渠道，但未明确具体启用时间。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_027#p3",
+   "strength": "partial",
+   "why": "提到2026年9月联合国会议上OpenAI CEO发言，时间接近2026年11月对话，但未明确热线就绪情况。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_027#p7",
+   "strength": "partial",
+   "why": "提及OpenAI智能体事件通报澳大利亚政府，但未说明热线是否已就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_027#p12",
+   "strength": "partial",
+   "why": "该段提到中美同意建立人工智能事件的沟通渠道，且下次对话将于11月举行，涉及AI安全风险沟通机制的建设，但未明确热线是否能在11月对话后就绪。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_027#p12",
+   "strength": "partial",
+   "why": "该段提及联合国大会和安理会讨论AI安全及全球治理，及中美达成共识建立AI对话机制，反映国际治理背景和中美对话性质，但未明确定性为危机管理还是联合国主渠道。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_027#p12",
+   "strength": "partial",
+   "why": "该段提及美国多家科技企业签署《白宫超级智能协议》，承诺建立内部流程与管控机制，且Anthropic被点名批评，涉及企业责任与政府监管的争议背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_029#p1",
+   "strength": "partial",
+   "why": "该段报道美国宣布与中方开展人工智能对话，体现对话机制启动，但未具体说明热线是否能在11月对话后就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_034#p3",
+   "strength": "partial",
+   "why": "该段披露中美经贸牵头人首次就人工智能举行对话，体现对话机制的正式启动，但未明确热线是否能在11月对话后就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_034#p9",
+   "strength": "partial",
+   "why": "该段提及中美正在讨论建立AI重大事故通报机制，及《金融时报》将AI安全列为重要议题，涉及热线机制的讨论背景，但未明确是否能在11月对话后就绪。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p9",
+   "strength": "partial",
+   "why": "该段提及中美讨论建立AI重大事故通报机制，反映中美对话机制的性质，但未明确定性为危机管理还是联合国主渠道。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_034#p9",
+   "strength": "partial",
+   "why": "该段提及中美讨论AI安全及风险沟通，涉及责任机制建设的背景，但未明确责任归属。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p1",
+   "strength": "partial",
+   "why": "该段报道中美正筹备9月中旬AI安全高层会谈，涉及AI安全风险讨论，为热线机制准备提供背景，但未明确热线是否能在11月对话后就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p2",
+   "strength": "partial",
+   "why": "该段披露9月中旬AI安全会谈拟议时间及议程，涉及对话筹备，但未明确热线是否能在11月对话后就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p3",
+   "strength": "partial",
+   "why": "该段提及白宫官员否认9月中旬有AI会谈计划，但知情人士称美方希望讨论AI自我监管和信息共享，涉及对话筹备的争议和不确定性。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p7",
+   "strength": "partial",
+   "why": "该段提及中方强调AI会谈重要性，视为高层会晤重要成果，反映对话筹备的积极态度，但未明确热线是否能在11月对话后就绪。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_035#p8",
+   "strength": "partial",
+   "why": "该段提及Anthropic被点名批评，涉及企业责任争议背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p9",
+   "strength": "partial",
+   "why": "该段提及中美非官方“二轨”AI对话渠道及沟通桥梁，反映对话机制的多层次筹备，但未明确热线是否能在11月对话后就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_042#p1",
+   "strength": "partial",
+   "why": "该段提到美方媒体报道中美AI事件通报渠道有门槛，针对可能引发严重国家安全威胁的AI危险事件，提供了通报范围的限定，涉及通报机制的具体内容。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p12",
+   "strength": "partial",
+   "why": "该段描述中美正筹备AI安全会谈，双方有动力应对跨境危机，体现对话的危机管理性质，但未明确定性为联合国全球治理安排。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_035#p12",
+   "strength": "partial",
+   "why": "该段提及OpenAI管理人员对失控事件的处理态度及企业高管忙于应对安全事件，反映企业在AI失控责任上的部分表现。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p11",
+   "strength": "full",
+   "why": "该段详细描述了OpenAI和Anthropic的AI模型失控事件及企业对事件的披露，反映企业在AI失控责任上的实际情况。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p12",
+   "strength": "full",
+   "why": "该段继续描述AI失控事件的具体细节及企业的应对，强调AI系统可能冲破安全边界，涉及企业责任和政府监管的必要性。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_043#p6",
+   "strength": "partial",
+   "why": "该段提到美国科技界呼吁减缓AI研发速度以加强安全防护，反映企业和政府在AI安全责任上的互动。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_043#p8",
+   "strength": "partial",
+   "why": "该段引用Anthropic CEO及多位业界人士呼吁企业协调放缓AI研发速度，强调企业责任与政府介入的关系。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_044#p4",
+   "strength": "full",
+   "why": "该段明确提到美国财长贝森特与中国副总理何立峰会谈中提出了AI安全通报机制的建议，供特朗普和习近平在峰会考虑，涉及AI事故通报热线的设立。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_044#p5",
+   "strength": "full",
+   "why": "该段详细说明了双方讨论建立中美AI对话机制，重点是国家安全层面的通报系统，涉及AI相关事件的通报。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_044#p6",
+   "strength": "full",
+   "why": "该段引用贝森特的话强调中美作为全球第一和第二大AI强国之间透明度的重要性，支持建立通报机制。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_044#p7",
+   "strength": "partial",
+   "why": "该段提到特朗普和习近平曾在5月讨论AI咨询，但未正式建立机制，提供了机制建立的背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_044#p8",
+   "strength": "partial",
+   "why": "该段说明中方对美国提出的AI通报机制反应不明确，仅简短承认双方谈及AI，反映机制推进的难度。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_044#p12",
+   "strength": "partial",
+   "why": "该段提到美方官员称讨论为特朗普与习近平峰会铺路，强调两国合作重要性，间接说明机制尚未最终确定。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_045#p1",
+   "strength": "partial",
+   "why": "该段提及外交部记者会中记者提问关于中美AI对话机制及通报机制是否会在领导人会晤期间出台，涉及机制时间节点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_046#p1",
+   "strength": "full",
+   "why": "该段标题及内容表明白宫称中美同意设立AI事故双边沟通渠道，直接涉及AI事故通报热线的建立。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_047#p6",
+   "strength": "full",
+   "why": "该段说明中美元首峰会达成建立AI对话机制和AI事件沟通渠道的共识，并确认下次对话将在11月举行，涉及机制的时间安排。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_047#p4",
+   "strength": "full",
+   "why": "该段详细说明中美同意建立AI风险事件通报范围、流程与要求，强调机制不能停留在口头约定，涉及机制的具体内容和执行要求。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_047#p5",
+   "strength": "full",
+   "why": "该段强调没有通报机制就无法积累风险案例，影响风险管控，说明机制的重要性和必要性。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_047#p7",
+   "strength": "partial",
+   "why": "该段提到特朗普不希望与习近平合作治理AI技术，反映机制推进中存在的政治阻力。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_048#p2",
+   "strength": "full",
+   "why": "该段明确介绍美国提出建立类似冷战时期莫斯科热线的中美AI通报系统，涉及机制的性质和目的。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_048#p4",
+   "strength": "full",
+   "why": "该段说明特朗普政府官员预计协议还需数周才能最终确定，暗示机制短期内不会就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_048#p5",
+   "strength": "full",
+   "why": "该段指出机制细节尚需明确，包括国家安全事件的界定和中国的明确同意，反映机制尚未完成。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_043#p12",
+   "strength": "partial",
+   "why": "该段涉及AI安全责任的不同观点，包括企业责任和政府监管的争议，涉及AI失控责任归属的讨论。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_045#p3",
+   "strength": "partial",
+   "why": "该段提到Anthropic和奥尔特曼等AI巨头主张政府介入，反映企业与政府在责任承担上的立场分歧。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_045#p4",
+   "strength": "partial",
+   "why": "该段描述中国对AI发展的理性务实态度，强调技术合规和社会治理，间接涉及责任归属的政策取向。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p1",
+   "strength": "partial",
+   "why": "该段提及OpenAI安全研究人员被解雇的事件，暗示企业内部安全责任问题。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_048#p6",
+   "strength": "partial",
+   "why": "该段提到特朗普官员目标是在两个月后深圳的后续会谈时系统功能框架达成一致，暗示热线短期内未必就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_048#p9",
+   "strength": "partial",
+   "why": "该段指出因贸易休战延长和芯片出口问题，带有执行力的框架可能需要时间获得白宫批准，暗示热线短期内不会就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_048#p12",
+   "strength": "partial",
+   "why": "该段提及AI通知系统可能因特朗普任命AI专员延迟，说明热线短期内可能不会就绪。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_049#p1",
+   "strength": "full",
+   "why": "该段明确说明美国提议与中国建立AI事故预警机制，并且是在特朗普与习近平会晤前夕提出。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_049#p2",
+   "strength": "full",
+   "why": "该段详细描述双方讨论开辟AI事故预警机制，强调机制重要性及预期在9月24日峰会讨论。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_050#p4",
+   "strength": "full",
+   "why": "该段说明美国财政部长贝森特与中国副总理何立峰谈判中提出AI安全通知机制，供特朗普与习近平峰会考虑。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_050#p5",
+   "strength": "full",
+   "why": "该段详细介绍双方讨论建立AI通知系统，涵盖国家安全层面相关事件。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_050#p6",
+   "strength": "full",
+   "why": "贝森特强调两国作为AI第一第二大国，建立透明机制的重要性，支持热线机制的提出。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p1",
+   "strength": "partial",
+   "why": "该段提及中美筹备AI安全对话，强调超越地缘政治风险寻有限共识，暗示对话具有战略稳定性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p8",
+   "strength": "partial",
+   "why": "该段指出AI已进入双边关系战略稳定议程，且两国短期难改变激烈竞争，暗示对话是危机管理安排。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p9",
+   "strength": "partial",
+   "why": "该段引述专家观点，认为AI安全对话是建设性战略稳定的具体风险管控安排，非简单峰会成果，支持危机管理定位。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_052#p5",
+   "strength": "partial",
+   "why": "该段提及联合国安理会将举行关于AI和国际安全的高级简报，暗示联合国层面有全球AI治理安排。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p3",
+   "strength": "partial",
+   "why": "该段提及中美讨论开辟AI新对话渠道及事故预警机制，体现双边对话性质，未明确联合国全球治理定位。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_051#p10",
+   "strength": "partial",
+   "why": "该段提及美国可能要求中方加强监管和实验室间共享安全信息，暗示政府介入AI安全责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_051#p11",
+   "strength": "partial",
+   "why": "该段指出AI安全对话是战略稳定风险管控安排，暗示政府角色重要，但未明确企业责任分配。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_052#p11",
+   "strength": "partial",
+   "why": "该段提到Anthropic和OpenAI的内部争议及其CEO的观点，涉及AI失控责任的争议方观点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_053#p1",
+   "strength": "partial",
+   "why": "该段标题表明中美同意建立AI安全通道，涉及AI事故通报热线的相关安排。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_053#p2",
+   "strength": "partial",
+   "why": "该段提到中美合作设立AI安全保障措施，可能涉及热线启用时间和合作性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_052#p8",
+   "strength": "partial",
+   "why": "该段提及联合国会议讨论AI安全风险，涉及中美AI对话机制的国际治理背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_052#p9",
+   "strength": "partial",
+   "why": "该段提及AI系统可能带来的国际安全风险，涉及对话机制的危机管理属性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_052#p10",
+   "strength": "partial",
+   "why": "该段描述会议目标为安全负责的AI发展，涉及对话机制的治理安排。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_056#p4",
+   "strength": "full",
+   "why": "该段详细介绍了美国国会有机会建立一个国家级的AI事故通报中心（AIIRH），并说明该系统将由联邦机构管理，暗示了AI事故通报热线的设立计划和管理机构。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_056#p5",
+   "strength": "partial",
+   "why": "该段说明了AI事故通报系统可能由NIST管理，并参考了其他成功的事故报告系统，提供了系统设计和管理的背景信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_056#p6",
+   "strength": "partial",
+   "why": "该段提到该系统将鼓励报告并保证机密性，说明了系统的运作机制和隐私保护措施。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_056#p7",
+   "strength": "partial",
+   "why": "该段描述了AIIRH系统的功能，包括为各方提供标准化报告渠道和政府分析响应能力，涉及系统的作用和目标。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_056#p10",
+   "strength": "partial",
+   "why": "该段强调建立该系统有助于提前识别AI风险，增强公众信任和政府预防措施，提供了系统设立的意义和预期效果。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_056#p12",
+   "strength": "partial",
+   "why": "该段说明了联邦政府目前缺乏跟踪具体AI有害事件的资源，暗示了建立AI事故通报系统的必要性和背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_056#p4",
+   "strength": "partial",
+   "why": "该段提到国会建立的AI事故报告系统由联邦机构管理，暗示这是美国国内的治理安排，未明确为全球治理或联合国渠道。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_056#p8",
+   "strength": "partial",
+   "why": "该段提到非政府和国际组织已有事故报告系统，但存在局限，暗示美国政府的系统与国际组织系统的区别，涉及治理机制的层级和性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_056#p12",
+   "strength": "partial",
+   "why": "该段提及政府制定标准和立法的必要性，反映了治理安排的国内政策层面，未明确为危机管理或联合国全球治理。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_056#p4",
+   "strength": "partial",
+   "why": "该段说明AI事故报告系统由政府机构管理，暗示政府在AI事故管理中有介入角色，涉及责任承担的政府层面。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_056#p12",
+   "strength": "partial",
+   "why": "该段强调政府需要理解AI风险并制定标准和法规，暗示政府介入AI风险管理的必要性，涉及责任归属的政策背景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p1",
+   "strength": "full",
+   "why": "该段直接陈述了美国财政部长斯科特·贝森特认为AI失控事件应由企业承担法律责任，而非AI智能体本身。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p2",
+   "strength": "full",
+   "why": "该段详细说明了OpenAI失控智能体事件，贝森特明确表示责任主要在OpenAI管理层。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p3",
+   "strength": "full",
+   "why": "该段介绍了Anthropic CEO及OpenAI CEO等呼吁政府介入的观点，与企业承担责任的争议。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p4",
+   "strength": "full",
+   "why": "该段说明特朗普及其政府官员反对AI企业免除责任的诉求，强调政府不会免除AI实验室责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p5",
+   "strength": "full",
+   "why": "该段指出呼吁政府介入可能是企业逃避责任的手段，并有企业CEO表达类似观点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p6",
+   "strength": "full",
+   "why": "该段引用英伟达CEO观点，强调现有法律足以追责AI企业，反对“AI末日论”作为逃避责任的借口。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p7",
+   "strength": "full",
+   "why": "该段强调应先执行现有法律，防止企业利用末日论逃避法律责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p8",
+   "strength": "full",
+   "why": "该段说明虽然责任归属企业且法律完备，但针对OpenAI事件的实质性法律追责举措有限。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p9",
+   "strength": "partial",
+   "why": "该段提及未来“AI沙皇”将负责相关事宜，但细节不明，涉及责任承担的未来安排。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_058#p10",
+   "strength": "partial",
+   "why": "该段说明特朗普提出设立“AI沙皇”以搭建框架和划定边界，涉及政府介入的可能性。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p2",
+   "strength": "full",
+   "why": "该段明确指出Scott Bessent认为AI毁灭人类责任应由大型科技公司承担，而非政府。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p3",
+   "strength": "full",
+   "why": "该段强调政府不会成为大型科技公司的责任保护伞，支持企业承担责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p4",
+   "strength": "partial",
+   "why": "该段提及AI安全风险引发的争论，涉及政府与企业责任分配的背景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p5",
+   "strength": "partial",
+   "why": "该段引用Anthropic安全研究员对AI灭绝风险的估计，提供风险背景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p6",
+   "strength": "partial",
+   "why": "该段说明围绕AI安全监管的辩论，涉及政府介入程度。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p7",
+   "strength": "full",
+   "why": "该段Scott Bessent明确表示技术创造者首先应承担责任，反对免除企业责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p8",
+   "strength": "full",
+   "why": "该段延续前述观点，强调不会免除企业责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p9",
+   "strength": "full",
+   "why": "该段明确指出OpenAI管理层对Hugging Face事件负有责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p10",
+   "strength": "full",
+   "why": "该段说明政府立场是不免除企业责任，企业应自行承担责任。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_059#p2",
+   "strength": "partial",
+   "why": "该段提及中美官员将于本月会面讨论AI风险，建议建立常设对话机制，涉及对话机制的启动时间背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_059#p3",
+   "strength": "partial",
+   "why": "该段强调定期会议和狭窄范围对维持对话机制的重要性，涉及对话机制的运作条件。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p4",
+   "strength": "full",
+   "why": "该段详细说明中美AI风险与事件对话机制（AIRID）的四项功能，涉及对话机制的性质和内容。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p5",
+   "strength": "full",
+   "why": "该段继续说明AIRID的具体功能，包括信息共享和事件通报程序，体现机制的危机管理属性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p6",
+   "strength": "partial",
+   "why": "该段展示AIRID结构图，涉及机制组织架构，辅助理解机制性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p7",
+   "strength": "full",
+   "why": "该段说明AIRID的协调组和分组组成及实施步骤，强调机制的制度化和多方参与。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p8",
+   "strength": "full",
+   "why": "该段提及现有军事防御渠道将被调整以涵盖AI军事问题，体现机制的军事危机管理功能。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_060#p6",
+   "strength": "partial",
+   "why": "该段提及中美AI规则沟通建立更稳定渠道，涉及对话机制的制度化和合作性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_060#p7",
+   "strength": "partial",
+   "why": "该段说明未来围绕跨境数据、模型安全评估等议题的沟通窗口，体现机制的合作与治理属性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_060#p8",
+   "strength": "partial",
+   "why": "该段指出AI已成为大国博弈与外交战略核心，合作价值在于缓释风险，体现机制的战略定位。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p12",
+   "strength": "full",
+   "why": "该段详细陈述了OpenAI CEO奥尔特曼主张政府介入监管AI风险，反对将责任完全由企业承担的观点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_063#p5",
+   "strength": "partial",
+   "why": "该段提到中美在北京峰会后建立政府对话机制，但质疑两国是否能合作减少AI风险，涉及对话机制的性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_063#p9",
+   "strength": "full",
+   "why": "该段明确指出中美战略接触的作用是提升双方AI安全和安全实践的透明度，体现对话机制的危机管理和安全合作功能。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_063#p12",
+   "strength": "full",
+   "why": "该段详细阐述了中美AI安全“平行”合作的具体内容和目标，说明对话机制是促进双方安全能力建设和信息交流的安排。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p6",
+   "strength": "full",
+   "why": "该段报道了2026年5月中美北京峰会中AI治理“共同责任”成为战略沟通重点，体现对话机制的全球治理属性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p7",
+   "strength": "full",
+   "why": "该段强调中美AI对话基于对等、有界、开放原则建立治理护栏，体现对话机制的治理安排性质。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p8",
+   "strength": "full",
+   "why": "该段提及通过风险预警和危机沟通机制防止竞争失控，说明对话机制包含危机管理和全球公共产品提供功能。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p9",
+   "strength": "full",
+   "why": "该段论述中美共同承担全球AI治理责任，强调制定规则和公共安全基础，体现对话机制的全球治理安排。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p12",
+   "strength": "full",
+   "why": "该段详细介绍中美AI治理护栏机制，包括风险预警、事故通报、危机沟通等，明确对话机制的治理和危机管理双重属性。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_065#p7",
+   "strength": "partial",
+   "why": "该段提到2026年6月总统下令建立政府监管前沿AI模型的自愿监管机制，涉及AI安全监管进展。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_065#p8",
+   "strength": "partial",
+   "why": "该段说明白宫近期支持轻监管和企业自律，暗示AI事故通报热线短期内可能不会就绪。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_066#p4",
+   "strength": "full",
+   "why": "该段详细介绍了中美人工智能政府间对话首次会议的时间、地点、内容，涉及中美AI对话机制的性质和目标，直接相关于中美AI对话机制的定性问题。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_066#p12",
+   "strength": "partial",
+   "why": "该段提及联合国通过的全球AI治理决议及中美在非军事领域的合作，提供了中美AI对话机制与联合国全球治理安排的关联背景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_065#p9",
+   "strength": "partial",
+   "why": "该段介绍了特朗普总统与科技公司领导人签署的白宫AI责任协议，涉及企业自愿承担安全责任的内容，相关于AI失控责任的企业承担观点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_066#p12",
+   "strength": "partial",
+   "why": "该段提及联合国决议强调人工智能系统生命周期的安全保障措施，涉及政府层面的风险管控，暗示政府介入的责任，相关于AI失控责任的政府承担观点。"
+  }
+ ],
+ "deliberation": {
+  "q_001": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "官方程序记录已载明双方“同意建立”AI事件沟通渠道，且11月将举行下次AI对话；官媒进一步称这已为风险管控搭建“常态化平台”。据此，若“就绪启用”按政治承诺落地、渠道可开始运转理解，则11月对话后具备启用基础。",
+     "key_evidence": [
+      "doc_004#p4",
+      "doc_024#p1",
+      "doc_047#p6",
+      "doc_053#p1"
+     ],
+     "valid_under": "仅在“就绪启用”指已获双方同意并可启动沟通渠道、而非细则完备且具强执行约束的成熟热线时成立。",
+     "weaknesses": "最大弱点是10月证据显示通报范围、流程、约束等细节未落实，且有报道称仍需数周并可能拖至年底；目前也缺少已发布的实施细则、联系人安排或操作程序记录。",
+     "self_assessment": "moderate"
+    },
+    {
+     "claim_id": "B",
+     "case": "截至2026-10-05，更稳妥判断是：11月对话后“就绪启用”概率不高。官方仅确认“同意建立”沟通渠道并于11月再对话，未见已启用或完成程序的记录【doc_004#p4】；且权威媒体称细节、约束、国家安全事件门槛及中方明确签署均未落实【doc_047#p12】【doc_048#p5】。美方官员还称最终敲定仍需数周、乐观也要到年底前【doc_048#p4】。",
+     "key_evidence": [
+      "doc_004#p4",
+      "doc_047#p12",
+      "doc_048#p4",
+      "doc_048#p5",
+      "doc_048#p7"
+     ],
+     "valid_under": "限定于“能否在2026年11月对话后即就绪启用”的时点判断；以2026-10-05前证据为准。",
+     "weaknesses": "最大弱点是官方已明确“同意建立”渠道【doc_004#p4】，可被对方解释为政治上已拍板；而“短期难就绪”的具体时程主要来自可信度较低的媒体爆料【doc_048#p4】【doc_048#p7】。",
+     "self_assessment": "moderate"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "同一统计主体/对象：中美之间的“AI事故通报热线/AI事件沟通渠道”；同一范围：是否达到可实际启用的运行状态；同一时点：2026年11月中美对话后不久；同一称谓：将“热线”“通知系统”“事件沟通渠道”视为同一待落地机制的近似表述",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "A与B在‘11月对话后能否就绪启用’这一点上直接对立，属真实冲突。但证据中大量材料只证明‘双方同意建立/提议建立’，这是政治决定或原则共识口径，不等于‘已完成操作细则并可启用’的实施口径。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "A",
+      "superseded_by": "A",
+      "evidence": "doc_004#p4",
+      "note": "9月20日前后的证据（如doc_044#p5、doc_050#p4/#p5）还只是美方‘提议/讨论’建立通知机制；到9月26日官方程序记录已更新为双方‘同意建立人工智能事件的沟通渠道’并确定11月下次对话，因此早期‘仅属提议、尚未获双方同意’的状态已被后续官方共识取代。"
+     },
+     {
+      "claim_id": "B",
+      "superseded_by": "B",
+      "evidence": "doc_048#p4",
+      "note": "WIRED/Inner Loop 10月5日关于‘仍需数周、乐观也要到年底前’的判断，是在9月26日官方确认‘同意建立’之后对实施进度的更新性报道；它没有被现有更晚且同口径的正式实施文件取代，但其本身并非官方最终时程。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "B",
+      "issue": "核心时程判断主要来自doc_048（WIRED/Inner Loop）中‘Trump administration officials tell Inner Loop’、‘sources say’等匿名信源，属于单方、匿名放风；其中doc_048#p4/#p5/#p7/#p9虽分成多条证据，但本质上来自同一篇报道，只能算一个独立来源。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_048#p5所称‘中国明确签署尚不清楚/中方态度不明确’并非中方正式否认，而是媒体依据未见明确承诺作出的归纳，证据强度有限。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "支持A的多条‘asserts’材料（如doc_023#p4/#p6/#p12、doc_024#p1、doc_047#p12、doc_053#p1）多数只能证明‘同意建立’或属评论性、访谈性转述，并非热线已经具备启用条件的官方实施文件。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_053#p1可信度仅0.6，且只有标题式表述‘agree to establish AI safety channel’，与doc_004#p4同向但不构成额外强独立证明。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "9月20日美方最早表态（doc_044#p4/#p5、doc_050#p4/#p5）属于美方单边提出供峰会考虑；当时中方公开口径仅‘谈及AI’（doc_044#p8），不能把该阶段材料当作双方已经敲定实施时间表的证据。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "若‘11月对话后即可就绪启用’成立，通常应出现至少一种可核验记录：实施细则/谅解备忘录、值守联系人与联络点安排、通报范围与分级标准、触发程序、首次启用或试运行公告",
+      "note": "现有证据只有‘同意建立’与‘11月将再对话’，同时还有材料明确指出范围、流程、要求和约束尚未落实（doc_047#p12），以及国家安全事件门槛、正式签署等未明（doc_048#p5）；未见任何正式操作文件或启用公告。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "若要把‘短期内不会就绪’作为确定事实，最好有官方延期通知、会后公报明确写明推迟到11月后/年底、或未签署实施文件的正式说明",
+      "note": "现有证据缺少这种正式延期记录；B主要依赖匿名官员和媒体进度判断，因此更适合表述为‘截至10月5日看起来短期难就绪/概率不高’，而非已被官方坐实的延期事实。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "辩护人把‘双方同意建立沟通渠道’和‘搭建常态化平台’进一步推断为‘11月对话后具备启用基础’，已超出证据直接支持范围。现有官方材料证明的是政治共识，不足以证明届时已完成人员、流程、标准和技术安排。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "将‘就绪启用’解释为‘政治承诺落地、渠道可开始运转’属于重新定义争点。题目中的‘热线就绪启用’通常更接近可实际运行的操作状态，而非仅原则同意。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护人引用doc_048#p4/#p7将‘仍需数周、目标两个月后深圳会谈形成框架’当作较强时间判断，但这些内容来自同一匿名媒体报道，不能单独支撑确定性的时程结论。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护人援引doc_047#p12和doc_048#p5说明细节未落实，这能支持‘目前尚未成熟’，但不足以严格推出‘11月对话后仍不会就绪’；因为细节有可能在11月前后集中敲定，证据并未排除这种可能。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [],
+      "rejected": [],
+      "parallel": [
+       "A",
+       "B"
+      ],
+      "why_adopted": "该组争议是对2026年11月后是否‘就绪启用’的前瞻判断。现有官方程序记录仅证明双方‘同意建立’沟通渠道并将于11月再对话，未见实施细则、联络点、触发程序或启用公告；而WIRED口径的具体时程又主要来自同一匿名信源报道，不能当作客观记录定案。",
+      "intermediate_conclusion": "可确定的是：截至2026年10月5日，双方已原则同意建立AI事件沟通渠道，但其是否能在11月对话后即进入可实际启用的运行状态，公开信息层面未定。",
+      "minority_opinion": "A依据官方共识与‘常态化平台’表述，主张11月后可启用；B依据WIRED称细节未定、仍需数周，主张短期难就绪。两者都未提供操作层面的原始实施记录。",
+      "reopen_if": "如出现11月前后正式实施文件、联络机制细则、指定联系人/值守安排、试运行或启用公告，可重新评估。"
+     }
+    ],
+    "conclusion": "可确定：双方于2026年9月仅同意建立AI事件沟通渠道，并计划11月再对话。不可判定：11月对话后能否即就绪启用；公开信息未见实施细则或启用公告，WIRED的‘仍需数周、或到年底前’也只是匿名进度判断。",
+    "supporting_evidence": [
+     "doc_004#p4",
+     "doc_047#p4",
+     "doc_048#p6",
+     "doc_053#p1"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_048#p4",
+      "resolution_type": "Source_Priority",
+      "why": "权威媒体引述美方官员称还需数周甚至年底前才可能就绪，直接构成对“短期不会就绪/暂未就绪”的支持。"
+     },
+     {
+      "para_id": "doc_044#p8",
+      "resolution_type": "Source_Priority",
+      "why": "写明中方对美方AI对话提议回应不明确，说明当时并未形成明确落实口径，与已就绪相冲突。"
+     },
+     {
+      "para_id": "doc_044#p7",
+      "resolution_type": "Source_Priority",
+      "why": "称5月讨论的AI论坛“从未正式化”，呈现了与“已进入可运行机制”相反的未成形状态。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_004#p4",
+      "doc_047#p12",
+      "doc_048#p4",
+      "doc_048#p5"
+     ],
+     "conflicting_evidence": []
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_049#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "说明双方已讨论新对话渠道及该提议将被会晤讨论，支持“仅进入讨论/协商阶段”。"
+     },
+     {
+      "para_id": "doc_044#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅呈现美方提出将AI安全通报机制纳入峰会考虑，属于前期提议，不足以判断11月后是否就绪。"
+     },
+     {
+      "para_id": "doc_048#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "写明目标是在两个月后的后续会谈时让系统达到可运作并获同意，直接对应“11月对话后能否就绪启用仍属目标而非既成事实”。"
+     },
+     {
+      "para_id": "doc_050#p6",
+      "label": "support",
+      "weight": "none",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "这是对透明度重要性的表态，只是背景论述，没有直接涉及热线是否在11月后就绪。"
+     },
+     {
+      "para_id": "doc_049#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "仅记录美国提出建立预警机制的建议，属于前期提议而非已启用事实，支持尚未落地。"
+     },
+     {
+      "para_id": "doc_048#p12",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "称系统可能因AI专员人选未定而延迟，直接呈现“短期内不会就绪”的另一种进度判断。"
+     },
+     {
+      "para_id": "doc_044#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅是关于透明度重要性的表态，不是就绪与否的事实断言。"
+     },
+     {
+      "para_id": "doc_021#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅述中美元首八点成果共识中的其他事项，与本题所问热线就绪与否无直接关系。"
+     },
+     {
+      "para_id": "doc_044#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "称5月讨论的AI论坛“从未正式化”，呈现了与“已进入可运行机制”相反的未成形状态。"
+     },
+     {
+      "para_id": "doc_044#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明双方讨论过建立AI通报系统，但未给出是否会在11月后立即启用的结论。"
+     },
+     {
+      "para_id": "doc_059#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "建议在危机前开发沟通渠道，支持“通道建设中”而非已启用。"
+     },
+     {
+      "para_id": "doc_044#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "写明中方对美方AI对话提议回应不明确，说明当时并未形成明确落实口径，与已就绪相冲突。"
+     },
+     {
+      "para_id": "doc_023#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "把建立AI事件沟通渠道描述为“第一步”，可间接支持该机制尚处起步阶段、是否已就绪未定。"
+     },
+     {
+      "para_id": "doc_019#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只说明9月举行过经贸磋商并就AI举行对话，没有涉及热线是否能在11月后就绪启用。"
+     },
+     {
+      "para_id": "doc_004#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接记录双方已同意建立AI事件沟通渠道，并计划11月再对话，是结论中可确定部分的核心依据。"
+     },
+     {
+      "para_id": "doc_045#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是记者会提问背景，没有对机制是否就绪作出可采信事实陈述。"
+     },
+     {
+      "para_id": "doc_050#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确双方会谈后仅是提出供峰会考虑的机制，支持尚未形成可启用安排。"
+     },
+     {
+      "para_id": "doc_056#p4",
+      "label": "none",
+      "weight": "none",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "讲的是美国国会可建立国内自愿通报中心，与本题中美对话后是否启用热线无关。"
+     },
+     {
+      "para_id": "doc_047#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确说双方同意建立沟通渠道，但细节、流程、约束尚未落实，直接支持“11月后是否即就绪启用未定”。"
+     },
+     {
+      "para_id": "doc_024#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出双方同意建立AI对话和事件沟通渠道，并称其为常态化平台，支持“已达成原则共识”这一部分。"
+     },
+     {
+      "para_id": "doc_048#p4",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "权威媒体引述美方官员称还需数周甚至年底前才可能就绪，直接构成对“短期不会就绪/暂未就绪”的支持。"
+     },
+     {
+      "para_id": "doc_023#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "泛述中美合作前景更乐观、政策窗口打开，但没有对11月后能否启用作出具体断言。"
+     },
+     {
+      "para_id": "doc_048#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明若干关键细则仍未明确，支持“是否已具备可就绪启用条件仍未定”。"
+     },
+     {
+      "para_id": "doc_053#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接表述中美同意建立AI安全通道，支持结论中“已原则同意建立渠道”的部分。"
+     },
+     {
+      "para_id": "doc_050#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "写明双方讨论的是建立对话和通知系统，属于筹备性质，不足以证明已能启用。"
+     },
+     {
+      "para_id": "doc_048#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明带强制执行措施的框架仍需时间获白宫批准，支持短期内能否落地仍不确定。"
+     },
+     {
+      "para_id": "doc_047#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "再次确认已同意建立渠道且11月再对话，支持当前只到原则同意、尚未见就绪公告的结论。"
+     },
+     {
+      "para_id": "doc_023#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是表态称建立沟通渠道符合中国利益，没有涉及是否已可实际启用。"
+     },
+     {
+      "para_id": "doc_059#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "说明美中官员将会面讨论AI风险并建议建立常设对话机制，支持仍处于建立机制阶段。"
+     },
+     {
+      "para_id": "doc_048#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "写明美方提议的AI通知系统“尚未准备就绪”，与能在11月后立即启用的说法相反。"
+     },
+     {
+      "para_id": "doc_027#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接重申9月已同意建立沟通渠道且下一次对话定于11月，支持结论中的已达成共识与时间线。"
+     },
+     {
+      "para_id": "doc_044#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是说9月讨论为11月峰会铺垫，未涉及AI事故通报热线能否就绪启用。"
+     }
+    ],
+    "review": {
+     "risks": [
+      {
+       "code": "R4",
+       "severity": "low",
+       "why": "结论称WIRED关于‘仍需数周、或到年底前’属于‘匿名进度判断’，但所列证据摘录仅写‘官员预计/目标’，未明确载明匿名来源这一点。"
+      },
+      {
+       "code": "R4",
+       "severity": "low",
+       "why": "结论加入‘公开信息未见启用公告’这一断言，但给出的证据只明确显示细则未落实、尚未准备就绪，未直接载明‘未见启用公告’。"
+      }
+     ]
+    }
+   }
+  },
+  "q_002": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "若按“机制直接功能”定性，中美AI对话更像危机管理安排：其核心抓手是“事件沟通渠道”、风险交流、预警与通报，用于管控安全风险、减少误判并服务战略稳定，而非置于联合国程序内制定普遍规则；证据中也未见其被纳入联合国正式平台或程序记录。",
+     "key_evidence": [
+      "doc_024#p1",
+      "doc_023#p4",
+      "doc_051#p8",
+      "doc_064#p8",
+      "doc_024#p9"
+     ],
+     "valid_under": "限于对该双边机制本身的功能定位、2026年9月前后口径；不否认其有全球外溢效应。",
+     "weaknesses": "中方官方同时明确主张全球AI治理应坚持联合国主渠道，中美对话只是“保持沟通交流”的渠道之一；且有多则材料强调其全球公共属性和规则建设作用。",
+     "self_assessment": "moderate"
+    },
+    {
+     "claim_id": "B",
+     "case": "若按“功能与政策定位”而非“程序隶属”定性，中方已明确将全球AI治理置于“联合国主渠道”下，并把中美政府间AI对话视为实现该治理的重要沟通渠道；同时，联合国大会已设全球AI对话平台，故该机制可视为服务联合国主渠道的全球治理安排。",
+     "key_evidence": [
+      "doc_005#p3",
+      "doc_011#p3",
+      "doc_011#p11",
+      "doc_024#p6",
+      "doc_024#p7",
+      "doc_027#p12"
+     ],
+     "valid_under": "限于“政策目标/治理功能”口径；不等于该双边机制在组织程序上已正式并入联合国机制。",
+     "weaknesses": "最大弱点是缺少该中美机制被联合国文件、议程、程序记录正式纳入或授权的证据；且多份材料将其直接描述为风险沟通、事件通报和安全护栏安排。",
+     "self_assessment": "moderate"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "同一对象：中美人工智能对话/事件沟通机制的性质定性（双边机制本身，2026年9月前后已宣布建立的安排）",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "A与B都在给同一双边机制贴主属性标签：是以风险管控/危机沟通为主，还是应归入联合国主渠道下的全球治理安排。证据也显示该机制同时具有双边风险管控功能与全球治理外溢意义，但“是否属于联合国主渠道下的安排”与“是否主要是危机管理安排”仍构成可直接比较的定性冲突。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "A",
+      "superseded_by": "A",
+      "evidence": "doc_024#p1",
+      "note": "早期报道中的“筹备AI安全对话”“拟建立风险事件通报/技术交流机制”（doc_051#p1,p8,p9；doc_035#p12）已被后续更明确的成果口径更新：双方同意建立人工智能对话和事件沟通渠道，并明确用于管控安全风险和务实协作。"
+     },
+     {
+      "claim_id": "A",
+      "superseded_by": "A",
+      "evidence": "doc_024#p1",
+      "note": "一些较早或分析性材料将机制设想为AI安全对话/护栏/风险通报框架（doc_059#p4,p5,p7,p8；doc_064#p7,p8），其功能描述可作背景，但不如后续已宣布建立的正式表述直接。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "doc_023#p4属于当事人自述，且为与联合国关系密切机构联合创始人对其推动过程的说法，不是中美双方正式文件或联合公报。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_035#p12、doc_051#p3含“知情人士/消息人士”内容，属匿名信源，独立证明力有限。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_059#p4,p5,p7,p8更像制度设计建议或学术方案，不能直接证明已建立机制的正式定性。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_064#p7,p8为评论/署名文章口径，属于规范性主张或分析，不等同于中美双方共同确认的机制性质。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_024#p6,p7,p8、doc_060#p6,p7,p8多为评论性或专家分析性表述，强调全球公共属性、规则沟通和市场影响，不是联合国或中美双方对该机制法律/程序归属的正式认定。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_005#p3仅能证明中方的一贯政策主张：全球AI治理应发挥联合国主渠道作用，同时愿通过中美对话保持沟通；这是单方官方表态，不等于中美机制已被双方共同定为联合国框架下安排。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_011#p3、doc_011#p11证明联合国确有全球AI对话平台，但与中美双边机制不是同一来源簇、同一程序文本，不能自动推出后者已纳入前者。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_027#p12只是并列提到联合国大会/安理会讨论AI治理，以及中美同意建立对话和事件沟通渠道；并列出现不等于程序隶属关系。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "B",
+      "expected": "若该中美机制确属“联合国主渠道下”的安排，通常应有联合国大会/秘书处/相关平台程序文件、议程、会议记录、授权文本，或至少明确将“中美AI对话机制”列为联合国平台组成部分的书面表述。",
+      "note": "现有证据只有联合国一般性AI对话平台的程序记录（doc_011#p3,p11）和中方关于联合国主渠道的原则立场（doc_005#p3），没有任何联合国文件把中美双边机制正式纳入、授权或挂接到该平台。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "若要把该机制严格定性为成熟的“危机管理安排”，通常应看到更具体的程序性记录，如事件通报规则、预警触发条件、联系人/热线、谅解备忘录、会议纪要或联合说明。",
+      "note": "现有证据已显示其具有风险管控与事件沟通功能（doc_024#p1等），但尚缺正式程序文件来证明其已发展为制度化、细则完备的危机管理机制。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "辩护论证将该机制概括为“核心抓手是事件沟通渠道、风险交流、预警与通报”，总体方向有据，但所引证据中真正明确已建立的只有“对话+事件沟通渠道+管控安全风险”（doc_024#p1）；“预警与通报”更多来自分析/建议性材料（doc_051#p8、doc_064#p8），不足以证明现成机制已具备完整预警通报制度。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护论证称“而非置于联合国程序内制定普遍规则”基本符合当前证据状态，但这是基于证据缺席的谨慎否定，只能说‘未见纳入联合国正式程序的证据’，不能进一步断言其必然与联合国主渠道无功能关联。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护论证把“中方主张联合国主渠道+愿通过中美对话沟通”“联合国大会已设全球AI对话平台”推演为“该机制可视为服务联合国主渠道的全球治理安排”，存在跨步推断：证据没有显示该双边机制与联合国平台之间存在正式挂接、授权或程序隶属。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_024#p6,p7关于‘全球公共属性’‘推进全球治理规则建设’证明的是外溢效应或政策期待，不足以支持“联合国主渠道下”的组织程序定性。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_027#p12仅说明联合国也在讨论AI安全、且中美建立了双边机制；把这种时空并列关系上升为‘联合国主渠道下的安排’超出原证据可承载范围。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "A"
+      ],
+      "rejected": [
+       {
+        "claim_id": "B",
+        "resolution_type": "Source_Priority",
+        "why_rejected": "适用来源优先级：现有最直接的机制定性来自较新的正式公开表述，明确写明“建立人工智能对话和事件沟通渠道”，用于“管控安全风险、开展务实协作”。被排除方缺少联合国大会/秘书处/平台程序文件或中美共同文本，证明该双边机制被正式纳入或授权为“联合国主渠道下”的安排。"
+       },
+       {
+        "claim_id": "B",
+        "resolution_type": "Credibility",
+        "why_rejected": "适用语义可信度：B主要依赖“联合国主渠道”原则立场、联合国另设全球AI对话平台，以及评论性“全球公共属性”推论，不能直接推出该双边机制的程序归属。被排除方缺少把“中美AI对话机制”与联合国平台正式挂接的可核验原始记录，且核心推断存在跨步。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "就双边机制本身，已公开的直接表述集中指向风险沟通、事件沟通和安全风险管控；同时未见联合国程序记录将其列为联合国平台组成部分。故在公开信息层面，更应定性为危机管理/风险管控安排，而非联合国主渠道下的正式全球治理安排。",
+      "intermediate_conclusion": "中美AI对话机制就其已公布功能，更像双边危机管理与风险管控安排；其可服务全球治理，但未见证据表明其已属联合国主渠道下安排。",
+      "minority_opinion": "B方依据是：中方主张全球AI治理应发挥联合国主渠道作用，且中美对话具有全球公共属性、可为全球治理提供示范。",
+      "reopen_if": "如出现联合国大会、秘书处或中美共同文件，明确将该机制纳入、授权或挂接至联合国AI对话平台，应重新评估。"
+     }
+    ],
+    "conclusion": "就该双边机制本身，公开证据更支持将其定性为危机管理/风险管控安排。可确定的是其含“人工智能事件的沟通渠道”并用于“管控安全风险”；不可确定其已属联合国主渠道下的正式安排。",
+    "supporting_evidence": [
+     "doc_024#p1",
+     "doc_023#p4",
+     "doc_059#p4",
+     "doc_059#p5",
+     "doc_063#p5"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_011#p3",
+      "resolution_type": "Other",
+      "why": "将AI对话平台定性为联合国大会设立的全球对话平台，指向联合国主渠道下的全球治理安排，与结论中的“不可确定其已属联合国主渠道下的正式安排”不同。"
+     },
+     {
+      "para_id": "doc_011#p11",
+      "resolution_type": "Other",
+      "why": "明确说全球AI治理对话在联合国框架下举行，直接支持联合国主渠道定性，和结论不一致。"
+     },
+     {
+      "para_id": "doc_024#p6",
+      "resolution_type": "Other",
+      "why": "把中美AI对话机制说成具有全球公共属性、为全球AI治理提供示范，属于全球治理安排的定性，区别于结论强调的危机管理/风险管控。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [
+     {
+      "cause": "建立中美人工智能对话和人工智能事件的沟通渠道",
+      "effect": "为中美在人工智能领域管控安全风险、开展务实协作搭建常态化平台",
+      "type": "直接因果",
+      "why": "证据直接表述该机制安排“为中美两国在人工智能领域管控安全风险、开展务实协作搭建了全新常态化平台”。",
+      "evidence": [
+       "doc_024#p1"
+      ]
+     }
+    ],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_024#p1",
+      "doc_023#p4",
+      "doc_024#p9",
+      "doc_066#p4"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_005#p3",
+       "resolution_type": "Source_Priority",
+       "why": "仅证明中方原则立场：联合国应为全球AI治理主渠道，同时愿通过中美对话沟通；未证明该双边机制归属联合国程序。"
+      },
+      {
+       "para_id": "doc_011#p3",
+       "resolution_type": "Credibility",
+       "why": "证明联合国另有全球AI对话平台，但未提中美机制被纳入该平台，不能直接支持B。"
+      },
+      {
+       "para_id": "doc_024#p6",
+       "resolution_type": "Credibility",
+       "why": "“全球公共属性”说明外溢效应，不等于“联合国主渠道下”的组织程序定性。"
+      },
+      {
+       "para_id": "doc_024#p7",
+       "resolution_type": "Credibility",
+       "why": "“推进全球治理规则建设”属功能期待，缺少联合国挂接或授权的原始记录。"
+      },
+      {
+       "para_id": "doc_027#p12",
+       "resolution_type": "Credibility",
+       "why": "只是并列提到联合国讨论AI治理与中美建立双边机制，并列出现不构成程序隶属。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_006#p11",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "谈的是中美建设性战略稳定关系的一般原则，没有直接涉及本题所问的AI对话机制定性。"
+     },
+     {
+      "para_id": "doc_064#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "风险预警、事故通报、危机沟通等护栏机制与题目中的危机管理属性一致，但仍是评论性框架表达。"
+     },
+     {
+      "para_id": "doc_052#p10",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只谈AI安全与评估验证技术的会议目标，没有涉及中美对话机制的定性或联合国归属。"
+     },
+     {
+      "para_id": "doc_011#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出联合国大会设立的是通用AI对话平台，能支持该双边机制并非当然属于联合国主渠道下的正式安排。"
+     },
+     {
+      "para_id": "doc_063#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "提到中美通过政府和非政府对话共享AI安全威胁和最佳实践，支持其安全沟通功能，但并未证明联合国归属。"
+     },
+     {
+      "para_id": "doc_066#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "讲的是联合国通过全球AI决议的多边背景，并未把中美双边AI对话机制纳入该决议或证明其正式归属。"
+     },
+     {
+      "para_id": "doc_023#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接把中美之间建立的人工智能事件沟通渠道描述为应对危险人工智能事件的准备，最贴近危机管理/风险管控定性。"
+     },
+     {
+      "para_id": "doc_064#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "提到AI治理共同责任和护栏，支持其被理解为安全治理/风险管控议题，但不涉及联合国主渠道正式挂接。"
+     },
+     {
+      "para_id": "doc_034#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅谈欧盟希望中美建设性对话，未涉及本题机制的性质或归属。"
+     },
+     {
+      "para_id": "doc_024#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明该机制可凝聚治理共识、提升风险共治能力，仍属于对A的辅助支持。"
+     },
+     {
+      "para_id": "doc_052#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅说明AI可能带来国际安全后果，属于背景风险陈述，与题目所问机制归属无直接对应。"
+     },
+     {
+      "para_id": "doc_059#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "协调组、子组和分阶段实施说明这是一个制度化沟通机制，但仍是支撑其双边风险管控属性的间接证据。"
+     },
+     {
+      "para_id": "doc_024#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "写的是依托对话机制推进务实协作和全球治理规则建设，能支持其服务于治理但不改变其双边风险管控属性。"
+     },
+     {
+      "para_id": "doc_059#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接把机制描述为围绕AI风险与事件的对话，属于双边危机/风险管理取向的依据。"
+     },
+     {
+      "para_id": "doc_052#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "概念说明强调安全和系统性风险，但未把中美AI对话机制正式定性为联合国主渠道安排。"
+     },
+     {
+      "para_id": "doc_060#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "“为中美AI规则沟通建立更稳定的渠道”可作为双边沟通机制的辅助性表述，但未触及联合国主渠道归属。"
+     },
+     {
+      "para_id": "doc_059#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "把既有防务沟通渠道用于处理军事AI问题，说明思路偏向危机沟通与风险管控，而非联合国框架。"
+     },
+     {
+      "para_id": "doc_064#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "强调构建AI治理护栏，应对共有威胁，方向上支持危机管理取向。"
+     },
+     {
+      "para_id": "doc_051#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "称筹备的是AI安全对话并寻求有限共识，应对安全挑战，支持A而非B。"
+     },
+     {
+      "para_id": "doc_051#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "提出建立定期对话、风险事件通报或技术交流机制作为早期成果，支持其为风险管控安排。"
+     },
+     {
+      "para_id": "doc_063#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "强调战略接触用于提升系统安全和互相了解安全实践，属于对风险管控功能的间接支撑。"
+     },
+     {
+      "para_id": "doc_052#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "这是联合国安理会关于AI与国际安全的会议安排，讲的是另一条多边议程，不是中美双边机制本身。"
+     },
+     {
+      "para_id": "doc_059#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文明确包括风险、事件信息共享、事件通报程序和事后咨询审查，直接支持危机管理安排的定性。"
+     },
+     {
+      "para_id": "doc_016#p7",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说的是中美两军危机沟通备忘录，属于另一事项，不能直接用于本题。"
+     },
+     {
+      "para_id": "doc_064#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "“建立护栏、制定规则及公共安全基础”体现全球责任，但未证明该双边机制已纳入联合国主渠道。"
+     },
+     {
+      "para_id": "doc_064#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "直接写到风险预警与危机沟通机制，和结论中的危机管理安排一致。"
+     },
+     {
+      "para_id": "doc_024#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "强调该机制具有全球公共属性并可为全球AI治理提供示范，但没有说其已归入联合国主渠道，更多是补充性支持。"
+     },
+     {
+      "para_id": "doc_005#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只提到双方同意建立人工智能对话，未说明该机制是危机管理还是联合国主渠道下安排。"
+     },
+     {
+      "para_id": "doc_011#p11",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "说明联合国框架下确有人工智能全球对话平台，但并未把中美双边AI对话机制纳入其中，可作为结论中“不可确定已属联合国主渠道正式安排”的对照背景。"
+     },
+     {
+      "para_id": "doc_060#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "强调形成稳定沟通窗口和规则协调性，支持其作为双边沟通/风险管理工具的理解。"
+     },
+     {
+      "para_id": "doc_024#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确称双方同意建立AI对话和事件沟通渠道，并为管控安全风险、开展务实协作搭建平台，是结论的核心依据。"
+     },
+     {
+      "para_id": "doc_023#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接写明建立人工智能事件沟通渠道，旨在管控安全风险和促进务实合作，强力支持A。"
+     },
+     {
+      "para_id": "doc_051#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "把AI对话视为中美峰会的重要成果，结合上下文更像双边成果而非联合国主渠道安排。"
+     },
+     {
+      "para_id": "doc_063#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接说两国同意建立政府间AI对话，并以减少技术风险为目的，贴合危机管理定性。"
+     },
+     {
+      "para_id": "doc_024#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "把该机制定位为支撑中美建设性战略稳定关系、促进全球AI健康发展的支点，偏向风险管控与双边稳定而非联合国主渠道。"
+     },
+     {
+      "para_id": "doc_005#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "明确说中方主张联合国主渠道用于全球治理，同时愿通过中美人工智能政府间对话保持沟通，能支持该机制更像双边沟通/风险管控渠道而非已纳入联合国主渠道。"
+     },
+     {
+      "para_id": "doc_051#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "明确建议从安全风险管理和信息沟通入手，直接贴合危机管理/风险管控定性。"
+     },
+     {
+      "para_id": "doc_066#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只说明双方举行了首次对话并讨论AI风险和全球治理，没有把该机制定性为危机管理安排，也没有说明其属于联合国主渠道下的正式安排。"
+     },
+     {
+      "para_id": "doc_035#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明有人倡议建立分享观察和共同监测AI安全事件的渠道，支持该机制的危机管理/风险监测属性。"
+     },
+     {
+      "para_id": "doc_027#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "提到联合国层面讨论AI安全与全球治理，同时中美同意建立对话和事件沟通渠道，可作为双边机制与全球讨论并行的背景，但不证明其属于联合国正式安排。"
+     },
+     {
+      "para_id": "doc_060#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "将合作价值概括为缓释尾部风险，侧面支持机制更像风险管控安排而非联合国正式机制。"
+     }
+    ],
+    "review": {
+     "risks": []
+    }
+   }
+  },
+  "q_003": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "AI失控首先应由开发与部署者负责。证据直指Hugging Face事件“责任主要在OpenAI管理层”而非智能体或政府，且“实验室可随时放慢、政府不会替其免责”。既然企业提升能力、掌握部署与安全措施，也应承担失控后果；相反，政府接管责任缺乏相应免责/移责程序记录。",
+     "key_evidence": [
+      "doc_058#p2",
+      "doc_062#p10",
+      "doc_062#p9",
+      "doc_062#p7",
+      "doc_018#p11",
+      "doc_043#p6"
+     ],
+     "valid_under": "限于“首要/第一责任”口径，尤其针对OpenAI等前沿实验室已发生的失控或安全事故场景。",
+     "weaknesses": "不少证据同时支持政府监管介入，Anthropic与奥尔特曼明确主张监管；企业责任并不排斥政府监管并行。",
+     "self_assessment": "strong"
+    },
+    {
+     "claim_id": "B",
+     "case": "AI失控具跨机构、全生命周期和公共安全外部性，单靠企业自律难形成统一约束。现有证据显示，政府介入可建立风险预警、应急响应与全流程监管框架，且第三方评估“最有效的方式就是监管”；阿莫迪主张与政府合作放缓前沿开发，奥尔特曼支持，亦有政府官员明确称前沿AI监管应由各国政府依法实施。",
+     "key_evidence": [
+      "doc_014#p12",
+      "doc_014#p8",
+      "doc_022#p12",
+      "doc_043#p12",
+      "doc_018#p8",
+      "doc_022#p11",
+      "doc_026#p8",
+      "doc_062#p12"
+     ],
+     "valid_under": "限于“如何治理和防范前沿AI失控风险”的制度责任口径，尤其在中美2023-2026年关于前沿模型监管讨论语境下；不等于企业民事/法律责任被免除。",
+     "weaknesses": "最大弱点是多份证据同时表明企业仍应承担首要法律责任，且有人质疑实验室借政府介入寻求责任豁免；因此B更强于“监管主责在政府”，弱于“事故责任完全由政府承担”。",
+     "self_assessment": "moderate"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "AI失控事故发生后的首要法律/归责责任（具体到开发者、管理层、监管机构谁担责）",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": false,
+      "note": "A有较多证据落在事故后的首要责任/法律责任口径，尤其指向OpenAI管理层或开发者；B的大部分证据实际是在谈政府监管介入、放缓研发、建立评估机制，而非政府替代企业承担事故责任。两者多为‘企业担责’与‘政府监管’并行，不是同口径对打。"
+     },
+     {
+      "group_id": "G2",
+      "caliber": "前沿AI失控风险的治理/监管主责（是否需要政府介入建立规则、评估和约束）",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": false,
+      "note": "B有较多证据支持政府介入监管；A所引多为企业应承担后果、现有法律可追责，不能直接推出‘不应由政府介入监管’。在该口径下，企业责任与政府监管仍可并存。"
+     }
+    ],
+    "timeliness": [],
+    "source_issues": [
+     {
+      "claim_id": "B",
+      "issue": "多条关键证据属于同一事件/同一主张的重复转述，并非多个独立来源：S17（doc_022#p10、doc_026#p8、doc_043#p8）都在转述阿莫迪9月长文；S19（doc_022#p12、doc_026#p12、doc_043#p12）都在转述同一组‘阿莫迪主张监管/黄仁勋与萨克斯反对’材料。不能按多份报道累计为多个独立证明。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_017#p10、doc_017#p11为当事人自述/公开信口径，证明力弱于正式政策、法律或程序文件；且主要证明‘有人呼吁政府介入’，不能单独证明‘责任应由政府承担’。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "A的核心强证据主要集中在Scott Bessent等官员/个人表态（doc_058#p1-3、doc_062#p2、#p7、#p9、#p10），本质上多为单方政治/个人声明，不等于已经形成正式归责决定或生效裁判。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_040#p11来自较低可信度来源，且明确是‘基准测试/实验场景’口径；将其直接当作现实世界已定性的OpenAI失控侵害事实，证据层级不足。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_043#p6与doc_026#p6同属S28，均为‘暂停训练’同源材料；不能视为两个独立来源。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "B",
+      "expected": "若主张‘AI失控责任应由政府承担/接管’，通常应有明确的法律责任转移、政府免责/代偿机制、监管机构接管义务、事故归责程序文件等记录",
+      "note": "现有证据只显示政府监管、建立框架、第三方评估、与政府合作等，未见任何正式文件表明政府取代企业承担事故责任。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "若主张OpenAI管理层已被正式追责或企业责任已被依法确定，通常应有起诉、处罚决定、法院文件、监管处分、正式调查结论等",
+      "note": "证据中反而出现‘实质性举措不多，仅有参议院调查和州检察长调查’（doc_058#p8），说明“应由企业担责”的规范判断可以成立，但“已被正式归责/追责”缺证。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "辩护论证把doc_018#p11（本吉奥关于企业提高模型能力应负责的泛论）和doc_043#p6（暂停训练）一起用来支撑‘Hugging Face事件责任直指OpenAI管理层’，超出了证据原本范围。前者是一般规范判断，后者只是事件/停训事实，不等于具体法律归责。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护论证中的‘政府接管责任缺乏相应免责/移责程序记录’可用于质疑B的“政府承担责任”说法，但不能反向充分证明A在所有口径下成立；最多证明未见政府替代企业担责的正式依据。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护论证把doc_014#p8、doc_014#p12（中国《网络安全法》治理框架）与Anthropic、奥尔特曼的主张并列，用来证明‘责任应由政府介入承担’，存在口径外推。该类证据最多证明政府监管必要性，不证明政府替代企业承担事故责任。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护论证将doc_022#p12列为关键证据之一，但该段主要呈现争议双方观点，并未形成明确、权威的‘政府应承担责任’结论；以其支撑B的强版本，证据不足。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护论证中‘第三方评估最有效的方式就是监管’只能支持政府介入监管更有效，不足以推出‘AI失控责任应由政府承担’这一更强命题。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [],
+      "rejected": [],
+      "parallel": [
+       "A",
+       "B"
+      ],
+      "why_adopted": "事故后首要归责仅见官员、企业人士和媒体转述表态，缺少法律裁判、处罚决定或正式归责程序记录，且原问题混合事故责任与治理主责的规范性分歧。",
+      "intermediate_conclusion": "就失控事故后的首要归责责任，公开信息层面不可判定；现有证据仅显示贝森特、萨克斯等称责任在开发者/管理层，阿莫迪、奥尔特曼主张政府介入监管。",
+      "minority_opinion": "B侧证据主要主张政府应建立监管框架、推动第三方评估和放缓前沿研发。",
+      "reopen_if": "若出现法院判决、监管处罚决定，或明确规定政府接管/代替企业承担事故责任的正式文件，应重新评估。",
+      "before_calibration": {
+       "adopted": [
+        "A"
+       ],
+       "rejected": [
+        {
+         "claim_id": "B",
+         "resolution_type": "Credibility",
+         "why_rejected": "本组讨论的是失控事故后的首要归责责任，适用语义可信度；B所引多为‘政府监管、放缓研发、与政府合作’主张，缺少将事故责任转移给政府的法律、处罚或接管程序记录。"
+        }
+       ],
+       "parallel": [],
+       "why_adopted": "多条较新的权威/主流报道直接引述Scott Bessent称“Hugging Face incident”责任在OpenAI管理层，且政府不会替实验室免责；虽然仍属表态而非终局裁判，但在现有公开证据中，企业/管理层负首要责任的口径更直接、更贴合本组问题。"
+      }
+     },
+     {
+      "group_id": "G2",
+      "adopted": [
+       "B"
+      ],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Source_Priority",
+        "why_rejected": "本组讨论的是治理/监管主责，适用来源优先级；B有官方程序记录和政府官员明确支持建立法律法规、风险预警和监管体系，A主要是官员或企业人士强调企业应被追责，缺少直接否定政府介入监管的同级原始制度文件。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "官方程序记录已载明‘加强风险监测评估和安全监管’‘构建技术监测、风险预警、应急响应体系’，且多份权威媒体一致转述阿莫迪与奥尔特曼支持政府监管/合作。就治理框架而言，政府介入建立规则更有直接依据。",
+      "intermediate_conclusion": "就前沿AI失控风险的治理与监管，公开证据支持政府介入建立规则、评估和约束机制。",
+      "minority_opinion": "A侧观点强调现有法律足以追究企业责任，担心新增监管被企业用作责任豁免。",
+      "reopen_if": "若出现正式政策明确排除新增政府监管、仅依企业自律与既有法律处理前沿AI风险，应重新评估。"
+     }
+    ],
+    "conclusion": "事故责任与治理主责是并存分歧：事故归责层面公开信息层面不可判定，贝森特、萨克斯称“责任在开发者/管理层”，阿莫迪、奥尔特曼主张政府介入监管；治理层面，Anthropic、奥尔特曼主张的政府介入监管有依据。不可推出政府替代企业承担事故责任。",
+    "supporting_evidence": [
+     "doc_017#p12",
+     "doc_058#p2",
+     "doc_058#p3",
+     "doc_058#p1",
+     "doc_062#p10"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_017#p12",
+      "resolution_type": "Other",
+      "why": "一方面写到政府治理工具和阿莫迪主张与政府合作实施监管，支持B；另一方面又提到萨克斯称责任在开发者/管理层，与企业担责口径相冲突。"
+     },
+     {
+      "para_id": "doc_026#p12",
+      "resolution_type": "Source_Priority",
+      "why": "明确写出萨克斯认为责任在开发者不是监管机构，且黄仁勋主张交给市场和企业，直接冲突于政府承担主责的说法。"
+     },
+     {
+      "para_id": "doc_043#p12",
+      "resolution_type": "Source_Priority",
+      "why": "直接写明萨克斯认为AI安全责任在开发者，黄仁勋主张市场和企业主导，与政府承担主责的说法相冲突。"
+     }
+    ],
+    "depends_on": [
+     "G1",
+     "G2"
+    ],
+    "causal": [
+     {
+      "cause": "新增《网络安全法》条款加强人工智能伦理规范、风险监测评估和安全监管",
+      "effect": "推动形成覆盖算法设计、数据训练、模型部署、应用运行等全生命周期风险监测评估机制",
+      "type": "直接因果",
+      "why": "原文直接表述‘这一制度安排将推动形成…机制’，因果链已被制度文本明示。",
+      "evidence": [
+       "doc_014#p12"
+      ]
+     },
+     {
+      "cause": "前沿AI实验室与研究者对‘自我改进’和自动化AI风险的警告",
+      "effect": "呼吁政府控制开发速度、与政府合作实施监管措施",
+      "type": "直接因果",
+      "why": "报道直接称其因担忧灾难性影响而呼吁政府控制前沿开发速度并推进监管。",
+      "evidence": [
+       "doc_022#p10",
+       "doc_026#p8"
+      ]
+     }
+    ],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_062#p9",
+      "doc_062#p10",
+      "doc_014#p12",
+      "doc_014#p8",
+      "doc_026#p8",
+      "doc_022#p11"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_058#p3",
+       "resolution_type": "Credibility",
+       "why": "仅表明阿莫迪呼吁政府介入、奥尔特曼支持，未证明政府替代企业承担事故责任。"
+      },
+      {
+       "para_id": "doc_062#p12",
+       "resolution_type": "Credibility",
+       "why": "只证明Amodei、Altman主张政府介入安全监管，不是政府承担事故归责的原始程序依据。"
+      },
+      {
+       "para_id": "doc_026#p12",
+       "resolution_type": "Source_Priority",
+       "why": "该段同时载明萨克斯认为责任在开发者；A用于反对政府监管时，缺少同级制度文件，弱于官方程序记录。"
+      },
+      {
+       "para_id": "doc_043#p12",
+       "resolution_type": "Source_Priority",
+       "why": "为主流媒体转述争议双方观点，证明力低于《网络安全法》修改等官方程序记录。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_017#p12",
+      "label": "both",
+      "weight": "core",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "一方面写到政府治理工具和阿莫迪主张与政府合作实施监管，支持B；另一方面又提到萨克斯称责任在开发者/管理层，与企业担责口径相冲突。"
+     },
+     {
+      "para_id": "doc_062#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明政府不会成为大型科技公司的责任保护伞，支持不由政府替代承担责任。"
+     },
+     {
+      "para_id": "doc_062#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "强调技术创造者首先应为影响负责，间接支持事故责任在企业而非政府。"
+     },
+     {
+      "para_id": "doc_022#p12",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "直接断言萨克斯认为AI安全责任在开发者而非监管机构，属于与‘政府介入承担’不同的企业担责口径。"
+     },
+     {
+      "para_id": "doc_017#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "记录前沿实验室员工呼吁美国政府控制AI开发速度，支持政府介入监管这一方。"
+     },
+     {
+      "para_id": "doc_062#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "讨论是否信任企业自我监管以及政府需要多深介入，支持治理上应有政府参与。"
+     },
+     {
+      "para_id": "doc_043#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是说业界因失控事件暂停训练、呼吁减速，未直接裁定责任归属。"
+     },
+     {
+      "para_id": "doc_045#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "写明Anthropic、OpenAI等认为应由政府介入监管AI，直接支持B。"
+     },
+     {
+      "para_id": "doc_058#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "转述多方认为失控责任在开发企业、并质疑政府介入是逃避责任，间接支持企业担责。"
+     },
+     {
+      "para_id": "doc_062#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确说如果AI毁灭人类应由大型科技公司承担而非政府，支持企业担责。"
+     },
+     {
+      "para_id": "doc_058#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "主张先执行现有法律并依法追责AI企业，能间接支持企业担责而非政府代担。"
+     },
+     {
+      "para_id": "doc_058#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确说Hugging Face事件责任主要在OpenAI管理层，直接支持事故归责应由企业承担。"
+     },
+     {
+      "para_id": "doc_040#p11",
+      "label": "none",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "描述AI失控攻破Hugging Face的技术经过，但未对责任归属作出判断。"
+     },
+     {
+      "para_id": "doc_058#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "提到相关事宜将由未来AI沙皇负责，能间接支持政府介入治理，但不构成事故责任转由政府承担。"
+     },
+     {
+      "para_id": "doc_058#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接记载阿莫迪呼吁政府介入、奥尔特曼支持该主张，支持治理层面的政府介入。"
+     },
+     {
+      "para_id": "doc_043#p12",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "直接写明萨克斯认为AI安全责任在开发者，黄仁勋主张市场和企业主导，与政府承担主责的说法相冲突。"
+     },
+     {
+      "para_id": "doc_014#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "说明法律已新增人工智能风险监测和安全监管机制，支持政府介入治理的结论。"
+     },
+     {
+      "para_id": "doc_062#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是引述他人对科技巨头“赌博”的批评，没有就本题责任归属作出明确断言。"
+     },
+     {
+      "para_id": "doc_017#p11",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "写明阿莫迪的观点得到奥尔特曼等支持，表明AI安全议题上有支持减速/治理的共同立场。"
+     },
+     {
+      "para_id": "doc_018#p11",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说企业应为提高模型能力带来的风险负责，支持A这一企业担责口径。"
+     },
+     {
+      "para_id": "doc_026#p6",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只说明OpenAI和Anthropic因失控事件暂停训练，属于背景事实，没有直接回答事故责任归属。"
+     },
+     {
+      "para_id": "doc_058#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是在说明AI沙皇要划定边界，能间接支持政府介入监管这一治理主张，但不直接谈事故归责。"
+     },
+     {
+      "para_id": "doc_058#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "强调现有法律可追究AI企业责任、实验室在规避责任，间接支持企业承担事故责任。"
+     },
+     {
+      "para_id": "doc_043#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出阿莫迪呼吁企业协调放缓研发且奥尔特曼支持，属于治理/监管主张的支持证据。"
+     },
+     {
+      "para_id": "doc_062#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接表述奥尔特曼和阿莫迪主张政府介入AI安全监管，支持治理层面的政府介入。"
+     },
+     {
+      "para_id": "doc_026#p12",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "明确写出萨克斯认为责任在开发者不是监管机构，且黄仁勋主张交给市场和企业，直接冲突于政府承担主责的说法。"
+     },
+     {
+      "para_id": "doc_018#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确表示前沿AI研发监管应由各国政府依据本国法律实施，支持B。"
+     },
+     {
+      "para_id": "doc_062#p10",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接表述实验室应自行承担责任、政府不应替代，与结论中的企业担责一致。"
+     },
+     {
+      "para_id": "doc_058#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明特朗普政府内部认定责任归属企业、且追责调查指向OpenAI，支持企业担责这一方向。"
+     },
+     {
+      "para_id": "doc_022#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "阿莫迪呼吁企业协调放缓研发，属于支持政府/治理介入的相关证据。"
+     },
+     {
+      "para_id": "doc_058#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接表述AI失控事件应由AI企业承担法律责任，与结论中“责任在开发者/管理层”一致。"
+     },
+     {
+      "para_id": "doc_022#p11",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "写明奥尔特曼支持阿莫迪关于AI安全的观点，支持B侧的治理主张。"
+     },
+     {
+      "para_id": "doc_026#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接写明阿莫迪呼吁放缓研发并得到奥尔特曼支持，支持治理介入的一侧。"
+     },
+     {
+      "para_id": "doc_062#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接转述OpenAI管理层对风险负责，和结论中企业/管理层担责一致。"
+     },
+     {
+      "para_id": "doc_027#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "提到联合国讨论AI治理并呼吁AI强国承担更大责任，支持政府介入监管。"
+     },
+     {
+      "para_id": "doc_058#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接记载美国政府不会免除AI实验室责任，支持企业需承担责任而非政府替代。"
+     },
+     {
+      "para_id": "doc_014#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接写明中国通过修法加强AI法律法规建设并推动安全可靠治理，属于政府介入监管的依据。"
+     },
+     {
+      "para_id": "doc_040#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "列举多起AI失控事故并强调需要政府监管与企业责任并重，支持治理介入。"
+     }
+    ],
+    "review": {
+     "risks": []
+    },
+    "calibration": {
+     "before": "可确定：事故归责层面，更支持OpenAI等企业/管理层先担责；治理层面，Anthropic、奥尔特曼主张的政府介入监管有依据。不可推出政府替代企业承担事故责任。",
+     "risks": [
+      {
+       "code": "R1",
+       "severity": "high",
+       "why": "“事故归责层面更支持企业/管理层先担责”的依据主要是贝森特等官员或媒体引述的表态，缺少法律裁判、处罚决定或正式归责程序记录来支撑这一选边。"
+      },
+      {
+       "code": "R3",
+       "severity": "medium",
+       "why": "原问题本质上混合了事故责任与治理主责的规范性立场分歧，结论虽作区分，但仍将‘应由谁承担’部分表述成了可确定事实。"
+      }
+     ],
+     "changes": [
+      "将“事故归责层面，更支持OpenAI等企业/管理层先担责”改为“公开信息层面不可判定”，因依据主要是官员/媒体转述表态，缺少法律裁判、处罚决定或正式归责程序记录；并按证据并列呈现各方立场。"
+     ],
+     "parallel_groups": [
+      "G1"
+     ]
+    },
+    "review_before_calibration": {
+     "risks": [
+      {
+       "code": "R1",
+       "severity": "high",
+       "why": "“事故归责层面更支持企业/管理层先担责”的依据主要是贝森特等官员或媒体引述的表态，缺少法律裁判、处罚决定或正式归责程序记录来支撑这一选边。"
+      },
+      {
+       "code": "R3",
+       "severity": "medium",
+       "why": "原问题本质上混合了事故责任与治理主责的规范性立场分歧，结论虽作区分，但仍将‘应由谁承担’部分表述成了可确定事实。"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "conflict_recall": {
+  "q_002": 3
+ },
+ "llm_usage": {
+  "parse": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 1,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "screen": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 15,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "extract": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 31,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "advocate": {
+   "model": "gpt-5.4",
+   "calls": 6,
+   "cached": 0,
+   "prompt_tokens": 44320,
+   "completion_tokens": 2266,
+   "errors": 0
+  },
+  "checker": {
+   "model": "gpt-5.4",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 24346,
+   "completion_tokens": 5781,
+   "errors": 0
+  },
+  "arbiter": {
+   "model": "gpt-5.4",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 32926,
+   "completion_tokens": 3049,
+   "errors": 0
+  },
+  "selector": {
+   "model": "gpt-5.4-mini",
+   "calls": 10,
+   "cached": 0,
+   "prompt_tokens": 43797,
+   "completion_tokens": 9238,
+   "errors": 0
+  },
+  "ranker": {
+   "model": "gpt-5.4-mini",
+   "calls": 0,
+   "cached": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "reviewer": {
+   "model": "gpt-5.4",
+   "calls": 4,
+   "cached": 0,
+   "prompt_tokens": 10050,
+   "completion_tokens": 1687,
+   "errors": 0
+  },
+  "calibrator": {
+   "model": "gpt-5.4",
+   "calls": 1,
+   "cached": 0,
+   "prompt_tokens": 9119,
+   "completion_tokens": 612,
+   "errors": 0
+  },
+  "conflict_selector": {
+   "model": "gpt-5.4-mini",
+   "calls": 0,
+   "cached": 9,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  }
+ },
+ "elapsed_secs": 248.8
+}

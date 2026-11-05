@@ -1,0 +1,168 @@
+[
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "评估伤亡与受灾统计时应采用中方称的泥石流口径。 ⟷ 评估伤亡与受灾统计时应采用联合国与尼泊尔称的洪灾或山崩口径。",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "评估伤亡与受灾统计时应采用中方称的泥石流口径。"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "评估伤亡与受灾统计时应采用联合国与尼泊尔称的洪灾或山崩口径。"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "中方对“吉隆口岸8·26泥石流灾害”已形成连续、地点明确、按时点滚动更新的程序化统计，且该统计对象正是中国一侧现场。",
+  "why_rejected": "适用来源优先级：本组讨论的是吉隆口岸中方现场统计，中方有连续新闻发布会/应急救援指挥部程序化统计与滚动更新。被排除方缺少把中国吉隆口岸纳入同一统计边界的联合国或尼泊尔地点级正式分项表，现有多为尼泊尔北部更大范围的单边发布。 ",
+  "adopted_key_evidence": [
+   "doc_019#p22",
+   "doc_004#p5",
+   "doc_001#p80",
+   "doc_001#p43",
+   "doc_001#p44",
+   "doc_001#p45",
+   "doc_056#p25",
+   "doc_074#p2",
+   "doc_089#p38",
+   "doc_146#p6"
+  ],
+  "rejected_key_evidence": [
+   "doc_035#p46",
+   "doc_161#p1",
+   "doc_209#p4",
+   "doc_012#p1"
+  ],
+  "evidence_count": {
+   "adopted_linked": 65,
+   "rejected_linked": 29
+  },
+  "intermediate_conclusion": "若评估对象是吉隆口岸中方伤亡、失联和受灾统计，应采用中方“泥石流灾害”口径。",
+  "minority_opinion": "B强调联合国/尼方使用洪灾、山洪或山崩表述，但这些统计通常覆盖尼泊尔北部或跨境更大范围。",
+  "reopen_if": "若出现联合国/尼泊尔正式发布、且按地点单列吉隆口岸中方现场的统一分项统计或中尼联合对表文件。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G2",
+  "record_type": "rejected",
+  "conflict_point": "评估伤亡与受灾统计时应采用联合国与尼泊尔称的洪灾或山崩口径。 ⟷ 评估伤亡与受灾统计时应采用中方称的泥石流口径。",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "评估伤亡与受灾统计时应采用联合国与尼泊尔称的洪灾或山崩口径。"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "评估伤亡与受灾统计时应采用中方称的泥石流口径。"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "联合国和尼泊尔官方/程序记录的统计边界覆盖尼泊尔北部、拉苏瓦及更下游，适用于跨境整体或尼泊尔一侧规模评估。",
+  "why_rejected": "适用语义可信度：本组讨论跨境整体或尼泊尔北部更大范围统计，联合国与尼泊尔材料明确写出洪灾/山洪影响区域与大范围伤亡数字。被排除方缺少中方正式汇总并核定尼泊尔境内损失的跨境合并总表，现有中方数字主要限于吉隆口岸及其核查对象。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_161#p1",
+   "doc_209#p4",
+   "doc_012#p1",
+   "doc_001#p425",
+   "doc_001#p417",
+   "doc_001#p419"
+  ],
+  "evidence_count": {
+   "adopted_linked": 29,
+   "rejected_linked": 65
+  },
+  "intermediate_conclusion": "若评估对象是跨境整体灾情或尼泊尔境内大范围损失，应采用联合国/尼泊尔“洪灾/山洪/山崩”口径。",
+  "minority_opinion": "A可用于说明中国吉隆口岸受冲击情况，但不能直接外推为整个跨境事件总量统计。",
+  "reopen_if": "若出现中方或中尼联合发布的跨境统一统计口径，明确覆盖两侧总伤亡与受灾范围。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G3",
+  "record_type": "parallel",
+  "conflict_point": "评估伤亡与受灾统计时应采用中方称的泥石流口径。 ⟷ 评估伤亡与受灾统计时应采用联合国与尼泊尔称的洪灾或山崩口径。",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "评估伤亡与受灾统计时应采用中方称的泥石流口径。",
+    "key_evidence": [
+     "doc_019#p22",
+     "doc_004#p5",
+     "doc_001#p80",
+     "doc_001#p43",
+     "doc_001#p44",
+     "doc_001#p45",
+     "doc_056#p25",
+     "doc_074#p2",
+     "doc_089#p38",
+     "doc_146#p6",
+     "doc_161#p1",
+     "doc_209#p4",
+     "doc_012#p1",
+     "doc_001#p425",
+     "doc_001#p417",
+     "doc_001#p419"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "评估伤亡与受灾统计时应采用联合国与尼泊尔称的洪灾或山崩口径。",
+    "key_evidence": [
+     "doc_035#p46",
+     "doc_161#p1",
+     "doc_209#p4",
+     "doc_012#p1"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "两者对应的是灾害链不同环节与不同空间表现，并非必然互斥。",
+  "intermediate_conclusion": "命名上可并存：源头为冰崩/冰岩崩，沿程形成碎屑流，冲击吉隆口岸表现为泥石流，下游更大范围可表现为洪灾/山洪。",
+  "minority_opinion": "A强调口岸受冲击形态；B强调更大范围水灾表现。",
+  "reopen_if": "若出现跨境联合灾因调查报告，对统一事件命名作出法定或共同认定。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "官方与中科院认定的灾害成因是海拔约5200米冰川断裂冰岩崩。 ⟷ 媒体所称的灾害成因是上游冰湖溃决。",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "官方与中科院认定的灾害成因是海拔约5200米冰川断裂冰岩崩。"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "媒体所称的灾害成因是上游冰湖溃决。"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "8月30日官方发布会转述中科院成都山地所综合研判，明确本次灾害源头为尼泊尔境内海拔约5200米冰川断裂发生冰岩崩；自然资源部、外交部及后续指挥部见面会持续一致，且有证据明确称与2025年冰湖溃决成因不同。",
+  "why_rejected": "适用时效性：8月30日发布会已明确“灾害原因现已查明”，其后9月6日仍沿用同一口径。被排除说法缺少本次事件的正式成因记录与溃前溃后冰湖异常证据，且多为早期媒体/初步假设，部分还混入2025年旧灾。",
+  "adopted_key_evidence": [
+   "doc_019#p143",
+   "doc_001#p421",
+   "doc_001#p237",
+   "doc_001#p425",
+   "doc_001#p431",
+   "doc_001#p428",
+   "doc_001#p420",
+   "doc_040#p4",
+   "doc_001#p233",
+   "doc_001#p21"
+  ],
+  "rejected_key_evidence": [
+   "doc_031#p6",
+   "doc_001#p230"
+  ],
+  "evidence_count": {
+   "adopted_linked": 77,
+   "rejected_linked": 21
+  },
+  "intermediate_conclusion": "本次2026-08-26吉隆口岸灾害，公开可判定的主致灾成因为海拔约5200米高位冰川断裂冰岩崩，而非上游冰湖溃决。",
+  "minority_opinion": "少数媒体和外方早期报道曾提出上游成湖后决口或GLOF假设，但未形成官方最终认定。",
+  "reopen_if": "如出现中尼联合调查或官方程序记录，直接确认本次存在具体冰湖溃口、异常面积/库容变化并认定其为主因。"
+ }
+]

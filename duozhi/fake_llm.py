@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from collections import Counter
 
@@ -107,11 +108,20 @@ class FakeLLM:
         return self._arbiter(system, user)
 
     def _reviewer(self, system, user):
+        # DUOZHI_FAKE_RISK=1：首次审校报一条中风险的"选边无据"，用于离线测试结论校准路径（校准后的复审不再报）
+        if os.getenv("DUOZHI_FAKE_RISK") == "1" and "fake 校准" not in user:
+            return {"risks": [{"code": "R1", "severity": "medium", "why": "fake"}]}
         return {"risks": []}
+
+    def _calibrator(self, system, user):
+        return {"conclusion": "公开信息层面不可判定（fake 校准）", "changes": ["fake"], "parallel_groups": []}
+
+    def _ranker(self, system, user):
+        return {"support": [], "conflict": [], "why": "fake"}
 
     def _selector(self, system, user):
         pids = re.findall(r"【([^】]+)】", user.split("===候选证据===")[-1])
-        labs = ["support", "conflict", "none"]
+        labs = ["support", "conflict", "none", "both", "unknown-label"]
         return {
             "items": [
                 {"para_id": p, "label": labs[i % 3], "weight": "core", "resolution_type": "Credibility", "why": "fake"}

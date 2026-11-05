@@ -1,0 +1,1296 @@
+[
+ {
+  "question_id": "q_001",
+  "nodes": [
+   {
+    "id": "q_001",
+    "type": "question",
+    "label": "家属指控医院原始病历存在多处篡改、诊断结论与手术记录不一致，该病历问题具体存在什么问题？"
+   },
+   {
+    "id": "q_001/C",
+    "type": "conclusion",
+    "label": "医院原始病历不存在篡改，诊断结论与手术记录一致，但病历书写不够准确、全面，存在术前讨论和死亡记录不规范及个别生命体征描述错误。",
+    "confidence": 0.703,
+    "tier": "中"
+   },
+   {
+    "id": "q_001/G1",
+    "type": "intermediate",
+    "label": "医院原始病历未发现篡改，诊断结论与手术记录一致，但病历书写存在不规范问题。",
+    "status": "decided"
+   },
+   {
+    "id": "q_001/B",
+    "type": "claim",
+    "label": "医院原始病历不存在篡改，诊断结论与手术记录一致",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/A",
+    "type": "claim",
+    "label": "医院原始病历存在多处篡改，诊断结论与手术记录不一致",
+    "status": "rejected",
+    "resolution_type": "Most_Recent",
+    "why": "2026年2月专家组复核及鉴定报告为最新权威来源，确认病历在家属签字确认后封存并如实提供，未发现篡改证据，仅认定病历书写不规范，且缺乏篡改前后病历版本对比等直接证据支持篡改指控。家属指控主要基于单方声明和尸检报告解读，缺乏客观记录佐证。"
+   },
+   {
+    "id": "q_001/doc_001#p7",
+    "type": "evidence",
+    "para_id": "doc_001#p7",
+    "doc_id": "doc_001",
+    "label": "鉴定专家组认为手术记录显示主刀医师修补房间隔缺损操作未违反诊疗常规，病历在患方签字确认后被封存并如实提供。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_001#p8",
+    "type": "evidence",
+    "para_id": "doc_001#p8",
+    "doc_id": "doc_001",
+    "label": "专家和鉴定机构认为电子病历书写不够准确全面，术前讨论和死亡记录不规范，个别生命体征描述错误。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_006#p8",
+    "type": "evidence",
+    "para_id": "doc_006#p8",
+    "doc_id": "doc_006",
+    "label": "专家复核和鉴定机构认为病历书写不准确全面，术前讨论和死亡记录不规范，个别生命体征描述错误，病历在患方签字确认后被封存并如实提供。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_011#p6",
+    "type": "evidence",
+    "para_id": "doc_011#p6",
+    "doc_id": "doc_011",
+    "label": "专家组认为病历书写不够准确全面，但病历由医院封存并如实提供，诊疗操作未违反常规。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_012#p8",
+    "type": "evidence",
+    "para_id": "doc_012#p8",
+    "doc_id": "doc_012",
+    "label": "专家复核和鉴定机构认为病历书写不规范，医院在患方签字确认下封存并提供病历。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_013#p4",
+    "type": "evidence",
+    "para_id": "doc_013#p4",
+    "doc_id": "doc_013",
+    "label": "家属指控医院原始病历存在多处篡改痕迹，诊断结论与手术记录不一致。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_019#p8",
+    "type": "evidence",
+    "para_id": "doc_019#p8",
+    "doc_id": "doc_019",
+    "label": "专家组和鉴定机构认为病历书写不准确全面，医院在患方签字确认下封存并提供病历。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_023#p1",
+    "type": "evidence",
+    "para_id": "doc_023#p1",
+    "doc_id": "doc_023",
+    "label": "宁波市卫生健康委员会调查发现医院存在病历违规问题。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_029#p3",
+    "type": "evidence",
+    "para_id": "doc_029#p3",
+    "doc_id": "doc_029",
+    "label": "宁波市卫生健康委员会成立调查组，全面调查病历违规问题并立案调查。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_036#p4",
+    "type": "evidence",
+    "para_id": "doc_036#p4",
+    "doc_id": "doc_036",
+    "label": "宁波大学附属妇女儿童医院回应尸检报告中房间隔缺损大小与家属说法不一致，声明后又删除。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_039#p2",
+    "type": "evidence",
+    "para_id": "doc_039#p2",
+    "doc_id": "doc_039",
+    "label": "宁波大学附属妇女儿童医院小儿胸心外科关闭，手术暂停，家属自述患儿为早产儿，患有心脏房间隔缺损。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_039#p3",
+    "type": "evidence",
+    "para_id": "doc_039#p3",
+    "doc_id": "doc_039",
+    "label": "宁波市卫健委通报医疗团队存在风险评估不足、手术操作过失等问题，涉事医师被免职，家属发布尸检报告显示手术切口未缝合。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_039#p6",
+    "type": "evidence",
+    "para_id": "doc_039#p6",
+    "doc_id": "doc_039",
+    "label": "尸检报告显示医生诊断存在偏差或风险预估不准确，医疗事故鉴定委员会可进一步分析责任。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_041#p2",
+    "type": "evidence",
+    "para_id": "doc_041#p2",
+    "doc_id": "doc_041",
+    "label": "家属指出手术时间远超承诺，二次开胸未告知，术后谎称手术成功，患儿死亡时间与病历记录矛盾。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_046#p16",
+    "type": "evidence",
+    "para_id": "doc_046#p16",
+    "doc_id": "doc_046",
+    "label": "官方报告称医院在家属在场并签字下封存病历，但专家和第三方电子记录评审认为病历不准确且不完整。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_051#p4",
+    "type": "evidence",
+    "para_id": "doc_051#p4",
+    "doc_id": "doc_051",
+    "label": "尸检报告显示患儿心脏存在未缝合手术切口，房间隔缺损大小与医院和家属说法不一致。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_058#p5",
+    "type": "evidence",
+    "para_id": "doc_058#p5",
+    "doc_id": "doc_058",
+    "label": "女婴母亲指控涉事医生篡改病历并隐瞒手术中多次抢救情况。",
+    "confidence": 0.58
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_001/C",
+    "to": "q_001",
+    "type": "answers"
+   },
+   {
+    "from": "q_001/G1",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/B",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/A",
+    "to": "q_001/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_001/doc_001#p7",
+    "to": "q_001/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_006#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_011#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_012#p8",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_013#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_019#p8",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_023#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_029#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_036#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_039#p2",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_039#p3",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_039#p6",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_041#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_046#p16",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_051#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_058#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_001#p8",
+    "doc_001#p7",
+    "doc_006#p8",
+    "doc_011#p6"
+   ],
+   "conflict": [
+    "doc_013#p4",
+    "doc_058#p5",
+    "doc_051#p4"
+   ]
+  }
+ },
+ {
+  "question_id": "q_002",
+  "nodes": [
+   {
+    "id": "q_002",
+    "type": "question",
+    "label": "家属与韩红所称缺损仅3毫米可自愈，该手术必要性如何？"
+   },
+   {
+    "id": "q_002/C",
+    "type": "conclusion",
+    "label": "患儿存在3毫米和7毫米混合型房间隔缺损，伴肺动脉高压，权威专家组和医院官方均认为有明确择期手术指征，手术必要性成立。家属及韩红称缺损仅3毫米可自愈的说法基于尸检报告的单方解读，认为婴儿有机会自愈，手术过早且存在多项过失。医院及专家则依据多份权威鉴定和临床评估，认为缺损约1.0cm×0.9cm，对患儿生长发育影响较大，手术必要。缺损大小存在争议，手术必要性在权威专家和家属观点间存在分歧，公开信息层面不可判定。",
+    "confidence": 0.519,
+    "tier": "中"
+   },
+   {
+    "id": "q_002/G1",
+    "type": "intermediate",
+    "label": "缺损大小存在争议，手术必要性在权威专家和家属观点间存在分歧，公开信息层面不可判定。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "缺损虽小但手术必要",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "缺损仅3毫米可自愈，手术非必要",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/doc_001#p4",
+    "type": "evidence",
+    "para_id": "doc_001#p4",
+    "doc_id": "doc_001",
+    "label": "鉴定专家组认为患儿存在3mm和7mm混合型房间隔缺损，有择期手术指征。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_002/doc_004#p4",
+    "type": "evidence",
+    "para_id": "doc_004#p4",
+    "doc_id": "doc_004",
+    "label": "评估专家组认为冠状静脉窦型房间隔缺损不能自然闭合，具有明确手术指征，无手术禁忌症。",
+    "confidence": 0.92
+   },
+   {
+    "id": "q_002/doc_009#p7",
+    "type": "evidence",
+    "para_id": "doc_009#p7",
+    "doc_id": "doc_009",
+    "label": "心脏科主任医师陈某贤称3毫米房间隔缺损符合手术指征，不手术可能影响生长发育甚至脑瘫。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_012#p4",
+    "type": "evidence",
+    "para_id": "doc_012#p4",
+    "doc_id": "doc_012",
+    "label": "鉴定专家组认为患儿存在3mm和7mm混合型房间隔缺损，有择期手术指征，医方存在多项过失。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_013#p2",
+    "type": "evidence",
+    "para_id": "doc_013#p2",
+    "doc_id": "doc_013",
+    "label": "冠状窦型房间隔缺损极罕见且手术风险极高，误诊和手术决策成为庭审焦点。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_019#p4",
+    "type": "evidence",
+    "para_id": "doc_019#p4",
+    "doc_id": "doc_019",
+    "label": "鉴定专家组认为患儿存在混合型房间隔缺损约3mm和7mm，伴肺动脉高压，有择期手术指征。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_038#p3",
+    "type": "evidence",
+    "para_id": "doc_038#p3",
+    "doc_id": "doc_038",
+    "label": "陈某贤称孩子符合手术指征，不手术可能影响生长发育甚至脑瘫，手术风险极低，患儿有两处房间隔缺损，一处约3毫米，一处约7毫米。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_039#p3",
+    "type": "evidence",
+    "para_id": "doc_039#p3",
+    "doc_id": "doc_039",
+    "label": "陈某贤称孩子符合手术指征，不手术可能影响生长发育甚至脑瘫，手术风险极低；尸检报告显示房间隔缺损为1.0cm×0.9cm。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_039#p4",
+    "type": "evidence",
+    "para_id": "doc_039#p4",
+    "doc_id": "doc_039",
+    "label": "医院声明尸检报告显示房间隔缺损约1cm，较生前心脏缩小，缺损对5个月患儿生长发育影响较大。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_040#p11",
+    "type": "evidence",
+    "para_id": "doc_040#p11",
+    "doc_id": "doc_040",
+    "label": "北京阜外医院孙洪涛称房间隔缺损常伴其他心脏异常，增加手术风险，婴儿手术中状况变化快。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_050#p2",
+    "type": "evidence",
+    "para_id": "doc_050#p2",
+    "doc_id": "doc_050",
+    "label": "宁波大学附属妇女儿童医院心脏科主任医师陈某贤称，患儿3毫米缺损符合手术指征，手术必要且风险极低。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_051#p3",
+    "type": "evidence",
+    "para_id": "doc_051#p3",
+    "doc_id": "doc_051",
+    "label": "宁波大学附属妇女儿童医院心脏科主任医师陈某贤称孩子的3毫米和7毫米房间隔缺损符合手术指征，手术必要且风险极低。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_053#p3",
+    "type": "evidence",
+    "para_id": "doc_053#p3",
+    "doc_id": "doc_053",
+    "label": "歌手韩红称尸检报告显示心脏缺损仅3毫米，婴儿有机会自愈，手术过早且存在多项过失。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_054#p5",
+    "type": "evidence",
+    "para_id": "doc_054#p5",
+    "doc_id": "doc_054",
+    "label": "多位专家和大V质疑5月龄婴儿心脏手术必要性，认为小缺损有自愈可能，建议观察而非立即手术。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_055#p4",
+    "type": "evidence",
+    "para_id": "doc_055#p4",
+    "doc_id": "doc_055",
+    "label": "韩红及孩子父母均认为心脏缺损仅3毫米，婴儿有机会自愈，手术不应进行。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_055#p9",
+    "type": "evidence",
+    "para_id": "doc_055#p9",
+    "doc_id": "doc_055",
+    "label": "涉事医院称尸检报告显示房间隔缺损为1.0cm×0.9cm，且该缺损对5个月患儿生长发育有较大影响。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_056#p10",
+    "type": "evidence",
+    "para_id": "doc_056#p10",
+    "doc_id": "doc_056",
+    "label": "心脏科主任陈某贤诊断小洛熙病情符合手术指征，建议尽快手术，称手术成功率极高。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_056#p7",
+    "type": "evidence",
+    "para_id": "doc_056#p7",
+    "doc_id": "doc_056",
+    "label": "宁波大学附属妇女儿童医院发布说明称尸检报告显示房间隔缺损约1.0cm，对5个月患儿生长发育有较大影响。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_056#p8",
+    "type": "evidence",
+    "para_id": "doc_056#p8",
+    "doc_id": "doc_056",
+    "label": "韩红称小洛熙心脏缺损仅3毫米，五个月大婴儿有机会自愈，手术过早且存在多项过失。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_058#p5",
+    "type": "evidence",
+    "para_id": "doc_058#p5",
+    "doc_id": "doc_058",
+    "label": "女婴母亲称宝宝因3毫米房间隔缺损被医生以不手术影响大脑发育为由紧急手术。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_061#p1",
+    "type": "evidence",
+    "para_id": "doc_061#p1",
+    "doc_id": "doc_061",
+    "label": "家属根据尸检报告提出手术必要性问题，质疑手术是否必要。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_061#p4",
+    "type": "evidence",
+    "para_id": "doc_061#p4",
+    "doc_id": "doc_061",
+    "label": "宁波市卫健委态度严肃，家属质疑手术必要性成为舆论焦点。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_061#p5",
+    "type": "evidence",
+    "para_id": "doc_061#p5",
+    "doc_id": "doc_061",
+    "label": "胡锡进认为手术必要性需专业鉴定，医生过错需科学定性。",
+    "confidence": 0.66
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_002/C",
+    "to": "q_002",
+    "type": "answers"
+   },
+   {
+    "from": "q_002/G1",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/doc_001#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_004#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_009#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_012#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_013#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_019#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_038#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_039#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_039#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_040#p11",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_050#p2",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_050#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_051#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_053#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_054#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_055#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_055#p9",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_056#p10",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_056#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_056#p8",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_058#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_061#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_061#p4",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_061#p4",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_061#p5",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_061#p5",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_001#p4",
+    "doc_004#p4",
+    "doc_012#p4",
+    "doc_009#p7",
+    "doc_038#p3",
+    "doc_039#p4",
+    "doc_055#p9",
+    "doc_050#p2",
+    "doc_056#p10"
+   ],
+   "conflict": [
+    "doc_039#p3",
+    "doc_053#p3",
+    "doc_055#p4",
+    "doc_056#p8",
+    "doc_058#p5",
+    "doc_061#p4",
+    "doc_061#p1",
+    "doc_054#p5"
+   ]
+  }
+ },
+ {
+  "question_id": "q_003",
+  "nodes": [
+   {
+    "id": "q_003",
+    "type": "question",
+    "label": "尸检报告载明肋间切口6.5cm未缝合、心包切口5.0cm未缝合、右心房残留止血材料，家属据此指术中操作重大失误；该情形应归因于哪一环节的责任？"
+   },
+   {
+    "id": "q_003/C",
+    "type": "conclusion",
+    "label": "尸检报告中肋间切口未缝合、心包切口未缝合及右心房残留止血材料的情况存在不同解释。部分专家和官方调查报告确认手术存在操作失误，相关责任人员已被处分，体现了对术中操作失误的认定；但也有说法指出肋间肌切口已用可吸收线缝合，心包切口未缝合符合婴儿患者标准医疗实践，右心房止血材料为可吸收材料，无需取出。具体责任归属及过失程度，依据医疗事故技术鉴定结果予以明确。",
+    "confidence": 0.508,
+    "tier": "中"
+   },
+   {
+    "id": "q_003/G1",
+    "type": "intermediate",
+    "label": "尸检报告所示未缝合切口和残留材料的情况存在不同解释，具体责任归属依据医疗事故技术鉴定结果明确。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "术中操作存在重大失误，导致尸检报告所示问题",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "尸检报告所示问题不属于术中操作失误范畴",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/doc_001#p7",
+    "type": "evidence",
+    "para_id": "doc_001#p7",
+    "doc_id": "doc_001",
+    "label": "右心房止血海绵为可吸收材料，常用于止血，无需二次手术取出，缺损修补操作符合诊疗常规。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_003/doc_009#p8",
+    "type": "evidence",
+    "para_id": "doc_009#p8",
+    "doc_id": "doc_009",
+    "label": "尸检报告显示肋间切口6.5cm未缝合，心包切口5.0cm未缝合，房间隔缺损1.0cm×0.9cm，尸检报告由医院、家属、卫健委三方委托出具。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_013#p4",
+    "type": "evidence",
+    "para_id": "doc_013#p4",
+    "doc_id": "doc_013",
+    "label": "家属指控尸检发现手术切口未完全缝合、体内残留补片，直接指向术中操作重大失误。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_019#p7",
+    "type": "evidence",
+    "para_id": "doc_019#p7",
+    "doc_id": "doc_019",
+    "label": "尸检报告中肋间6.5cm未缝合切口系肋间肌切口，手术记录显示已用可吸收线缝合，医方处理未违反诊疗常规；心包5.0cm未缝合切口为避免心包压塞，心包切口一般不缝合。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_019#p8",
+    "type": "evidence",
+    "para_id": "doc_019#p8",
+    "doc_id": "doc_019",
+    "label": "右心房止血海绵为可吸收材料，无需取出；缺损修补操作符合诊疗常规；病历书写存在不规范但不涉及术中操作失误。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_024#p3",
+    "type": "evidence",
+    "para_id": "doc_024#p3",
+    "doc_id": "doc_024",
+    "label": "主刀医师陈某贤被吊销执业证书，相关医师和医院领导受到处分，专家组确认患儿存在手术指征。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_024#p4",
+    "type": "evidence",
+    "para_id": "doc_024#p4",
+    "doc_id": "doc_024",
+    "label": "医方存在术中操作失误及其他多项过失，导致手术时间过长和二次缺损修补。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_024#p5",
+    "type": "evidence",
+    "para_id": "doc_024#p5",
+    "doc_id": "doc_024",
+    "label": "医方过失与患儿死亡存在直接因果关系，患儿病情复杂增加手术风险。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_024#p6",
+    "type": "evidence",
+    "para_id": "doc_024#p6",
+    "doc_id": "doc_024",
+    "label": "涉事医师及医院领导受到行政处罚和处分。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_029#p1",
+    "type": "evidence",
+    "para_id": "doc_029#p1",
+    "doc_id": "doc_029",
+    "label": "宁波一医院五个月女婴心脏手术后离世，官方通报手术存在操作过失，多人被免职。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_029#p4",
+    "type": "evidence",
+    "para_id": "doc_029#p4",
+    "doc_id": "doc_029",
+    "label": "官方通报指出手术风险评估不足、手术操作过失及术后监护缺陷，具体责任待医疗事故鉴定明确。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_036#p4",
+    "type": "evidence",
+    "para_id": "doc_036#p4",
+    "doc_id": "doc_036",
+    "label": "尸检报告显示肋间切口6.5cm未缝合、心包切口5.0cm未缝合，房间隔缺损大小为1.0cm×0.9cm。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_036#p7",
+    "type": "evidence",
+    "para_id": "doc_036#p7",
+    "doc_id": "doc_036",
+    "label": "专家称尸检是判断医疗事故关键，涉事医生存在诊断偏差或风险预估不准确。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_003/doc_036#p8",
+    "type": "evidence",
+    "para_id": "doc_036#p8",
+    "doc_id": "doc_036",
+    "label": "医疗机构应提供病历、手术记录等配合调查，手术室视频难以显示操作细节，医疗事故鉴定委员会负责责任认定。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_003/doc_038#p2",
+    "type": "evidence",
+    "para_id": "doc_038#p2",
+    "doc_id": "doc_038",
+    "label": "宁波卫健委称正在进行医疗事故鉴定，尸检报告将被考量，责任医师处理待鉴定结果。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_040#p3",
+    "type": "evidence",
+    "para_id": "doc_040#p3",
+    "doc_id": "doc_040",
+    "label": "宁波卫健委调查发现手术团队术中存在错误，未做好风险管理，未及时告知家属紧急情况，术后监护不足。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_042#p3",
+    "type": "evidence",
+    "para_id": "doc_042#p3",
+    "doc_id": "doc_042",
+    "label": "调查组认为手术风险评估不足，手术操作存在过失，术中突发情况未及时告知，术后监护有缺陷，具体责任待医疗事故技术鉴定明确。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_042#p4",
+    "type": "evidence",
+    "para_id": "doc_042#p4",
+    "doc_id": "doc_042",
+    "label": "调查发现问题后，医院对相关领导和医师进行处分，后续将依据医疗事故技术鉴定结果依法依规处理相关人员。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_043#p3",
+    "type": "evidence",
+    "para_id": "doc_043#p3",
+    "doc_id": "doc_043",
+    "label": "调查组责成医院深刻检查并对相关领导和医师进行处分，具体医疗过错及责任程度待医疗事故技术鉴定明确。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_044#p4",
+    "type": "evidence",
+    "para_id": "doc_044#p4",
+    "doc_id": "doc_044",
+    "label": "调查澄清术后心包切口未缝合符合婴儿患者的标准医疗实践。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_046#p13",
+    "type": "evidence",
+    "para_id": "doc_046#p13",
+    "doc_id": "doc_046",
+    "label": "报告指出手术中存在错误，导致房间隔缺损二次修补和手术延长。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_046#p8",
+    "type": "evidence",
+    "para_id": "doc_046#p8",
+    "doc_id": "doc_046",
+    "label": "宁波2月5日报告认定该医疗事故为一级甲等，医院负主要责任。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_050#p3",
+    "type": "evidence",
+    "para_id": "doc_050#p3",
+    "doc_id": "doc_050",
+    "label": "尸检报告显示肋间切口6.5cm未缝合、心包切口5.0cm未缝合，家属据此指术中操作失误。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_050#p4",
+    "type": "evidence",
+    "para_id": "doc_050#p4",
+    "doc_id": "doc_050",
+    "label": "尸检报告由医院、家属、卫健委三方委托，后续将依据医疗事故鉴定结果处理责任。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_050#p6",
+    "type": "evidence",
+    "para_id": "doc_050#p6",
+    "doc_id": "doc_050",
+    "label": "医疗事故责任认定遵循家属同意、医院委托尸检原则，手术录像难以反映细节，争议可通过医疗事故鉴定委员会解决。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_050#p7",
+    "type": "evidence",
+    "para_id": "doc_050#p7",
+    "doc_id": "doc_050",
+    "label": "医疗事故分技术事故和责任事故，责任划分和赔偿由司法机关确认，鉴定结果决定责任归属。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_051#p4",
+    "type": "evidence",
+    "para_id": "doc_051#p4",
+    "doc_id": "doc_051",
+    "label": "调查结果认定涉事主刀医师等责任人员被免职，医院多名领导受处分。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_003/doc_052#p5",
+    "type": "evidence",
+    "para_id": "doc_052#p5",
+    "doc_id": "doc_052",
+    "label": "2025年11月26日尸检经医院与家属同意，由卫健委委托完成，家属尚未获知尸检结果。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_053#p6",
+    "type": "evidence",
+    "para_id": "doc_053#p6",
+    "doc_id": "doc_053",
+    "label": "调查组认为手术存在过失，医疗团队对手术风险评估不足，具体责任待医疗事故技术鉴定明确。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_055#p3",
+    "type": "evidence",
+    "para_id": "doc_055#p3",
+    "doc_id": "doc_055",
+    "label": "尸检报告指出右侧第3~4肋间6.5cm手术创口未缝合，心包补片部分在位但未覆盖全部缺损。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_055#p6",
+    "type": "evidence",
+    "para_id": "doc_055#p6",
+    "doc_id": "doc_055",
+    "label": "宁波市卫生健康委员会通报医疗团队存在手术操作过失等四大过失，具体责任待医疗事故技术鉴定明确。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_056#p11",
+    "type": "evidence",
+    "para_id": "doc_056#p11",
+    "doc_id": "doc_056",
+    "label": "宁波市卫生健康委员会通报医疗团队存在手术操作过失，手术耗时超预估且术中出现缝合失败和二次开胸。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_061#p3",
+    "type": "evidence",
+    "para_id": "doc_061#p3",
+    "doc_id": "doc_061",
+    "label": "宁波市卫健委责成医院对相关人员进行处分并暂停诊疗活动，等待医疗事故技术鉴定结果。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_062#p5",
+    "type": "evidence",
+    "para_id": "doc_062#p5",
+    "doc_id": "doc_062",
+    "label": "宁波市卫健委责成医院对相关人员进行处分，指出医院存在多项管理缺陷。",
+    "confidence": 0.76
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_003/C",
+    "to": "q_003",
+    "type": "answers"
+   },
+   {
+    "from": "q_003/G1",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/doc_001#p7",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_009#p8",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_009#p8",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_013#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_019#p7",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_019#p8",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_024#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_024#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_024#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_024#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_029#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_029#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_036#p4",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_036#p7",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_036#p8",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_038#p2",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_040#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_042#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_042#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_043#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_044#p4",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_046#p13",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_046#p8",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_050#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_050#p4",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_050#p6",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_050#p7",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_051#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_052#p5",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_052#p5",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_053#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_055#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_055#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_056#p11",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_061#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_062#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_009#p8",
+    "doc_019#p8",
+    "doc_019#p7",
+    "doc_024#p4",
+    "doc_046#p8",
+    "doc_051#p4",
+    "doc_053#p6",
+    "doc_055#p6",
+    "doc_050#p3",
+    "doc_056#p11"
+   ],
+   "conflict": [
+    "doc_051#p4",
+    "doc_050#p3",
+    "doc_013#p4"
+   ]
+  }
+ }
+]

@@ -1,0 +1,298 @@
+{
+ "fields": {
+  "时间": 0.541,
+  "主体": 0.311,
+  "地点": 0.541,
+  "数值口径": 0.892,
+  "entities": 0.014,
+  "n_matched": 74,
+  "Field_acc": 0.459,
+  "entities_f1": 0.371,
+  "entities_f1_achievable": 0.458,
+  "entities_f1_achievable_n": 67,
+  "entities_f1_achievable_excluded": 7,
+  "entities_gold_in_quote_rate": 0.721
+ },
+ "support": {
+  "yes": 55,
+  "partial": 76,
+  "no": 5,
+  "yes_rate": 0.404,
+  "yes_rate_95CI": [
+   0.326,
+   0.488
+  ],
+  "yes_or_partial_rate": 0.963
+ },
+ "confidence": [
+  {
+   "topic": "2026·8·26 吉隆口岸泥石流灾害",
+   "question_id": "q_001",
+   "score": 0.957,
+   "tier": "高",
+   "tier_stored": "高",
+   "label": "不一致"
+  },
+  {
+   "topic": "2026·8·26 吉隆口岸泥石流灾害",
+   "question_id": "q_002",
+   "score": 0.966,
+   "tier": "高",
+   "tier_stored": "高",
+   "label": "部分一致"
+  },
+  {
+   "topic": "2026·8·26 吉隆口岸泥石流灾害",
+   "question_id": "q_003",
+   "score": 0.952,
+   "tier": "高",
+   "tier_stored": "高",
+   "label": "一致"
+  },
+  {
+   "topic": "中美AI事故预警提议（2026.9）",
+   "question_id": "q_001",
+   "score": 0.752,
+   "tier": "中",
+   "tier_stored": "中",
+   "label": "不一致"
+  },
+  {
+   "topic": "中美AI事故预警提议（2026.9）",
+   "question_id": "q_002",
+   "score": 0.587,
+   "tier": "中",
+   "tier_stored": "中",
+   "label": "一致"
+  },
+  {
+   "topic": "中美AI事故预警提议（2026.9）",
+   "question_id": "q_003",
+   "score": 0.704,
+   "tier": "中",
+   "tier_stored": "中",
+   "label": "一致"
+  },
+  {
+   "topic": "刘翔编制“二选一”事件",
+   "question_id": "q_001",
+   "score": 0.771,
+   "tier": "中",
+   "tier_stored": "中",
+   "label": "部分一致"
+  },
+  {
+   "topic": "刘翔编制“二选一”事件",
+   "question_id": "q_002",
+   "score": 0.935,
+   "tier": "高",
+   "tier_stored": "高",
+   "label": "部分一致"
+  },
+  {
+   "topic": "刘翔编制“二选一”事件",
+   "question_id": "q_003",
+   "score": 0.659,
+   "tier": "中",
+   "tier_stored": "中",
+   "label": "一致"
+  },
+  {
+   "topic": "印度航空 AI171 空难（2025.6–2026.5）",
+   "question_id": "q_001",
+   "score": 0.793,
+   "tier": "中",
+   "tier_stored": "中",
+   "label": "一致"
+  },
+  {
+   "topic": "印度航空 AI171 空难（2025.6–2026.5）",
+   "question_id": "q_002",
+   "score": 0.366,
+   "tier": "低",
+   "tier_stored": "低",
+   "label": "一致"
+  },
+  {
+   "topic": "印度航空 AI171 空难（2025.6–2026.5）",
+   "question_id": "q_003",
+   "score": 0.783,
+   "tier": "中",
+   "tier_stored": "中",
+   "label": "一致"
+  },
+  {
+   "topic": "柬泰边境争端（2025.12–2026.9）",
+   "question_id": "q_001",
+   "score": 0.871,
+   "tier": "高",
+   "tier_stored": "高",
+   "label": "一致"
+  },
+  {
+   "topic": "柬泰边境争端（2025.12–2026.9）",
+   "question_id": "q_002",
+   "score": 0.728,
+   "tier": "中",
+   "tier_stored": "中",
+   "label": "一致"
+  },
+  {
+   "topic": "柬泰边境争端（2025.12–2026.9）",
+   "question_id": "q_003",
+   "score": 0.935,
+   "tier": "高",
+   "tier_stored": "高",
+   "label": "一致"
+  },
+  {
+   "topic": "王虹“北大discouraged”事件",
+   "question_id": "q_001",
+   "score": 0.94,
+   "tier": "高",
+   "tier_stored": "高",
+   "label": "一致"
+  },
+  {
+   "topic": "王虹“北大discouraged”事件",
+   "question_id": "q_002",
+   "score": 0.861,
+   "tier": "高",
+   "tier_stored": "高",
+   "label": "部分一致"
+  },
+  {
+   "topic": "王虹“北大discouraged”事件",
+   "question_id": "q_003",
+   "score": 0.938,
+   "tier": "高",
+   "tier_stored": "高",
+   "label": "一致"
+  }
+ ],
+ "conf_ge_0.85": {
+  "n_high": 9,
+  "acc_high": 0.556,
+  "acc_high_95CI": [
+   0.267,
+   0.811
+  ],
+  "coverage_high": 0.5,
+  "n_low": 9,
+  "acc_low": 0.778
+ },
+ "conf_ge_0.8": {
+  "n_high": 9,
+  "acc_high": 0.556,
+  "acc_high_95CI": [
+   0.267,
+   0.811
+  ],
+  "coverage_high": 0.5,
+  "n_low": 9,
+  "acc_low": 0.778
+ },
+ "conf_ge_0.7": {
+  "n_high": 15,
+  "acc_high": 0.6,
+  "acc_high_95CI": [
+   0.357,
+   0.802
+  ],
+  "coverage_high": 0.833,
+  "n_low": 3,
+  "acc_low": 1.0
+ },
+ "conf_tier_high": {
+  "n_high": 9,
+  "acc_high": 0.556,
+  "acc_high_95CI": [
+   0.267,
+   0.811
+  ],
+  "coverage_high": 0.5,
+  "n_low": 9,
+  "acc_low": 0.778
+ },
+ "calibration": {
+  "n": 18,
+  "n_unlabeled": 0,
+  "n_positive": 12,
+  "brier": 0.3109,
+  "auroc": 0.3125,
+  "risk_coverage": [
+   [
+    0.056,
+    0.0
+   ],
+   [
+    0.111,
+    0.0
+   ],
+   [
+    0.167,
+    0.333
+   ],
+   [
+    0.222,
+    0.5
+   ],
+   [
+    0.278,
+    0.6
+   ],
+   [
+    0.333,
+    0.5
+   ],
+   [
+    0.389,
+    0.571
+   ],
+   [
+    0.444,
+    0.625
+   ],
+   [
+    0.5,
+    0.556
+   ],
+   [
+    0.556,
+    0.6
+   ],
+   [
+    0.611,
+    0.636
+   ],
+   [
+    0.667,
+    0.583
+   ],
+   [
+    0.722,
+    0.538
+   ],
+   [
+    0.778,
+    0.571
+   ],
+   [
+    0.833,
+    0.6
+   ],
+   [
+    0.889,
+    0.625
+   ],
+   [
+    0.944,
+    0.647
+   ],
+   [
+    1.0,
+    0.667
+   ]
+  ]
+ }
+}

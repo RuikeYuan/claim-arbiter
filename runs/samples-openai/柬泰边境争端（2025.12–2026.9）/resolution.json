@@ -1,0 +1,154 @@
+[
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "泰方率先开火属实，有可核查证据支持、柬方率先开火属实，有可核查证据支持 ⟷ 泰方率先开火属实，有可核查证据支持",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "泰方率先开火属实，有可核查证据支持"
+   },
+   {
+    "claim_id": "B",
+    "text": "柬方率先开火属实，有可核查证据支持"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "泰方率先开火属实，有可核查证据支持"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "双方均有官方声明支持自己率先开火的说法，但均缺乏独立第三方或国际机构的调查报告佐证，存在证据缺席和口径冲突，无法判定谁先动武。",
+  "why_rejected": "该说法主要依赖泰国官方声明和军方通报，缺乏独立第三方或中立机构的证据支持，属于单方声明偏向，且存在与柬方官方声明的口径冲突。",
+  "adopted_key_evidence": [
+   "doc_009#p12",
+   "doc_006#p7",
+   "doc_043#p1",
+   "doc_043#p2"
+  ],
+  "rejected_key_evidence": [
+   "doc_103#p3",
+   "doc_103#p4",
+   "doc_038#p2",
+   "doc_041#p5"
+  ],
+  "evidence_count": {
+   "adopted_linked": 24,
+   "rejected_linked": 10
+  },
+  "intermediate_conclusion": "2025年12月边境冲突期间双方均指责对方率先开火，缺乏独立第三方证据确认，事实无法确定。",
+  "minority_opinion": "泰方称柬方率先开火，柬方称泰方率先开火，双方均有官方声明支持各自立场。",
+  "reopen_if": "出现第三方独立调查报告或国际观察团的明确调查结果"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "泰方率先开火属实，有可核查证据支持、柬方率先开火属实，有可核查证据支持 ⟷ 柬方率先开火属实，有可核查证据支持",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "泰方率先开火属实，有可核查证据支持"
+   },
+   {
+    "claim_id": "B",
+    "text": "柬方率先开火属实，有可核查证据支持"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "柬方率先开火属实，有可核查证据支持"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "双方均有官方声明支持自己率先开火的说法，但均缺乏独立第三方或国际机构的调查报告佐证，存在证据缺席和口径冲突，无法判定谁先动武。",
+  "why_rejected": "该说法主要依赖柬埔寨官方声明及军方通报，同样缺乏独立第三方证据支持，属于单方声明偏向，且与泰方官方声明存在口径冲突。",
+  "adopted_key_evidence": [
+   "doc_009#p12",
+   "doc_006#p7",
+   "doc_043#p1",
+   "doc_043#p2"
+  ],
+  "rejected_key_evidence": [
+   "doc_041#p4",
+   "doc_054#p1"
+  ],
+  "evidence_count": {
+   "adopted_linked": 24,
+   "rejected_linked": 14
+  },
+  "intermediate_conclusion": "2025年12月边境冲突期间双方均指责对方率先开火，缺乏独立第三方证据确认，事实无法确定。",
+  "minority_opinion": "泰方称柬方率先开火，柬方称泰方率先开火，双方均有官方声明支持各自立场。",
+  "reopen_if": "出现第三方独立调查报告或国际观察团的明确调查结果"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "泰方率先开火属实，有可核查证据支持 ⟷ 柬方率先开火属实，有可核查证据支持",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "泰方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_006#p7",
+     "doc_043#p1",
+     "doc_103#p3",
+     "doc_103#p4",
+     "doc_038#p2",
+     "doc_041#p5"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "柬方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_009#p12",
+     "doc_043#p2",
+     "doc_041#p4",
+     "doc_054#p1"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "双方均有官方声明支持自己率先开火的说法，但均缺乏独立第三方或国际机构的调查报告佐证，存在证据缺席和口径冲突，无法判定谁先动武。",
+  "intermediate_conclusion": "2025年12月边境冲突期间双方均指责对方率先开火，缺乏独立第三方证据确认，事实无法确定。",
+  "minority_opinion": "泰方称柬方率先开火，柬方称泰方率先开火，双方均有官方声明支持各自立场。",
+  "reopen_if": "出现第三方独立调查报告或国际观察团的明确调查结果"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "中国向柬埔寨提供大量武器援助偏帮一方不属实，无可核查证据 ⟷ 中国向柬埔寨提供大量武器援助偏帮一方属实，有可核查证据支持",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "中国向柬埔寨提供大量武器援助偏帮一方不属实，无可核查证据"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "中国向柬埔寨提供大量武器援助偏帮一方属实，有可核查证据支持"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "B基于中国外交部多次官方声明及权威媒体报道，明确否认向柬埔寨提供大量武器援助，且强调合作不针对任何第三方，与边境冲突无关，证据来源权威且内容具体。",
+  "why_rejected": "A缺乏任何直接、具体的武器援助证据，所有证据均为官方否认和劝和促谈声明，且无独立第三方支持，低于官方程序记录和权威媒体的可信度。",
+  "adopted_key_evidence": [
+   "doc_023#p3",
+   "doc_024#p2",
+   "doc_024#p1",
+   "doc_029#p2",
+   "doc_045#p4",
+   "doc_096#p7"
+  ],
+  "rejected_key_evidence": [],
+  "evidence_count": {
+   "adopted_linked": 7,
+   "rejected_linked": 0
+  },
+  "intermediate_conclusion": "无公开可核查证据显示中国向柬埔寨提供大量武器援助偏帮一方。",
+  "minority_opinion": "A主张存在大量武器援助，但缺乏任何直接证据，仅有西方媒体指控，未提供官方或独立核查支持。",
+  "reopen_if": "出现具体武器援助的官方文件、军备转移记录或第三方独立核查报告时应重新评估。"
+ }
+]

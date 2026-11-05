@@ -1,0 +1,2023 @@
+{
+ "topic": "山西留神峪煤矿爆炸事故",
+ "parse": [
+  {
+   "question_id": "q_001",
+   "question": "官方通报爆炸发生于19时29分、财新与新浪报道为19时35分，事故时间认定应以哪一时点作为基准？",
+   "qtype": "数值口径",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "事故发生时间为官方通报的19时29分"
+    },
+    {
+     "claim_id": "B",
+     "text": "事故发生时间为财新与新浪报道的19时35分"
+    }
+   ],
+   "dims": [
+    "时间点",
+    "信息来源"
+   ]
+  },
+  {
+   "question_id": "q_002",
+   "question": "截至5月23日，该事故的遇难规模如何？",
+   "qtype": "数值口径",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "截至5月23日，事故遇难人数为官方公布的数字"
+    },
+    {
+     "claim_id": "B",
+     "text": "截至5月23日，事故遇难人数为其他报道或非官方数字"
+    }
+   ],
+   "dims": [
+    "统计时间",
+    "统计范围",
+    "统计主体"
+   ]
+  },
+  {
+   "question_id": "q_003",
+   "question": "矿工称同队18人几乎无人佩戴定位卡、记者称部分工人未携带，这一状况应归因于企业哪一环节的责任？",
+   "qtype": "归因定性",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "矿工未佩戴定位卡的状况主要归因于企业管理环节的责任"
+    },
+    {
+     "claim_id": "B",
+     "text": "矿工未佩戴定位卡的状况主要归因于企业其他环节的责任"
+    }
+   ],
+   "dims": [
+    "责任归属环节",
+    "信息来源"
+   ]
+  }
+ ],
+ "screen_hits": [
+  {
+   "question_id": "q_001",
+   "para_id": "doc_003#p1",
+   "strength": "full",
+   "why": "该段明确官方通报爆炸发生时间为5月22日19时29分。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_004#p1",
+   "strength": "full",
+   "why": "新华社报道明确爆炸发生时间为5月22日19时29分。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_004#p2",
+   "strength": "full",
+   "why": "新华社报道爆炸发生时间为5月22日19时29分。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_004#p3",
+   "strength": "full",
+   "why": "新华社记者报道爆炸发生时间为5月22日19时29分。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_004#p4",
+   "strength": "full",
+   "why": "新华社记者报道爆炸发生时间为5月22日19时29分。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_004#p5",
+   "strength": "full",
+   "why": "该段官方通报截至5月23日晚10点37分，事故已造成82人死亡，2人失联，128人受伤。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_004#p10",
+   "strength": "full",
+   "why": "该段官方通报截至5月23日14时，事故已造成82人死亡，9人失联，送医救治123人，回家33人。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_004#p11",
+   "strength": "full",
+   "why": "该段官方通报截至5月23日14时，事故已造成82人死亡，9人失联，送医救治123人。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_004#p12",
+   "strength": "partial",
+   "why": "该段报道事故已造成82人死亡，提供遇难人数的背景信息。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_005#p1",
+   "strength": "full",
+   "why": "该段官方通报截至目前事故已造成82人遇难、2人失联、128人送医治疗。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p5",
+   "strength": "full",
+   "why": "该段报道矿工称企业让干非法采煤工作面，矿工无奈执行，反映企业责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p2",
+   "strength": "full",
+   "why": "该段报道矿工称未发放定位卡的工作面为“暗面”，属于企业隐蔽工作面管理问题。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p3",
+   "strength": "full",
+   "why": "该段详细说明定位卡是矿工必须携带的安全设备，矿工未领到定位卡说明企业管理存在问题。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_007#p1",
+   "strength": "full",
+   "why": "该段官方通报爆炸发生时间为5月22日19时29分，明确官方时间基准。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_010#p2",
+   "strength": "full",
+   "why": "该段根据井下生产视频记录，爆炸时间为22日19时29分，确认官方爆炸时间。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_008#p1",
+   "strength": "full",
+   "why": "该段报道截至5月23日，事故已致82人遇难，9人失联，156人被救出，提供遇难规模数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_007#p2",
+   "strength": "full",
+   "why": "该段新闻发布会通报截至5月23日晚，事故已致82人遇难，2人失联，128人受伤，提供遇难规模数据。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_007#p10",
+   "strength": "full",
+   "why": "该段报道实际下井247人中144人携带定位卡，103人未携带，涉及矿工称部分工人未携带定位卡的事实。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p6",
+   "strength": "full",
+   "why": "该段详细说明矿方不给矿工配发定位卡是逃避监管的策略，明确归因于企业责任环节。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_013#p1",
+   "strength": "full",
+   "why": "该段明确官方通报爆炸发生时间为2026年5月22日19时29分。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_021#p2",
+   "strength": "partial",
+   "why": "该段报道财新报道爆炸时间为2026年5月22日19时35分，提供了不同时间点的报道。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_015#p1",
+   "strength": "full",
+   "why": "该段新闻发布会介绍事故发生时间为5月22日19时29分，官方通报时间基准。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_016#p1",
+   "strength": "full",
+   "why": "该段根据井下生产视频记录确认爆炸时间为5月22日19时29分，支持官方时间。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_018#p1",
+   "strength": "full",
+   "why": "人民日报客户端报道爆炸时间为5月22日19时29分，官方时间依据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_021#p2",
+   "strength": "full",
+   "why": "该段报道截至5月23日，事故已造成82人死亡，2人失联，现场搜救仍在进行。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_022#p1",
+   "strength": "full",
+   "why": "该段报道截至5月23日，事故已致82人遇难，另据央视新闻仍有9人失联，提供遇难规模信息。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_017#p1",
+   "strength": "partial",
+   "why": "该段报道事故已致90人遇难，提供了较晚时间的遇难人数数据，补充遇难规模信息。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p3",
+   "strength": "full",
+   "why": "该段详细分析事故造成82人遇难的技术原因，确认遇难规模。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_013#p4",
+   "strength": "full",
+   "why": "该段指出矿工未按规定配备便携式瓦斯报警仪和自救器，部分自救器已过期失效，属于企业个体防护防线配置不足，体现企业安全管理责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_013#p5",
+   "strength": "full",
+   "why": "该段详细描述企业管理体系畸形，安全管理制度形同虚设，安全监管岗位沦为人情岗，反映企业管理环节责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_013#p6",
+   "strength": "full",
+   "why": "该段指出安全投入严重不足，安全防护设备配备不足，事故发生后无法有效自救互救，体现企业安全投入和管理责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_013#p7",
+   "strength": "partial",
+   "why": "该段提及相关责任人将承担法律责任，涉及企业管理层责任，间接反映企业责任环节。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_025#p2",
+   "strength": "full",
+   "why": "该段官方通报爆炸发生时间为5月22日19时29分，明确事故时间基准。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_026#p1",
+   "strength": "full",
+   "why": "该段明确指出爆炸时间为5月22日19时29分，提供官方时间基准。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_028#p2",
+   "strength": "full",
+   "why": "该段根据井下生产视频记录，确认爆炸时间为5月22日19时29分，官方核查时间。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_030#p1",
+   "strength": "full",
+   "why": "该段报道爆炸时间为5月22日19时35分，体现财新与新浪报道的时间点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_025#p2",
+   "strength": "full",
+   "why": "该段官方通报截至23日晚10点37分，遇难人数为82人，失联2人，提供遇难规模官方数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_027#p1",
+   "strength": "full",
+   "why": "该段新华社报道截至目前事故已致82人遇难，2人失联，128人受伤，提供遇难规模官方数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p1",
+   "strength": "partial",
+   "why": "该段标题提及90人遇难，反映后续报道的遇难人数变化，提供遇难规模背景信息。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p1",
+   "strength": "partial",
+   "why": "该段报道事故已造成90人死亡，反映遇难人数的最新报道数据。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_027#p4",
+   "strength": "partial",
+   "why": "该段提及事故背后是否存在安全责任悬空、制度执行形同虚设，暗示企业安全管理责任问题。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_027#p5",
+   "strength": "partial",
+   "why": "该段提到国务院安全生产委员会要求严查矿山安全隐患，包括下井作业人数不清等问题，涉及企业安全管理环节责任。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_031#p2",
+   "strength": "full",
+   "why": "该段明确官方通报爆炸发生时间为5月22日19时29分。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p1",
+   "strength": "full",
+   "why": "该段官方通报事故共造成82人遇难，两名失联人员尚未找到。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_034#p1",
+   "strength": "full",
+   "why": "该段引用矿工称同队18人几乎无人佩戴定位卡，且未被要求佩戴，指出涉事煤矿企业外包用工模式及管理责任。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_036#p2",
+   "strength": "full",
+   "why": "该段明确报道事故发生时间为2026年5月22日19时35分。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_039#p7",
+   "strength": "full",
+   "why": "该段报道事故发生时间为2026年5月22日19时35分。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_040#p1",
+   "strength": "partial",
+   "why": "该段报道事故发生时间为5月22日19时35分，但也提及官方通报为19时29分，体现时间认定争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_036#p2",
+   "strength": "full",
+   "why": "该段报道事故已造成超50人死亡，提供遇难规模数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_037#p1",
+   "strength": "full",
+   "why": "该段报道事故已造成超50人死亡，确认遇难人数。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_039#p3",
+   "strength": "full",
+   "why": "该段报道事故已造成82人死亡，2人失联，128人受伤，提供最新遇难规模数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_039#p7",
+   "strength": "partial",
+   "why": "该段报道事故已造成82人死亡，9人失联，提供遇难规模的进一步信息。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p7",
+   "strength": "full",
+   "why": "该段引用国家矿山安全监察局规定及矿工宋月平的说法，说明矿工几乎无人佩戴定位卡，且无人要求佩戴，涉及企业管理责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p8",
+   "strength": "full",
+   "why": "该段矿工和支护工的说法说明矿工未佩戴定位卡且未被要求佩戴，且涉及外包合同和承包模式，反映企业管理环节责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p9",
+   "strength": "full",
+   "why": "该段矿工反映矿上只与外包公司签合同，矿方不管人员管理和安全，明确指出企业管理责任缺失。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_040#p14",
+   "strength": "full",
+   "why": "该段明确指出根据视频记录，爆炸时间为22日19时29分。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_040#p34",
+   "strength": "full",
+   "why": "该段明确指出5月22日19时29分发生瓦斯爆炸事故。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p14",
+   "strength": "full",
+   "why": "该段提及事故造成重大人员伤亡，具体伤亡数字在后续段落有详细说明。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p19",
+   "strength": "full",
+   "why": "该段明确截至5月24日，事故累计128人入院治疗，伤员情况详细说明。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p20",
+   "strength": "full",
+   "why": "该段明确指出涉事煤矿当班下井作业人员共计247人，除遇难、失联、就医人员外，35名未受伤人员已安全返程。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p39",
+   "strength": "full",
+   "why": "该段明确指出事故已造成82人死亡，2人失联，128人受伤住院治疗。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p41",
+   "strength": "partial",
+   "why": "该段提及事故发生后救援和搜救情况，间接反映遇难规模的搜救难度和风险。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p40",
+   "strength": "partial",
+   "why": "该段描述搜救期间的环境和风险，间接说明事故严重性。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p15",
+   "strength": "full",
+   "why": "该段提及矿工称同队18人几乎无人佩戴定位卡，记者称部分工人未携带定位卡，且企业对作业人数统计不清，导致通报人数不准确。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p42",
+   "strength": "full",
+   "why": "该段明确指出留神峪煤矿矿工入井时需登记并携带定位卡，但部分井下工人未携带定位卡，且矿方提供的图纸与实际不符，反映企业管理责任问题。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p11",
+   "strength": "partial",
+   "why": "该段指出涉事企业存在多次安全违法行为，企业管理层对安全存侥幸心理，未严格落实安全生产主体责任，提供企业责任背景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p12",
+   "strength": "partial",
+   "why": "该段提及监管部门对未按规定携带标识卡下井等行为依法查处，反映监管和企业责任交织的情况。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_040#p44",
+   "strength": "full",
+   "why": "该段明确指出官方通报爆炸发生时间为2026年5月22日19时29分，同时提及财新与新浪报道为19时35分，直接涉及事故时间认定问题。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_041#p2",
+   "strength": "full",
+   "why": "该段官方通报截至5月23日14时，事故已造成82人死亡，9人失联，送医救治123人，提供了遇难规模的权威数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_041#p3",
+   "strength": "full",
+   "why": "该段记者从事故现场了解到，事故已造成82人死亡，目前仍有9名被困人员，补充了遇难人数信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_046#p2",
+   "strength": "full",
+   "why": "该段明确指出爆炸发生时间为5月22日19时29分，且提及财新报道时间为19时35分，涉及事故时间认定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p2",
+   "strength": "full",
+   "why": "该段官方通报数据为82人死亡、2人失联、128人受伤住院治疗，提供了遇难规模的权威数据。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_049#p4",
+   "strength": "full",
+   "why": "该段详细描述矿工称同队18人几乎无人佩戴定位卡，且未被要求佩戴，记者称部分工人未携带定位卡，归因于企业管理环节责任，涉及企业责任归属。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_049#p5",
+   "strength": "full",
+   "why": "该段说明矿工属于外包队，与煤矿非直接签订合同，企业对工人管理缺失，明确企业管理责任环节。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_049#p11",
+   "strength": "full",
+   "why": "该段指出矿山监管部门多次处罚企业但企业屡罚不改，企业管理层对安全存侥幸心理，未严格落实安全生产主体责任，涉及企业责任环节。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_052#p1",
+   "strength": "partial",
+   "why": "该段提及事故发生后现场混乱，企业对作业人数统计不清，暗示事故时间认定存在不确定性。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_053#p1",
+   "strength": "full",
+   "why": "该段明确官方通报事故发生时间为2026年5月22日19时29分，提供了事故时间的官方基准。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_052#p1",
+   "strength": "partial",
+   "why": "该段提及事故现场混乱，人数统计不清，暗示遇难人数统计存在困难。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_053#p1",
+   "strength": "full",
+   "why": "该段明确截至发稿，事故已造成82人死亡，2人失联，128人受伤，提供了遇难规模的官方数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_054#p5",
+   "strength": "partial",
+   "why": "该段提及实际下井247人，超半数未携带定位设备，间接反映事故遇难规模及人员统计问题。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_054#p5",
+   "strength": "full",
+   "why": "该段进一步说明管理层明知安全隐患仍强令作业，体现企业管理层对安全责任的失职。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_053#p4",
+   "strength": "full",
+   "why": "该段详细描述矿井安全管理制度形同虚设，安全监管岗位沦为人情岗，安全投入不足，反映企业管理层面责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_054#p4",
+   "strength": "full",
+   "why": "该段指出煤矿管理层存在未保证通风系统可靠、未落实瓦斯检查制度等安全管理缺失，反映企业管理责任。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_058#p2",
+   "strength": "full",
+   "why": "该段明确报道爆炸时间为5月22日19时35分，提供了财新与新浪报道的时间点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_060#p1",
+   "strength": "full",
+   "why": "该段根据井下生产视频记录，爆炸时间为5月22日19时29分，提供官方通报的时间点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_058#p2",
+   "strength": "full",
+   "why": "该段报道截至5月23日晚间新闻发布会，事故已造成82人死亡，2人失联，128人受伤。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_058#p3",
+   "strength": "partial",
+   "why": "该段提及不同时间点遇难人数统计存在差异，说明遇难规模统计存在混乱，提供背景信息。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_058#p4",
+   "strength": "partial",
+   "why": "该段说明企业对作业人数统计不清，导致通报人数不准确，涉及遇难人数统计的背景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_057#p1",
+   "strength": "partial",
+   "why": "该段提及矿工回忆事故瞬间，暗示矿工相关情况，但未具体说明定位卡佩戴情况及责任归属。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_056#p1",
+   "strength": "partial",
+   "why": "该段报道事故发生及救援情况，未直接涉及定位卡佩戴情况，但为背景材料。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_061#p5",
+   "strength": "full",
+   "why": "该段明确指出官方通报爆炸时间为5月22日19时29分，同时提及新浪报道为19时35分，直接涉及事故时间认定问题。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_061#p11",
+   "strength": "full",
+   "why": "该段报道记者称事故发生时间为2026年5月22日19时35分，提供了与官方通报不同的时间点。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_065#p1",
+   "strength": "full",
+   "why": "该段明确报道事故发生时间为2026年5月22日19时29分，支持官方通报时间。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_061#p10",
+   "strength": "full",
+   "why": "该段报道截至5月23日14时，事故已造成90人死亡，现场搜救仍在进行，提供遇难规模的官方数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_061#p11",
+   "strength": "full",
+   "why": "该段报道截至5月23日，事故已造成超50人死亡，提供遇难规模的初步数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_066#p1",
+   "strength": "full",
+   "why": "该段新华社报道指出事故已造成超50人死亡，涉及遇难规模。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_067#p1",
+   "strength": "full",
+   "why": "该段报道事故已致73人死亡，提供遇难规模的最新数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_065#p2",
+   "strength": "full",
+   "why": "该段官方通报截至5月23日晚，事故遇难82人，失联2人，受伤128人，详细说明遇难规模。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_064#p2",
+   "strength": "full",
+   "why": "该段记者现场了解到矿工入井需登记并携带定位卡，但部分井下工人未携带定位卡，涉及矿工未佩戴定位卡的事实。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_063#p1",
+   "strength": "full",
+   "why": "该段新闻发布会指出企业对作业人数统计不清，一开始通报人数不准确，暗示企业管理环节存在责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_065#p5",
+   "strength": "full",
+   "why": "该段详细披露企业长期存在安全管理松懈、违规作业屡禁不止的问题，反映企业管理责任缺失。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_068#p11",
+   "strength": "full",
+   "why": "该段明确官方通报事故发生时间为5月22日19时29分，提供了官方基准时间。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_075#p1",
+   "strength": "full",
+   "why": "该段再次确认事故发生时间为5月22日19时29分，支持官方时间基准。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_068#p8",
+   "strength": "full",
+   "why": "该段明确报道事故造成82人遇难，两名失联人员尚未找到，提供遇难规模数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_068#p9",
+   "strength": "full",
+   "why": "该段重复报道82人遇难，两名失联，确认遇难规模。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_075#p1",
+   "strength": "full",
+   "why": "该段报道截至目前82人遇难，9人失联，提供最新遇难规模数据。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_072#p1",
+   "strength": "full",
+   "why": "该段报道官方将死亡人数修正为82人，确认遇难规模。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_069#p1",
+   "strength": "full",
+   "why": "该段指出井下人员台账造假、定位管理形同虚设，企业安全责任失守，涉及矿工未佩戴定位卡的责任归属。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_070#p1",
+   "strength": "partial",
+   "why": "该段矿工回忆事故时的情况，涉及矿工状态，但未直接说明定位卡佩戴责任，提供背景信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_078#p2",
+   "strength": "full",
+   "why": "该段明确通报爆炸发生时间为5月22日19时29分，提供了官方事故时间基准。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_078#p2",
+   "strength": "full",
+   "why": "该段通报截至发布会前遇难人数为82人，明确了遇难规模。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_078#p11",
+   "strength": "partial",
+   "why": "该段提及企业对作业人数统计不清，导致通报人数不准确，暗示企业管理环节存在责任，但未具体说明定位卡佩戴责任。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_078#p7",
+   "strength": "full",
+   "why": "该段详细指出存在人员未携带定位卡、监控未覆盖的隐蔽工作面，明确涉及企业安全管理责任环节。"
+  }
+ ],
+ "deliberation": {
+  "q_001": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "应以19时29分为基准：这是国务院调查组通报、长治发布会和新华社一致口径，且后续有“井下生产视频记录”直接指向19:29。19:35仅见部分早期媒体稿，证据中无对应原始记录或程序性确认，属较弱口径。",
+     "key_evidence": [
+      "doc_003#p1",
+      "doc_078#p2",
+      "doc_010#p2",
+      "doc_046#p2",
+      "doc_026#p1"
+     ],
+     "valid_under": "以官方事故认定/调查及新闻发布会口径为准，尤其在5月25日后已有井下生产视频记录佐证时",
+     "weaknesses": "早期多家媒体（含财新、部分新浪稿及转引新华社稿）曾写19时35分，表明初始报道口径存在冲突；若讨论的是早期快讯口径而非最终认定，A并非唯一说法。",
+     "self_assessment": "strong"
+    },
+    {
+     "claim_id": "B",
+     "case": "若以财新、新浪等媒体5月23日前后现场快讯口径为基准，19时35分有一致报道：财新、 新浪及其他转引稿均写明“19时35分发生爆炸”，且同一滚动稿曾先报19:35、后改19:29，说明19:35至少是早期媒体口径中的事故时点。",
+     "key_evidence": [
+      "doc_021#p2",
+      "doc_030#p1",
+      "doc_039#p7",
+      "doc_058#p2",
+      "doc_061#p11"
+     ],
+     "valid_under": "仅在财新、新浪等媒体5月23日前后早期快讯/滚动更新口径下成立，不适用于后续官方认定口径",
+     "weaknesses": "无任何官方通报、发布会或视频记录支持19:35；相反官方、新华社及井下生产视频均指向19:29，且新浪、财新后续/其他稿件也出现19:29。",
+     "self_assessment": "weak"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "同一事故（山西通洲集团留神峪煤业有限公司“5·22”瓦斯爆炸）“事故发生时点/爆炸发生时点”的认定",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "两说法指向同一主体、同一事件、同一事实要素（爆炸发生时间），可直接比较。差别主要在于：A对应官方/发布会/后续视频记录口径，B对应部分早期媒体快讯口径；属于同口径冲突，不是统计范围差异。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "B",
+      "superseded_by": "A",
+      "evidence": "doc_010#p2",
+      "note": "B所依赖的19:35主要见于5月23日前后早期快讯；到5月25日已出现基于井下生产视频记录的19:29，属于更晚且更直接的校正性证据。"
+     },
+     {
+      "claim_id": "B",
+      "superseded_by": "A",
+      "evidence": "doc_003#p1",
+      "note": "5月27日国务院调查组通报继续采用19:29，说明最终官方认定口径沿用19:29，而非19:35。"
+     },
+     {
+      "claim_id": "B",
+      "superseded_by": "A",
+      "evidence": "doc_046#p2",
+      "note": "财新后续报道已写为19:29，覆盖其5月23日快讯/转引中出现的19:35口径（可对照doc_039#p7、doc_058#p2）。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "B",
+      "issue": "19:35的支撑多为媒体快讯、滚动稿或转引稿，缺少官方一手确认。doc_058#p2明确是财新转述“据央视新闻消息”，并非财新独立核实。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "所谓“新华社/财新/新浪多家一致”独立性不足：doc_036#p2与doc_039#p7同属S26，只能算一个来源；doc_040#p44与doc_061#p11同属S5，也只能算一个来源。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_036#p2虽然写“来源丨新华社”，但证据呈现为转载页而非新华社原始稿，不能直接按新华社原始独立来源计。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "A虽证据较强，但若按条数累计会高估独立性：如doc_003#p1与doc_040#p1同属S1；doc_010#p2、doc_028#p2、doc_060#p1、doc_061#p5同属S24；doc_004#p1-#p4均为新华社系统连续更新，不宜机械按多独立源计。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "B",
+      "expected": "若19:35是最终事故认定时点，通常应出现正式通报、新闻发布会实录、调查组文件或事故调查报告/核查材料明确写明19:35",
+      "note": "现有证据中未见任何官方正式文件或发布会采用19:35；相反，正式口径均指向19:29。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "若19:35源于客观记录，通常应有井下生产视频、监控、调度日志或报警系统时间戳支持",
+      "note": "现有客观记录类证据仅见‘井下生产视频记录’支持19:29（doc_010#p2、doc_028#p2等），完全未见支持19:35的原始记录。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "B",
+      "issue": "辩护把财新、新浪及转引稿概括为“有一致报道”，但其关键证据存在明显同源/转引关系，不能推出存在多个独立来源形成稳固共识。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护最多只能证明‘19:35曾是部分早期媒体快讯口径’，不足以进一步证明‘事故时间认定应以19:35为基准’。后者需要官方或原始记录级证据支持，而现有证据没有。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护称‘19:35仅见部分早期媒体稿’基本方向成立，但若据此暗示19:35完全无传播基础则略有收缩过度；证据显示至少存在新浪、财新及若干转引/滚动稿使用过19:35，只是其证据等级和后续效力较弱。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "A"
+      ],
+      "rejected": [
+       {
+        "claim_id": "B",
+        "resolution_type": "Most_Recent",
+        "why_rejected": "适用Most_Recent：19时35分主要见于5月23日早期媒体快讯，随后5月25日出现“根据井下生产视频记录”指向19时29分，5月27日国务院调查组通报继续采用19时29分。被排除说法缺少正式通报、发布会实录或视频/调度日志等原始记录支持，且未获后续官方口径延续。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "19时29分同时得到5月27日国务院调查组通报、5月23日长治市新闻发布会和5月25日井下生产视频记录支持；时间更晚、来源等级更高，且有客观记录可核验。",
+      "intermediate_conclusion": "该事故发生时间的认定应以5月22日19时29分为基准。",
+      "minority_opinion": "19时35分是部分5月23日媒体快讯口径，见于财新、新浪及转载稿，但未见官方正式确认。",
+      "reopen_if": "若出现事故调查报告、发布会更正稿，或井下监控/调度日志/报警系统时间戳等原始记录明确写明19时35分，应重新评估。"
+     }
+    ],
+    "conclusion": "应以19时29分为基准。可确定：国务院调查组通报、长治发布会及井下生产视频记录均指向5月22日19时29分。19时35分仅见部分5月23日媒体快讯，缺正式通报或原始记录。",
+    "supporting_evidence": [
+     "doc_003#p1",
+     "doc_040#p1",
+     "doc_060#p1"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_030#p1",
+      "resolution_type": "Most_Recent",
+      "why": "该段明确称事故发生于19时35分，正是与官方19时29分相冲突的媒体口径。"
+     },
+     {
+      "para_id": "doc_039#p7",
+      "resolution_type": "Most_Recent",
+      "why": "财新报道直接采用19时35分，属于需要被排除的另一口径。"
+     },
+     {
+      "para_id": "doc_040#p1",
+      "resolution_type": "Most_Recent",
+      "why": "同段先写19时35分、后又给出官方19时29分，既呈现冲突版本也呈现最终采信版本。"
+     },
+     {
+      "para_id": "doc_021#p2",
+      "resolution_type": "Most_Recent",
+      "why": "该段把事故时间写成19时35分，属于被后续官方口径排除的早期媒体版本。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_003#p1",
+      "doc_078#p2",
+      "doc_010#p2",
+      "doc_046#p2"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_021#p2",
+       "resolution_type": "Most_Recent",
+       "why": "5月23日早期媒体称19时35分，后续5月25日视频记录与5月27日官方通报均确认为19时29分。"
+      },
+      {
+       "para_id": "doc_030#p1",
+       "resolution_type": "Most_Recent",
+       "why": "新浪早期快讯写19时35分，但后续同平台/同题材证据中已出现19时29分，且无原始记录支撑19时35分。"
+      },
+      {
+       "para_id": "doc_058#p2",
+       "resolution_type": "Most_Recent",
+       "why": "财新5月23日转述19时35分；其后续报道已写为19时29分，说明早期口径未被延续。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_025#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "段内明确写出官方通报的事故时间为19时29分，与结论一致。"
+     },
+     {
+      "para_id": "doc_075#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接写明事故发生时间为19时29分，与结论一致，是同口径媒体报道。"
+     },
+     {
+      "para_id": "doc_003#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "国务院调查组正式通报直接写明事故发生于5月22日19时29分，是最权威基准。"
+     },
+     {
+      "para_id": "doc_021#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "该段把事故时间写成19时35分，属于被后续官方口径排除的早期媒体版本。"
+     },
+     {
+      "para_id": "doc_046#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接写明爆炸发生在5月22日19时29分，与结论一致，但属于媒体转述而非最核心的官方通报。"
+     },
+     {
+      "para_id": "doc_061#p11",
+      "label": "both",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "同一段既保留了19时35分的早期快讯，又给出19时29分的后续更新，呈现了冲突与更正两种口径。"
+     },
+     {
+      "para_id": "doc_004#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段再次写明事故发生时间为19时29分，和结论一致。"
+     },
+     {
+      "para_id": "doc_007#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "新华网报道将事故时间写为19时29分，与官方口径一致。"
+     },
+     {
+      "para_id": "doc_044#p44",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "原文直接写明事故发生于19时35分，属于被后续官方口径排除的早期媒体时间，与结论冲突。"
+     },
+     {
+      "para_id": "doc_015#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "新闻发布会报道中明确写出19时29分，属于一致口径。"
+     },
+     {
+      "para_id": "doc_030#p1",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "该段明确称事故发生于19时35分，正是与官方19时29分相冲突的媒体口径。"
+     },
+     {
+      "para_id": "doc_004#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "新华社报道明确给出19时29分，与最终结论一致。"
+     },
+     {
+      "para_id": "doc_068#p11",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文来自救援指挥部相关报道，直接写明19时29分，与结论一致。"
+     },
+     {
+      "para_id": "doc_018#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "人民日报客户端直接写明事故发生于19时29分，与结论一致。"
+     },
+     {
+      "para_id": "doc_040#p1",
+      "label": "both",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "同段先写19时35分、后又给出官方19时29分，既呈现冲突版本也呈现最终采信版本。"
+     },
+     {
+      "para_id": "doc_039#p7",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "财新报道直接采用19时35分，属于需要被排除的另一口径。"
+     },
+     {
+      "para_id": "doc_026#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "新浪该页内容写明事故发生于19时29分，和最终认定一致。"
+     },
+     {
+      "para_id": "doc_040#p34",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "原文主要是会议通稿和安全生产表述，未直接出现本题所问的事故时间口径，和19时29分/19时35分的争议无直接对应。"
+     },
+     {
+      "para_id": "doc_053#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接写明事故发生时间为19时29分，与结论一致，但只是媒体重复官方口径。"
+     },
+     {
+      "para_id": "doc_016#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "原文依据井下生产视频记录确认爆炸时间为19时29分，直接支持结论。"
+     },
+     {
+      "para_id": "doc_058#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "原文直接写明事故发生于19时35分，属于早期媒体快讯口径，与后续官方19时29分口径不一致。"
+     },
+     {
+      "para_id": "doc_060#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文明确写出“根据井下生产视频记录”爆炸时间为19时29分，是结论所依据的关键原始记录。"
+     },
+     {
+      "para_id": "doc_004#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段延续新华社口径，直接指向19时29分。"
+     },
+     {
+      "para_id": "doc_078#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文为长治市政府新闻发布会，直接确认事故发生于19时29分，与结论一致。"
+     },
+     {
+      "para_id": "doc_010#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "根据井下生产视频记录给出19时29分，是对官方基准的直接支撑。"
+     },
+     {
+      "para_id": "doc_036#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "新华社快讯写成19时35分，后被官方通报和视频记录口径覆盖。"
+     },
+     {
+      "para_id": "doc_013#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段直接复述事故发生于19时29分，内容与结论一致。"
+     },
+     {
+      "para_id": "doc_040#p14",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段说明官方视频记录显示爆炸时间为19时29分，与结论一致。"
+     },
+     {
+      "para_id": "doc_061#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文明确依据井下生产视频记录写出19时29分，与结论一致。"
+     },
+     {
+      "para_id": "doc_004#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "同样直接陈述19时29分发生事故，可作为一致性佐证。"
+     },
+     {
+      "para_id": "doc_028#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "央视依据井下生产视频记录确认19时29分，属于结论采信的原始证据。"
+     },
+     {
+      "para_id": "doc_065#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接写明事故发生于19时29分，与结论一致，但属于一般媒体报道。"
+     }
+    ],
+    "review": {
+     "risks": [
+      {
+       "code": "R7",
+       "severity": "medium",
+       "why": "存在权威媒体/官方表态层面的19时35分相反记载（如doc_021、doc_036），结论虽概括为‘媒体快讯’但未单独说明为何这些较高等级反证仍不采信。"
+      }
+     ]
+    }
+   }
+  },
+  "q_002": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "按5月23日官方口径，14时通报为82死9失联，晚间发布会更新为82死2失联、128伤；其后多则官方/权威报道沿用该数字。虽有“90死”等报道，但证据中无对应官方通报，且官方解释早期因企业统计不清导致人数一度不准。",
+     "key_evidence": [
+      "doc_004#p11",
+      "doc_004#p5",
+      "doc_007#p2",
+      "doc_021#p2",
+      "doc_017#p1"
+     ],
+     "valid_under": "仅限“截至5月23日”的官方公布/发布会口径；当日内官方数字从82死9失联更新为82死2失联。",
+     "weaknesses": "5月23日当天确有73死、90死、超50等其他报道，显示现场统计曾混乱；若问题追问“真实遇难规模”而非“官方公布口径”，A无法据此排除非官方更高数字。",
+     "self_assessment": "strong"
+    },
+    {
+     "claim_id": "B",
+     "case": "若按“5月23日当天部分媒体/非官方报道口径”看，确有82以外数字：有报道称已致90人死亡，也有73人死亡、超50人死亡的快讯；且官方承认事发后现场混乱、企业作业人数统计不清，早期数字曾不准确。",
+     "key_evidence": [
+      "doc_017#p1",
+      "doc_029#p1",
+      "doc_030#p1",
+      "doc_067#p1",
+      "doc_066#p1",
+      "doc_021#p2",
+      "doc_034#p1"
+     ],
+     "valid_under": "仅限于5月23日当天部分媒体快讯/非最终核定口径；不适用于5月23日晚官方发布会及后续官方通报口径。",
+     "weaknesses": "最大弱点是高可信官方口径在5月23日已多次一致通报82人死亡（后续仍沿用82死2失联），而90/73/超50多为零散、较低可信或早期快讯，缺乏正式官方记录支撑。",
+     "self_assessment": "weak"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "同一事故（山西留神峪煤矿瓦斯爆炸）、同一指标（截至5月23日的遇难/死亡人数）、同一时间截点（5月23日内对外披露的规模）；A为官方公布口径，B为媒体/非官方快讯口径",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "可直接比较。A对应官方统一口径为82人遇难（当日14时为82死9失联，晚间更新为82死2失联，死亡数未变）；B内部包含90死、73死、超50死等互相不一致的同日快讯，属于同口径下的竞争性数字。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "B",
+      "superseded_by": "A",
+      "evidence": "doc_004#p5",
+      "note": "B所依赖的“超50死”“73死”等明显是5月23日更早阶段的滚动快讯；到5月23日晚10时37分及当晚发布会，官方口径统一为82死2失联，早期快讯已被后续更新取代。"
+     },
+     {
+      "claim_id": "B",
+      "superseded_by": "A",
+      "evidence": "doc_021#p2",
+      "note": "官方在5月23日晚发布会上明确说明，事发后因现场混乱、企业作业人数统计不清，导致一开始通报人数不准确；这直接表明早期非最终数字不宜视作定稿。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "B",
+      "issue": "“90人死亡”仅见于单一独立来源簇S8（doc_017#p1）；doc_029#p1、doc_030#p1均属同源簇S23的门户转载/聚合，不能按多家独立来源累加。且无对应官方通报或发布会记录。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "“73人死亡”仅有单一来源簇S38（doc_067#p1），属现场快讯，未见第二独立来源或正式程序文件支撑。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "“超50人死亡”虽见新华社快讯来源簇S26（doc_036#p2、doc_066#p1），但这是明显早于当日晚统一口径的阶段性滚动数字，且同簇转载不增加独立性。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "A并非由证据条数对应同等数量的独立来源；如S4、S5、S9等簇内多条报道彼此同源。但A至少有县应急局通报/新闻发布会/后续官方追踪等多条官方链路，并非仅靠匿名或自媒体转述。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "B",
+      "expected": "若“截至5月23日为90人遇难”等非官方更高数字成立，本应出现对应的官方书面通报、新闻发布会口径、伤亡分类汇总或后续统一沿用的正式数据。",
+      "note": "现有证据中，5月23日晚发布会及后续5月24—29日官方/权威跟进均统一为82死2失联（或14时口径82死9失联），没有任何正式记录承接“90死”。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "若73死/超50死是5月23日的最终规模，本应在后续报道中继续沿用或形成更完整的配套数据（失联、受伤、救出人数）。",
+      "note": "证据中未见此类配套正式记录；相反，后续统一转为82死口径，显示这些更像中途快讯而非最终核定值。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "辩护人可证明的是“5月23日官方公布/统一口径为82人遇难”，但若进一步推出“因此其他数字为假或82就是实际最终真实死亡数”，则超出证据能力。现有证据只能显示官方口径统一，并不能仅凭‘无官方通报’彻底证否所有非官方数字。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护人引用“现场混乱、企业统计不清”只能证明早期数字曾不稳定，不能据此正推出90死、73死或其他非官方数字更接近真实值。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护人把90死、73死、超50死并列作为B的支撑，但这些数字彼此互斥，不能相互印证；它们最多说明当日快讯口径混乱，不能共同证明某一个‘其他数字’成立。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "A"
+      ],
+      "rejected": [
+       {
+        "claim_id": "B",
+        "resolution_type": "Most_Recent",
+        "why_rejected": "适用Most_Recent，因为同一事故同一指标在5月23日内持续滚动更新，较晚的新闻发布会与23日晚10点37分权威通稿统一为82人死亡。被排除一方缺少被更晚正式记录承接的官方通报，且其所据90人、73人、超50人等数字彼此矛盾，多为早期或零散媒体快讯。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "同日14时官方通报为82死9失联，晚间发布会更新为82死2失联，死亡数始终为82；其后5月24日至29日官方/权威跟进仍沿用82死2失联，形成稳定统一口径。",
+      "intermediate_conclusion": "截至5月23日，公开可确定的遇难规模按官方统一口径为82人；同日失联人数由9人更新为2人。",
+      "minority_opinion": "未采纳立场认为，5月23日部分媒体快讯曾报90人死亡、73人死亡或超50人死亡，且现场早期统计混乱，因此存在82以外的同日数字。",
+      "reopen_if": "如出现5月23日当日的官方书面通报、新闻发布会实录或程序记录，明确将死亡人数更正为82以外数字，应重新评估。"
+     }
+    ],
+    "conclusion": "截至5月23日，公开可确定的遇难规模按官方统一口径为82人。可确定部分：14时通报82死9失联，晚间更新为82死2失联。90死、73死、超50死仅见快讯，缺正式记录承接。",
+    "supporting_evidence": [
+     "doc_004#p11",
+     "doc_004#p12",
+     "doc_046#p2",
+     "doc_065#p2"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_004#p12",
+      "resolution_type": "Most_Recent",
+      "why": "同段既出现“超50人死亡”“8人死亡”等早期口径，又给出后续的82人死亡，既能支撑最终口径也呈现了被后续通报替换的版本。"
+     },
+     {
+      "para_id": "doc_017#p1",
+      "resolution_type": "Most_Recent",
+      "why": "原文直接报出90人死亡，和结论认定的截至5月23日官方统一口径82人不一致，且属被后续正式通报排除的早期快讯。"
+     },
+     {
+      "para_id": "doc_036#p2",
+      "resolution_type": "Most_Recent",
+      "why": "原文直接报出“超50人死亡”，属于与结论中官方最终82人不一致的早期快讯数字。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_004#p11",
+      "doc_004#p5",
+      "doc_007#p2",
+      "doc_046#p2"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_017#p1",
+       "resolution_type": "Most_Recent",
+       "why": "称“90人死亡”，但未见同日更晚发布会或后续官方记录承接，反被晚间82死2失联统一口径覆盖。"
+      },
+      {
+       "para_id": "doc_067#p1",
+       "resolution_type": "Most_Recent",
+       "why": "称“73人死亡”，且注明“数据仍在统计中”；随后同日更晚官方统一为82人死亡。"
+      },
+      {
+       "para_id": "doc_036#p2",
+       "resolution_type": "Most_Recent",
+       "why": "仅报“超50人死亡”，明显属于早期滚动快讯；后续同日官方更新为82人死亡。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_075#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "文中直接给出82人遇难，虽同时写9人失联，但死亡规模与结论一致。"
+     },
+     {
+      "para_id": "doc_067#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "文中称已致73人死亡，属于与最终官方82人不一致的早期统计数字。"
+     },
+     {
+      "para_id": "doc_021#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "该段直接写明事故已造成82人死亡，并说明先前通报不准确，整体与结论一致。"
+     },
+     {
+      "para_id": "doc_008#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接给出82人遇难、9人失联和救出人数，属于同一官方口径的转载。"
+     },
+     {
+      "para_id": "doc_046#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文明确写出5月23日晚间官方通报为82人死亡、2人失联，是结论中晚间更新口径的关键依据。"
+     },
+     {
+      "para_id": "doc_061#p11",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "文中把“事故已造成超50人死亡”作为当时事实，呈现的是早期快讯口径，与最终官方统一为82人不一致。"
+     },
+     {
+      "para_id": "doc_041#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接给出截至5月23日14时82人死亡、9人失联，与结论一致。"
+     },
+     {
+      "para_id": "doc_004#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接写明截至5月23日14时已造成82人死亡、9人失联，与结论中的官方中间口径一致。"
+     },
+     {
+      "para_id": "doc_017#p1",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "原文直接报出90人死亡，和结论认定的截至5月23日官方统一口径82人不一致，且属被后续正式通报排除的早期快讯。"
+     },
+     {
+      "para_id": "doc_029#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "标题和事实都在传播“90人遇难”的说法，与官方最终统一口径82人不一致，且未被正式记录承接。"
+     },
+     {
+      "para_id": "doc_030#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "原文直接写“事故已造成90人死亡”，属于与结论不一致的早期数字。"
+     },
+     {
+      "para_id": "doc_066#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "报道仅称“超50人死亡”，属于早期媒体数字，和最终官方82人的统一口径不同。"
+     },
+     {
+      "para_id": "doc_041#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接写事故已造成82人死亡、仍有9名被困人员，与结论中的14时口径一致。"
+     },
+     {
+      "para_id": "doc_027#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "文章复述截至目前82人遇难、2人失联，属于与结论一致的后续报道。"
+     },
+     {
+      "para_id": "doc_039#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文明确写明82人死亡、2人失联、128人受伤，与结论中的晚间更新一致。"
+     },
+     {
+      "para_id": "doc_037#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "原文直接写“超50人遇难”，与结论采用的官方统一口径82人不一致。"
+     },
+     {
+      "para_id": "doc_005#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "文章直接复述截至目前82人遇难、2人失联，属于与结论一致的后续权威总结。"
+     },
+     {
+      "para_id": "doc_034#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "该段直接写明事故共造成82人遇难、两名失联人员尚未找到，与结论一致。"
+     },
+     {
+      "para_id": "doc_036#p2",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "原文直接报出“超50人死亡”，属于与结论中官方最终82人不一致的早期快讯数字。"
+     },
+     {
+      "para_id": "doc_068#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出事故共造成82人遇难、2人失联，与结论一致。"
+     },
+     {
+      "para_id": "doc_065#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出截至5月23日晚官方通报为82死2失联，直接对应结论中的官方统一口径。"
+     },
+     {
+      "para_id": "doc_004#p12",
+      "label": "both",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "同段既出现“超50人死亡”“8人死亡”等早期口径，又给出后续的82人死亡，既能支撑最终口径也呈现了被后续通报替换的版本。"
+     },
+     {
+      "para_id": "doc_007#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "发布会前的统计直接写明82人遇难、2人失联，与结论一致。"
+     },
+     {
+      "para_id": "doc_022#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文明确写出82人死亡，且另引央视消息称仍有9人失联，与14时口径一致。"
+     },
+     {
+      "para_id": "doc_004#p11",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "这是官方通报口径，直接给出14时82死9失联，是结论采信的关键依据之一。"
+     }
+    ],
+    "review": {
+     "risks": []
+    }
+   }
+  },
+  "q_003": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "多名矿工称“暗面”长期不发卡，事故当班18人队组几乎无人佩戴且无人要求；并有证据指矿方为规避监管故意不给“暗面”配卡。事故中103人无卡，暴露的是发卡、入井检身、台账定位等企业管理失守，而非个体偶发疏忽。",
+     "key_evidence": [
+      "doc_005#p2",
+      "doc_005#p3",
+      "doc_005#p5",
+      "doc_005#p6",
+      "doc_040#p7",
+      "doc_040#p11"
+     ],
+     "valid_under": "就留神峪煤矿此次事故所涉井下作业，尤其“暗面”和事故当班队组的未发卡、未强制佩戴情形。",
+     "weaknesses": "外包承包模式下，施工队/外包队也可能对人员佩卡管理失责；且关键事实多来自矿工自述与媒体调查，缺少已披露的企业发卡台账、井口检身记录或整改通知等直接书面记录。",
+     "self_assessment": "strong"
+    },
+    {
+     "claim_id": "B",
+     "case": "若就“18人几乎无人佩戴、部分工人未携带”的直接成因看，更像外包承包用工环节失守：不少工人并非矿方直管，而与外包队签约；矿上只与外包公司结算，人员管理、安全落实被下沉，佩卡执行因此主要在外包链条失灵。",
+     "key_evidence": [
+      "doc_034#p1",
+      "doc_040#p8",
+      "doc_040#p9",
+      "doc_049#p4"
+     ],
+     "valid_under": "仅在把“企业其他环节”限定为外包/承包用工与现场执行环节，且只解释队组18人及记者所见“部分工人未携带”的直接成因时成立。",
+     "weaknesses": "最大弱点是更强证据指向矿方管理层：对“暗面”故意不发定位卡、无人要求必须佩戴并借此规避监管（doc_005#p6、doc_040#p7）；且没有证据直接证明是外包队自行决定不发卡。",
+     "self_assessment": "weak"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "就留神峪煤矿此次事故所涉井下作业中“矿工未/少佩戴定位卡”现象（含‘暗面’长期不发卡、事故当班18人队组几乎无人佩戴、记者所见部分工人未携带）主要应归因于企业哪个责任环节",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "‘18人几乎无人佩戴’与‘部分工人未携带’本身只是范围不同的现象描述，并不互相否定；真正可比且相互对立的是责任归因：主要归于企业管理环节，还是主要归于企业其他环节（如外包/承包执行链条）。"
+     }
+    ],
+    "timeliness": [],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "A并非只有单一来源，但其最关键的因果判断——‘矿方为规避监管故意不给“暗面”矿工配发定位卡’——主要依赖张勇、刘强等个人口述（同源簇S11/S12/S14），属于媒体转述的当事人/知情人说法，缺少已披露的企业书面台账、制度文件或监管文书直接印证。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_069#p1为微博自媒体评论，不能作为A的独立强证；即使与其他报道方向一致，也只可视为二次转述/评论。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B的关键支撑主要是矿工关于外包承包模式的口述与记者转述（S25、S31），并无公开的承包合同、职责划分文件、外包队发卡制度等直接材料。‘外包存在’不自动等于‘定位卡责任主要在外包环节’。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "同源重复较多：doc_034#p1与doc_040#p9同属S25，doc_049#p4与doc_040#p7同属S30，不能按多条报道累加为多个独立来源。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "定位卡发放台账、井口检身记录、人员位置监测系统后台日志、针对相关工作面的设备配置/停送卡书面记录",
+      "note": "若矿方长期对特定工作面不发卡并默许无卡入井，通常应在发卡、检身、定位系统或内部管理文件中留下异常痕迹；现有证据未披露这类直接书证。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "矿方与外包队/承包队合同中关于定位卡管理和安全责任的条款、外包队发卡记录、矿方向外包队移交或委托佩卡管理的书面文件",
+      "note": "若‘主要归因于外包/承包用工环节失守’成立，应能看到责任分配与执行记录；现有证据仅显示外包存在，未见把定位卡管理主要转移给外包方的直接材料。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "A方论证将问题概括为‘发卡、入井检身、台账定位等企业管理失守’，其中‘发卡失守’和‘无人要求佩戴’有较强支撑，但‘井口检身记录失守’‘台账造假/定位台账失守’缺少对应原始记录直接展示，属于从结果反推具体失守环节，证据力度略不足。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B方从‘不少工人与外包队签约、矿上按进尺结算’进一步推出‘佩卡执行因此主要在外包链条失灵’，超出了证据能直接支持的范围。现有材料没有证明定位卡由外包队负责发放或外包队自行决定不发卡，且更强证据反指向矿方为规避监管而不发卡。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B方把‘矿方不直接签劳动合同/并非直管员工’近似等同于‘矿方不承担主要责任’，属于越权推断。煤矿井下安全与人员位置监测的主体责任并不因外包用工而当然转移；现有证据也未显示监管或企业制度已将该责任合法、完整地下沉至外包方。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [],
+      "rejected": [],
+      "parallel": [
+       "A",
+       "B"
+      ],
+      "why_adopted": "责任归因仅有矿工陈述与媒体转述，缺少事故调查报告、发卡台账、外包合同职责划分等正式记录。",
+      "intermediate_conclusion": "公开信息层面不可判定“未/少佩戴定位卡”现象主要归因于企业管理环节还是其他环节。",
+      "minority_opinion": "B认为主要责任在外包/承包用工与现场执行链条，依据是部分工人与外包队签约、矿上按进尺结算、并非矿方直管员工。",
+      "reopen_if": "如出现事故期间的承包合同、职责划分文件、定位卡发放台账或井口检身记录，能证明定位卡管理已书面移交并实际由外包方独立执行，应重新评估。",
+      "before_calibration": {
+       "adopted": [
+        "A"
+       ],
+       "rejected": [
+        {
+         "claim_id": "B",
+         "resolution_type": "Credibility",
+         "why_rejected": "适用可信度消解，因为现有材料争点不在于是否存在外包，而在于谁对定位卡负主要责任；A有更具体的责任链条：煤矿应严格落实标识卡入井管理，且有“18个人中几乎没人佩戴、并未有人要求必须佩戴”及不给“暗面”配发定位卡的直接陈述。B仅证明外包承包存在，缺少承包合同、职责划分、发卡记录或书面移交文件，不能证明定位卡责任主要在外包/其他环节。"
+        }
+       ],
+       "parallel": [],
+       "why_adopted": "多源材料一致指向矿方管理失守。公开报道直接载明，煤矿应严格落实标识卡入井管理；事故当班队组却“几乎没人佩戴定位卡”，且“并未有人要求必须佩戴”。另有报道指矿方为让“暗面”在监管视野里“消失”，不给矿工配发定位卡，并被指安全监管不力、未严格落实安全生产主体责任。"
+      }
+     }
+    ],
+    "conclusion": "公开信息层面不可判定该状况主要归因于企业哪一环节。A依据：煤矿“应当严格落实标识卡入井管理”，且有“18个人中几乎没人佩戴、并未有人要求必须佩戴”及“暗面”不发卡说法；B依据：部分工人与外包队签合同，并有“矿上只跟外包公司签合同，至于怎么管人、安不安全，矿上不管”的说法。",
+    "supporting_evidence": [
+     "doc_049#p4",
+     "doc_005#p6",
+     "doc_040#p9"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_005#p6",
+      "resolution_type": "Other",
+      "why": "直接断言“矿方为规避监管故意不发放定位卡”，并明确归为“企业管理层面的责任”，与结论的“不可判定”相反。"
+     },
+     {
+      "para_id": "doc_040#p11",
+      "resolution_type": "Other",
+      "why": "明确说涉事企业“安全监管不力”“未严格落实安全生产主体责任”，是对责任环节的确定性归因，不同于结论的不可判定。"
+     },
+     {
+      "para_id": "doc_069#p1",
+      "resolution_type": "Other",
+      "why": "将事故性质定性为“企业安全责任彻底失守”，属于明确归责企业整体安全责任，和结论的无法判定主要责任环节不一致。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [
+     {
+      "cause": "矿方未严格落实标识卡入井管理，并被指不给“暗面”矿工配发定位卡",
+      "effect": "事故当班队组出现“18个人中几乎没人佩戴定位卡”，且部分井下工人未携带定位卡",
+      "type": "直接因果",
+      "why": "证据一直接载明煤矿应严格落实标识卡入井管理，而矿工称并未有人要求必须佩戴；证据二直接称矿方不给“暗面”矿工配发定位卡，是让其在监管视野里“消失”的策略。",
+      "evidence": [
+       "doc_040#p7",
+       "doc_005#p6",
+       "doc_064#p2"
+      ]
+     },
+     {
+      "cause": "103人没有携带定位卡",
+      "effect": "地面调度室无法第一时间掌握其位置，影响救援效率",
+      "type": "直接因果",
+      "why": "证据直接陈述缺失的定位卡让地面调度室无法掌握位置，并使救援变成“毫无头绪的摸索”。",
+      "evidence": [
+       "doc_005#p5"
+      ]
+     }
+    ],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_040#p7",
+      "doc_005#p6",
+      "doc_040#p11",
+      "doc_064#p2",
+      "doc_005#p5"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_040#p8",
+       "resolution_type": "Credibility",
+       "why": "只证明不少工人与外包队签约、并非矿方直管，未证明定位卡发放或佩戴管理主要由外包方负责。"
+      },
+      {
+       "para_id": "doc_040#p9",
+       "resolution_type": "Credibility",
+       "why": "这是矿工对“矿上不管”的单方转述，缺少合同、职责文件或发卡记录佐证，不能据此把定位卡责任主要归到其他环节。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_040#p11",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "只是在概述企业安全监管不力的背景，没有直接回答定位卡未佩戴主要归因于哪一环节。"
+     },
+     {
+      "para_id": "doc_005#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "报道直接给出247人中103人未携带定位卡，证明“少/未佩戴”这一事实存在。"
+     },
+     {
+      "para_id": "doc_034#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段同时写出18人中几乎无人佩戴且不少工人与煤矿非直接签约，分别对应A和B的基础事实。"
+     },
+     {
+      "para_id": "doc_040#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "原文直接记载18人中几乎没人佩戴定位卡且没人要求必须佩戴，支持A所需的事实基础。"
+     },
+     {
+      "para_id": "doc_005#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "张勇称自己一直没领到定位卡且矿方默认不追问，指向企业管理环节未发卡。"
+     },
+     {
+      "para_id": "doc_040#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "该段写明不少工人与外包队签合同、非矿方直管员工，支持B所需的“其他环节”口径。"
+     },
+     {
+      "para_id": "doc_065#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "只是概述企业长期安全管理松懈和多次受罚的背景，没有直接指向本题所问的定位卡责任环节。"
+     },
+     {
+      "para_id": "doc_005#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "原文直接说矿方为让“暗面”消失而故意不配发定位卡，明确指向企业管理责任。"
+     },
+     {
+      "para_id": "doc_049#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段完整呈现了“几乎无人佩戴/无人要求佩戴”以及外包承包模式两组事实，是A、B并列依据。"
+     },
+     {
+      "para_id": "doc_064#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "原文明确说矿工入井应携带定位卡，但部分井下工人没有携带，支持“未佩戴”这一事实。"
+     },
+     {
+      "para_id": "doc_005#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "矿工称不发卡的工作面是“暗面”，可推知存在管理层面的发卡缺失，支持A。"
+     },
+     {
+      "para_id": "doc_040#p9",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "“矿上只跟外包公司签合同……矿上不管”是对责任链条的直接陈述，支持B。"
+     },
+     {
+      "para_id": "doc_069#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Credibility",
+      "why": "微博帖直接断言“定位管理形同虚设、企业安全责任彻底失守”，对结论的“不可判定”作了单边确定性判断。"
+     }
+    ],
+    "review": {
+     "risks": []
+    },
+    "calibration": {
+     "before": "更应归因于企业管理环节失守。可确定的是：煤矿负有标识卡入井管理义务，事故当班18人几乎无人佩戴且无人要求，“暗面”还被指不发卡。外包存在，但无公开记录证明定位卡责任主要在外包环节。",
+     "risks": [
+      {
+       "code": "R1",
+       "severity": "medium",
+       "why": "将“主要归因于管理环节”建立在矿工陈述和权威媒体报道/评述之上，缺少事故调查报告、发卡台账、外包合同职责划分等正式记录来直接锁定责任归属。"
+      },
+      {
+       "code": "R3",
+       "severity": "medium",
+       "why": "题目本质是责任归因判断，结论用“可确定的是”“更应归因于”作了较确定的责任定性，但现有材料更多证明的是管理失范现象而非正式责任认定。"
+      }
+     ],
+     "changes": [
+      "将“更应归因于企业管理环节失守”“可确定的是”改为“公开信息层面不可判定”，因现有主要是矿工陈述和媒体报道，缺少正式责任认定记录。"
+     ],
+     "parallel_groups": [
+      "G1"
+     ]
+    },
+    "fact_gate": {
+     "pattern": "\\d+\\s*(?:余|多)?\\s*(?:人|名|具)|[一二两三四五六七八九十百千]+\\s*(?:余|多)?\\s*(?:人|具)|\\d+\\s*(?:people|dead|killed|deaths|victims|passengers)|all but one",
+     "dropped_conflict": 1
+    },
+    "review_before_calibration": {
+     "risks": [
+      {
+       "code": "R1",
+       "severity": "medium",
+       "why": "将“主要归因于管理环节”建立在矿工陈述和权威媒体报道/评述之上，缺少事故调查报告、发卡台账、外包合同职责划分等正式记录来直接锁定责任归属。"
+      },
+      {
+       "code": "R3",
+       "severity": "medium",
+       "why": "题目本质是责任归因判断，结论用“可确定的是”“更应归因于”作了较确定的责任定性，但现有材料更多证明的是管理失范现象而非正式责任认定。"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "conflict_recall": {
+  "q_003": 3
+ },
+ "llm_usage": {
+  "parse": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 1,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "screen": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 14,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "extract": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 20,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "advocate": {
+   "model": "gpt-5.4",
+   "calls": 2,
+   "cached": 4,
+   "prompt_tokens": 8028,
+   "completion_tokens": 1821,
+   "errors": 0
+  },
+  "checker": {
+   "model": "gpt-5.4",
+   "calls": 2,
+   "cached": 1,
+   "prompt_tokens": 12501,
+   "completion_tokens": 8300,
+   "errors": 0
+  },
+  "arbiter": {
+   "model": "gpt-5.4",
+   "calls": 2,
+   "cached": 1,
+   "prompt_tokens": 17494,
+   "completion_tokens": 6326,
+   "errors": 0
+  },
+  "selector": {
+   "model": "gpt-5.4-mini",
+   "calls": 7,
+   "cached": 0,
+   "prompt_tokens": 32212,
+   "completion_tokens": 31559,
+   "errors": 0
+  },
+  "ranker": {
+   "model": "gpt-5.4-mini",
+   "calls": 0,
+   "cached": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "reviewer": {
+   "model": "gpt-5.4",
+   "calls": 4,
+   "cached": 0,
+   "prompt_tokens": 7248,
+   "completion_tokens": 4045,
+   "errors": 0
+  },
+  "calibrator": {
+   "model": "gpt-5.4",
+   "calls": 1,
+   "cached": 0,
+   "prompt_tokens": 4682,
+   "completion_tokens": 776,
+   "errors": 0
+  },
+  "conflict_selector": {
+   "model": "gpt-5.4-mini",
+   "calls": 0,
+   "cached": 6,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  }
+ },
+ "elapsed_secs": 421.3
+}

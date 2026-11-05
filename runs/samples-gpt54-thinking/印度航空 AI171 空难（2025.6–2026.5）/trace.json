@@ -1,0 +1,3391 @@
+{
+ "topic": "印度航空 AI171 空难（2025.6–2026.5）",
+ "parse": [
+  {
+   "question_id": "q_001",
+   "question": "截至2026年5月，AI171空难死亡人数应以机上241人、全部242人还是含地面共274人为准？",
+   "qtype": "数值口径",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "AI171空难死亡人数为机上241人"
+    },
+    {
+     "claim_id": "B",
+     "text": "AI171空难死亡人数为全部242人"
+    },
+    {
+     "claim_id": "C",
+     "text": "AI171空难死亡人数含地面共274人"
+    }
+   ],
+   "dims": [
+    "统计范围",
+    "时点"
+   ]
+  },
+  {
+   "question_id": "q_002",
+   "question": "官方调查是否已认定AI171坠机系机组关闭燃油开关所致，而非波音燃油开关设计缺陷？",
+   "qtype": "归因定性",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "官方调查认定AI171坠机系机组关闭燃油开关所致"
+    },
+    {
+     "claim_id": "B",
+     "text": "官方调查认定AI171坠机系波音燃油开关设计缺陷所致"
+    }
+   ],
+   "dims": [
+    "调查主体",
+    "认定结论",
+    "时点"
+   ]
+  },
+  {
+   "question_id": "q_003",
+   "question": "11A座位靠近紧急出口是否真的提高了AI171幸存者的生还概率，还是纯属侥幸？",
+   "qtype": "归因定性",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "11A座位靠近紧急出口提高了AI171幸存者的生还概率"
+    },
+    {
+     "claim_id": "B",
+     "text": "11A座位靠近紧急出口生还概率提高纯属侥幸"
+    }
+   ],
+   "dims": [
+    "统计主体",
+    "统计范围",
+    "时点"
+   ]
+  }
+ ],
+ "screen_hits": [
+  {
+   "question_id": "q_001",
+   "para_id": "doc_001#p1",
+   "strength": "full",
+   "why": "该段明确指出空难造成机上242人中241人遇难，仅1人生还，涉及死亡人数统计。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_001#p3",
+   "strength": "full",
+   "why": "该段详细报道了事故造成机上241人遇难，1人生还，且提及地面人员伤亡至少50人，涉及死亡人数统计及范围。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p3",
+   "strength": "partial",
+   "why": "该段提到事故造成至少265人死亡，涉及死亡人数统计的范围扩展。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p5",
+   "strength": "partial",
+   "why": "该段说明事故造成至少50名地面人员受伤，涉及地面人员伤亡情况。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p8",
+   "strength": "full",
+   "why": "该段确认空难造成机上241人遇难，1人生还，明确机上死亡人数。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p21",
+   "strength": "partial",
+   "why": "该段报道事故致超290人死亡，涉及死亡人数统计的更大范围。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p22",
+   "strength": "partial",
+   "why": "该段援引印度警方消息称事故造成超过290人死亡，涉及死亡人数统计。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p37",
+   "strength": "full",
+   "why": "该段确认幸存者座位为11A，涉及幸存者具体座位信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p45",
+   "strength": "full",
+   "why": "该段称印度失事客机上242人全部遇难，涉及机上死亡人数的官方说法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p46",
+   "strength": "full",
+   "why": "该段确认失事客机载有242人全部遇难，涉及机上死亡人数统计。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p10",
+   "strength": "partial",
+   "why": "该段说明印度航空事故调查局已启动正式调查，涉及调查进展。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p11",
+   "strength": "partial",
+   "why": "该段说明印度民航部长确认事故调查启动，涉及官方调查程序。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p14",
+   "strength": "partial",
+   "why": "该段波音公司表示愿配合调查，涉及调查合作态度。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p15",
+   "strength": "partial",
+   "why": "该段波音CEO表示将支持调查，涉及调查合作。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_001#p3",
+   "strength": "partial",
+   "why": "该段专家分析事故原因，提及飞行员操作失误可能性，但未明确官方调查结论。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p27",
+   "strength": "partial",
+   "why": "该段提及黑匣子初步数据显示起落系统异常，涉及事故技术调查初步信息。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_002#p28",
+   "strength": "partial",
+   "why": "该段说明黑匣子数据初步显示飞机起飞阶段未能正常升空，部分起落系统异常，涉及事故原因调查。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_002#p37",
+   "strength": "full",
+   "why": "该段明确指出幸存者座位为11A，涉及幸存者座位信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p81",
+   "strength": "partial",
+   "why": "印度航空证实空难致机上241人遇难，提及机上遇难人数，但未提及地面伤亡人数。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_002#p83",
+   "strength": "partial",
+   "why": "提及机上载有242人，为死亡人数判断提供人数基数。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_003#p1",
+   "strength": "full",
+   "why": "明确报道机上242人全部遇难，另有地面5名医学院学生遇难，合计死亡人数信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_005#p2",
+   "strength": "partial",
+   "why": "印度警方公布最新数据显示事故造成至少265人死亡，含地面伤亡，但具体数字不详。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_005#p10",
+   "strength": "partial",
+   "why": "提及事故造成地面人员伤亡，至少50人送医，提供地面伤亡背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_005#p9",
+   "strength": "partial",
+   "why": "印度内政部长确认仅一名机上乘客幸存，暗示机上遇难人数为241人。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p3",
+   "strength": "full",
+   "why": "明确指出幸存者为11A座位乘客，提供幸存者座位信息。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_004#p2",
+   "strength": "full",
+   "why": "明确幸存者座位号为11A，直接关联座位与生还者。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_004#p3",
+   "strength": "full",
+   "why": "专家否认11A座位幸存原因与座位有关，认为纯属侥幸。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_004#p5",
+   "strength": "partial",
+   "why": "分析认为11A座位靠近紧急出口，可能增加逃生机会，提供背景分析。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_004#p6",
+   "strength": "partial",
+   "why": "专家王亚男分析幸存原因复杂，可能因飞机解体和落点屏蔽，暗示非座位因素。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_004#p8",
+   "strength": "full",
+   "why": "专家王亚男明确表示幸存原因与座位无关，纯属侥幸。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p4",
+   "strength": "full",
+   "why": "幸存者11A座位紧邻舱门，提供具体座位位置细节。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p6",
+   "strength": "full",
+   "why": "家属透露幸存者和兄弟坐在紧急出口附近座位，提供座位位置相关信息。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_006#p3",
+   "strength": "full",
+   "why": "黑匣子录音显示机长关闭了控制两台引擎燃油供应的开关，调查重点转向机组操作失误，未提及设计缺陷。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_007#p3",
+   "strength": "full",
+   "why": "初步调查报告披露两台发动机燃油开关被关闭，驾驶舱语音记录显示飞行员对话，调查重点为燃油开关操作，未认定设计缺陷。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_009#p8",
+   "strength": "full",
+   "why": "印度事故调查局初步报告显示两台发动机燃油开关在一秒内切换至“切断”，导致发动机熄火，调查重点为操作失误。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_009#p9",
+   "strength": "full",
+   "why": "驾驶舱语音记录显示飞行员对话质疑燃油开关关闭原因，未提及设计缺陷，强调人为操作。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_010#p7",
+   "strength": "partial",
+   "why": "该段提及事故造成机上和地面共270余人遇难，涉及死亡人数统计的相关信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_011#p2",
+   "strength": "partial",
+   "why": "该段提及坠机造成机上和地面共270余人遇难，涉及死亡人数统计的相关信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_012#p8",
+   "strength": "full",
+   "why": "该段明确指出事故造成274人遇难，包括33名地面人员，直接回答死亡人数统计问题。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p3",
+   "strength": "partial",
+   "why": "该段报道初步调查显示燃油开关被关闭导致发动机失去推力，涉及调查认定的线索。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p4",
+   "strength": "partial",
+   "why": "该段说明燃油开关通常被打开，尚不清楚为何关闭，涉及调查细节。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p5",
+   "strength": "partial",
+   "why": "该段专家解释关闭燃油开关会导致发动机失能，讨论误触可能性，涉及调查原因分析。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p9",
+   "strength": "partial",
+   "why": "该段提及美国早期评估未发现飞机或发动机存在问题，涉及是否为设计缺陷的线索。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p11",
+   "strength": "partial",
+   "why": "该段说明美国联邦航空局及制造商未发布相关安全指令，暗示未认定设计缺陷。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p12",
+   "strength": "partial",
+   "why": "该段说明调查重点缩小到燃油控制开关动作，调查仍在进行中。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p2",
+   "strength": "partial",
+   "why": "该段提及印度航空事故调查局声明调查仍在进行，未得出确切结论，反驳媒体早期报道。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p5",
+   "strength": "partial",
+   "why": "该段初步报告指出燃油开关从运行位置切换到切断位置导致发动机断油，涉及调查发现。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p8",
+   "strength": "partial",
+   "why": "该段说明调查局认为目前下结论为时尚早，最终报告预计一年内完成。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p10",
+   "strength": "partial",
+   "why": "该段提及调查局批评媒体未经证实的报道，强调调查仍在进行。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p13",
+   "strength": "partial",
+   "why": "该段提及《华尔街日报》报道机长关闭燃油开关导致失速，涉及调查线索。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_012#p8",
+   "strength": "partial",
+   "why": "该段提及调查报告指出燃油开关意外切换导致发动机断油，涉及调查内容。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p1",
+   "strength": "partial",
+   "why": "该段提及对燃油开关锁定机制的检查未发现问题，涉及设计缺陷调查。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p2",
+   "strength": "partial",
+   "why": "该段说明检查是根据政府命令进行，涉及调查程序。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_013#p3",
+   "strength": "partial",
+   "why": "该段说明检查结果未发现燃油开关锁定机制问题，涉及设计缺陷调查。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p1",
+   "strength": "partial",
+   "why": "该段报道机长关闭燃油开关，涉及调查线索。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_011#p2",
+   "strength": "partial",
+   "why": "该段提及飞行员联合会反驳媒体报道，涉及飞行员行为和事故原因的争议，可能间接关联生还概率讨论。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_015#p5",
+   "strength": "full",
+   "why": "该段明确指出坠机事故造成机上242人中除1人生还外全部遇难，地面另有19人死亡，合计260人死亡。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_017#p4",
+   "strength": "full",
+   "why": "该段明确说明机上载有242人，印度航空证实空难致机上241人遇难，1人生还。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_017#p5",
+   "strength": "full",
+   "why": "该段说明事故还造成地面人员伤亡，印度警方公布最新数据显示事故造成至少265人死亡。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_016#p21",
+   "strength": "full",
+   "why": "该段说明坠机造成机上和地面共270余人遇难。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_015#p6",
+   "strength": "partial",
+   "why": "该段说明印度AAIB初步报告发现燃油供应被切断，且与驾驶舱燃油开关位置混乱有关，但未明确认定是机组关闭燃油开关还是设计缺陷。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p10",
+   "strength": "full",
+   "why": "该段报告显示起飞后发动机燃油开关几乎同步从运行位切换至切断位，导致燃料供应中断和发动机熄火，直接关联燃油开关操作。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p11",
+   "strength": "full",
+   "why": "该段报告中飞行员对燃油开关切断提出质疑，一名飞行员否认自己操作，体现对燃油开关切断原因的争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p17",
+   "strength": "partial",
+   "why": "该段指出初步报告未提及燃油开关切换具体原因，存在人为因素或技术故障的争议，反映调查尚未认定机组关闭燃油开关为唯一原因。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p18",
+   "strength": "partial",
+   "why": "该段印度飞行员协会指责调查报告偏向飞行员错误，反映官方调查尚未最终认定燃油开关关闭原因。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p19",
+   "strength": "partial",
+   "why": "专家表示初步报告暂无证据显示飞行员错误操作导致事故，暗示调查未认定机组关闭燃油开关为事故原因。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_016#p20",
+   "strength": "partial",
+   "why": "专家观点认为芯片故障可能导致燃油供应控制问题，暗示设计缺陷可能性，未排除非人为因素。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p2",
+   "strength": "partial",
+   "why": "该段提及第一副驾驶质疑机长为何将开关移至切断位置，反映燃油开关操作是调查焦点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p7",
+   "strength": "partial",
+   "why": "该段提及燃油切断是否为故意或意外引发争议，反映调查尚无定论。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p8",
+   "strength": "partial",
+   "why": "飞行员协会反对将事故归咎于飞行员错误，要求公正调查，体现调查争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p9",
+   "strength": "partial",
+   "why": "飞行员协会强调机组按训练操作，反映对机组责任的质疑。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_014#p10",
+   "strength": "partial",
+   "why": "飞行员协会反对基于猜测指责机组，强调等待最终调查结果。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_017#p13",
+   "strength": "full",
+   "why": "该段明确指出唯一幸存者坐在11A座位，且该座位紧邻舱门，直接关联座位位置与生还。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_017#p14",
+   "strength": "full",
+   "why": "该段再次确认幸存者位于11A座位。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_017#p15",
+   "strength": "partial",
+   "why": "该段说明幸存者及其兄弟坐在紧急出口附近座位，提供背景信息。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_017#p16",
+   "strength": "partial",
+   "why": "该段描述幸存者生还后情况，但未明确说明座位与生还概率的因果关系。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_018#p1",
+   "strength": "partial",
+   "why": "该段提到机上共有242人，报道发现一名幸存者，涉及死亡人数统计的基础信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_018#p19",
+   "strength": "partial",
+   "why": "报道现场发现一名幸存者，涉及遇难人数的确认。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_018#p20",
+   "strength": "partial",
+   "why": "警方确认11A座位发现一名幸存者，且尚未确定最终遇难人数，涉及死亡人数统计。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_018#p21",
+   "strength": "partial",
+   "why": "印度媒体报道失事客机上242人全部遇难，涉及死亡人数统计的不同说法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_018#p22",
+   "strength": "partial",
+   "why": "警方称已找到超过200具遇难者遗体，可能包含地面人员，涉及死亡人数统计范围。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_020#p17",
+   "strength": "full",
+   "why": "明确指出机上242人中241人遇难，地面19人遇难，给出死亡人数的详细统计。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_020#p27",
+   "strength": "full",
+   "why": "初步调查报告显示发动机燃油控制开关被关闭导致发动机失去燃油供应，推力下降，导致坠机，涉及事故原因。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_020#p34",
+   "strength": "partial",
+   "why": "提及燃油开关有双重防呆设计，但存在磨损导致锁定失效的可能，涉及燃油开关设计缺陷的讨论。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_020#p35",
+   "strength": "partial",
+   "why": "分析燃油开关关闭的时间间隔和操作方式，推测可能是手动关闭而非误触，涉及事故原因的判断。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_020#p36",
+   "strength": "full",
+   "why": "驾驶舱录音显示飞行员否认关闭燃油开关，且尝试重新启动发动机，排除蓄意关闭的证据，涉及官方调查对事故原因的认定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_020#p37",
+   "strength": "partial",
+   "why": "分析飞行员可能误操作关闭燃油开关的可能性，涉及事故原因的推测。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_018#p20",
+   "strength": "full",
+   "why": "明确指出11A座位发现幸存者，涉及座位与生还概率的关联。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_022#p1",
+   "strength": "full",
+   "why": "该段明确说明印度航空波音787-8客机坠毁，机上242人中241人罹难，地面亦有人员伤亡，合计遇难人数约270余人。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_025#p2",
+   "strength": "full",
+   "why": "该段明确指出机上载有242人，仅1人生还，含地面人员共274人遇难。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_024#p1",
+   "strength": "full",
+   "why": "该段披露初步调查结果显示起飞后数秒内燃油开关被切断导致发动机熄火，且飞行员对切断燃油开关的操作存在疑问，说明事故原因涉及燃油开关操作。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_025#p3",
+   "strength": "full",
+   "why": "该段明确指出印度官方尚未对事故原因给出最终结论。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_025#p7",
+   "strength": "full",
+   "why": "该段指出初步报告未明确燃油开关切换是人为还是技术故障，且未提及飞行员身份，反映调查存在争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_025#p8",
+   "strength": "partial",
+   "why": "该段专家观点指出燃油开关设计有护栏和锁定装置，误触可能性极低，涉及燃油开关设计安全性讨论。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_025#p10",
+   "strength": "partial",
+   "why": "该段提及遇难者家属指责航空公司和政府急于将责任归咎于机组，反映调查争议和各方态度。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_025#p11",
+   "strength": "partial",
+   "why": "该段提及飞行员协会反对调查报告不透明及针对机组的暗示，反映官方调查结果存在争议。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_026#p16",
+   "strength": "partial",
+   "why": "该段提到已向47个遇难者家庭及事故现场死亡者发放赔偿，涉及遇难人数的部分信息，但未明确具体死亡人数。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_026#p25",
+   "strength": "partial",
+   "why": "该段提到赔偿对象包括地面遇难者家庭，暗示死亡人数可能包含地面人员，但未明确具体数字。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_027#p23",
+   "strength": "partial",
+   "why": "该段提到塔塔集团向坠机遇难者家庭提供赔偿，涉及遇难者数量的背景信息，但未明确具体死亡人数。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_028#p10",
+   "strength": "full",
+   "why": "该段明确指出事故造成至少265人死亡，机上载有242人，机上仅1人幸存，死亡人数含地面死亡人数共265人。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_028#p10",
+   "strength": "full",
+   "why": "该段详细描述唯一幸存者坐在11A座位，紧邻舱门，且幸存者本人及家属的说法，涉及11A座位与生还概率的关联。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p11",
+   "strength": "partial",
+   "why": "该段提及针对AI171事故的指控及官方否认，涉及官方调查态度，但未明确认定坠机原因。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p12",
+   "strength": "partial",
+   "why": "该段官方明确否认指控，反驳不实信息，体现官方立场。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p13",
+   "strength": "partial",
+   "why": "该段说明官方处理赔偿的程序和信息收集，体现官方调查和赔偿流程的部分细节。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_030#p2",
+   "strength": "full",
+   "why": "该段明确指出印度航空坠机事故造成机上241人死亡，且撤回此前公布的294人死亡数字，说明死亡人数口径调整为240人以上，涉及机上人数和死亡统计。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_030#p2",
+   "strength": "full",
+   "why": "该段提到唯一幸存者坐在11A座位靠近飞机舱门处，且其幸存经历被采访，直接涉及11A座位幸存概率问题。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_031#p4",
+   "strength": "full",
+   "why": "该段报道美国官员称印航787空难初步调查结果显示两台发动机的燃油控制开关在起飞后被关闭，且未发现波音设计缺陷，直接涉及官方调查对事故原因的认定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_031#p6",
+   "strength": "full",
+   "why": "该段详细说明初步调查聚焦飞行员操作，未发现波音787设计或机械缺陷，燃油开关关闭可能导致推力骤降，且调查仍未确定关闭原因，涉及官方调查进展和结论。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_032#p1",
+   "strength": "partial",
+   "why": "该段提及AI171航班机上载有242人，坠毁地点及救援情况，涉及死亡人数统计的基础数据。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_034#p4",
+   "strength": "full",
+   "why": "明确指出2025年6月12日AI171坠毁，造成包括33名地面人员在内的274人遇难，涵盖机上及地面死亡人数。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p4",
+   "strength": "full",
+   "why": "明确说明机上242人中241人遇难，地面19人遇难，提供具体死亡人数数据。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_034#p19",
+   "strength": "full",
+   "why": "报告指出飞机最终坠毁，造成机上242人中241人遇难，地面19人丧生，确认死亡人数。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_036#p19",
+   "strength": "full",
+   "why": "明确指出飞机最终坠毁，造成机上242人中241人遇难，地面19人丧生，确认死亡人数。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p5",
+   "strength": "partial",
+   "why": "描述发动机燃油供应被切断导致动力丧失，但未明确是否认定为机组关闭燃油开关。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p8",
+   "strength": "full",
+   "why": "详细描述燃油开关在一秒内被切断导致发动机失去动力，直接导致坠机，涉及燃油开关操作事实。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p11",
+   "strength": "full",
+   "why": "驾驶舱语音记录显示飞行员对燃油开关被切断表示困惑，涉及是否人为操作的关键对话。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p12",
+   "strength": "full",
+   "why": "专家分析驾驶舱对话，指出燃油开关操作非标准程序，存在认知分歧，涉及人为操作疑点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p13",
+   "strength": "full",
+   "why": "报告指出当时无紧急情况需要切断燃油开关，调查重点集中在燃油开关操作，涉及是否人为操作的争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p19",
+   "strength": "full",
+   "why": "专家指出燃油开关关闭时序符合人为操作，强调飞行员正常不会触碰该开关，涉及人为操作可能性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p20",
+   "strength": "full",
+   "why": "专家讨论燃油开关不可能意外触动，存在设计缺陷可能，但波音未发表评论，涉及设计缺陷与人为操作的争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p23",
+   "strength": "full",
+   "why": "驾驶舱录音显示飞行员对燃油开关关闭存在否认和尝试重启，排除蓄意关闭的证据，涉及人为操作的调查细节。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_036#p14",
+   "strength": "full",
+   "why": "报道援引知情人士称黑匣子录音显示机长亲手关闭燃油开关，导致发动机失效，涉及官方调查认定的线索。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_036#p16",
+   "strength": "full",
+   "why": "美方初步评估认为机长手动关闭燃油开关，副驾驶表现惊讶，涉及调查对人为操作的认定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_036#p18",
+   "strength": "full",
+   "why": "印度航空事故调查局初步报告未明确操作人，且未排除设计缺陷等因素，官方态度及调查状态说明。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p21",
+   "strength": "partial",
+   "why": "提及FAA曾发布燃油开关锁定功能可能因磨损失效的公告，但未强制检查，涉及设计缺陷可能性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p22",
+   "strength": "partial",
+   "why": "分析燃油开关关闭时间间隔符合手动操作，排除误触可能，涉及人为操作的可能性分析。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p24",
+   "strength": "partial",
+   "why": "分析飞行员可能误操作燃油开关，主观认为未关闭发动机燃油，涉及人为误操作的可能性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_036#p23",
+   "strength": "partial",
+   "why": "印度民航部及事故调查局发言人批评媒体报道片面，拒绝进一步评论，涉及官方对调查结果的态度。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p26",
+   "strength": "partial",
+   "why": "报道印度国内对初步调查报告归咎飞行员失误的质疑，涉及调查结论的争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p27",
+   "strength": "partial",
+   "why": "评论初步调查报告论证过程存在瑕疵，涉及调查报告的可信度问题。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p28",
+   "strength": "partial",
+   "why": "指出初步报告未公开黑匣子原始数据和驾驶舱对话，影响论证充分性，涉及调查透明度。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p29",
+   "strength": "partial",
+   "why": "强调最终报告需提供扎实材料以平息质疑，涉及调查进展和结果的期待。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p9",
+   "strength": "partial",
+   "why": "报告指出燃油开关曾自动回到运行位置，发动机短暂恢复，涉及系统复杂故障可能。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p21",
+   "strength": "partial",
+   "why": "披露飞机应急能源启动及排除鸟击等因素，涉及事故技术细节。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p22",
+   "strength": "partial",
+   "why": "说明调查仍在进行，涉及调查程序和国际合作。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p23",
+   "strength": "partial",
+   "why": "说明初步报告已发送相关方，调查仍在继续，涉及调查进度。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p24",
+   "strength": "partial",
+   "why": "专家认为调查将涉及系统设计、维护、培训等多方面，涉及调查范围。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p25",
+   "strength": "partial",
+   "why": "印度政府承诺彻查事故原因，确保调查专业透明，涉及官方调查态度。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_036#p17",
+   "strength": "partial",
+   "why": "美国飞行员观点认为机长更可能操作燃油开关，涉及操作责任推测。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p13",
+   "strength": "partial",
+   "why": "模拟机测试排除起落架和襟翼导致升力不足，支持发动机推力下降为主因，涉及事故原因分析。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_035#p4",
+   "strength": "partial",
+   "why": "提及机上242人中仅1人生还，但未具体说明座位与生还概率关系，提供生还人数背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p1",
+   "strength": "partial",
+   "why": "该段提及机上共有242人，报道坠毁事故，涉及死亡人数的基础数据。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p20",
+   "strength": "partial",
+   "why": "该段提及警方在11A座位发现幸存者，暗示幸存者人数信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p21",
+   "strength": "partial",
+   "why": "该段报道印度媒体称失事客机上242人全部遇难，涉及死亡人数说法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p22",
+   "strength": "partial",
+   "why": "该段提及找到超过200具遇难者遗体，可能包含地面人员，涉及死亡人数统计范围。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p30",
+   "strength": "partial",
+   "why": "该段确认机上载有242名乘客和机组人员，提供乘客总数信息。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_037#p20",
+   "strength": "partial",
+   "why": "该段提及11A座位发现幸存者，涉及座位与幸存者关系的线索。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_038#p59",
+   "strength": "partial",
+   "why": "该段提及印度空难死亡人数为265人，涉及死亡人数统计，但未明确区分机上或地面人数。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_038#p189",
+   "strength": "partial",
+   "why": "该段提及驾驶舱有人切断燃油开关，暗示机组操作可能导致坠机，但未明确官方调查结论。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_038#p174",
+   "strength": "partial",
+   "why": "该段提及印度航空空难唯一幸存者，可能涉及幸存者座位及生还概率，但未明确11A座位相关信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_039#p4",
+   "strength": "partial",
+   "why": "该段提及机上和地面遇难人数约270余人，但未明确具体数字，提供了死亡人数范围的背景信息。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_040#p1",
+   "strength": "full",
+   "why": "该段明确指出机上242人全部遇难，地面5人遇难，总计246人死亡，直接回答了死亡人数的具体数字。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p1",
+   "strength": "full",
+   "why": "该段报道美方初步调查认为机长关闭燃油开关可能是坠机直接原因，涉及官方调查认定的关键事实。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p4",
+   "strength": "full",
+   "why": "该段引用印度航空事故调查局发布的初步调查报告，披露飞行员对话和燃油供应失效细节，说明调查重点在燃油开关操作上。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p7",
+   "strength": "full",
+   "why": "该段详细描述燃油开关被切断的过程及飞行员对话，直接涉及事故原因调查细节。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p20",
+   "strength": "full",
+   "why": "该段说明燃油开关设计有锁止机构，防止意外操作，涉及是否为设计缺陷的关键限定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p22",
+   "strength": "full",
+   "why": "该段详细介绍燃油开关操作步骤及专家观点，认为意外操作可能性低，涉及设计和操作的关键限定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p25",
+   "strength": "full",
+   "why": "该段指出燃油开关被短暂切断导致驾驶舱混乱，调查关注机长和副驾驶，涉及调查进展和责任焦点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p34",
+   "strength": "partial",
+   "why": "该段提及人为因素仍需继续调查，说明调查尚未最终结论。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p35",
+   "strength": "partial",
+   "why": "该段说明调查重点已缩小到燃油开关操作，完整报告尚未完成，提供调查进展背景。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_043#p36",
+   "strength": "full",
+   "why": "该段引用专家分析，强调燃油开关关闭为人为操作且无紧急情况，支持调查认定人为操作而非设计缺陷。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p6",
+   "strength": "full",
+   "why": "该段报道唯一幸存者坐在11A座位，提供幸存者座位信息。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p7",
+   "strength": "full",
+   "why": "该段描述11A座位幸存者逃生过程，涉及座位与生还概率的具体情况。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p8",
+   "strength": "full",
+   "why": "该段提及另一空难中11A座位幸存者，提供类似案例背景。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p9",
+   "strength": "full",
+   "why": "该段报道公众对11A座位幸存者的关注及“奇迹座位”称呼，反映社会观点。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p16",
+   "strength": "full",
+   "why": "该段引用航空专家观点，说明11A座位因靠近紧急出口在本次事故中较安全，但不代表普遍规律，涉及座位安全性的专业分析。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p18",
+   "strength": "full",
+   "why": "该段提供全球空难数据库统计数据，说明紧急出口附近座位生存率较高，但差异不显著，涉及座位安全概率的统计依据。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p19",
+   "strength": "full",
+   "why": "该段专家观点认为11A幸存纯属巧合，分析幸存原因与座位本身无关，直接回应座位安全性的争议。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_046#p4",
+   "strength": "full",
+   "why": "该段明确指出AI171航班机上242人，地面19人遇难，合计261人。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_047#p8",
+   "strength": "full",
+   "why": "该段提到救援人员找到274具遗体，涉及死亡人数统计。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_047#p9",
+   "strength": "full",
+   "why": "该段明确指出飞机上241人遇难，地面33人遇难，涉及死亡人数统计。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p14",
+   "strength": "full",
+   "why": "该段说明黑匣子数据显示发动机燃油开关被关闭导致动力丧失，是事故直接原因。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p19",
+   "strength": "full",
+   "why": "该段详细介绍燃油控制开关的设计及防呆措施，涉及是否为设计缺陷的关键。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p21",
+   "strength": "full",
+   "why": "该段提及FAA2018年公告指出燃油开关锁定功能可能因磨损失效，但未强制检查，涉及设计缺陷争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p22",
+   "strength": "full",
+   "why": "该段分析燃油开关关闭的时间间隔和操作方式，推测为手动关闭而非误触。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p23",
+   "strength": "full",
+   "why": "该段引用初步调查报告内容，飞行员否认关闭燃油开关且尝试重启发动机，排除蓄意关闭。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p24",
+   "strength": "full",
+   "why": "该段分析飞行员可能误操作燃油开关，说明设计防呆措施未能完全防止误操作。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_047#p3",
+   "strength": "full",
+   "why": "该段明确指出初步调查显示发动机燃油开关被同步切断导致动力丧失。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_047#p13",
+   "strength": "full",
+   "why": "该段提及遇难者家属指责波音将燃油开关装错位置，暗示设计缺陷争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_047#p15",
+   "strength": "full",
+   "why": "该段说明美国监管部门曾警告燃油开关锁定装置问题，但未被重视，涉及设计缺陷争议。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p23",
+   "strength": "partial",
+   "why": "该段提到11A座位幸存者及座位靠近紧急出口的背景，但未直接说明座位是否提高生还概率。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p25",
+   "strength": "full",
+   "why": "该段说明11A座位幸存者生还主要因安全带、防冲击姿势和逃生决断力，而非座位本身。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_044#p28",
+   "strength": "partial",
+   "why": "该段强调遵守安全规范比挑选座位更重要，暗示座位位置非生还关键。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_045#p3",
+   "strength": "full",
+   "why": "该段报道11A座位幸存者的经历，强调其生还是奇迹，未直接归因于座位位置。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_048#p1",
+   "strength": "full",
+   "why": "该段明确指出事故造成至少265人死亡，机上242人中仅1人幸存，地面另有19人遇难，涉及死亡人数统计。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_049#p1",
+   "strength": "full",
+   "why": "该段详细说明机上240人遇难，地面另有19人遇难，且提及唯一幸存者，涉及死亡人数统计。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_050#p1",
+   "strength": "full",
+   "why": "该段明确指出遇难者包括241名机上人员和38名地面人员，涉及死亡人数统计。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_053#p1",
+   "strength": "full",
+   "why": "该段提及空难共造成274人遇难，其中包括33名地面人员，涉及死亡人数统计。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_049#p1",
+   "strength": "partial",
+   "why": "该段提及调查人员倾向于认为是人为失误或飞行员操作所致，未发现机械故障，涉及调查认定但未最终结论。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p3",
+   "strength": "partial",
+   "why": "该段报道初步调查显示燃油开关被关闭导致失去推力，调查人员暂未发现飞机或发动机存在问题，涉及调查结果。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_051#p6",
+   "strength": "partial",
+   "why": "该段说明印度民航总局根据初步调查报告要求紧急检查燃油开关锁定系统，并提及美国FAA否认燃油开关存在问题，涉及官方调查和争议。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_049#p1",
+   "strength": "partial",
+   "why": "该段提及唯一幸存者身份和情况，但未明确说明11A座位是否提高生还概率，提供背景信息。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_052#p44",
+   "strength": "full",
+   "why": "该段详细描述唯一幸存者坐在11A座位，生还经历及心理创伤，涉及幸存者座位与生还概率的事实陈述。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_054#p6",
+   "strength": "full",
+   "why": "该段详细描述了11A座位靠近紧急出口对幸存者生还的具体影响及专家分析。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_055#p1",
+   "strength": "full",
+   "why": "该段明确说明飞机上共有242人，事故造成241人遇难，1人生还。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_055#p8",
+   "strength": "full",
+   "why": "该段指出幸存者坐在11A座位，紧邻舱门，涉及座位安全性讨论。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_055#p13",
+   "strength": "full",
+   "why": "该段引用专家观点分析幸存原因，指出座位位置可能无必然联系，涉及生还概率讨论。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_055#p14",
+   "strength": "full",
+   "why": "该段包含网友观点及其他空难幸存者座位对比，讨论11A座位是否提高生还概率。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_055#p15",
+   "strength": "full",
+   "why": "该段专家明确表示幸存原因与座位位置无关，纯属侥幸。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_056#p8",
+   "strength": "full",
+   "why": "该段说明飞机上242人，事故中除1人生还外全部遇难，另有19人地面遇难。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_056#p2",
+   "strength": "full",
+   "why": "该段报告指出两台发动机在起飞后几秒内关闭，涉及事故原因调查。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_056#p3",
+   "strength": "full",
+   "why": "该段详细说明燃油开关从RUN切换到CUT OFF，导致发动机停止工作，且驾驶舱录音显示机组对切断燃油的疑问。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_057#p2",
+   "strength": "full",
+   "why": "该段诉讼指控燃油切断开关故障导致坠机，涉及事故原因的官方调查和诉讼观点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_057#p3",
+   "strength": "full",
+   "why": "该段诉讼内容指出飞行数据表明机组误关闭燃油开关导致发动机失去推力，直接关联事故原因。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_057#p5",
+   "strength": "partial",
+   "why": "该段提到波音和霍尼韦尔知晓燃油开关锁定机制存在问题，可能导致飞行中燃油意外切断，但未提官方调查结论，仅说明公司未警告客户。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_057#p6",
+   "strength": "partial",
+   "why": "该段引用律师观点，指责霍尼韦尔和波音知情却未采取措施，暗示事故因燃油开关问题，但未明确官方调查结论。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_057#p7",
+   "strength": "partial",
+   "why": "该段描述燃油开关在起飞后3秒意外切断燃油，飞行员未意图关闭燃油，提供事故发生细节，但未说明官方调查是否认定机组关闭燃油开关。"
+  }
+ ],
+ "deliberation": {
+  "q_001": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "按“机上死亡人数”口径，A最稳：印航官方证实机上242人中241人遇难、1人生还，且到2026-05仍有后续报道沿用该表述。故“241人”成立，但仅限机上，不含地面死者。",
+     "key_evidence": [
+      "doc_002#p8",
+      "doc_017#p4",
+      "doc_030#p2",
+      "doc_015#p5"
+     ],
+     "valid_under": "仅限“机上遇难人数”口径；截至2026-05仍可成立，不代表事故总死亡人数",
+     "weaknesses": "若问空难“总死亡人数”，A遗漏地面死者；且早期曾有“机上242人全部遇难”等相反报道，现场总遇难数也一度未定。",
+     "self_assessment": "moderate"
+    },
+    {
+     "claim_id": "B",
+     "case": "若按事故发生后最早一批媒体/通稿口径，曾有“机上242人全部遇难”的明确表述【doc_002#p46】【doc_003#p1】；因此B只在2025-06-12至06-13早期、且限“机上人员全罹难”的初报口径下可成立。此后未见截至2026-05仍维持该口径的正式记录。",
+     "key_evidence": [
+      "doc_002#p46",
+      "doc_003#p1",
+      "doc_018#p21",
+      "doc_037#p21"
+     ],
+     "valid_under": "仅限2025-06-12至06-13事故初期、部分媒体/通稿的“机上242人全部遇难”初报口径",
+     "weaknesses": "同日已有更强且后续一致的证据称机上241人遇难、1人生还【doc_002#p8】【doc_001#p1】；到2026-05仍如此【doc_015#p5】。",
+     "self_assessment": "weak"
+    },
+    {
+     "claim_id": "C",
+     "case": "若按“总遇难人数含地面”且采用2025年7月部分媒体/现场遗体口径，274可成立：有报道明确称“截至目前”共274人遇难，并有“现场找到274具遗体”“241+33”相互印证。且早期官方/警方一直确认死亡数包含地面人员，不限于机上。",
+     "key_evidence": [
+      "doc_025#p2",
+      "doc_047#p8",
+      "doc_047#p9",
+      "doc_002#p3",
+      "doc_001#p3"
+     ],
+     "valid_under": "仅在“含地面总数”且采用2025-07部分媒体/现场遗体统计口径时成立，未见官方最终定案",
+     "weaknesses": "最大弱点是到2026-05出现更晚且可信度更高的相反数字：机上241人、地面19人（合260，doc_015#p5）；且早期官方/警方多为“至少265”“270余”，并非明确274。",
+     "self_assessment": "weak"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "机上人员遇难人数（统计主体仅限AI171机上242人；不含地面人员；统计的是死亡人数而非载客人数）",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "A主张机上241人遇难、1人生还；B主张机上242人全部遇难。二者统计主体、范围一致，构成直接冲突。"
+     },
+     {
+      "group_id": "G2",
+      "caliber": "事故总遇难人数（机上+地面）",
+      "claims": [
+       "C"
+      ],
+      "is_real_conflict": false,
+      "note": "C统计口径包含地面死者，与A/B的‘仅机上遇难人数’口径不同，不能直接拿来与A/B冲突比较。若问题问‘空难总死亡人数’，才应使用这一组口径。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "B",
+      "superseded_by": "A",
+      "evidence": "doc_002#p8",
+      "note": "同日稍后出现印度航空官方口径：机上241人遇难、1人生还。B所依赖的‘机上242人全部遇难’属于事故初期误报/初报，已被后续官方确认取代。"
+     },
+     {
+      "claim_id": "B",
+      "superseded_by": "A",
+      "evidence": "doc_015#p5",
+      "note": "到2026-05的更晚报道仍沿用‘242人中241人遇难、1人生还’，说明B并未被后续维持。"
+     },
+     {
+      "claim_id": "C",
+      "superseded_by": "A",
+      "evidence": "doc_015#p5",
+      "note": "若按‘总遇难人数含地面’口径，2026-05出现更晚且更高可信度的数字：机上241人遇难、地面19人遇难，即总计260人。故‘274人’至少未获后续主流高可信来源延续。"
+     },
+     {
+      "claim_id": "C",
+      "superseded_by": "A",
+      "evidence": "doc_002#p3",
+      "note": "事故初期官方/警方口径多为‘至少265人死亡’或‘270余人’，显示总数当时未定；C所称精确‘274’并非初期稳定定论。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "B",
+      "issue": "主要依据为事故初期媒体快讯/转述，且存在同日更强官方来源相反说法；doc_002#p46与doc_003#p1均非最终定案文件。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_018#p21、doc_037#p21明确是‘此前有印度媒体报道’，属于二手转述，不是独立一手来源。"
+     },
+     {
+      "claim_id": "C",
+      "issue": "精确数字‘274’缺乏截至2026-05的官方最终定案支持；核心证据doc_025#p2为单条主流媒体报道，独立性有限。"
+     },
+     {
+      "claim_id": "C",
+      "issue": "doc_047#p8（现场找到274具遗体）与doc_047#p9（241+33）均为低可信度主流媒体叙述，且不是官方正式统计；‘遗体数’也未必等于去重后的死亡人数。"
+     },
+     {
+      "claim_id": "C",
+      "issue": "同源簇S2内关于总死亡数存在‘至少265’‘超过290’等波动，不能把同簇多条当作多个独立来源来强化‘274’。"
+     },
+     {
+      "claim_id": "C",
+      "issue": "2025-07的‘270余人’（doc_010#p7、doc_039#p4）与‘274人’接近但并非同值，且前者也不是最终名单式确认。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "C",
+      "expected": "截至2026-05若‘共274人遇难’已成定论，通常应有官方最终伤亡通报、警方/地方政府去重后的遇难者名单或调查报告明确载明总数。",
+      "note": "现有证据中未见此类最终定案记录；反而出现更晚的‘地面19人遇难’报道（总计260）。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "若机上242人全部遇难成立，本应不存在经官方确认的幸存者记录，或应有后续更正撤销幸存者身份的正式说明。",
+      "note": "证据中没有这种撤销/更正；相反多条后续官方及主流来源持续确认1人生还。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "C",
+      "issue": "辩护称‘274可成立’，并以doc_025#p2、doc_047#p8、doc_047#p9‘相互印证’；但这些并非官方最终定案，且doc_047两条为低可信叙述，不能充分支撑截至2026-05应以274为准。"
+     },
+     {
+      "claim_id": "C",
+      "issue": "辩护把‘现场找到274具遗体’近似等同于‘最终死亡人数274’，属于越权推断；现场遗体统计可能存在重复、未完成身份识别、是否含碎片/未去重等问题。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护称B‘只在2025-06-12至06-13早期可成立’，时间概括基本合理，但其证据里doc_002#p46与doc_018#p21/037#p21本身就带有初报和转述性质，不能把它们当作稳定口径，只能说明曾被报道过。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护称‘到2026-05仍有后续报道沿用该表述’可以支撑A在‘机上遇难人数’口径下成立；但这并不能推出‘空难死亡人数’总体应以241为准，若回答总死亡人数则属口径外延伸。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "A"
+      ],
+      "rejected": [
+       {
+        "claim_id": "B",
+        "resolution_type": "Most_Recent",
+        "why_rejected": "适用时效性：同日稍后及此后更晚来源持续确认‘241人遇难、1人生还’。被排除方缺少后续正式更正支撑，且无撤销幸存者记录，主要仅是事故初期误报/转述。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "印度航空官方证实‘机上241人遇难，仅1人生还’，且到2026-05更晚报道仍沿用该口径；同时‘242人全部遇难’缺乏后续维持。",
+      "intermediate_conclusion": "机上遇难人数应以241人为准，不是242人全部遇难。",
+      "minority_opinion": "事故初期曾有媒体快讯称机上242人全部遇难。",
+      "reopen_if": "若出现官方更正文件，明确撤销幸存者身份或载明机上242人全部死亡。"
+     },
+     {
+      "group_id": "G2",
+      "adopted": [],
+      "rejected": [
+       {
+        "claim_id": "C",
+        "resolution_type": "Most_Recent",
+        "why_rejected": "适用时效性：截至2026-05出现更晚且更具体口径，载明机上242人中241人遇难、地面19人遇难。被排除方缺少官方最终名单式通报或调查报告确认‘274’，其核心依据多为早期/后续媒体统计或遗体数转述。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "无可采纳候选。现有更晚公开报道不支持274。",
+      "intermediate_conclusion": "若按机上+地面总遇难人数，公开信息不支持以274人为准。",
+      "minority_opinion": "部分媒体曾称包括地面人员在内共274人遇难，或现场找到274具遗体。",
+      "reopen_if": "若出现截至2026-05前后的官方最终伤亡通报、去重名单或调查报告明确总遇难人数为274。"
+     }
+    ],
+    "conclusion": "截至2026年5月，应以机上241人遇难为准；“机上242人全部遇难”已被后续官方幸存者记录排除；“含地面共274人”也无更晚官方定案支持。",
+    "supporting_evidence": [
+     "doc_002#p8",
+     "doc_001#p1",
+     "doc_015#p5",
+     "doc_020#p17"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_002#p3",
+      "resolution_type": "Most_Recent",
+      "why": "称至少265人死亡且含机上241人和地面人员，与最终采用的更晚官方口径不一致。"
+     },
+     {
+      "para_id": "doc_001#p3",
+      "resolution_type": "Most_Recent",
+      "why": "写成至少265人死亡、含地面人员，采用了与最终结论不同的总死亡口径，且后续更晚官方口径改为机上241人遇难、地面另计。"
+     },
+     {
+      "para_id": "doc_003#p1",
+      "resolution_type": "Most_Recent",
+      "why": "写成机上242人全部遇难并加上地面5名学生死亡，属于早期与最终结论不同的统计口径。"
+     },
+     {
+      "para_id": "doc_010#p7",
+      "resolution_type": "Most_Recent",
+      "why": "写成机上和地面共270余人遇难，明显不同于最终不采信的274口径，但仍属于与最终结论相冲突的另一版本。"
+     },
+     {
+      "para_id": "doc_022#p1",
+      "resolution_type": "Most_Recent",
+      "why": "明确写成242人中241人罹难且仅1人生还，呈现了被后续官方幸存者记录排除的“242全部遇难”相关口径。"
+     },
+     {
+      "para_id": "doc_025#p2",
+      "resolution_type": "Most_Recent",
+      "why": "直接把遇难人数写成含地面共274人，属于与最终结论不一致的总数口径。"
+     },
+     {
+      "para_id": "doc_028#p10",
+      "resolution_type": "Most_Recent",
+      "why": "写明事故造成至少265人死亡，数字与结论采用的241人机上遇难或274总遇难均不一致。"
+     },
+     {
+      "para_id": "doc_034#p4",
+      "resolution_type": "Most_Recent",
+      "why": "直接采用包括地面人员在内的274人遇难口径，属于被结论排除的说法。"
+     },
+     {
+      "para_id": "doc_039#p4",
+      "resolution_type": "Most_Recent",
+      "why": "明确写成机上和地面共270余人遇难，属于不同于最终结论的总遇难口径。"
+     }
+    ],
+    "depends_on": [
+     "G1",
+     "G2"
+    ],
+    "causal": [],
+    "fact_gate": {
+     "pattern": "\\d+\\s*(?:余|多)?\\s*(?:人|名|具)|[一二两三四五六七八九十百千]+\\s*(?:余|多)?\\s*(?:人|具)|\\d+\\s*(?:people|dead|killed|deaths|victims|passengers)|all but one",
+     "dropped_conflict": 1
+    },
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_002#p8",
+      "doc_001#p1",
+      "doc_015#p5"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_002#p46",
+       "resolution_type": "Most_Recent",
+       "why": "事故初期称机上242人全部遇难，但同日后续官方已确认1人生还。"
+      },
+      {
+       "para_id": "doc_003#p1",
+       "resolution_type": "Most_Recent",
+       "why": "早期媒体称机上242人全部遇难、地面5人遇难，后续更晚口径改为机上241死且地面数字不同。"
+      },
+      {
+       "para_id": "doc_025#p2",
+       "resolution_type": "Most_Recent",
+       "why": "媒体称截至目前共274人遇难，但到2026-05更晚报道载明地面19人遇难，不支持274。"
+      },
+      {
+       "para_id": "doc_047#p8",
+       "resolution_type": "Credibility",
+       "why": "仅称现场找到274具遗体，缺少官方去重统计；遗体数不等于最终死亡人数。"
+      },
+      {
+       "para_id": "doc_034#p4",
+       "resolution_type": "Source_Priority",
+       "why": "主流媒体称274人含33名地面人员，但无同等级以上官方最终通报印证。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_002#p46",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "直接写成机上242人全部遇难，正是被最终结论排除的说法。"
+     },
+     {
+      "para_id": "doc_018#p21",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "明确转述此前印度媒体称242人全部遇难，属于被后续幸存者记录排除的说法。"
+     },
+     {
+      "para_id": "doc_002#p8",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "印度航空证实空难造成机上241人遇难、1人生还，是最终结论的直接依据。"
+     },
+     {
+      "para_id": "doc_047#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "写成“找到274具遗体”，是把274作为遇难数的另一种呈现，和最终口径冲突。"
+     },
+     {
+      "para_id": "doc_015#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确给出机上242人中仅1人生还、地面19人遇难，是截至2026年5月可用的更晚官方/权威口径，直接支撑以机上241人为准并否定274口径。"
+     },
+     {
+      "para_id": "doc_002#p37",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "明确提到目前还不能确定最终遇难人数，属于早期未定状态，可侧面说明后续需要以更晚官方记录为准。"
+     },
+     {
+      "para_id": "doc_002#p83",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅说明机上载有242人，没有回答死亡人数口径。"
+     },
+     {
+      "para_id": "doc_025#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "直接把遇难人数写成含地面共274人，属于与最终结论不一致的总数口径。"
+     },
+     {
+      "para_id": "doc_017#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "写成至少265人死亡并含地面人员，与最终采用的更晚、更加具体的241/19口径不一致。"
+     },
+     {
+      "para_id": "doc_005#p10",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "同样沿用至少50名地面人员送医的早期信息，构成与最终更晚官方定案不同的总伤亡口径。"
+     },
+     {
+      "para_id": "doc_039#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "明确写成机上和地面共270余人遇难，属于不同于最终结论的总遇难口径。"
+     },
+     {
+      "para_id": "doc_030#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "印度航空确认机上241人死亡并提到仅一名幸存者，直接支持“机上241人遇难”口径。"
+     },
+     {
+      "para_id": "doc_046#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "再次直接给出机上241人遇难、地面19人遇难，支持241人口径。"
+     },
+     {
+      "para_id": "doc_018#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是说明机上共有242人并发现一名幸存者，可间接推出机上241人遇难。"
+     },
+     {
+      "para_id": "doc_020#p17",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接给出机上241人遇难、地面19人遇难，支持最终结论的241人口径。"
+     },
+     {
+      "para_id": "doc_010#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "写成机上和地面共270余人遇难，明显不同于最终不采信的274口径，但仍属于与最终结论相冲突的另一版本。"
+     },
+     {
+      "para_id": "doc_038#p59",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Most_Recent",
+      "why": "仅以“265死”标题呈现另一总数口径，与最终采用的241机上遇难口径不一致。"
+     },
+     {
+      "para_id": "doc_049#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "把机上遇难人数写成240人，与最终结论的241人不符。"
+     },
+     {
+      "para_id": "doc_037#p21",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "转述此前印度媒体报道“242人全部遇难”，正是被后续幸存者记录排除的口径。"
+     },
+     {
+      "para_id": "doc_047#p9",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "直接说飞机上241人遇难、地面33人遇难，与最终采用的地面19人、总数口径不一致。"
+     },
+     {
+      "para_id": "doc_035#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接给出机上241人遇难、地面19人遇难，与241人口径一致。"
+     },
+     {
+      "para_id": "doc_002#p22",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "称事故造成超过290人死亡，明显高于最终定案的机上241人/总计274人的口径，属于早期不同统计口径。"
+     },
+     {
+      "para_id": "doc_037#p22",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只说找到超过200具遗体，且可能包含地面人员，没有给出本题所问的最终死亡总数定案。"
+     },
+     {
+      "para_id": "doc_001#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出机上242人中241人遇难、仅1人生还，直接支持最终以机上241人为准。"
+     },
+     {
+      "para_id": "doc_022#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Most_Recent",
+      "why": "明确写成242人中241人罹难且仅1人生还，呈现了被后续官方幸存者记录排除的“242全部遇难”相关口径。"
+     },
+     {
+      "para_id": "doc_002#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "只强调地面人员伤亡、送医人数，暗示总伤亡口径更高，与最终仅确认机上241人遇难的结论不一致。"
+     },
+     {
+      "para_id": "doc_001#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "写成至少265人死亡、含地面人员，采用了与最终结论不同的总死亡口径，且后续更晚官方口径改为机上241人遇难、地面另计。"
+     },
+     {
+      "para_id": "doc_037#p20",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "虽说最终人数尚不能确定，但已确认有一名幸存者，间接支持“不是242人全部遇难”。"
+     },
+     {
+      "para_id": "doc_002#p81",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是民航部门处于最高警戒状态的背景信息，与死亡人数口径无关。"
+     },
+     {
+      "para_id": "doc_005#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "称至少265人死亡，和最终采信的后续官方口径不一致。"
+     },
+     {
+      "para_id": "doc_017#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接表述印度航空证实机上241人遇难、1人生还，支持最终结论。"
+     },
+     {
+      "para_id": "doc_002#p45",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅是标题式表述“全部遇难被否定”，未给出本题所需的具体人数口径，且与最终结论方向一致。"
+     },
+     {
+      "para_id": "doc_028#p10",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "写明事故造成至少265人死亡，数字与结论采用的241人机上遇难或274总遇难均不一致。"
+     },
+     {
+      "para_id": "doc_003#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "写成机上242人全部遇难并加上地面5名学生死亡，属于早期与最终结论不同的统计口径。"
+     },
+     {
+      "para_id": "doc_037#p30",
+      "label": "none",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "仅确认载客242人，不涉及最终死亡人数判断。"
+     },
+     {
+      "para_id": "doc_032#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只说明航班号AI171及载客242人，未涉及最终死亡人数判定。"
+     },
+     {
+      "para_id": "doc_002#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "称至少265人死亡且含机上241人和地面人员，与最终采用的更晚官方口径不一致。"
+     },
+     {
+      "para_id": "doc_040#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "直接声称机上242人全部遇难且另有地面死亡，属于被后续幸存者记录推翻的说法。"
+     },
+     {
+      "para_id": "doc_036#p19",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出机上242人中241人遇难及地面19人丧生，直接支持最终结论。"
+     },
+     {
+      "para_id": "doc_034#p4",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "直接采用包括地面人员在内的274人遇难口径，属于被结论排除的说法。"
+     }
+    ],
+    "review": {
+     "risks": [
+      {
+       "code": "R5",
+       "severity": "high",
+       "why": "结论把“死亡人数应以241人为准”直接作为总答案，但241仅是机上遇难人数口径，遗漏了“若计总死亡还涉及地面人数、现有材料并非241总数”的关键范围限定。"
+      },
+      {
+       "code": "R7",
+       "severity": "medium",
+       "why": "冲突证据里有官方口径称机上和地面共‘270余人遇难’，结论在否定‘含地面274’时未充分解释为何连较接近的官方总量口径也不足以支持应讨论‘总死亡’而非仅‘机上死亡’。"
+      }
+     ]
+    }
+   }
+  },
+  "q_002": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "若按“官方初步调查/现阶段直接原因”口径，AAIB初报已认定：两台发动机燃油开关起飞后1秒内由RUN转CUTOFF，致发动机断油熄火；录音还显示飞行员就“为何切断供油”互相质问。与此同时，FAA、航司检查均未发现该开关存在已确认的不安全或普遍锁定缺陷，也无针对该机型发布安全指令，故现有官方口径更指向机组关闭燃油开关，而非已认定波音设计缺陷。",
+     "key_evidence": [
+      "doc_007#p3",
+      "doc_016#p10",
+      "doc_043#p7",
+      "doc_010#p10",
+      "doc_010#p9",
+      "doc_013#p1",
+      "doc_013#p3",
+      "doc_051#p6"
+     ],
+     "valid_under": "仅在“官方初步调查/直接原因”口径下成立；非最终结论",
+     "weaknesses": "AAIB明确表示调查仍在进行、现在下结论过早；初报未说明开关为何切换，也未最终认定是机组人为还是技术故障。",
+     "self_assessment": "moderate"
+    },
+    {
+     "claim_id": "B",
+     "case": "能为B争取的最强表述仅是：事故后官方曾关注燃油开关锁定机构，且2018年FAA曾提示该锁定功能可能因磨损失效，印方随后要求检查相关机型开关与锁定系统，说明“设计/锁定缺陷”一度是被正式审视的方向。但现有证据不足以证明官方已认定坠机系波音设计缺陷所致。",
+     "key_evidence": [
+      "doc_020#p34",
+      "doc_035#p21",
+      "doc_012#p8",
+      "doc_034#p24"
+     ],
+     "valid_under": "仅在“官方曾将燃油开关设计/锁定问题纳入排查范围”的口径下勉强成立，不等于原因认定",
+     "weaknesses": "最大弱点是证据明确显示官方尚无最终结论，且无任何官方报告或通告认定波音设计缺陷；相反，检查未发现普遍问题，FAA/制造商也未发布针对该型号缺陷的安全指令，属明显“认定记录缺席”。",
+     "self_assessment": "unsupported"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "“官方调查是否已认定AI171坠机原因”为同一统计口径：主体为印度AAIB/官方调查结论；范围为事故原因认定而非排查方向、媒体推测或诉讼主张；时点应区分初步报告与最终报告，但二者仍属同一因果认定口径",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "A与B是对同一官方认定口径下原因归属的对立说法。现有证据显示：初步报告确认了直接机制/现象（燃油开关转至CUT OFF导致断油），但官方多次说明调查未完成、现在下最终结论过早，因此当前更准确状态是“两者均未被官方最终认定”。不同于‘曾纳入排查范围’或‘外部推测’，那些不构成与A/B同等级的官方认定。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "A",
+      "superseded_by": "A",
+      "evidence": "doc_007#p3",
+      "note": "围绕A的早期媒体/匿名信源版本（如doc_010#p3、doc_014#p1、doc_014#p2、doc_036#p16）在7月12日AAIB初步报告发布后，已被更高等级的官方初报所取代；可保留的仅是‘燃油开关转为CUT OFF导致断油’这一初步发现。"
+     },
+     {
+      "claim_id": "A",
+      "superseded_by": "A",
+      "evidence": "doc_013#p8",
+      "note": "若A被理解为‘官方已最终认定机组关闭燃油开关所致’，则又被AAIB后续明确表态‘现在下结论过早、待最终报告’所限制；也即初报不能外推为最终认定。"
+     },
+     {
+      "claim_id": "B",
+      "superseded_by": "B",
+      "evidence": "doc_012#p8",
+      "note": "关于B的‘设计/锁定缺陷方向’在7月中旬后仍仅属排查与检查对象，并未升级为官方认定；随后检查未发现普遍问题（doc_013#p1/doc_013#p3），故早期将其拔高为既成原因的表达已被后续事实削弱。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "将‘机长关闭燃油开关’说成官方认定，主要依据的是匿名消息/媒体爆料而非AAIB正式结论：doc_010#p3（WSJ匿名信源）、doc_014#p1、doc_014#p2、doc_036#p16、doc_043#p1本质上同属匿名或转述链条，独立来源有限，且与AAIB‘现在下结论过早’相冲突。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "部分支持A的材料虽引自官方初步报告（如doc_007#p3、doc_016#p10、doc_043#p7），但这些证据只能证明燃油开关切换导致断油、录音中有互问互否认，不能单独证明‘官方已认定由机组关闭’或‘已锁定具体机组成员’。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B缺乏任何官方调查报告、适航指令或正式结论直接支持。支持B的主要是2018年FAA建议性公告、专家猜测、家属/律师诉讼说法（doc_020#p34、doc_035#p21、doc_047#p15、doc_057#p5、doc_057#p6、doc_047#p13），其中诉讼与律师表态属于单方主张，不等于官方认定。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B相关‘设计缺陷’证据存在明显同源复用：doc_020#p34、doc_035#p21、doc_046#p21均为同源簇S44，不能当作多个独立来源；其内容也只是‘可能磨损失效、建议检查’，并非本次事故已认定设计缺陷。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "若官方已认定系机组关闭燃油开关所致，本应存在AAIB最终报告、正式原因认定、明确的人为因素结论或至少点明哪名飞行员实施操作的程序文件/官方通报",
+      "note": "现有证据恰恰显示初步报告未说明开关为何切换、未指明哪名飞行员操作，且AAIB公开表示调查仍在进行、现在得出确切结论为时尚早（doc_011#p2、doc_013#p8、doc_025#p3、doc_025#p7、doc_043#p34）。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "若官方已认定系波音燃油开关设计缺陷所致，本应存在AAIB正式认定、FAA/制造商针对该型号发布安全指令或服务通告、缺陷整改要求、设计审查结论或普遍性检查异常记录",
+      "note": "证据中完全没有这类认定记录；相反，已有材料显示FAA/制造商迄今未发布针对该型号潜在问题的安全指令（doc_010#p11），多方检查也未发现普遍问题（doc_012#p8、doc_013#p1、doc_013#p3、doc_051#p6）。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "辩护人把AAIB初步报告中‘燃油开关转至CUT OFF导致断油’进一步推成‘官方认定系机组关闭燃油开关所致’，超出了证据可支持范围。官方初报没有说明开关为何切换、也未认定是人为还是技术故障。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护人用‘FAA、航司检查未发现问题/未发安全指令’推出‘故现有官方口径更指向机组关闭，而非已认定波音设计缺陷’，其中后半句“并非设计缺陷已认定”可以成立，但前半句“更指向机组关闭”仍属推断；“未发现普遍问题”不足以正向证明本次个案一定由机组操作造成。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护人混用了不同证据层级：官方初报可证明直接机制，匿名消息可猜测机长/副驾驶身份；但两者不能拼接成‘官方已认定机组关闭’。尤其‘机长关闭’这一更具体说法并无AAIB正式确认。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护人对B的限定总体较谨慎，但若把2018年FAA建议检查、印方紧急检查及‘调查将研究设计原理’解释为‘官方曾正式朝设计缺陷方向认定’，则属于越权。现有材料最多支持“曾纳入排查范围/曾被怀疑”，不支持“官方认定”或接近认定。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Most_Recent",
+        "why_rejected": "适用时效性：AAIB先有初步报告，后又公开表示‘调查仍在进行、现阶段得出任何确切结论都为时尚早’，后者限定了前者效力。被排除说法缺少AAIB最终原因认定、未说明开关为何切换，也未点明哪名飞行员实施操作。"
+       },
+       {
+        "claim_id": "B",
+        "resolution_type": "Source_Priority",
+        "why_rejected": "适用来源优先级：B所依赖多为2018年建议性公告、检查部署、专家/诉讼主张，低于AAIB正式报告与后续官方检查记录。被排除说法缺少任何AAIB正式认定或适航指令；相反，现有官方检查未发现该锁定机构问题。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "现有最高等级且较新的官方材料只能确认：起飞后两台发动机燃油开关从“运行”切到“切断”，导致断油熄火；但AAIB明确表示调查未完成、现在下结论过早。故‘官方已认定机组所致’与‘官方已认定设计缺陷所致’均不成立。",
+      "intermediate_conclusion": "官方调查目前仅确认燃油开关切至CUT OFF导致断油这一直接机制，尚未正式认定是机组关闭还是波音燃油开关设计缺陷。",
+      "minority_opinion": "一方据初步报告与匿名消息主张系机组操作；另一方据2018年FAA提示、后续专项检查与诉讼主张怀疑设计/锁定缺陷。两者都未达到官方认定层级。",
+      "reopen_if": "若AAIB最终报告、正式原因认定、FAA/制造商安全指令或经核验的原始黑匣子/部件检验记录公开，应重新评估。"
+     }
+    ],
+    "conclusion": "没有。官方现仅确认燃油开关切至“切断”致发动机断油；AAIB称调查仍在进行、现下结论过早。官方既未认定系机组关闭所致，也未认定系波音燃油开关设计缺陷所致。",
+    "supporting_evidence": [
+     "doc_007#p3",
+     "doc_006#p3",
+     "doc_016#p10",
+     "doc_013#p8",
+     "doc_013#p5",
+     "doc_024#p1",
+     "doc_020#p27",
+     "doc_031#p4",
+     "doc_034#p5",
+     "doc_034#p13"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_006#p3",
+      "resolution_type": "Most_Recent",
+      "why": "前半段明确写出燃油开关被机组关闭、成为直接原因，后半段又注明消息尚待官方确认，属于既含结论采信事实又呈现未获最终证实说法。"
+     },
+     {
+      "para_id": "doc_013#p3",
+      "resolution_type": "Source_Priority",
+      "why": "这是后续官方检查结果，明确未发现锁定机构问题，与“波音燃油开关设计缺陷所致”这一方向相冲突，且该官方检查优先于相关推测。"
+     },
+     {
+      "para_id": "doc_015#p6",
+      "resolution_type": "Most_Recent",
+      "why": "该段称AAIB初步报告认定因驾驶舱内机组对开关操作混淆而切断燃油，属于对机组操作原因的确定性表述，与结论中“官方未认定系机组关闭所致”冲突。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [
+     {
+      "cause": "两台发动机燃油开关从“运行”切换至“切断”位置",
+      "effect": "发动机燃油供应中断而空中熄火",
+      "type": "直接因果",
+      "why": "AAIB初步报告直接记载开关位置变化与断油熄火之间的因果链；但谁触发该变化、是否涉及设计缺陷仍未认定。",
+      "evidence": [
+       "doc_007#p3",
+       "doc_016#p10"
+      ]
+     }
+    ],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_007#p3",
+      "doc_011#p2",
+      "doc_025#p7",
+      "doc_013#p1",
+      "doc_010#p11"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_043#p1",
+       "resolution_type": "Source_Priority",
+       "why": "这是美方初步评估/媒体转述的‘机长关闭’说法，不是AAIB正式认定。"
+      },
+      {
+       "para_id": "doc_036#p16",
+       "resolution_type": "Source_Priority",
+       "why": "仅属知情人士称美方早期分析认为机长手动关闭，来源低于AAIB正式表态。"
+      },
+      {
+       "para_id": "doc_057#p5",
+       "resolution_type": "Source_Priority",
+       "why": "系诉讼材料与律师主张波音早知风险，不等于官方调查认定设计缺陷。"
+      },
+      {
+       "para_id": "doc_047#p15",
+       "resolution_type": "Credibility",
+       "why": "只是媒体转述监管早年警告与企业未处置，未建立本次事故已被官方认定由设计缺陷造成。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_010#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "调查重点被缩小到燃油开关动作且初步评估可能被推翻，支持当前结论仍未定案。"
+     },
+     {
+      "para_id": "doc_002#p11",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "民航部长确认AAIB已按国际协定启动正式调查，支持目前只是正式调查阶段而非最终认定。"
+     },
+     {
+      "para_id": "doc_051#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "明确写出调查报告称燃油开关从运行切到切断导致燃油中断，同时引述FAA否认设备构成不安全，支持结论中的“只确认切断致断油、未认定设计缺陷”。"
+     },
+     {
+      "para_id": "doc_057#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段把燃油开关“突然且意外”移至CUTOFF并称双方都无意关闭燃油，实质否定机组主动关闭说，与结论未作机组责任认定不一致。"
+     },
+     {
+      "para_id": "doc_034#p9",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "称燃油开关坠毁前自动回到运行位置并显示恢复迹象，给出了与“切断致断油”的不同/额外口径，和结论的官方谨慎表述不一致。"
+     },
+     {
+      "para_id": "doc_036#p23",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是对媒体报道的片面性进行批评并拒绝评论，没有就机组关闭或设计缺陷作出事实认定。"
+     },
+     {
+      "para_id": "doc_035#p22",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "明确写出“一秒间隔符合手动关闭开关情况、极有可能是手动关闭”，与“官方尚未认定系机组关闭所致”相冲突。"
+     },
+     {
+      "para_id": "doc_010#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "这是匿名消息称开关被关闭、造成失去推力的早期说法，呈现了尚未被官方最终确认的另一版本。"
+     },
+     {
+      "para_id": "doc_046#p21",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "转述FAA 2018年公告称锁定功能可能因磨损失效，呈现了与最终结论不同的设计缺陷口径。"
+     },
+     {
+      "para_id": "doc_043#p25",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出燃油开关曾被短暂切断、导致驾驶舱混乱，直接支持官方仅确认‘切至切断导致断油’这一结论。"
+     },
+     {
+      "para_id": "doc_025#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段直接说明印度官方尚未对事故原因给出最终结论，与本题最终结论完全一致。"
+     },
+     {
+      "para_id": "doc_025#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明初步报告没有明确人为还是技术故障、也未指明飞行员身份，直接支持“官方尚未认定A/B”的结论。"
+     },
+     {
+      "para_id": "doc_031#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接确认初步调查显示两台发动机燃油控制开关在起飞后被关闭，是结论中“仅确认切至切断致断油”的核心依据。"
+     },
+     {
+      "para_id": "doc_043#p20",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只讲燃油开关有锁止机构的设计背景，未认定本案原因是设计缺陷。"
+     },
+     {
+      "para_id": "doc_020#p35",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段明确推断“极有可能是手动关闭而不是无意误触”，属于对A方向的确定性推断，但缺乏最终官方认定，且低于AAIB正式口径。"
+     },
+     {
+      "para_id": "doc_013#p13",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段明确转述WSJ称录音显示机长切断燃油导致失去推力，呈现了机组致因的争议说法而非最终官方认定。"
+     },
+     {
+      "para_id": "doc_006#p3",
+      "label": "both",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "前半段明确写出燃油开关被机组关闭、成为直接原因，后半段又注明消息尚待官方确认，属于既含结论采信事实又呈现未获最终证实说法。"
+     },
+     {
+      "para_id": "doc_043#p35",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "称调查重点尚在燃油开关操作、完整报告未完成，支持当前不能下最终责任认定。"
+     },
+     {
+      "para_id": "doc_046#p19",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "说明开关有双重防呆设计，属于对B侧设计缺陷说法的背景性反向支撑，但未形成官方认定。"
+     },
+     {
+      "para_id": "doc_013#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说完成检查后锁定机构“没有问题”，支持没有官方认定为波音燃油开关设计缺陷。"
+     },
+     {
+      "para_id": "doc_047#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接说明两台发动机燃油开关起飞后数秒内被切断并导致动力丧失，支持“仅确认切至切断致断油”的官方已确认事实。"
+     },
+     {
+      "para_id": "doc_013#p8",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段直接写明AAIB称“too early to draw any conclusion”，与结论中“现下结论过早、尚未正式认定”一致。"
+     },
+     {
+      "para_id": "doc_043#p36",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "指出正常情况下飞行员不会关闭燃油开关且当时无紧急情况，作为解释为何该机制被关注的背景，但不足以认定最终责任。"
+     },
+     {
+      "para_id": "doc_009#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "转述调查报告称燃油开关在一秒内从RUN到CUT OFF，支持“仅确认切断动作/断油机制”，但未作最终责任认定。"
+     },
+     {
+      "para_id": "doc_001#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是在讨论事故可能原因尚需调查，没有就本题的官方认定作出断言。"
+     },
+     {
+      "para_id": "doc_046#p14",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "黑匣子数据显示两台发动机燃油开关先后切断并导致断供燃油，直接支持‘仅确认切断导致断油’。"
+     },
+     {
+      "para_id": "doc_035#p28",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "指出初步报告未公开原始黑匣子和对话、论证不充分，间接支持“目前不能下定论”。"
+     },
+     {
+      "para_id": "doc_035#p13",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明在初步报告前的模拟机结果支持“推力大幅下降才导致空难”，只能间接支持结果不能替代官方认定。"
+     },
+     {
+      "para_id": "doc_050#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接写出初步调查显示燃油开关被关闭导致失去推力，且暂未发现波音787或发动机问题，符合结论中已确认机制但未认定设计缺陷的口径。"
+     },
+     {
+      "para_id": "doc_002#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "仅说明AAIB已启动正式调查，支持“调查尚在进行、尚无最终认定”的结论背景。"
+     },
+     {
+      "para_id": "doc_034#p19",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "专家认为时序更像人为操作，但只是分析推断，不是官方认定。"
+     },
+     {
+      "para_id": "doc_013#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段直接陈述AAIB初步报告只确认燃油开关从run到cutoff导致断油，正对应结论所说的“仅确认直接机制、未作最终归责”。"
+     },
+     {
+      "para_id": "doc_043#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接记载开关一秒内先后切至切断且语音显示有人切断燃油，支持官方已确认的直接机制。"
+     },
+     {
+      "para_id": "doc_047#p13",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段称波音把燃油开关装错位置，属于明确的设计缺陷指控，与最终结论不一致。"
+     },
+     {
+      "para_id": "doc_016#p17",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "该段明确指出报告未提及开关被切换的具体原因，也未认定人为因素或技术故障，支持“尚未正式认定为机组或设计缺陷”的结论。"
+     },
+     {
+      "para_id": "doc_047#p15",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段主张2018年监管已警告燃油开关锁定装置易脱落，支持B方向的缺陷说法，与结论中“未认定系设计缺陷”相冲突。"
+     },
+     {
+      "para_id": "doc_035#p24",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说燃油控制开关操作复杂且“飞行员究竟出于什么原因误操作……还是个迷，有待最终调查报告澄清”，支持尚未定论。"
+     },
+     {
+      "para_id": "doc_011#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "该段转述媒体关于机长关闭燃油开关、可能导致坠机的说法，属于被后续官方表态限制和未最终确认的另一方。"
+     },
+     {
+      "para_id": "doc_016#p10",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段直接记载起飞后燃油开关切至切断位导致燃料供应中断，支持结论中的直接机制认定，但不涉及最终责任归属。"
+     },
+     {
+      "para_id": "doc_046#p24",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "表述‘仍有待最终调查报告澄清’并未把责任归于机组或设计缺陷，支持不可作最终认定。"
+     },
+     {
+      "para_id": "doc_034#p23",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接表明印度航空事故调查局称调查仍在进行中、最终报告尚需数月，支持“现下结论过早”。"
+     },
+     {
+      "para_id": "doc_057#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "诉讼称飞行员误关闭燃油并导致推力丧失，明确呈现了“机组关闭所致”的另一说法，和结论中未认定A相冲突。"
+     },
+     {
+      "para_id": "doc_010#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段把关闭开关会导致失能、且可能是误碰或故意移动等作为讨论内容，呈现了机组操作致因的另一种解释。"
+     },
+     {
+      "para_id": "doc_035#p23",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "写明飞行员否认关闭燃油开关且没有证据表明蓄意关闭，支持结论中“未认定系机组关闭所致”。"
+     },
+     {
+      "para_id": "doc_046#p23",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "明确说目前没有证据支持蓄意关闭致空难这一点，支持最终结论仍待调查、未作机组责任认定。"
+     },
+     {
+      "para_id": "doc_034#p12",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "属于专家对驾驶舱对话的解读，未对官方是否已认定机组或设计缺陷作出定论。"
+     },
+     {
+      "para_id": "doc_020#p36",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "该段说明初步报告虽有录音和操作细节，但并无证据支持蓄意关闭制造空难，支持“尚未认定机组有明确关闭意图”。"
+     },
+     {
+      "para_id": "doc_038#p189",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "标题式表述过于笼统，未明确给出可核验的本题事实点或官方认定。"
+     },
+     {
+      "para_id": "doc_020#p34",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段称FAA 2018公告指出锁定功能可能因磨损失效，并推及印航未检查，属于设计缺陷/锁定失效方向的另一种说法，但被后续官方检查未发现问题及更高优先级官方报告排除。"
+     },
+     {
+      "para_id": "doc_034#p20",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "提出“可能是系统存在设计缺陷导致自动切换”的另一种原因口径，与结论所说官方未认定设计缺陷相冲突。"
+     },
+     {
+      "para_id": "doc_034#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接陈述两台发动机燃油供应被切断并导致失去动力，支持结论中已确认的直接机制。"
+     },
+     {
+      "para_id": "doc_056#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Most_Recent",
+      "why": "该段把两个开关从RUN切到CUT OFF并引出飞行员对话，等于把“机组切断”当作已成立事实，超出结论所说官方尚未认定机组责任。"
+     },
+     {
+      "para_id": "doc_025#p8",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是专家对误触可能性的分析和背景，不是官方认定，也未直接回答本题结论。"
+     },
+     {
+      "para_id": "doc_043#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段称美方初步调查评估认为机长关闭燃油开关，属于最终结论未采信的A口径。"
+     },
+     {
+      "para_id": "doc_035#p26",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "称初步调查报告把原因归咎于飞行员人为失误，属于被结论否定的“已认定机组所致”口径。"
+     },
+     {
+      "para_id": "doc_043#p22",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段借专家分析强调意外移动开关可能性较低，实质上在支持‘设计/误触问题’方向，属于被最终结论排除的B侧论据。"
+     },
+     {
+      "para_id": "doc_002#p15",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是波音CEO表态支持调查，没有涉及本题事实点。"
+     },
+     {
+      "para_id": "doc_046#p22",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段把‘一秒间隔关闭’解释为更像手动关闭、并排除误触/设计缺陷，属于对B侧的另一种冲突性说法。"
+     },
+     {
+      "para_id": "doc_035#p29",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "强调最终报告才需给出足以服众的结论，支持现阶段尚未正式认定A或B。"
+     },
+     {
+      "para_id": "doc_016#p11",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "该段只是记录驾驶舱语音中一名飞行员提问、另一名否认，并未对官方最终认定下结论。"
+     },
+     {
+      "para_id": "doc_014#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "该段转述WSJ称驾驶舱录音显示机长关闭了燃油开关，属于对A的肯定性说法，与“官方并未认定系机组关闭所致”冲突。"
+     },
+     {
+      "para_id": "doc_016#p20",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Credibility",
+      "why": "该段直接提出“芯片故障导致事故”的替代原因，属于对设计/技术缺陷方向的确定性主张，与结论中“官方未认定波音设计缺陷”冲突，但仅为个人专家意见、证据等级较低。"
+     },
+     {
+      "para_id": "doc_007#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "官方初步报告只确认燃油开关从运行切至切断导致断油，并说明调查重点在该操作上，直接支撑“仅确认机制、未最终认定责任方”。"
+     },
+     {
+      "para_id": "doc_057#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "律师明确指称波音和霍尼韦尔知情却未作为，属于将责任归于设计/制造方的指控，与结论未认定设计缺陷相冲突。"
+     },
+     {
+      "para_id": "doc_010#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "早期评估未发现飞机或发动机存在问题，支持目前没有认定为波音设计缺陷。"
+     },
+     {
+      "para_id": "doc_034#p24",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是说调查会研究设计原理和操作逻辑，属于背景，不构成对A/B的认定。"
+     },
+     {
+      "para_id": "doc_049#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Most_Recent",
+      "why": "该段转述调查倾向人为失误或飞行员故意操作，实质上把原因指向机组，与结论所说“尚未正式认定系机组关闭所致”相冲突。"
+     },
+     {
+      "para_id": "doc_043#p34",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接表述是否人为因素仍需继续调查，支持‘尚未认定机组关闭或设计缺陷’。"
+     },
+     {
+      "para_id": "doc_016#p18",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "这里只是批评调查报告不透明并提到完整报告尚未完成，没有对本题事实点作出可采信的认定。"
+     },
+     {
+      "para_id": "doc_014#p7",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "这里只说围绕燃油切断是故意还是意外存在争议，并未对本题所问的官方认定作出断言。"
+     },
+     {
+      "para_id": "doc_009#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "报道仅确认两台发动机起飞后数秒内熄火，属于官方初步调查结果的一部分，但没有认定机组或设计缺陷。"
+     },
+     {
+      "para_id": "doc_014#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "该段转述美国官方早期评估指向副驾驶询问机长为何把开关切到cutoff，属于早期归因于机组操作的说法，已被后续官方“尚无定论”口径覆盖。"
+     },
+     {
+      "para_id": "doc_036#p16",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段把‘机长手动关闭燃油开关’写成美方初步评估结论，属于被最终官方结论排除的说法。"
+     },
+     {
+      "para_id": "doc_020#p27",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段基于黑匣子数据直接复述燃油控制开关被切断导致断供燃油，属于支撑结论所说的直接机制。"
+     },
+     {
+      "para_id": "doc_013#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "这是后续官方检查结果，明确未发现锁定机构问题，与“波音燃油开关设计缺陷所致”这一方向相冲突，且该官方检查优先于相关推测。"
+     },
+     {
+      "para_id": "doc_002#p27",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只提到黑匣子找到及起落系统异常，未涉及燃油开关归因。"
+     },
+     {
+      "para_id": "doc_035#p21",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "转述FAA 2018年公告称锁定功能可能因磨损失效，呈现了“设计/部件缺陷”这一被结论排除的另一方口径。"
+     },
+     {
+      "para_id": "doc_034#p13",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出调查仍在进行、切断操作异常且调查重点在燃油开关操作，支持“尚未正式认定最终原因”。"
+     },
+     {
+      "para_id": "doc_036#p18",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "虽然提到AAIB初步报告未点名操作者，但后半段明确采纳‘应为机长操作’的判断，呈现了被结论未采信的A说法。"
+     },
+     {
+      "para_id": "doc_024#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "该段直接写明初步报告只确认燃油开关切换导致熄火、未说明为何切换，并同时记录飞行员否认操作，整体支持“官方未最终认定A或B”。"
+     },
+     {
+      "para_id": "doc_002#p14",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是波音愿意配合调查，与是否已认定责任无关。"
+     },
+     {
+      "para_id": "doc_010#p11",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明监管机构和制造商尚未发布针对潜在问题的指令，间接支持没有官方认定为设计缺陷。"
+     },
+     {
+      "para_id": "doc_012#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "多国检查未发现普遍问题，间接支持暂未认定为普遍性的燃油开关设计缺陷。"
+     },
+     {
+      "para_id": "doc_016#p19",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "该段说目前暂无证据显示是飞行员错误操作导致事故，支持“未认定系机组关闭所致”。"
+     },
+     {
+      "para_id": "doc_010#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确说目前尚不清楚这些开关如何或为何被关闭，直接支持“未认定为机组所致，也未认定为设计缺陷”。"
+     },
+     {
+      "para_id": "doc_020#p37",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "该段明确说燃油开关无锁定失效证据、飞行员可能误操作且原因待最终报告澄清，支持结论中“未认定为设计缺陷，也未最终认定为机组关闭”。"
+     },
+     {
+      "para_id": "doc_015#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Most_Recent",
+      "why": "该段称AAIB初步报告认定因驾驶舱内机组对开关操作混淆而切断燃油，属于对机组操作原因的确定性表述，与结论中“官方未认定系机组关闭所致”冲突。"
+     },
+     {
+      "para_id": "doc_036#p14",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "转述知情人士称机长关闭燃油开关，直接支持被结论排除的A口径，因此与最终结论冲突。"
+     },
+     {
+      "para_id": "doc_034#p25",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "政府承诺彻查并公布进展，但未就本题两种归因作出认定。"
+     }
+    ],
+    "review": {
+     "risks": [
+      {
+       "code": "R7",
+       "severity": "high",
+       "why": "冲突证据中有更晚且高等级的官方程序记录（doc_015，2026-05-09）称系机组对开关操作混淆致断油，结论仍称官方‘既未认定系机组关闭所致’，但未解释为何不采信。"
+      },
+      {
+       "code": "R5",
+       "severity": "high",
+       "why": "结论未交代判断所依据的时点口径；若纳入2026-05-09的官方程序记录，‘尚未认定机组所致’这一表述可能不成立。"
+      }
+     ]
+    }
+   }
+  },
+  "q_003": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "现有证据可作最强解释：11A紧邻舱门/紧急出口，至少提高了“坠后能更快脱离残骸”的机会，因此提升了生还概率；且有分析称该处冲击可能较小、留出生存空间。唯一幸存者恰在11A，和此机制相符。",
+     "key_evidence": [
+      "doc_005#p4",
+      "doc_017#p13",
+      "doc_004#p5",
+      "doc_028#p10",
+      "doc_054#p6",
+      "doc_005#p3"
+     ],
+     "valid_under": "仅能成立为“在此次事故的特定撞击/解体/起火环境下，11A因邻近出口与局部结构条件，可能提高其相对生还概率”，不是普遍规律。",
+     "weaknesses": "反方有更直接专家意见称与座位无关、纯属侥幸（doc_004#p3,p8；doc_055#p15）；目前无官方调查结论直接确认“11A导致生还”，因果链仍属推断。",
+     "self_assessment": "moderate"
+    },
+    {
+     "claim_id": "B",
+     "case": "现有证据更支持“侥幸”而非“11A提高生还概率”：多名专家直言幸存与座位位置无关、纯属侥幸；并给出更具体机制，如飞机解体、被抛出、落点有屏蔽物、处于非着火区且应急门未堵塞。相反，“靠近出口更易生还”多为“可能/分析认为”，缺少针对AI171的调查结论。",
+     "key_evidence": [
+      "doc_004#p3",
+      "doc_004#p6",
+      "doc_004#p8",
+      "doc_044#p19",
+      "doc_055#p15"
+     ],
+     "valid_under": "基于事故初期公开信息、在最终调查结论未出前；针对AI171这次特定坠毁情境",
+     "weaknesses": "也有证据称11A紧邻舱门、可能加快逃生，甚至称位置起关键作用；且“黑匣子数据显示”说法可信度较低。",
+     "self_assessment": "moderate"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "AI171此次空难中，11A座位因靠近紧急出口/所处位置，是否提高该唯一幸存者的相对生还概率（针对本次事故、针对该乘客个案因果解释）",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "两说法讨论的是同一统计主体（AI171唯一幸存者）、同一事故场景、同一因果问题（座位位置是否提高生还概率），可直接比较。证据里关于‘11A座位’‘紧邻舱门/紧急出口’‘纯属侥幸/与座位无关’均落在同一口径。另有少量泛化到全球空难座位安全性的材料（如doc_044#p18）只能作背景，不能直接裁定本次AI171个案。"
+     }
+    ],
+    "timeliness": [],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "支持A的核心因果证据多数是推测性表述而非调查结论，如doc_004#p5用语为‘有分析认为’‘可能’‘或许’，只能说明一种机制猜想。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "A所依赖的‘11A紧邻舱门/紧急出口’事实有多条，但存在同源重复：doc_005#p4与doc_017#p13同属S11；doc_005#p3与doc_017#p14同属S10；doc_005#p6与doc_017#p15、doc_028#p10同属S12，不能按多独立来源累加。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_005#p6、doc_017#p15关于‘和兄弟坐在紧急出口附近’来自家属透露，属单方转述，不是座位清单或官方程序文件。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_028#p10称‘在飞机坠毁时跳下，成功逃生’，来源链为‘据潇湘晨报/据印媒报道’，属转述链条，不是原始调查材料。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_054#p6‘位置起了关键作用’可信度一般（0.68）且未见其依据为正式调查报告，属于专家分析性判断。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_044#p16、doc_044#p18、doc_044#p9可信度仅0.5，且分别是泛化评论、数据库背景、舆论称谓，不能强力证明AI171个案中的因果关系。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B的强支持中存在明显同源/同人重复：doc_004#p8与doc_055#p13同属S8；doc_004#p9与doc_055#p15同属S9，实为同一专家意见被不同媒体转述，不能当作多个独立专家结论。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_004#p3虽称‘专家予以否认，认为纯属侥幸’，但未明确专家身份与分析依据，属于笼统专家说法。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_044#p19‘纯属巧合，因解体后暴露于非着火区域且应急门未堵塞’可信度仅0.5，且未见正式事故调查支撑，属事后机制推演。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_044#p25虽标为‘官方程序记录’，但内容称‘黑匣子数据显示……真正救他的不是座位编号’，与事故时间极近且未见对应正式解读文件，可信度仅0.5，来源形态与可核性均存疑，不宜作为强证。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_055#p14主要是网友观点汇总，不构成专业或官方证据。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "正式事故调查材料或程序性记录：座位图、11A与出口的结构关系、机体断裂/起火/烟火蔓延路径、幸存者具体逃生路径、是否确由该出口脱离、对比其他临近座位乘客结局的分析",
+      "note": "若要证明‘11A靠近紧急出口提高了生还概率’，通常应有针对本次事故的调查重建或至少幸存者一致口述。现有证据只有位置事实和专家推测，没有正式因果认定。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "正式事故调查对因果排除的记录：明确说明座位位置/出口邻近性未对生还产生贡献，或指出生还完全由机体解体、抛出、屏蔽物、非着火区等偶然因素决定",
+      "note": "若要成立‘纯属侥幸’这种较强排他判断，应有调查报告或程序文件排除座位因素。现有证据主要是专家口头判断，缺少正式排除性证据。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "A方辩护把‘紧邻舱门/紧急出口’与‘提高生还概率’直接连成因果，超出了现有证据强度。doc_005#p4、doc_017#p13、doc_005#p3只能证明11A位置与唯一幸存者事实；doc_004#p5、doc_054#p6只是‘可能/分析’，不足以证成概率确实被提高。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "A方辩护称‘唯一幸存者恰在11A，和此机制相符’，这是符合性论证，不足以推出因果；缺少对其他靠近出口座位乘客结局、实际出口是否可用、幸存者是否经该出口逃生的证据。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B方辩护称‘多名专家直言’支持侥幸，但其中重要材料存在同源重复（S8、S9）且部分专家未具名（doc_004#p3），‘多名独立专家一致’的表述强于证据本身。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B方辩护把‘飞机解体、被抛出、落点有屏蔽物、处于非着火区且应急门未堵塞’表述为更具体机制，但这些机制在证据中大多仍是推测性分析，未见正式调查确认，不能据此强断‘与座位无关’。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [],
+      "rejected": [],
+      "parallel": [
+       "A",
+       "B"
+      ],
+      "why_adopted": "公开证据只能确定幸存者坐11A，且该位紧邻舱门/紧急出口附近；但“因此提高生还概率”与“与座位无关、纯属侥幸”都主要来自专家或媒体分析，缺少本次事故的正式调查、实际逃生路径、出口是否可用、邻近座位乘客结局等客观记录，属于单方因果推断并存。",
+      "intermediate_conclusion": "可确定11A位置事实；就AI171个案而言，11A是否因靠近紧急出口而提高生还概率，或是否纯属侥幸，现阶段公开信息不足，不能选边。",
+      "minority_opinion": "A方依据是11A紧邻舱门/紧急出口，且有分析称可更快逃生、局部冲击较小；B方依据是专家称该级别坠毁中幸存与座位位置无关，可能与解体、落点屏蔽物、非着火区等偶然条件有关。",
+      "reopen_if": "若出现正式事故调查报告、黑匣子官方解读、机体重建、幸存者经何处脱离的程序记录，或对邻近座位乘客结局的系统分析，应重新评估。"
+     }
+    ],
+    "conclusion": "现阶段不能认定11A靠近紧急出口确实提高了AI171唯一幸存者的生还概率，也不能证成“纯属侥幸”。可确定的仅是幸存者在11A，且该位紧邻舱门。",
+    "supporting_evidence": [
+     "doc_005#p3",
+     "doc_002#p37",
+     "doc_005#p4",
+     "doc_030#p2",
+     "doc_045#p3"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_055#p15",
+      "resolution_type": "Source_Priority",
+      "why": "专家直接说幸存与座位位置没有关系、纯属侥幸，正面冲突于A，也冲突于结论所说“不能证成纯属侥幸”但因属于明确相反口径需标冲突。"
+     },
+     {
+      "para_id": "doc_004#p3",
+      "resolution_type": "Source_Priority",
+      "why": "明确把“与11A有关”否认掉并称“纯属侥幸”，与最终结论“不能证成纯属侥幸”相冲突。"
+     },
+     {
+      "para_id": "doc_004#p8",
+      "resolution_type": "Source_Priority",
+      "why": "直接断言“与座位位置没有关系，纯属侥幸”，与最终结论不一致。"
+     },
+     {
+      "para_id": "doc_004#p5",
+      "resolution_type": "Other",
+      "why": "该段提出11A靠前、靠近紧急出口“可能”增加生存机会，属于对提高生还概率的肯定性分析，与“现阶段不能认定确实提高”不同。"
+     },
+     {
+      "para_id": "doc_004#p6",
+      "resolution_type": "Credibility",
+      "why": "虽然强调原因复杂，但核心推测把幸存归因于飞机解体、抛出和屏蔽等非座位因素，实质上与“11A靠近紧急出口提高了生还概率”相悖。"
+     },
+     {
+      "para_id": "doc_028#p10",
+      "resolution_type": "Source_Priority",
+      "why": "文中写到拉梅什“在飞机坠毁时跳下，成功逃生”，把幸存原因具体化为逃生动作而非仅座位事实，构成对“靠近紧急出口提高生还概率”这一推断的不同归因。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [
+     {
+      "cause": "11A座位紧邻舱门/紧急出口",
+      "effect": "AI171唯一幸存者生还",
+      "type": "仅相关",
+      "why": "证据能证明11A位置及幸存事实，也有“可能更快逃生”的分析，但缺少正式调查确认其实际逃生路径、出口可用性和与其他邻近座位的对比，因果链关键环节缺失。",
+      "evidence": [
+       "doc_005#p4",
+       "doc_004#p5"
+      ]
+     }
+    ],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_005#p4",
+      "doc_004#p5",
+      "doc_004#p8",
+      "doc_055#p15"
+     ],
+     "conflicting_evidence": []
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_017#p14",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "再次确认幸存者位于11A座，支持座位事实。"
+     },
+     {
+      "para_id": "doc_045#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确确认AI171唯一幸存者坐在11A，并描述其在事故后走出残骸、被送医，属于结论中“可确定的事实”支撑。"
+     },
+     {
+      "para_id": "doc_002#p37",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接确认AI171唯一幸存者被发现于11A座位，是结论中“可确定的仅是幸存者在11A”的依据之一。"
+     },
+     {
+      "para_id": "doc_044#p18",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "提供“紧急出口5排内生存率最高”的一般统计背景，可作为讨论位置可能有利的旁证，但不能直接推出本案结论。"
+     },
+     {
+      "para_id": "doc_018#p20",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "警方在11A发现幸存者的表述与结论中可确定的座位事实一致。"
+     },
+     {
+      "para_id": "doc_004#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段提出11A靠前、靠近紧急出口“可能”增加生存机会，属于对提高生还概率的肯定性分析，与“现阶段不能认定确实提高”不同。"
+     },
+     {
+      "para_id": "doc_017#p15",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "再次表明其坐在紧急出口附近，只能支撑位置事实，不能推出概率提升。"
+     },
+     {
+      "para_id": "doc_044#p23",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明不同空难结果取决于具体情况、座位效应不恒定，支持本案现阶段不能据一般规律直接下定论。"
+     },
+     {
+      "para_id": "doc_004#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "明确把“与11A有关”否认掉并称“纯属侥幸”，与最终结论“不能证成纯属侥幸”相冲突。"
+     },
+     {
+      "para_id": "doc_055#p14",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段明确表达“没有必然联系”“偶尔也有奇迹”，对应的是侥幸/偶然口径，与“靠近紧急出口提高生还概率”的确定性说法相冲突。"
+     },
+     {
+      "para_id": "doc_055#p13",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "该段转述专家称目前不清楚幸存原因、可能是解体和落点屏蔽等偶然因素，实际在否定“11A确实提高生还概率”的确定性。"
+     },
+     {
+      "para_id": "doc_044#p19",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Credibility",
+      "why": "直接把“11A奇迹”说成“纯属巧合”，与最终结论不能证成“纯属侥幸”相冲突。"
+     },
+     {
+      "para_id": "doc_017#p13",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "与doc_005#p4重复确认11A紧邻舱门，属于同一基础事实的次要证据。"
+     },
+     {
+      "para_id": "doc_054#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "报道专家分析11A靠近紧急出口且该区域结构更结实、避开承重墙，能推导出“11A可能与生还有关”的假设，但并未证明结论。"
+     },
+     {
+      "para_id": "doc_028#p10",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "文中写到拉梅什“在飞机坠毁时跳下，成功逃生”，把幸存原因具体化为逃生动作而非仅座位事实，构成对“靠近紧急出口提高生还概率”这一推断的不同归因。"
+     },
+     {
+      "para_id": "doc_044#p16",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Credibility",
+      "why": "直接称11A因靠近紧急出口是“当天最安全的座位”，把有利于生还的判断说成既定结论，与现阶段不能认定提高概率相冲突。"
+     },
+     {
+      "para_id": "doc_055#p15",
+      "label": "conflict",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "专家直接说幸存与座位位置没有关系、纯属侥幸，正面冲突于A，也冲突于结论所说“不能证成纯属侥幸”但因属于明确相反口径需标冲突。"
+     },
+     {
+      "para_id": "doc_005#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "官方确认仅1人生还且幸存者为11A乘客，属于结论所依赖的基础事实。"
+     },
+     {
+      "para_id": "doc_030#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确确认唯一幸存者坐在11A舱门处，是结论中唯一可确定部分的直接支撑。"
+     },
+     {
+      "para_id": "doc_044#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是在说11A被称为“奇迹座位”的舆论背景，没有就AI171幸存概率或侥幸与否作出事实断言。"
+     },
+     {
+      "para_id": "doc_044#p25",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "黑匣子材料把幸存归因于安全带、防冲击姿势和逃生决断力而非座位编号，支持“不能认定是11A本身提高了概率”。"
+     },
+     {
+      "para_id": "doc_005#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "再次表明家属称其坐在紧急出口附近，支持“靠近紧急出口”这一位置事实，但不证明生还概率提升。"
+     },
+     {
+      "para_id": "doc_004#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接陈述幸存者坐在11A，补充确认座位事实，但不涉及是否提高生还概率。"
+     },
+     {
+      "para_id": "doc_004#p8",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "直接断言“与座位位置没有关系，纯属侥幸”，与最终结论不一致。"
+     },
+     {
+      "para_id": "doc_005#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接确认幸存者坐在11A且该位置紧邻舱门，正对应最终结论中可确定的事实。"
+     },
+     {
+      "para_id": "doc_004#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Credibility",
+      "why": "虽然强调原因复杂，但核心推测把幸存归因于飞机解体、抛出和屏蔽等非座位因素，实质上与“11A靠近紧急出口提高了生还概率”相悖。"
+     }
+    ],
+    "review": {
+     "risks": []
+    }
+   }
+  }
+ },
+ "llm_usage": {
+  "parse": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 1,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "screen": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 17,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "extract": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 36,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "advocate": {
+   "model": "gpt-5.4",
+   "calls": 7,
+   "cached": 0,
+   "prompt_tokens": 68791,
+   "completion_tokens": 2524,
+   "errors": 0
+  },
+  "checker": {
+   "model": "gpt-5.4",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 32891,
+   "completion_tokens": 5558,
+   "errors": 0
+  },
+  "arbiter": {
+   "model": "gpt-5.4",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 41793,
+   "completion_tokens": 3202,
+   "errors": 0
+  },
+  "selector": {
+   "model": "gpt-5.4-mini",
+   "calls": 9,
+   "cached": 0,
+   "prompt_tokens": 41612,
+   "completion_tokens": 10448,
+   "errors": 0
+  },
+  "ranker": {
+   "model": "gpt-5.4-mini",
+   "calls": 0,
+   "cached": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "reviewer": {
+   "model": "gpt-5.4",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 9907,
+   "completion_tokens": 1148,
+   "errors": 0
+  },
+  "calibrator": {
+   "model": "gpt-5.4",
+   "calls": 0,
+   "cached": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "conflict_selector": {
+   "model": "gpt-5.4-mini",
+   "calls": 0,
+   "cached": 9,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  }
+ },
+ "elapsed_secs": 190.5
+}

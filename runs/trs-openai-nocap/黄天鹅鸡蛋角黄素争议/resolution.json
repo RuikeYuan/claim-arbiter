@@ -1,0 +1,163 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "蛋禽饲料8mg/kg上限不适用于黄天鹅鲜鸡蛋角黄素计量口径 ⟷ 蛋禽饲料8mg/kg上限适用于黄天鹅鲜鸡蛋角黄素计量口径",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "蛋禽饲料8mg/kg上限不适用于黄天鹅鲜鸡蛋角黄素计量口径"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "蛋禽饲料8mg/kg上限适用于黄天鹅鲜鸡蛋角黄素计量口径"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "官方法规和权威专家均明确蛋禽饲料中角黄素8mg/kg为饲料添加限量标准，未对鲜鸡蛋角黄素含量设限，且《食品安全国家标准》规定色素不直接添加于鲜蛋，故该上限不适用于鲜鸡蛋角黄素计量口径。",
+  "why_rejected": "A方依据虽权威但缺乏官方明确规定蛋禽饲料8mg/kg上限适用于鲜鸡蛋角黄素计量口径的证据，存在标准适用范围混淆，且官方表态和专家意见均支持B方观点。",
+  "adopted_key_evidence": [
+   "doc_007#p6",
+   "doc_015#p9",
+   "doc_015#p6",
+   "doc_015#p10",
+   "doc_039#p3",
+   "doc_039#p2",
+   "doc_037#p10",
+   "doc_054#p5"
+  ],
+  "rejected_key_evidence": [
+   "doc_009#p2"
+  ],
+  "evidence_count": {
+   "adopted_linked": 17,
+   "rejected_linked": 3
+  },
+  "intermediate_conclusion": "蛋禽饲料8mg/kg上限仅适用于饲料添加剂限量标准，不适用于鲜鸡蛋角黄素含量计量口径。",
+  "minority_opinion": "A方认为蛋禽饲料8mg/kg上限可直接用于鲜鸡蛋角黄素计量口径，但缺乏官方明确支持。",
+  "reopen_if": "出现官方法规或权威机构明确将蛋禽饲料8mg/kg上限适用于鲜鸡蛋角黄素计量口径的文件或声明"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "0.399mg/kg角黄素来源于外部添加或其他非天然来源 ⟷ 0.399mg/kg角黄素来源于黄天鹅鲜鸡蛋中的天然成分",
+  "parallel_claims": [
+   {
+    "claim_id": "B",
+    "text": "0.399mg/kg角黄素来源于外部添加或其他非天然来源",
+    "key_evidence": [
+     "doc_005#p3",
+     "doc_006#p6",
+     "doc_005#p3",
+     "doc_006#p6",
+     "doc_007#p3",
+     "doc_010#p6",
+     "doc_039#p1",
+     "doc_052#p2",
+     "doc_052#p6"
+    ]
+   },
+   {
+    "claim_id": "A",
+    "text": "0.399mg/kg角黄素来源于黄天鹅鲜鸡蛋中的天然成分",
+    "key_evidence": [
+     "doc_006#p6",
+     "doc_029#p3",
+     "doc_045#p6",
+     "doc_045#p3",
+     "doc_006#p6",
+     "doc_045#p3",
+     "doc_048#p5"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "结论对角黄素来源的定性判断涉及立场分歧，结论偏向一方立场而未充分体现争议的复杂性",
+  "intermediate_conclusion": "公开信息层面不可判定。王海团队认为角黄素来源于饲料添加，凤集集团称为天然本底，专家指出检测技术无法区分来源。",
+  "minority_opinion": "凤集食品集团及黄天鹅官方多次声明该含量为天然本底水平，专家指出角黄素天然存在于蛋类及多种生物中，且检测技术无法区分来源，认为该含量非人工添加。",
+  "reopen_if": "出现完整饲料添加记录、独立第三方溯源报告或官方监管部门公开随机盲抽检测及采样流程文件时应重新评估。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "王海方检出的0.399和1.65mg/kg结果与黄天鹅方抽检自检结果不具备可比性和证明力 ⟷ 王海方检出的0.399和1.65mg/kg结果与黄天鹅方抽检自检结果具有可比性和证明力",
+  "parallel_claims": [
+   {
+    "claim_id": "B",
+    "text": "王海方检出的0.399和1.65mg/kg结果与黄天鹅方抽检自检结果不具备可比性和证明力",
+    "key_evidence": [
+     "doc_005#p4",
+     "doc_011#p2",
+     "doc_006#p6",
+     "doc_012#p3",
+     "doc_017#p5",
+     "doc_026#p2",
+     "doc_026#p1",
+     "doc_025#p7",
+     "doc_048#p7",
+     "doc_048#p6",
+     "doc_048#p5",
+     "doc_052#p6",
+     "doc_051#p2",
+     "doc_006#p6",
+     "doc_022#p6",
+     "doc_048#p7",
+     "doc_048#p6",
+     "doc_052#p6",
+     "doc_025#p9",
+     "doc_025#p8"
+    ]
+   },
+   {
+    "claim_id": "A",
+    "text": "王海方检出的0.399和1.65mg/kg结果与黄天鹅方抽检自检结果具有可比性和证明力",
+    "key_evidence": []
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "王海方检测机构虽具认证但被处罚，影响公信力；黄天鹅及监管部门抽检为官方程序记录，双方检测结果存在显著差异且各自存在质疑，公开信息不足以判定可比性和证明力。",
+  "intermediate_conclusion": "王海方检测结果与黄天鹅及监管部门抽检自检结果在样本来源、检测机构资质及采样方式等方面存在显著差异，公开信息层面不可判定其可比性和证明力。",
+  "minority_opinion": "王海方坚持其检测结果准确，认为量产鸡蛋中检出角黄素即为饲料添加，符合权威实验数据线性规律，检测报告为诉讼准备，证据链较为完整。",
+  "reopen_if": "出现官方公布的完整抽检采样程序文件及现场采样记录，或王海方提供角黄素来源明确鉴定技术依据"
+ },
+ {
+  "question_id": "q_004",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "黄天鹅“不含人工色素”宣传与其使用天然提取物着色事实不矛盾 ⟷ 黄天鹅“不含人工色素”宣传与其使用天然提取物着色事实存在矛盾",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "黄天鹅“不含人工色素”宣传与其使用天然提取物着色事实不矛盾",
+    "key_evidence": [
+     "doc_009#p9",
+     "doc_010#p4",
+     "doc_010#p5",
+     "doc_021#p4",
+     "doc_024#p3",
+     "doc_029#p5",
+     "doc_032#p6",
+     "doc_032#p3",
+     "doc_049#p4",
+     "doc_050#p3",
+     "doc_010#p5"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "黄天鹅“不含人工色素”宣传与其使用天然提取物着色事实存在矛盾",
+    "key_evidence": [
+     "doc_003#p3"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "结论主要依赖黄天鹅及凤集食品集团的官方声明和采购发票，缺乏独立权威检测报告全文和监管部门最终认定支持，存在信息来源单一风险。",
+  "intermediate_conclusion": "公开信息层面不可判定，存在黄天鹅及凤集食品集团声明与第三方检测结果的分歧。",
+  "minority_opinion": "B认为第三方检测结果与宣传存在矛盾，指出存在技术性混淆和消费者理解差异，但缺乏权威法律和标准依据支持。",
+  "reopen_if": "出现官方监管部门权威检测报告全文或明确法律法规界定‘不含人工色素’标准时应重新评估。"
+ }
+]

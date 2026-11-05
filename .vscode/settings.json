@@ -16,5 +16,15 @@
     "**/cache/**": true,
     "**/duozhi/.cache/**": true,
     "**/.venv/**": true
+  },
+  "chat.tools.terminal.autoApprove": {
+    "/^git for-each-ref --sort=-committerdate --format=\"%\\(refname:short\\) %\\(objectname:short\\) %\\(committerdate:short\\) %\\(subject\\)\" refs/heads refs/remotes$/": {
+      "approve": true,
+      "matchCommandLine": true
+    },
+    "/^git for-each-ref --sort=-committerdate --format=\"%\\(refname:short\\) %\\(objectname:short\\) %\\(committerdate:iso8601-strict\\) %\\(subject\\)\" refs/heads refs/remotes$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
   }
 }

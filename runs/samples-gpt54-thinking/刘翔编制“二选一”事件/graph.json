@@ -1,0 +1,1544 @@
+[
+ {
+  "question_id": "q_001",
+  "nodes": [
+   {
+    "id": "q_001",
+    "type": "question",
+    "label": "这笔49.4万元应认定为买断费还是自主择业经济补偿金，以哪方口径为准？"
+   },
+   {
+    "id": "q_001/C",
+    "type": "conclusion",
+    "label": "以正式程序口径，应按上海体育局记载认定为“自主择业经济补偿金”，以B为准；“买断费”仅见于刘翔自述和媒体俗称。未公开可直接核对49.4万元金额的官方凭证。",
+    "confidence": 0.889,
+    "tier": "高"
+   },
+   {
+    "id": "q_001/G1",
+    "type": "intermediate",
+    "label": "以正式制度和程序口径，这笔款项应认定为“自主择业经济补偿金”；“买断费”属刘翔个人/媒体俗称。",
+    "status": "decided"
+   },
+   {
+    "id": "q_001/B",
+    "type": "claim",
+    "label": "这笔49.4万元应认定为自主择业经济补偿金",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/A",
+    "type": "claim",
+    "label": "这笔49.4万元应认定为买断费",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "本组争议是同一笔安置款的正式性质认定，应优先采用官方程序记录/官方通报用语。A主要依据刘翔本人社媒及媒体转述，缺少任何使用“买断费”称谓的申请表、协议、审批表或付款凭证等原始记录。"
+   },
+   {
+    "id": "q_001/doc_002#p2",
+    "type": "evidence",
+    "para_id": "doc_002#p2",
+    "doc_id": "doc_002",
+    "label": "上海市体育局与刘翔沟通安置方案，刘翔选择自主择业，体育局予以尊重。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_002#p3",
+    "type": "evidence",
+    "para_id": "doc_002#p3",
+    "doc_id": "doc_002",
+    "label": "刘翔于2026-09-01递交自主择业申请表，9月7日办理完毕并获得自主择业经济补偿金。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_006#p2",
+    "type": "evidence",
+    "para_id": "doc_006#p2",
+    "doc_id": "doc_006",
+    "label": "刘翔于2026-09-10披露已获得49.4万元买断费，与体育局无关联。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_008#p3",
+    "type": "evidence",
+    "para_id": "doc_008#p3",
+    "doc_id": "doc_008",
+    "label": "刘翔于2026-09-10社媒发文称已完成买断，获得49.4万元买断补偿。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_012#p2",
+    "type": "evidence",
+    "para_id": "doc_012#p2",
+    "doc_id": "doc_012",
+    "label": "上海体育局2026-09-07通报刘翔办理自主择业手续并给予经济补偿金。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_012#p6",
+    "type": "evidence",
+    "para_id": "doc_012#p6",
+    "doc_id": "doc_012",
+    "label": "刘翔于2026年9月1日选择买断，获得49.4万元买断费，与上海体育局再无关联。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_014#p1",
+    "type": "evidence",
+    "para_id": "doc_014#p1",
+    "doc_id": "doc_014",
+    "label": "刘翔于2026年9月1日买断，获得49.4万元买断费。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_016#p1",
+    "type": "evidence",
+    "para_id": "doc_016#p1",
+    "doc_id": "doc_016",
+    "label": "刘翔接受49.4万元人民币退役买断费用，结束与国家体育系统联系。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_017#p1",
+    "type": "evidence",
+    "para_id": "doc_017#p1",
+    "doc_id": "doc_017",
+    "label": "刘翔通过买断方式结束与上海市体育局的行政关系，获得49.4万元补偿金。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_023#p1",
+    "type": "evidence",
+    "para_id": "doc_023#p1",
+    "doc_id": "doc_023",
+    "label": "刘翔于2026年9月1日买断，获得49.4万元买断费。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_024#p1",
+    "type": "evidence",
+    "para_id": "doc_024#p1",
+    "doc_id": "doc_024",
+    "label": "刘翔于2026年9月1日递交自主择业申请并签署相关协议。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_024#p2",
+    "type": "evidence",
+    "para_id": "doc_024#p2",
+    "doc_id": "doc_024",
+    "label": "2026年9月7日，上海体育局按规定给予刘翔自主择业经济补偿金。",
+    "confidence": 0.92
+   },
+   {
+    "id": "q_001/doc_025#p6",
+    "type": "evidence",
+    "para_id": "doc_025#p6",
+    "doc_id": "doc_025",
+    "label": "2003年《自主择业退役运动员经济补偿办法》规定，自主择业运动员可领取一次性经济补偿。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_029#p6",
+    "type": "evidence",
+    "para_id": "doc_029#p6",
+    "doc_id": "doc_029",
+    "label": "2026年9月1日，刘翔办理自主择业手续，获得49.4万元买断费，与体育局正式解约。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_029#p8",
+    "type": "evidence",
+    "para_id": "doc_029#p8",
+    "doc_id": "doc_029",
+    "label": "2026年9月10日，刘翔发微博确认已于9月1日买断并领取49.4万元买断费。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_030#p5",
+    "type": "evidence",
+    "para_id": "doc_030#p5",
+    "doc_id": "doc_030",
+    "label": "刘翔于2026年9月1日提交自主择业申请，9月7日完成手续，获得49.4万元自主择业经济补偿金。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_035#p7",
+    "type": "evidence",
+    "para_id": "doc_035#p7",
+    "doc_id": "doc_035",
+    "label": "2026年9月7日，刘翔完成手续并按规定获得自主择业经济补偿金。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_037#p2",
+    "type": "evidence",
+    "para_id": "doc_037#p2",
+    "doc_id": "doc_037",
+    "label": "上海市体育局2026年9月7日通报，刘翔完成手续并按规定获得自主择业经济补偿金。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_038#p1",
+    "type": "evidence",
+    "para_id": "doc_038#p1",
+    "doc_id": "doc_038",
+    "label": "上海市体育局确认刘翔选择自主择业，发放了自主择业经济补偿金。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_039#p2",
+    "type": "evidence",
+    "para_id": "doc_039#p2",
+    "doc_id": "doc_039",
+    "label": "2026年9月7日，上海体育局按规定给予刘翔自主择业经济补偿金。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_042#p2",
+    "type": "evidence",
+    "para_id": "doc_042#p2",
+    "doc_id": "doc_042",
+    "label": "刘翔于2026年9月1日递交自主择业申请，9月7日办理完毕并获得自主择业经济补偿金。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_001/doc_043#p2",
+    "type": "evidence",
+    "para_id": "doc_043#p2",
+    "doc_id": "doc_043",
+    "label": "上海体育局通报刘翔递交自主择业申请并按规定给予自主择业经济补偿金。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_043#p4",
+    "type": "evidence",
+    "para_id": "doc_043#p4",
+    "doc_id": "doc_043",
+    "label": "刘翔于2026年9月1日完成买断，获得49.4万元买断费，与上海体育局无关联。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_046#p9",
+    "type": "evidence",
+    "para_id": "doc_046#p9",
+    "doc_id": "doc_046",
+    "label": "自主择业领取一次性经济补偿即刘翔所说的买断，估算补偿约百万元级别。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_048#p2",
+    "type": "evidence",
+    "para_id": "doc_048#p2",
+    "doc_id": "doc_048",
+    "label": "9月7日，刘翔办理人事关系手续并按规定获得自主择业经济补偿金。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_050#p3",
+    "type": "evidence",
+    "para_id": "doc_050#p3",
+    "doc_id": "doc_050",
+    "label": "刘翔选择收下49.4万元买断款，与体育局划清所有关联。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_051#p1",
+    "type": "evidence",
+    "para_id": "doc_051#p1",
+    "doc_id": "doc_051",
+    "label": "刘翔9月1日已买断，获得49.4万元买断费，今后与体育局无关联。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_051#p3",
+    "type": "evidence",
+    "para_id": "doc_051#p3",
+    "doc_id": "doc_051",
+    "label": "上海市体育局回应刘翔退役安置情况，说明安置方式包括组织安置或自主择业。",
+    "confidence": 0.72
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_001/C",
+    "to": "q_001",
+    "type": "answers"
+   },
+   {
+    "from": "q_001/G1",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/B",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/A",
+    "to": "q_001/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_001/doc_002#p2",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_002#p3",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_006#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_008#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_012#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_012#p6",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_014#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_016#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_017#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_023#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_024#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_024#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_025#p6",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_029#p6",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_029#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_030#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_035#p7",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_037#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_038#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_039#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_042#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_043#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_043#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_046#p9",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_048#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_050#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_051#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_051#p3",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_051#p3",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_002#p3",
+    "doc_012#p2",
+    "doc_024#p1"
+   ],
+   "conflict": [
+    "doc_006#p2",
+    "doc_008#p3",
+    "doc_014#p1",
+    "doc_012#p6",
+    "doc_016#p1",
+    "doc_017#p1",
+    "doc_023#p1",
+    "doc_029#p6",
+    "doc_029#p8",
+    "doc_043#p4"
+   ]
+  }
+ },
+ {
+  "question_id": "q_002",
+  "nodes": [
+   {
+    "id": "q_002",
+    "type": "question",
+    "label": "拖了11年才安置，是刘翔不愿走还是体育局未放行，哪一方说法站得住？"
+   },
+   {
+    "id": "q_002/C",
+    "type": "conclusion",
+    "label": "公开信息层面不可判定。A方依据主要是对刘翔“迷茫/不愿当教练”的媒体转述；B方依据是刘翔自述“并不是我不想走，而是你没让我走”，以及公开记录显示至2026年才启动“教练或买断”安置并与“在编不在岗”清理相关。可确定的是长期未办结；不可确定的是11年拖延是否全由体育局单方造成。",
+    "confidence": 0.712,
+    "tier": "中"
+   },
+   {
+    "id": "q_002/G1",
+    "type": "intermediate",
+    "label": "公开信息仅能确认安置长期未办结、至2026年在整改背景下启动处理；A、B成因之争不可判定。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "拖了11年才安置是因为体育局未放行",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "拖了11年才安置是因为刘翔不愿意离开",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/doc_012#p7",
+    "type": "evidence",
+    "para_id": "doc_012#p7",
+    "doc_id": "doc_012",
+    "label": "刘翔表示尊重规定，迟到11年的安置已不是选择，呼吁安置公开透明和组织善待退役运动员。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_013#p4",
+    "type": "evidence",
+    "para_id": "doc_013#p4",
+    "doc_id": "doc_013",
+    "label": "全国机关事业单位开展在编不在岗专项治理，上海市委巡视组批评体育系统管理宽松软，刘翔被要求二选一是清理中的典型案例。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_014#p3",
+    "type": "evidence",
+    "para_id": "doc_014#p3",
+    "doc_id": "doc_014",
+    "label": "刘翔发文称尊重规定，迟到11年的安置已不是选择，不希望社会舆论施压寻求第三条路。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_019#p10",
+    "type": "evidence",
+    "para_id": "doc_019#p10",
+    "doc_id": "doc_019",
+    "label": "体育局声明退役运动员安置只能通过安排教练或买断两种方式，严格遵守国家和市级规定。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_019#p7",
+    "type": "evidence",
+    "para_id": "doc_019#p7",
+    "doc_id": "doc_019",
+    "label": "体育局要求刘翔接受全职教练岗位或签署一次性买断协议离开体制。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_021#p2",
+    "type": "evidence",
+    "para_id": "doc_021#p2",
+    "doc_id": "doc_021",
+    "label": "刘翔发帖质问体育局要求买断或当教练的选择，距其退役已11年。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_023#p2",
+    "type": "evidence",
+    "para_id": "doc_023#p2",
+    "doc_id": "doc_023",
+    "label": "上海市体育局回应刘翔买断事件称此举系执行国家体育总局与上海市关于运动员退役安置的有关规定。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_023#p3",
+    "type": "evidence",
+    "para_id": "doc_023#p3",
+    "doc_id": "doc_023",
+    "label": "刘翔表示尊重规定，接受疏漏，安置迟到11年已不再是选择问题。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_025#p3",
+    "type": "evidence",
+    "para_id": "doc_025#p3",
+    "doc_id": "doc_025",
+    "label": "刘翔退役11年间保留体育系统挂名身份，未落实具体岗位也未买断。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_025#p5",
+    "type": "evidence",
+    "para_id": "doc_025#p5",
+    "doc_id": "doc_025",
+    "label": "2026年上海要求体育系统整改“在编不在岗”问题，迫使刘翔必须做出买断或教练选择。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_025#p7",
+    "type": "evidence",
+    "para_id": "doc_025#p7",
+    "doc_id": "doc_025",
+    "label": "刘翔在退役11年后被迫在巡视整改压力下接受买断或当教练的二选一安置方案。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_025#p9",
+    "type": "evidence",
+    "para_id": "doc_025#p9",
+    "doc_id": "doc_025",
+    "label": "刘翔希望退役安置灵活多样，表达了对现有安置方式不满，暗示自己不愿意简单接受现有选项。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_026#p1",
+    "type": "evidence",
+    "para_id": "doc_026#p1",
+    "doc_id": "doc_026",
+    "label": "刘翔表示自己一直没有离开体育系统，不是他不想走，而是体育局不让他走。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_026#p10",
+    "type": "evidence",
+    "para_id": "doc_026#p10",
+    "doc_id": "doc_026",
+    "label": "刘翔迟迟没有签字买断，上海体育局不能单方面将其除名，人事关系悬置拖了10年。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_026#p2",
+    "type": "evidence",
+    "para_id": "doc_026#p2",
+    "doc_id": "doc_026",
+    "label": "刘翔退役后名义上仍挂在上海体育系统编制内，属于待安置状态，拖了10年未完成离职手续。",
+    "confidence": 0.54
+   },
+   {
+    "id": "q_002/doc_026#p4",
+    "type": "evidence",
+    "para_id": "doc_026#p4",
+    "doc_id": "doc_026",
+    "label": "刘翔拖了10年未完成安置，部分原因是他本人不愿意接受教练岗位。",
+    "confidence": 0.46
+   },
+   {
+    "id": "q_002/doc_026#p5",
+    "type": "evidence",
+    "para_id": "doc_026#p5",
+    "doc_id": "doc_026",
+    "label": "刘翔不愿意做教练且未签买断协议，体育局因此不能单方面解除其编制。",
+    "confidence": 0.54
+   },
+   {
+    "id": "q_002/doc_026#p6",
+    "type": "evidence",
+    "para_id": "doc_026#p6",
+    "doc_id": "doc_026",
+    "label": "刘翔不接受教练岗位且未签买断协议，单位不能单方面除名，导致人事关系悬而未决。",
+    "confidence": 0.54
+   },
+   {
+    "id": "q_002/doc_026#p7",
+    "type": "evidence",
+    "para_id": "doc_026#p7",
+    "doc_id": "doc_026",
+    "label": "奥运冠军属于重点安置对象，单位不能随意辞退，且岗位安排细节未谈拢。",
+    "confidence": 0.46
+   },
+   {
+    "id": "q_002/doc_026#p8",
+    "type": "evidence",
+    "para_id": "doc_026#p8",
+    "doc_id": "doc_026",
+    "label": "长期没有匹配的合适岗位，安置方案未落实，身份继续挂着。",
+    "confidence": 0.46
+   },
+   {
+    "id": "q_002/doc_026#p9",
+    "type": "evidence",
+    "para_id": "doc_026#p9",
+    "doc_id": "doc_026",
+    "label": "刘翔这10年未被限制商业活动和自由，体育局未限制其人身自由。",
+    "confidence": 0.46
+   },
+   {
+    "id": "q_002/doc_027#p2",
+    "type": "evidence",
+    "para_id": "doc_027#p2",
+    "doc_id": "doc_027",
+    "label": "上海体育局提出安置方案，刘翔不接受，称迷茫并质疑未依法安置。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_027#p3",
+    "type": "evidence",
+    "para_id": "doc_027#p3",
+    "doc_id": "doc_027",
+    "label": "刘翔2015年退役后挂任上海体育局团委副书记，十一年“在编不在岗”。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_027#p4",
+    "type": "evidence",
+    "para_id": "doc_027#p4",
+    "doc_id": "doc_027",
+    "label": "刘翔2011年被推举为上海市体育局团委副书记，十一年内人事安置拖延。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_027#p5",
+    "type": "evidence",
+    "para_id": "doc_027#p5",
+    "doc_id": "doc_027",
+    "label": "全国开展编制专项清理，刘翔作为“在编不在岗”人员被重点梳理。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_028#p1",
+    "type": "evidence",
+    "para_id": "doc_028#p1",
+    "doc_id": "doc_028",
+    "label": "刘翔微博称不是不想走而是体育局没让走，体育局回应将依规安置。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_028#p3",
+    "type": "evidence",
+    "para_id": "doc_028#p3",
+    "doc_id": "doc_028",
+    "label": "刘翔退役后担任上海市体育局团委副书记，但无行政级别且不坐班，体育局提出买断或当教练两种安置方案，刘翔对方案感到无所适从。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_029#p3",
+    "type": "evidence",
+    "para_id": "doc_029#p3",
+    "doc_id": "doc_029",
+    "label": "刘翔质疑体育局十年未依法依规安置自己，事件引发舆论关注。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_029#p4",
+    "type": "evidence",
+    "para_id": "doc_029#p4",
+    "doc_id": "doc_029",
+    "label": "上海市体育局声明已与刘翔沟通，依据规定提供买断或教练两种安置方案，强调依法依规保障刘翔权益。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_030#p8",
+    "type": "evidence",
+    "para_id": "doc_030#p8",
+    "doc_id": "doc_030",
+    "label": "2026年体育局清理在编不在岗人员，要求刘翔二选一安置，导致其迷茫。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_033#p4",
+    "type": "evidence",
+    "para_id": "doc_033#p4",
+    "doc_id": "doc_033",
+    "label": "刘翔称自己不是不愿意离开，而是体育局没有依法依规安置他。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_044#p3",
+    "type": "evidence",
+    "para_id": "doc_044#p3",
+    "doc_id": "doc_044",
+    "label": "刘翔称自己不是不愿接受安置，而是组织当年没有放他，安置拖延与双方默契或商业利益有关尚不明确。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_045#p4",
+    "type": "evidence",
+    "para_id": "doc_045#p4",
+    "doc_id": "doc_045",
+    "label": "刘翔表示自己一直没有离开，不是他不想走，而是对方没让他走，导致安置拖延。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_045#p8",
+    "type": "evidence",
+    "para_id": "doc_045#p8",
+    "doc_id": "doc_045",
+    "label": "2015年前后刘翔处于舆论风口浪尖，体育部门不予更好安置也不让其离开，避免引发争议。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_046#p2",
+    "type": "evidence",
+    "para_id": "doc_046#p2",
+    "doc_id": "doc_046",
+    "label": "刘翔质疑十年才安置自己，强调自己一直没有离开，不是自己不愿意走，而是对方没让他走。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_046#p3",
+    "type": "evidence",
+    "para_id": "doc_046#p3",
+    "doc_id": "doc_046",
+    "label": "刘翔退役后人事关系保留在上海体育系统，长期处于在编不在岗状态，涉及全国编制专项清理工作。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_046#p4",
+    "type": "evidence",
+    "para_id": "doc_046#p4",
+    "doc_id": "doc_046",
+    "label": "上海体育局肯定刘翔功勋身份，表示将与其保持沟通，妥善做好安置工作。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_050#p10",
+    "type": "evidence",
+    "para_id": "doc_050#p10",
+    "doc_id": "doc_050",
+    "label": "刘翔退役后挂职上海市体育局团委副书记，属于过渡安置模式，因全国编制清理才被重新处理。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_050#p11",
+    "type": "evidence",
+    "para_id": "doc_050#p11",
+    "doc_id": "doc_050",
+    "label": "运动员退役安置原则上应12个月内完成，刘翔安置拖延11年超出常规周期。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_051#p4",
+    "type": "evidence",
+    "para_id": "doc_051#p4",
+    "doc_id": "doc_051",
+    "label": "刘翔称自己一直没有离开体育系统，不是自己不愿走，而是体育局不让走，导致安置拖延。",
+    "confidence": 0.7
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_002/C",
+    "to": "q_002",
+    "type": "answers"
+   },
+   {
+    "from": "q_002/G1",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/doc_012#p7",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_012#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_013#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_014#p3",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_019#p10",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_019#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_021#p2",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_023#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_023#p3",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_025#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_025#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_025#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_025#p9",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_026#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_026#p10",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_026#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_026#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_026#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_026#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_026#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_026#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_026#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_026#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_026#p9",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_027#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_027#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_027#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_027#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_027#p5",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_028#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_028#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_028#p3",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_029#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_029#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_030#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_033#p4",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_033#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_044#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_045#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_045#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_046#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_046#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_046#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_050#p10",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_050#p11",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_051#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_019#p10",
+    "doc_019#p7",
+    "doc_023#p2",
+    "doc_027#p2",
+    "doc_029#p4",
+    "doc_028#p1",
+    "doc_027#p3",
+    "doc_025#p3",
+    "doc_033#p4",
+    "doc_026#p6"
+   ],
+   "conflict": [
+    "doc_027#p2",
+    "doc_028#p1",
+    "doc_026#p1",
+    "doc_033#p4",
+    "doc_026#p6",
+    "doc_026#p5",
+    "doc_045#p4",
+    "doc_046#p2"
+   ]
+  }
+ },
+ {
+  "question_id": "q_003",
+  "nodes": [
+   {
+    "id": "q_003",
+    "type": "question",
+    "label": "刘翔退役至今是否真有编制与岗位，官方称其在编不在岗能否以人事档案证实？"
+   },
+   {
+    "id": "q_003/C",
+    "type": "conclusion",
+    "label": "公开信息更支持刘翔退役后仍挂靠上海体育系统、属“在编不在岗”。但现有证据不能证明他被正式通知并分配实际岗位，也不能证明官方该说法已由公开人事档案直接证实。",
+    "confidence": 0.384,
+    "tier": "低"
+   },
+   {
+    "id": "q_003/G1",
+    "type": "intermediate",
+    "label": "就“是否存在体制内挂靠/虚职安置”这一口径，公开信息更支持存在“在编不在岗”式人事关系。",
+    "status": "decided"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "刘翔退役至今确实有编制与岗位",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "刘翔退役至今没有编制与岗位",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "本组争议是是否存在体制内人事关系挂靠/虚职安置，适用来源优先级：官方表态与后续程序性处理记录，优先于当事人单方否认。被排除一方缺少能推翻挂靠关系的原始人事记录；其“未接到任何编制及岗位”更像否认正式通知/实际分岗，不能直接否定内部挂靠状态。"
+   },
+   {
+    "id": "q_003/G2",
+    "type": "intermediate",
+    "label": "就“是否被正式通知/分配了实际到岗履职的正式岗位”，现有公开信息不可判定；仅见刘翔否认，未见送达记录或岗位安排函公开。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "刘翔退役至今确实有编制与岗位",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "刘翔退役至今没有编制与岗位",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/G3",
+    "type": "intermediate",
+    "label": "公开证据不能证明“官方称其在编不在岗”已被人事档案直接证实；至多可说若属实通常应留有档案待核。",
+    "status": "decided"
+   },
+   {
+    "id": "q_003/C",
+    "type": "claim",
+    "label": "官方称刘翔在编不在岗的说法可以通过人事档案证实",
+    "status": "rejected",
+    "resolution_type": "Credibility",
+    "why": "本组争议是‘能否以人事档案证实’，应看是否有直接、可核验的原始人事记录公开。被排除一方缺少人事档案页、任命文件、入编手续、编制册页或工资人事台账原件；现有仅是官方口径与媒体转述，不能等同于‘已被档案证实’。"
+   },
+   {
+    "id": "q_003/doc_006#p3",
+    "type": "evidence",
+    "para_id": "doc_006#p3",
+    "doc_id": "doc_006",
+    "label": "刘翔表示退役至今未接到任何编制及岗位。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_007#p2",
+    "type": "evidence",
+    "para_id": "doc_007#p2",
+    "doc_id": "doc_007",
+    "label": "刘翔质疑官方“在编不在岗”处理，称未接到任何编制及岗位。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_008#p10",
+    "type": "evidence",
+    "para_id": "doc_008#p10",
+    "doc_id": "doc_008",
+    "label": "刘翔称退役后未被分配正式岗位，存在“在编不在岗”问题。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_003/doc_012#p5",
+    "type": "evidence",
+    "para_id": "doc_012#p5",
+    "doc_id": "doc_012",
+    "label": "上海体育局称刘翔因长期人事关系在编不在岗，被要求买断或当教练二选一。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_013#p3",
+    "type": "evidence",
+    "para_id": "doc_013#p3",
+    "doc_id": "doc_013",
+    "label": "刘翔2015年退役后人事关系挂在上海体育系统，职位为团委副书记，属于“在编不在岗”。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_003/doc_016#p1",
+    "type": "evidence",
+    "para_id": "doc_016#p1",
+    "doc_id": "doc_016",
+    "label": "刘翔接受49.4万元退役买断费用，结束与国家体育系统联系，称未被告知拥有编制。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_017#p1",
+    "type": "evidence",
+    "para_id": "doc_017#p1",
+    "doc_id": "doc_017",
+    "label": "刘翔通过买断方式结束了长达11年的“在编不在岗”状态，与上海市体育局行政关系正式切断。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_030#p4",
+    "type": "evidence",
+    "para_id": "doc_030#p4",
+    "doc_id": "doc_030",
+    "label": "刘翔2015年退役后人事关系仍挂上海体育系统，编制未关闭。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_030#p6",
+    "type": "evidence",
+    "para_id": "doc_030#p6",
+    "doc_id": "doc_030",
+    "label": "刘翔称退役至今未接到任何编制及岗位。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_033#p6",
+    "type": "evidence",
+    "para_id": "doc_033#p6",
+    "doc_id": "doc_033",
+    "label": "刘翔职位为上海体育局团委副书记，但非公务员无行政级别，参与部分工作不坐班。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_035#p7",
+    "type": "evidence",
+    "para_id": "doc_035#p7",
+    "doc_id": "doc_035",
+    "label": "上海体育局通报运动员安置依据国家及本市事业单位人事管理政策。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_045#p11",
+    "type": "evidence",
+    "para_id": "doc_045#p11",
+    "doc_id": "doc_045",
+    "label": "刘翔拥有体制内身份，兼职团委副书记，身份带来社会资源和政治保障。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_045#p6",
+    "type": "evidence",
+    "para_id": "doc_045#p6",
+    "doc_id": "doc_045",
+    "label": "刘翔退役后属于事业编制兼职身份，不坐班不承担具体工作职责，但编制在。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_046#p3",
+    "type": "evidence",
+    "para_id": "doc_046#p3",
+    "doc_id": "doc_046",
+    "label": "刘翔2015年退役后人事关系保留在上海体育系统，挂团委副书记虚职，处于在编不在岗状态，官方巡视组要求清理此类人员。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_050#p10",
+    "type": "evidence",
+    "para_id": "doc_050#p10",
+    "doc_id": "doc_050",
+    "label": "刘翔退役后人事关系保留在上海竞技体育训练管理中心，挂有团委副书记荣誉虚职，属于“在编不在岗”过渡安置模式。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_003/doc_051#p4",
+    "type": "evidence",
+    "para_id": "doc_051#p4",
+    "doc_id": "doc_051",
+    "label": "刘翔发文称退役后一直未离开体制，面临教练或买断二选一的安置选择。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_051#p5",
+    "type": "evidence",
+    "para_id": "doc_051#p5",
+    "doc_id": "doc_051",
+    "label": "2026年9月3日上海竞技体育训练管理中心工作人员称刘翔仍在该单位，后续公告待关注。",
+    "confidence": 0.76
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_003/C",
+    "to": "q_003",
+    "type": "answers"
+   },
+   {
+    "from": "q_003/G1",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_003/G2",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G2",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G2",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/G3",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/C",
+    "to": "q_003/G3",
+    "type": "rejected"
+   },
+   {
+    "from": "q_003/doc_006#p3",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_007#p2",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_008#p10",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_012#p5",
+    "to": "q_003/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_013#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_013#p3",
+    "to": "q_003/C",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_016#p1",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_017#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_030#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_030#p6",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_033#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_035#p7",
+    "to": "q_003/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_045#p11",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_045#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_046#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_046#p3",
+    "to": "q_003/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_050#p10",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_050#p10",
+    "to": "q_003/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_051#p4",
+    "to": "q_003/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_051#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_012#p5",
+    "doc_013#p3",
+    "doc_017#p1",
+    "doc_030#p4",
+    "doc_046#p3",
+    "doc_050#p10"
+   ],
+   "conflict": [
+    "doc_006#p3",
+    "doc_008#p10",
+    "doc_007#p2",
+    "doc_016#p1",
+    "doc_030#p6"
+   ]
+  }
+ }
+]

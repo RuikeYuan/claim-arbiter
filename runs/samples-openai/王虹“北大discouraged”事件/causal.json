@@ -1,0 +1,130 @@
+[
+ {
+  "question_id": "q_001",
+  "cause": "数学难度增加和自身努力过程中的挑战",
+  "effect": "王虹感到discouraged（气馁）",
+  "type": "直接因果",
+  "why": "王虹本人及权威媒体多次明确表示‘discouraged’主要源于数学难度和自律要求，是正常情绪反应。",
+  "evidence": [
+   "doc_003#p3",
+   "doc_007#p1",
+   "doc_029#p6",
+   "doc_035#p10"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_003#p3",
+    "fact_des": "王虹转系到北大数院时得到了师兄和老师的支持和鼓励，特别是宋春伟老师的鼓励增强了她转系信心。",
+    "source_level": "官方表态",
+    "level_weight": 0.9,
+    "confidence": 0.84
+   },
+   {
+    "para_id": "doc_007#p1",
+    "fact_des": "王虹表示北大数院的训练让她有扎实基本功和好的学习习惯，增强了学习底气。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.78
+   },
+   {
+    "para_id": "doc_029#p6",
+    "fact_des": "王虹在北大感到discouraged是面对高难度数学的正常情绪表达，不是北大教学环境或教师导致。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.86
+   },
+   {
+    "para_id": "doc_035#p10",
+    "fact_des": "王虹表示大学时数学变难，感到discouraged，但未指明是北大教学环境导致。",
+    "source_level": "自媒体转述",
+    "level_weight": 0.3,
+    "confidence": 0.58
+   }
+  ],
+  "independent_sources": 4,
+  "causal_confidence_score": 0.711,
+  "causal_score_calc": "mean(0.9(官方表态)×0.840 + 0.8(权威媒体)×0.780 + 0.8(权威媒体)×0.860 + 0.3(自媒体转述)×0.580) + 独立来源加成 0.15 = 0.711",
+  "evidence_grade": "中",
+  "grade_rule": "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；强：分数 ≥0.72 且独立来源 ≥2；中：分数 ≥0.52；弱：其余或类型为仅相关。来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3"
+ },
+ {
+  "question_id": "q_002",
+  "cause": "王虹选择出国深造",
+  "effect": "未参加保研",
+  "type": "直接因果",
+  "why": "官方多次明确说明学生选择出国学习一般不参加保研，王虹符合此情况",
+  "evidence": [
+   "doc_011#p3",
+   "doc_048#p7",
+   "doc_050#p4"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_011#p3",
+    "fact_des": "王虹具备保研资格，但因选择出国学习未参加保研。",
+    "source_level": "官方表态",
+    "level_weight": 0.9,
+    "confidence": 0.9
+   },
+   {
+    "para_id": "doc_048#p7",
+    "fact_des": "陈大岳介绍王虹成绩具备保研资格，但她选择出国学习未参加保研。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.86
+   },
+   {
+    "para_id": "doc_050#p4",
+    "fact_des": "北大数院介绍王虹具备保研资格，因计划出国学习未参加保研。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.9
+   }
+  ],
+  "independent_sources": 1,
+  "causal_confidence_score": 0.739,
+  "causal_score_calc": "mean(0.9(官方表态)×0.900 + 0.8(权威媒体)×0.860 + 0.8(权威媒体)×0.900) + 独立来源加成 0.0 = 0.739",
+  "evidence_grade": "中",
+  "grade_rule": "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；强：分数 ≥0.72 且独立来源 ≥2；中：分数 ≥0.52；弱：其余或类型为仅相关。来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3"
+ },
+ {
+  "question_id": "q_003",
+  "cause": "王虹在北大学习期间遇到学业挑战和压力",
+  "effect": "王虹表达了沮丧等正常情绪反应",
+  "type": "直接因果",
+  "why": "王虹本人多次说明沮丧是面对难题的正常情绪，并非对北大的整体负面评价",
+  "evidence": [
+   "doc_029#p6",
+   "doc_032#p4",
+   "doc_062#p4"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_029#p6",
+    "fact_des": "王虹曾说在北大感到沮丧，但这是面对难题的正常情绪，不代表对北大的负面评价。",
+    "source_level": "主流媒体",
+    "level_weight": 0.65,
+    "confidence": 0.72
+   },
+   {
+    "para_id": "doc_032#p4",
+    "fact_des": "王虹回忆北大时感到沮丧但调整心态，认为优秀同学带来好的学习习惯。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.68
+   },
+   {
+    "para_id": "doc_062#p4",
+    "fact_des": "王虹回忆在北大读书时感到压力大但学到了很多好习惯，调整心态坚持下来。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.88
+   }
+  ],
+  "independent_sources": 2,
+  "causal_confidence_score": 0.622,
+  "causal_score_calc": "mean(0.65(主流媒体)×0.720 + 0.8(权威媒体)×0.680 + 0.8(权威媒体)×0.880) + 独立来源加成 0.05 = 0.622",
+  "evidence_grade": "中",
+  "grade_rule": "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；强：分数 ≥0.72 且独立来源 ≥2；中：分数 ≥0.52；弱：其余或类型为仅相关。来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3"
+ }
+]

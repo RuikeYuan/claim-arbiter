@@ -123,8 +123,8 @@ PROVIDERS = {
         "name": "OpenAI",
         "region": "intl",
         "base_url": "https://api.openai.com/v1",
-        "models": ["gpt-4.1-mini", "gpt-4o-mini", "gpt-4.1"],
-        "think_on": None,
+        "models": ["gpt-5.4", "gpt-5.4-mini", "gpt-5.5", "o3", "gpt-4.1", "gpt-4.1-mini", "gpt-4o-mini"],
+        "think_on": {"reasoning_effort": "medium"},
         "think_off": None,
         "max_tokens": 16384,
         "key_url": "https://platform.openai.com/api-keys",
@@ -198,6 +198,7 @@ ROLES = [
     ("SELECTOR", "证据挑选员", "逐条判定支撑 / 冲突 / 无关", False),
     ("RANKER", "证据精选员", "从相关证据中挑关键冲突证据", True),
     ("REVIEWER", "审校员", "检查结论风险，影响置信度", True),
+    ("CALIBRATOR", "结论校准员", "审校员指出越界断言时改写结论", True),
     ("JUDGE", "评测员", "对照参考答案打分（不参与研判）", False),
 ]
 

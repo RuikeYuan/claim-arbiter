@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多智能体可信研判与证据链溯源 · 闭门路演演示</title>
+<style>
+:root{
+  --bg:#08101d; --panel:#101a2b; --panel2:#152238; --line:#243550; --line2:#31456a;
+  --text:#e9f0fa; --muted:#8ea3c0; --dim:#647a99;
+  --accent:#4da3ff; --teal:#2fd3a0; --red:#ff6b6b; --amber:#ffc857; --violet:#a78bfa;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:radial-gradient(1200px 600px at 70% -10%,#13233c 0,#08101d 60%);
+  color:var(--text);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,sans-serif;
+  font-size:14.5px;line-height:1.55;overflow:hidden;
+}
+button{font-family:inherit}
+.topbar{
+  height:58px;display:flex;align-items:center;gap:18px;padding:0 18px;
+  border-bottom:1px solid var(--line);background:rgba(8,16,29,.86);backdrop-filter:blur(8px);
+}
+.brand{display:flex;flex-direction:column;line-height:1.25;min-width:300px}
+.brand b{font-size:13px;letter-spacing:.4px}
+.brand span{font-size:11.5px;color:var(--muted)}
+.case-title{flex:1;text-align:center;font-size:15px;color:#cfe0f6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line2);border-radius:999px;font-size:12px;color:var(--muted);white-space:nowrap}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
+.clock{font-variant-numeric:tabular-nums;font-size:16px;color:#cfe0f6;min-width:64px;text-align:right}
+.body{display:flex;height:calc(100vh - 58px - 62px);min-height:0}
+.rail{
+  width:344px;flex:0 0 344px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;
+  background:rgba(12,22,37,.6);
+}
+.acts{padding:12px 12px 4px;display:flex;flex-direction:column;gap:6px}
+.actbtn{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:8px;
+  background:transparent;border:1px solid transparent;color:var(--muted);cursor:pointer;font-size:13.5px;transition:.15s;
+}
+.actbtn:hover{background:#16243a;color:#cfe0f6}
+.actbtn.active{background:#16304f;border-color:#2e5d92;color:#fff}
+.actbtn .no{
+  width:24px;height:24px;border-radius:6px;display:grid;place-items:center;font-size:12px;
+  background:#1a2a43;color:#9db7d8;flex:0 0 24px
+}
+.actbtn.active .no{background:var(--accent);color:#061424;font-weight:700}
+.actbtn .tt{flex:1}
+.actbtn .tm{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.narration{flex:1;overflow:auto;padding:4px 14px 16px;border-top:1px solid var(--line)}
+.narration h3{font-size:12px;letter-spacing:1px;color:var(--dim);margin:14px 0 8px;font-weight:600}
+.nar-row{display:flex;gap:8px;margin-bottom:10px}
+.nar-key{flex:0 0 34px;height:22px;border-radius:5px;display:grid;place-items:center;font-size:11px;background:#1b2c47;color:#a9c4e8}
+.nar-txt{font-size:13px;color:#c6d7ee}
+.nar-txt.small{font-size:12.5px;color:var(--muted)}
+.nar-card{background:#0e1a2b;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:10px}
+.nar-card b{color:#dbe8fb;font-weight:600;font-size:12.5px}
+.stage{flex:1;min-width:0;overflow:auto;padding:18px 22px 22px}
+.footer{
+  height:62px;display:flex;align-items:center;gap:14px;padding:0 18px;border-top:1px solid var(--line);
+  background:rgba(8,16,29,.9)
+}
+.btn{
+  padding:8px 14px;border-radius:8px;border:1px solid var(--line2);background:#15243b;color:#d5e4f8;
+  cursor:pointer;font-size:13px;transition:.15s;white-space:nowrap
+}
+.btn:hover{background:#1c3150;border-color:#3d5c88}
+.btn.primary{background:#1c4f86;border-color:#2f74b8;color:#fff}
+.btn.primary:hover{background:#22619f}
+.btn.ghost{background:transparent}
+.btn.danger{background:#4a1f22;border-color:#7c3033;color:#ffc9c9}
+.btn.danger:hover{background:#5c282b}
+.btn:disabled{opacity:.5;cursor:default}
+.dots{display:flex;gap:6px;flex:0 0 auto}
+.dotbtn{width:9px;height:9px;border-radius:50%;border:0;background:#27395a;cursor:pointer;padding:0}
+.dotbtn.active{background:var(--accent);box-shadow:0 0 8px rgba(77,163,255,.7)}
+.timer{flex:1;display:flex;gap:20px;justify-content:flex-end;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.timer b{color:#dce9fb;font-weight:600}
+.timer .over{color:var(--amber)}
+.eyebrow{font-size:11.5px;letter-spacing:1.4px;color:var(--dim);text-transform:uppercase}
+.act h2{margin:4px 0 14px;font-size:22px;font-weight:600;letter-spacing:.4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 10px;font-size:13.5px;color:#cfe0f6;font-weight:600;letter-spacing:.3px}
+.panel h3 small{color:var(--dim);font-weight:400;letter-spacing:0;margin-left:8px;font-size:11.5px}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.muted{color:var(--muted)}
+.dim{color:var(--dim)}
+.mono{font-family:Consolas,"Courier New",monospace}
+.chip{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font-size:11.5px;border:1px solid var(--line2);color:#a9c4e8;background:#16263d}
+.chip.teal{border-color:#1f6b57;color:#8ff0d4;background:#0e2b25}
+.chip.red{border-color:#7a3336;color:#ffb3b3;background:#2a1417}
+.chip.amber{border-color:#7a6125;color:#ffdc8f;background:#2b2410}
+.chip.violet{border-color:#57459a;color:#cdbdfb;background:#1d1836}
+.clue{position:relative;overflow:hidden;padding:18px 20px}
+.clue:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--accent),var(--teal))}
+.clue-label{font-size:11.5px;letter-spacing:1px;color:var(--dim);margin-bottom:6px}
+.clue-q{font-size:19px;line-height:1.5;color:#f2f7ff;font-weight:600;margin-bottom:14px}
+.claims{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.claim{background:#0d1726;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:13px;color:#cfdef2}
+.claim .chip{margin-bottom:6px}
+.clue-note{margin-top:12px;font-size:12.5px;color:var(--muted)}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat .v{font-size:26px;font-weight:700;color:#eaf3ff;font-variant-numeric:tabular-nums;line-height:1.2}
+.stat .v small{font-size:12px;color:var(--muted);font-weight:400;margin-left:4px}
+.stat .k{font-size:12px;color:var(--muted);margin-top:2px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;font-size:12px;padding:6px 8px;border-bottom:1px solid #1b2942;vertical-align:top}
+th{color:var(--dim);font-weight:500}
+td .url{color:var(--dim);font-size:11px;word-break:break-all}
+.taglist{display:flex;flex-wrap:wrap;gap:7px}
+.taglist .chip{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start}
+.phase{background:#0d1726;border:1px solid var(--line);border-radius:11px;padding:10px}
+.phase h4{margin:2px 0 9px;font-size:12px;letter-spacing:1px;color:var(--dim);font-weight:600}
+.role{
+  background:#132137;border:1px solid #233652;border-radius:8px;padding:8px 9px;margin-bottom:8px;cursor:pointer;
+  transition:.16s;animation:rise .4s both;position:relative
+}
+.role:hover{border-color:#3b5c86;transform:translateY(-1px)}
+.role.active{border-color:var(--accent);background:#16304f;box-shadow:0 0 0 1px rgba(77,163,255,.35)}
+.role .rname{font-size:12.5px;color:#e2ecfa;font-weight:600;display:flex;align-items:center;gap:6px}
+.role .rsum{font-size:11.5px;color:var(--muted);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.role .rmeta{font-size:10.5px;color:var(--dim);margin-top:4px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.detail{margin-top:14px}
+.detail-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.detail-head h3{margin:0;font-size:16px}
+.detail .summary{font-size:13px;color:#cfdef2;margin:0 0 10px;white-space:pre-wrap}
+.dl{display:grid;grid-template-columns:112px 1fr;gap:6px 12px;font-size:12.5px}
+.dl dt{color:var(--dim)}
+.dl dd{margin:0;color:#c9d9ee;white-space:pre-wrap;word-break:break-word}
+.kvline{display:flex;gap:8px;align-items:baseline;margin-bottom:4px}
+.kvline b{font-size:19px;color:#fff;font-variant-numeric:tabular-nums}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini .box{background:#0d1726;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.mini .n{font-size:20px;font-weight:700;color:#eaf3ff}
+.mini .l{font-size:11.5px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:8px}
+.listitem{background:#0d1726;border:1px solid #1d2c45;border-radius:8px;padding:8px 10px;font-size:12.5px;color:#c9d9ee}
+.listitem b{color:#e7f0fc;font-weight:600;margin-right:6px}
+.cluster{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:12px}
+.cluster .name{flex:0 0 52px;color:#a9c4e8;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:8px;background:#152238;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f6fa8,#4da3ff);border-radius:4px}
+.cluster .num{flex:0 0 34px;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.verdict{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #6b5620;background:#241f0f;border-radius:10px;margin-bottom:12px}
+.verdict .big{font-size:24px;font-weight:700;color:var(--amber)}
+.verdict .t{font-size:12.5px;color:#e6d9ae}
+.graphwrap{display:grid;grid-template-columns:1fr 330px;gap:14px;align-items:start}
+#graphSvg{width:100%;height:auto;display:block;background:#0b1524;border:1px solid var(--line);border-radius:11px}
+.gnode{cursor:pointer}
+.gnode rect{fill:#132137;stroke:#2b405f;stroke-width:1;rx:8}
+.gnode:hover rect{stroke:#4da3ff}
+.gnode.sel rect{stroke:#ffd166;stroke-width:2}
+.gnode.ev.support rect{fill:#0f2a26;stroke:#28725f}
+.gnode.ev.conflict rect{fill:#2a1518;stroke:#7b3538}
+.gnode.ev.both rect{fill:#2a2411;stroke:#7b6a27}
+.gnode text{fill:#d9e6f7;font-size:12px;pointer-events:none}
+.gnode .sub{fill:#8ea3c0;font-size:10.5px}
+.gnode.dimmed{opacity:.22}
+.edge{fill:none;stroke:#41597c;stroke-width:1.2;opacity:.75}
+.edge.asserts{stroke:#2fd3a0}
+.edge.refutes{stroke:#ff6b6b;stroke-dasharray:4 3}
+.edge.adopted{stroke:#4da3ff}
+.edge.supports_conclusion{stroke:#ffd166}
+.edge.dimmed{opacity:.12}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.graph-detail{max-height:520px;overflow:auto}
+.quote{font-size:13px;line-height:1.7;color:#dbe8fb;white-space:pre-wrap;background:#0b1524;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.scoregrid{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.ring{display:block;margin:0 auto}
+.ring .bg{fill:none;stroke:#1c2c45;stroke-width:14}
+.ring .fg{fill:none;stroke:url(#g1);stroke-width:14;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .8s}
+.ringtext{font-size:34px;font-weight:700;fill:#fff}
+.ringsub{font-size:12px;fill:#8ea3c0}
+.term{display:grid;grid-template-columns:118px 1fr 66px;gap:10px;align-items:center;margin-bottom:9px;font-size:12.5px}
+.term .lab{color:#a9c4e8}
+.term .lab small{display:block;color:var(--dim);font-size:10.5px}
+.term .val{text-align:right;font-variant-numeric:tabular-nums;color:#eaf3ff}
+.term .bar{height:7px}
+.calc{font-size:12.5px;color:#bcd2ec;background:#0b1524;border:1px solid var(--line);border-radius:8px;padding:9px 11px;word-break:break-all}
+.risk{display:flex;gap:8px;align-items:flex-start;background:#0d1726;border:1px solid #28374f;border-radius:8px;padding:8px 10px;margin-bottom:7px;font-size:12px;color:#c9d9ee}
+.risk .sev{flex:0 0 auto}
+.tierrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.tier{border-radius:8px;padding:9px 11px;border:1px solid var(--line);background:#0d1726;text-align:center}
+.tier b{display:block;font-size:22px;color:#eaf3ff}
+.tier span{font-size:11.5px;color:var(--muted)}
+.tracegrid{display:grid;grid-template-columns:330px 1fr;gap:14px;align-items:start}
+.evlist{max-height:430px;overflow:auto;display:flex;flex-direction:column;gap:7px}
+.evitem{border:1px solid #1e2c45;background:#0d1726;border-radius:8px;padding:8px 10px;cursor:pointer;font-size:12px;color:#c9d9ee}
+.evitem:hover{border-color:#3b5c86}
+.evitem.active{border-color:var(--accent);background:#142a46}
+.evitem .top{display:flex;gap:6px;align-items:center;margin-bottom:3px}
+.evitem .txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tabs .btn{padding:5px 10px;font-size:12px}
+.dochead{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.dochead .t{font-size:13.5px;color:#eaf3ff;font-weight:600}
+.dochead .m{font-size:11.5px;color:var(--dim);word-break:break-all}
+.srctext{font-size:13px;line-height:1.85;color:#d7e5f7;white-space:pre-wrap;max-height:250px;overflow:auto;background:#0b1524;border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.srctext mark{background:#3a3512;color:#ffe7a3;border-radius:3px;padding:0 2px;outline:1px solid #7a6825}
+.auditrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.auditbox{background:#0d1726;border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.auditbox .n{font-size:19px;font-weight:700;color:#eaf3ff;font-variant-numeric:tabular-nums}
+.auditbox .l{font-size:11px;color:var(--muted)}
+.ok{color:var(--teal)}
+.bad{color:var(--red)}
+.problems{margin:8px 0 0;padding-left:18px;font-size:12px;color:#ffb3b3;max-height:130px;overflow:auto}
+.fallback{border:1px solid #7a6125;background:#241f0f;border-radius:10px;padding:14px 16px;color:#f0dfb0;font-size:13px}
+.fallback h3{margin:0 0 8px;color:#ffe7a3;font-size:15px}
+.fallback code{background:#151109;padding:1px 6px;border-radius:4px;color:#ffe7a3}
+.hint{font-size:11.5px;color:var(--dim);margin-top:8px}
+@media (max-width:1180px){
+  .rail{width:300px;flex-basis:300px}
+  .pipeline{grid-template-columns:repeat(2,1fr)}
+  .graphwrap{grid-template-columns:1fr}
+  .scoregrid{grid-template-columns:1fr}
+}
+@media (max-width:880px){
+  .body{flex-direction:column;height:auto}
+  .rail{width:100%;flex-basis:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .narration{max-height:190px}
+  .grid2,.grid3,.statgrid{grid-template-columns:1fr 1fr}
+  body{overflow:auto}
+  .topbar .case-title{display:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <b>2026 怀柔科学城 AI for Science · OPC 创新挑战赛</b>
+    <span>揭榜挂帅 · 拓尔思信息技术股份有限公司榜单</span>
+  </div>
+  <div class="case-title" id="caseTitle">正在加载预置案例…</div>
+  <div class="badge"><span class="dot"></span><span id="runBadge">离线回放</span></div>
+  <div class="clock" id="clock">00:00</div>
+</header>
+
+<div class="body">
+  <aside class="rail">
+    <nav class="acts" id="acts"></nav>
+    <div class="narration" id="narration"></div>
+  </aside>
+  <main class="stage" id="stage"></main>
+</div>
+
+<footer class="footer">
+  <button class="btn" id="prev">← 上一幕</button>
+  <button class="btn primary" id="next">下一幕 →</button>
+  <div class="dots" id="dots"></div>
+  <div class="timer">
+    <span>本幕 <b id="actTimer">00:00</b> / 建议 <b id="actBudget">00:00</b></span>
+    <span>总用时 <b id="totalTimer">00:00</b> / 7:20</span>
+  </div>
+  <button class="btn ghost" id="reset">重置计时</button>
+</footer>
+
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = n => Number(n ?? 0).toLocaleString("zh-CN");
+const pct = n => Math.round(Number(n ?? 0) * 100) + "%";
+const fmtT = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+const trunc = (s, n) => { s = String(s ?? ""); return s.length > n ? s.slice(0, n) + "…" : s; };
+const wrap = (s, n) => { const t = String(s ?? ""); const out = []; for (let i = 0; i < t.length && out.length < 3; i += n) out.push(t.slice(i, i + n)); return out; };
+
+const ACTS = [
+  { key: "clue", title: "线索接入", budget: 40,
+    say: d => `一条跨境冲突线索进来。系统先不选边，把它拆成 A/B 两条互斥说法；可用的材料是 ${num(d.corpus.docs)} 篇文档、${num(d.corpus.paras)} 个段落。`,
+    click: "停在左侧线索卡，读问题与两条说法；再扫一眼右侧来源结构。",
+    see: "原始线索、两条互斥说法、语料规模与来源分布",
+    point: "2.1 问题解析 / 2.2 证据召回" },
+  { key: "stages", title: "多智能体分工", budget: 100,
+    say: d => `同一批材料分给 ${d.stages.length} 个角色：辩护人 A、B 互相看不到对方；核查员只挑漏洞；仲裁者按固定规则裁决，而不是投票。`,
+    click: "依次点四栏里的角色卡，右侧展开该角色真实产出；重点点「仲裁者」和「审校员」。",
+    see: "四段流水线逐张点亮；点开卡后出现输入/输出摘要",
+    point: "3.1.1 多智能体协同" },
+  { key: "verify", title: "核验与冲突检测", budget: 70,
+    say: d => `核查员先问三个问题：口径可比吗？来源同源吗？缺了什么硬记录？本案例的「不可判定」，就是这三问答不上来。`,
+    click: "指着冲突点卡：并列理由、中间结论、重启条件；再指同源簇。",
+    see: "口径组、来源问题、缺失证据、越界、同源聚类",
+    point: "3.3 冲突消解 / 3.1.1" },
+  { key: "graph", title: "证据链图谱", budget: 100,
+    say: d => `把结论倒推成一张图：证据 → 说法 → 口径组 → 结论。绿色是支撑边，红色是冲突边；每条边都能回到段落。`,
+    click: "点一条红色证据，看它挂在哪个说法上；再点结论节点。",
+    see: "四层推理图、整链高亮、证据抽屉",
+    point: "3.1.2 三级溯源 / 3.1.3 推理轨迹" },
+  { key: "score", title: "可信度评分", budget: 70,
+    say: d => `置信度不是模型自评：来源可信 ${((d.score.conclusion.terms || {}).S_src ?? 0).toFixed(3)}、独立来源 ${((d.score.conclusion.terms || {}).S_indep ?? 0).toFixed(3)}、一致性、链条完整度四项加权，再乘风险系数 R 与未消解系数 U。`,
+    click: "指公式与逐项数值，让评委对照下方代入算式；再指审校风险与证据分档。",
+    see: "置信度环 + 逐项条形 + 可复算算式 + 风险项",
+    point: "3.2 可信度（可复算）" },
+  { key: "trace", title: "溯源与审计", budget: 60,
+    say: d => `最后两级溯源：证据跳到原文段落并高亮原句；审计日志把每次调用串成哈希链，改任何一条都会断链。`,
+    click: "点一条证据看原文；再点「校验」，然后「篡改一条再校验」。",
+    see: d => `原文高亮；${(d.audit.summary || {}).records || 0} 条记录校验通过 → 篡改后失败`,
+    point: "3.1.2 溯源 / 审计加分项" },
+];
+ACTS.forEach((a, i) => a.no = i + 1);
+
+const S = {
+  data: {}, idx: 0, actStart: 0, totalStart: 0,
+  loading: true, error: null, timer: null, tab: "support", evSel: null, gSel: null,
+};
+
+async function fetchJSON(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error(url + " -> HTTP " + r.status);
+  return r.json();
+}
+
+function railHTML() {
+  return ACTS.map((a, i) => `
+    <button class="actbtn ${i === S.idx ? "active" : ""}" data-go="${i}">
+      <span class="no">${a.no}</span>
+      <span class="tt">${a.title}</span>
+      <span class="tm">${fmtT(a.budget)}</span>
+    </button>`).join("");
+}
+
+function narrationHTML() {
+  const a = ACTS[S.idx];
+  const d = S.data;
+  let say = "预置数据未加载，本幕讲解词暂不可用。", point = a.point, see = a.see, click = a.click;
+  try { say = typeof a.say === "function" ? a.say(d) : a.say; } catch (e) {}
+  try { see = typeof a.see === "function" ? a.see(d) : a.see; } catch (e) {}
+  if (d.case && d.case.qid) point = a.point;
+  return `
+    <h3>第 ${a.no} 幕 · ${a.title}</h3>
+    <div class="nar-row"><span class="nar-key">说</span><span class="nar-txt">${esc(say)}</span></div>
+    <div class="nar-row"><span class="nar-key">点</span><span class="nar-txt small">${esc(click)}</span></div>
+    <div class="nar-row"><span class="nar-key">看</span><span class="nar-txt small">${esc(see)}</span></div>
+    <div class="nar-card"><b>对应评分点</b><div class="nar-txt small" style="margin-top:4px">${esc(point)}</div></div>
+    <div class="nar-card"><b>现场兜底</b><div class="nar-txt small" style="margin-top:4px">
+      页面空白或数据异常时：按 F5 刷新，仍不行就打开备用录屏（PPT 内嵌 2:30 主流程），口头按左侧讲解词继续。
+    </div>
+    <div class="hint">键盘 ← → 切幕 · 点击左侧幕次可直接跳转</div>`;
+}
+
+function go(i, keepTotal = true) {
+  S.idx = Math.max(0, Math.min(ACTS.length - 1, i));
+  S.actStart = Date.now();
+  S.evSel = null; S.gSel = null; S.tab = "support";
+  $("#acts").innerHTML = railHTML();
+  $("#narration").innerHTML = narrationHTML();
+  $("#actBudget").textContent = fmtT(ACTS[S.idx].budget);
+  $("#dots").innerHTML = ACTS.map((a, k) => `<button class="dotbtn ${k === S.idx ? "active" : ""}" data-go="${k}" title="${a.title}"></button>`).join("");
+  $("#prev").disabled = S.idx === 0;
+  $("#next").disabled = S.idx === ACTS.length - 1;
+  renderAct();
+  document.querySelectorAll("[data-go]").forEach(el => el.onclick = () => go(Number(el.dataset.go)));
+}
+
+function renderAct() {
+  const stage = $("#stage");
+  if (!S.data.case) {
+    stage.innerHTML = fallbackHTML();
+    return;
+  }
+  const d = S.data;
+  try {
+    if (S.idx === 0) renderClue(stage, d);
+    if (S.idx === 1) renderStages(stage, d);
+    if (S.idx === 2) renderVerify(stage, d);
+    if (S.idx === 3) renderGraph(stage, d);
+    if (S.idx === 4) renderScore(stage, d);
+    if (S.idx === 5) renderTrace(stage, d);
+  } catch (e) {
+    stage.innerHTML = `<div class="fallback"><h3>本幕渲染异常</h3>
+      <div>${esc(e.message || e)}</div>
+      <div class="hint">可直接跳到下一幕，或用 PPT 内的录屏继续；数据文件未受影响。</div></div>`;
+  }
+}
+
+function fallbackHTML() {
+  return `<div class="fallback">
+    <h3>预置数据未加载</h3>
+    <div>演示服务没有读到 <code>runs/</code> 与 <code>data/</code> 下的预置结果，或接口异常。</div>
+    <div style="margin-top:8px">现场按顺序检查：</div>
+    <ol style="margin:6px 0 0 18px;padding:0">
+      <li>确认启动窗口没有报错，地址是 <code>http://127.0.0.1:8789</code>。</li>
+      <li>确认仓库里有 <code>runs/boost-g2-s1</code> 与 <code>data/样例集-拓尔思-20261012</code>。</li>
+      <li>重启：双击 <code>demo.bat</code>，或执行 <code>python -m duozhi.demo</code>。</li>
+      <li>仍不行：切到 PPT 内嵌的 2:30 录屏，按左侧讲解词口述完成。</li>
+    </ol>
+    <div class="hint">${esc(S.error || "")}</div>
+  </div>`;
+}
+
+// ---------------------------------------------------------------- 第一幕
+function renderClue(stage, d) {
+  const c = d.case;
+  const docs = c.docs || [];
+  stage.innerHTML = `
+  <div class="act">
+    <div class="eyebrow">第 1 幕 · 线索接入</div>
+    <h2>先拆说法，再找证据</h2>
+    <div class="panel clue">
+      <div class="clue-label">原始线索 / 待核事项（回放自 ${esc(c.run)} · ${esc(c.qid)}）</div>
+      <div class="clue-q">${esc(c.question)}</div>
+      <div class="claims">
+        ${(c.claims || []).map((x, i) => `<div class="claim"><span class="chip ${i === 0 ? "red" : "teal"}">说法 ${esc(x.claim_id)}</span><div>${esc(x.text)}</div></div>`).join("")}
+      </div>
+      <div class="clue-note">同一事件、两条互斥主张。系统要回答的是「能否判定」，不是「谁更响」。</div>
+    </div>
+    <div class="statgrid">
+      <div class="stat"><div class="v">${num(c.corpus.docs)}<small>篇</small></div><div class="k">语料文档（本专题）</div></div>
+      <div class="stat"><div class="v">${num(c.corpus.paras)}<small>段</small></div><div class="k">可检索段落</div></div>
+      <div class="stat"><div class="v">${num(c.corpus.candidates)}<small>条</small></div><div class="k">本题候选事实</div></div>
+      <div class="stat"><div class="v">${num(c.corpus.clusters)}<small>簇</small></div><div class="k">同源簇（转载去重后）</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h3>来源结构 <small>本题实际引用到的文档，按来源可信度排序</small></h3>
+        <table><thead><tr><th>文档</th><th>时间</th><th>可信度</th></tr></thead><tbody>
+        ${docs.map(x => `<tr><td><div>${esc(trunc(x.title, 46))}</div><div class="url">${esc(trunc(x.url, 72))}</div></td>
+          <td class="mono">${esc(x.publish_time || "-")}</td><td class="mono">${x.cred == null ? "-" : Number(x.cred).toFixed(2)}</td></tr>`).join("") || `<tr><td colspan="3" class="muted">无来源明细</td></tr>`}
+        </tbody></table>
+      </div>
+      <div class="panel">
+        <h3>本案例的难点</h3>
+        <div class="list">
+          <div class="listitem"><b>单方口径</b>关键事实主要来自冲突双方各自的官方声明，缺少第三方记录。</div>
+          <div class="listitem"><b>相互指控</b>双方都给出具体时间点，但时间线互相矛盾，无法直接对齐。</div>
+          <div class="listitem"><b>同源转载</b>多家媒体转述同一通稿，看着「很多条」，独立来源却很少。</div>
+        </div>
+        <h3 style="margin-top:14px">系统承诺</h3>
+        <div class="taglist">
+          <span class="chip teal">段落级证据</span><span class="chip">结论可复算</span>
+          <span class="chip violet">冲突显式消解</span><span class="chip amber">审计可校验</span>
+        </div>
+        <div class="hint">点击右下角「下一幕」，或直接按 → 进入多智能体分工。</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ---------------------------------------------------------------- 第二幕
+function renderStages(stage, d) {
+  const phases = ["取证", "核验", "冲突检测", "结论"];
+  const st = d.stages;
+  stage.innerHTML = `
+  <div class="act">
+    <div class="eyebrow">第 2 幕 · 多智能体分工</div>
+    <h2>${st.length} 个角色，四段流水线</h2>
+    <div class="pipeline">
+      ${phases.map((p, pi) => `
+        <div class="phase">
+          <h4>${p}</h4>
+          ${st.filter(x => x.phase === p).map((x, i) => `
+            <div class="role" data-stage="${esc(x.id)}" style="animation-delay:${(pi * 4 + i) * 70}ms">
+              <div class="rname">${esc(x.role)} <span class="chip">${esc(x.tag)}</span></div>
+              <div class="rsum">${esc(x.summary || "")}</div>
+              <div class="rmeta">${esc(x.model || "规则")} · ${esc(x.usage || "")}</div>
+            </div>`).join("")}
+        </div>`).join("")}
+    </div>
+    <div class="panel detail" id="stageDetail"></div>
+    <div class="hint">提示：辩护人 A 与 B 使用独立上下文，彼此看不到对方的论证；第三方智能体只提供参考意见，不直接改结论。</div>
+  </div>`;
+  const show = (id) => {
+    const x = st.find(s => s.id === id);
+    if (!x) return;
+    document.querySelectorAll(".role").forEach(el => el.classList.toggle("active", el.dataset.stage === id));
+    const dts = (x.detail || []).filter(i => i && i.text);
+    $("#stageDetail").innerHTML = `
+      <div class="detail-head"><h3>${esc(x.role)}</h3><span class="chip">${esc(x.tag)}</span>
+        <span class="chip amber">${esc(x.usage || "缓存回放")}</span>
+        <span class="chip">${esc(x.model || "确定性规则")}</span></div>
+      <p class="summary">${esc(x.summary || "")}</p>
+      <div class="dl">${dts.map(i => `<dt>${esc(i.label)}</dt><dd>${esc(i.text)}</dd>`).join("")}</dl>`;
+  };
+  document.querySelectorAll(".role").forEach(el => el.onclick = () => show(el.dataset.stage));
+  const first = st.find(x => x.id === "arbiter") || st[0];
+  show(first.id);
+}
+
+// ---------------------------------------------------------------- 第三幕
+function renderVerify(stage, d) {
+  const st = d.stages;
+  const checker = st.find(x => x.id === "checker") || {};
+  const q = d.case;
+  const res = (d.score.resolution || [])[0] || {};
+  const clusters = (d.score.clusters || []).slice(0, 8);
+  const maxN = Math.max(1, ...clusters.map(x => x.n));
+  const miss = (d.score.resolution || [])[0] || {};
+  stage.innerHTML = `
+  <div class="act">
+    <div class="eyebrow">第 3 幕 · 核验与冲突检测</div>
+    <h2>先把「能不能判」说清楚</h2>
+    <div class="verdict">
+      <div class="big">并列 · 不可判定</div>
+      <div class="t">${esc(res.why_parallel || (d.score.conclusion || {}).calc || "两说均缺独立记录，按规则并列。")}</div>
+    </div>
+    <div class="grid3">
+      <div class="panel">
+        <h3>核查员发现 <small>只挑漏洞，不给结论</small></h3>
+        <div class="mini">
+          <div class="box"><div class="n">${(res.parallel_claims || []).length || q.claims.length}</div><div class="l">口径组</div></div>
+          <div class="box"><div class="n">${clusters.length}</div><div class="l">同源簇（前 8）</div></div>
+          <div class="box"><div class="n">${(res.reopen_if || []).length}</div><div class="l">重启条件</div></div>
+          <div class="box"><div class="n">${(d.score.risks || []).length}</div><div class="l">审校风险</div></div>
+        </div>
+        <div class="list" style="margin-top:12px">
+          <div class="listitem"><b>口径</b>${esc(trunc((res.conflict_point || ""), 96))}</div>
+          <div class="listitem"><b>中间结论</b>${esc(trunc((res.intermediate_conclusion || ""), 120))}</div>
+          <div class="listitem"><b>少数意见</b>${esc(trunc((res.minority_opinion || "无"), 120))}</div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>冲突点 <small>${esc((res.resolution_type || "并列") + " · " + (res.record_type || ""))}</small></h3>
+        ${(res.parallel_claims || []).map((x, i) => `
+          <div class="listitem" style="margin-bottom:8px">
+            <b>说法 ${esc(x.claim_id)}</b>${esc(x.text || "")}
+            <div class="hint">关键证据 ${esc((x.key_evidence || []).slice(0, 4).join("、"))}</div>
+          </div>`).join("") || `<div class="muted">无并列记录</div>`}
+        <h3 style="margin-top:12px">重启条件</h3>
+        <div class="list">${(res.reopen_if || []).map(x => `<div class="listitem">${esc(typeof x === "string" ? x : JSON.stringify(x))}</div>`).join("") || `<div class="muted">未给出</div>`}</div>
+      </div>
+      <div class="panel">
+        <h3>同源聚类 <small>同簇只算一个独立来源</small></h3>
+        ${clusters.map(x => `<div class="cluster"><span class="name mono">${esc(x.cluster)}</span>
+          <div class="bar"><i style="width:${Math.round(x.n / maxN * 100)}%"></i></div>
+          <span class="num">${x.n}</span></div>`).join("") || `<div class="muted">无聚类数据</div>`}
+        <div class="hint" style="margin-top:10px">同源簇越多、每簇条数越集中，说明「看起来很多条」其实是同一来源的转述。</div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h3>核查清单 <small>来自核查员真实输出</small></h3>
+      <div class="dl">
+        ${(checker.detail || []).map(i => `<dt>${esc(i.label)}</dt><dd>${esc(trunc(i.text, 260))}</dd>`).join("")}
+      </div>
+    </div>
+  </div>`;
+}
+
+// ---------------------------------------------------------------- 第四幕
+function renderGraph(stage, d) {
+  const g = d.graph;
+  if (!g.nodes || !g.nodes.length) {
+    stage.innerHTML = `<div class="fallback"><h3>推理图数据为空</h3><div>缺少 graph.json 或本题节点。</div></div>`;
+    return;
+  }
+  const ev = d.evidence.items;
+  const gy = buildGraph(g);
+  stage.innerHTML = `
+  <div class="act">
+    <div class="eyebrow">第 4 幕 · 证据链图谱</div>
+    <h2>结论是怎么被推出来的</h2>
+    <div class="graphwrap">
+      <div>
+        <svg id="graphSvg" viewBox="0 0 ${gy.W} ${gy.H}" role="img" aria-label="推理图">
+          <defs><linearGradient id="gline" x1="0" x2="1"><stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#2fd3a0"/></linearGradient></defs>
+          ${gy.edges}
+          ${gy.nodes}
+        </svg>
+        <div class="legend">
+          <span><i style="background:#2fd3a0"></i>支撑边</span>
+          <span><i style="background:#ff6b6b"></i>冲突边</span>
+          <span><i style="background:#41597c"></i>上下文边</span>
+          <span><i style="background:#4da3ff"></i>说法采纳</span>
+          <span>全图 ${num(g.stats.all_nodes)} 节点 / ${num(g.stats.all_edges)} 边；此处只展开本题支撑 ${g.stats.support} 与冲突 ${g.stats.conflict} 条，避免糊成一片</span>
+        </div>
+      </div>
+      <div class="panel graph-detail" id="graphDetail"></div>
+    </div>
+  </div>`;
+  const svg = $("#graphSvg");
+  const detail = (id) => {
+    const n = g.nodes.find(x => x.id === id);
+    if (!n) return;
+    S.gSel = id;
+    svg.querySelectorAll(".gnode").forEach(el => {
+      const on = el.dataset.id === id || gy.adj[id] && gy.adj[id].has(el.dataset.id);
+      el.classList.toggle("sel", el.dataset.id === id);
+      el.classList.toggle("dimmed", !on);
+    });
+    svg.querySelectorAll(".edge").forEach(el => {
+      const on = (el.dataset.from === id || el.dataset.to === id);
+      el.classList.toggle("dimmed", !on);
+    });
+    const item = n.type === "evidence" ? ev.find(x => x.para_id === n.para_id) : null;
+    const kind = { evidence: "证据", claim: "说法", intermediate: "口径组中间结论", conclusion: "最终结论" }[n.type] || n.type;
+    detail.innerHTML = `
+      <h3>${esc(kind)}</h3>
+      <div class="taglist" style="margin-bottom:8px">
+        ${n.status ? `<span class="chip ${n.status === "parallel" ? "amber" : "teal"}">${esc(n.status)}</span>` : ""}
+        ${n.confidence != null ? `<span class="chip">置信度 ${Number(n.confidence).toFixed(2)}</span>` : ""}
+        ${item && item.score != null ? `<span class="chip ${item.tier === "高" ? "teal" : "amber"}">证据分 ${Number(item.score).toFixed(2)} · ${esc(item.tier || "")}</span>` : ""}
+      </div>
+      <div class="quote" style="margin-bottom:10px">${esc(n.label || "")}</div>
+      ${item ? `
+        <div class="dl">
+          <dt>段落</dt><dd class="mono">${esc(item.para_id)}</dt>
+          <dt>来源</dt><dd>${esc(item.doc.title || "")}</dd>
+          <dt>等级</dt><dd>${esc(item.source_level || "-")} · 可信度 ${item.credibility == null ? "-" : Number(item.credibility).toFixed(2)}</dd>
+          <dt>同源簇</dt><dd class="mono">${esc(item.cluster || "-")}</dd>
+          <dt>原文引文</dt><dd>${esc(trunc(item.quote || "", 220))}</dd>
+        </div>` : ""}
+      <div class="hint">点其他节点可继续下钻；绿色支撑、红色冲突。</div>`;
+  };
+  svg.querySelectorAll(".gnode").forEach(el => el.onclick = () => detail(el.dataset.id));
+  const start = gy.defEvidence || (g.nodes.find(x => x.type === "evidence") || {}).id;
+  if (start) detail(start);
+}
+
+function buildGraph(g) {
+  const W = 1160, H = 640;
+  const evNodes = g.nodes.filter(n => n.type === "evidence");
+  const supSet = new Set(g.side.support || []), conSet = new Set(g.side.conflict || []);
+  const ordered = [...evNodes].sort((a, b) => {
+    const rank = n => (supSet.has(n.para_id) && conSet.has(n.para_id)) ? 1 : (supSet.has(n.para_id) ? 0 : 2);
+    return rank(a) - rank(b);
+  });
+  const claims = g.nodes.filter(n => n.type === "claim");
+  const inter = g.nodes.find(n => n.type === "intermediate");
+  const concl = g.nodes.find(n => n.type === "conclusion");
+  const step = Math.min(34, (H - 90) / Math.max(1, ordered.length));
+  const evY = {};
+  ordered.forEach((n, i) => { evY[n.id] = 40 + i * step; });
+  const evH = Math.min(38, step - 4);
+  const nSup = ordered.filter(n => supSet.has(n.para_id) && !conSet.has(n.para_id)).length;
+  const supCenter = H / 2 - 70, conCenter = H / 2 + 120;
+  const claimY = {};
+  claims.forEach((n, i) => { claimY[n.id] = i === 0 ? supCenter - 40 : conCenter - 40; });
+  const X = { ev: 26, claim: 420, inter: 700, concl: 940 };
+  const WW = { ev: 330, claim: 230, inter: 220, concl: 236 };
+  const idOf = pid => evNodes.find(n => n.para_id === pid)?.id;
+
+  const edgeLines = [];
+  const adj = {};
+  const add = (a, b) => { (adj[a] = adj[a] || new Set()).add(b); (adj[b] = adj[b] || new Set()).add(a); };
+  for (const e of g.edges) {
+    if (e.from === g.nodes.find(n => n.type === "question")?.id) continue;
+    // 证据→说法
+    const from = evY[e.from] != null ? e.from : null;
+    const toClaim = e.to.endsWith("/A") || e.to.endsWith("/B");
+    const fromClaim = e.from.endsWith("/A") || e.from.endsWith("/B");
+    let x1, y1, x2, y2;
+    if (from && toClaim) { x1 = X.ev + WW.ev; y1 = evY[e.from] + evH / 2; x2 = X.claim; y2 = (claimY[e.to] || H / 2) + 48; }
+    else if (fromClaim && e.to.endsWith("/G1")) { x1 = X.claim + WW.claim; y1 = (claimY[e.from] || H / 2) + 48; x2 = X.inter; y2 = H / 2 + 10; }
+    else if (e.from.endsWith("/G1") && e.to.endsWith("/C")) { x1 = X.inter + WW.inter; y1 = H / 2 + 10; x2 = X.concl; y2 = H / 2 + 10; }
+    else continue;
+    add(e.from, e.to);
+    const cls = e.type === "asserts" ? "asserts" : e.type === "refutes" ? "refutes" : e.type === "adopted" ? "adopted" : e.type === "supports_conclusion" ? "supports_conclusion" : "";
+    edgeLines.push(`<path class="edge ${cls}" data-from="${esc(e.from)}" data-to="${esc(e.to)}" d="M ${x1} ${y1} C ${x1 + 70} ${y1}, ${x2 - 70} ${y2}, ${x2} ${y2}"/>`);
+  }
+
+  const textLines = (label, max, size) => wrap(label, max).map((line, i) => `<tspan x="12" dy="${i === 0 ? 0 : size * 1.25}">${esc(line)}</tspan>`).join("");
+  const nodeSVG = (n, x, y, w, h, cls, maxChars, size) => {
+    const lines = wrap(n.label, maxChars);
+    const lh = size * 1.25;
+    const ty = y + Math.max(16, h / 2 - (lines.length - 1) * lh / 2 + 4);
+    const sub = n.confidence != null ? String(Number(n.confidence).toFixed(2)) : "";
+    return `<g class="gnode ${cls}" data-id="${esc(n.id)}">
+      <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>
+      <text x="${x}" y="${ty}"><tspan x="${x + 12}">${lines.map(l => esc(l)).join("</tspan><tspan x=\"" + (x + 12) + "\" dy=\"" + lh + "\">")}</tspan></text>
+      ${sub ? `<text class="sub" x="${x + w - 10}" y="${y + 15}" text-anchor="end">${esc(sub)}</text>` : ""}
+    </g>`;
+  };
+  const parts = [];
+  ordered.forEach(n => {
+    const cls = "ev " + (supSet.has(n.para_id) && conSet.has(n.para_id) ? "both" : supSet.has(n.para_id) ? "support" : "conflict");
+    parts.push(nodeSVG(n, X.ev, evY[n.id], WW.ev, evH, cls, 30, 12));
+  });
+  claims.forEach(n => parts.push(nodeSVG(n, X.claim, claimY[n.id], WW.claim, 66, "", 14, 12.5)));
+  if (inter) parts.push(nodeSVG(inter, X.inter, H / 2 - 46, WW.inter, 96, "", 14, 12.5));
+  if (concl) parts.push(nodeSVG(concl, X.concl, H / 2 - 64, WW.concl, 128, "", 17, 12.5));
+  return {
+    W, H, nodes: parts.join(""), edges: edgeLines.join(""), adj,
+    defEvidence: (ordered.find(n => conSet.has(n.para_id)) || ordered[0] || {}).id,
+  };
+}
+
+// ---------------------------------------------------------------- 第五幕
+function renderScore(stage, d) {
+  const sc = d.score.conclusion || {};
+  const t = sc.terms || {};
+  const score = Number(sc.score ?? 0);
+  const circ = 2 * Math.PI * 78;
+  const terms = [
+    ["S_src", "来源可信度", t.S_src],
+    ["S_indep", "独立来源数", t.S_indep, t.n_independent_sources ? `${t.n_independent_sources} 个独立来源` : ""],
+    ["S_consist", "结论一致性", t.S_consist, t.unresolved_conflict_groups ? `${t.unresolved_conflict_groups} 组未消解` : "已消解"],
+    ["S_chain", "证据链完整度", t.S_chain, t.chain_steps ? `${t.chain_steps_with_evidence}/${t.chain_steps} 步有证据` : ""],
+  ];
+  const tiers = d.score.tiers || {};
+  const risks = d.score.risks || [];
+  stage.innerHTML = `
+  <div class="act">
+    <div class="eyebrow">第 5 幕 · 可信度评分</div>
+    <h2>每一分都能复算</h2>
+    <div class="scoregrid">
+      <div class="panel">
+        <svg class="ring" viewBox="0 0 190 190" width="220" height="220">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#2fd3a0"/></linearGradient></defs>
+          <circle class="bg" cx="95" cy="95" r="78"></circle>
+          <circle class="fg" cx="95" cy="95" r="78" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${(circ * (1 - score)).toFixed(1)}"></circle>
+          <text class="ringtext" x="95" y="92" text-anchor="middle">${score.toFixed(3)}</text>
+          <text class="ringsub" x="95" y="116" text-anchor="middle">置信度 · ${esc(sc.tier || "-")}档</text>
+        </svg>
+        <div class="calc" style="margin-top:10px">${esc(sc.formula || "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U")}</div>
+        <div class="hint">计算式：${esc(sc.calc || "-")}</div>
+      </div>
+      <div class="panel">
+        <h3>四项加权 <small>单列数值乘以权重后再相加</small></h3>
+        ${terms.map(([k, name, v, note]) => `
+          <div class="term">
+            <div class="lab">${k}<small>${esc(name)}${note ? " · " + esc(note) : ""}</small></div>
+            <div class="bar"><i style="width:${Math.max(2, Math.round(Number(v ?? 0) * 100))}%;background:${k === "S_consist" ? "linear-gradient(90deg,#8a6a1f,#ffc857)" : "linear-gradient(90deg,#2f6fa8,#4da3ff)"}"></i></div>
+            <div class="val">${Number(v ?? 0).toFixed(3)}</div>
+          </div>`).join("")}
+        <div class="term" style="margin-top:12px">
+          <div class="lab">R · U<small>风险系数 / 未消解系数</small></div>
+          <div class="bar"><i style="width:${Math.round(Number(t.R ?? 0) * 100)}%;background:linear-gradient(90deg,#5a3f8f,#a78bfa)"></i></div>
+          <div class="val">${Number(t.R ?? 0).toFixed(3)} × ${Number(t.U ?? 0).toFixed(2)}</div>
+        </div>
+        <div class="hint">加权基础分 B = ${Number(t.B ?? 0).toFixed(3)}；乘 R 与 U 后得到 ${score.toFixed(3)}。审校员每指出一项风险，就乘一次系数。</div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel">
+        <h3>审校风险 <small>直接进入 R 系数</small></h3>
+        ${risks.map(r => `<div class="risk"><span class="chip ${r.severity === "high" ? "red" : r.severity === "medium" ? "amber" : ""} sev">${esc(r.code || "")} · ${esc(r.severity || "")}</span><div>${esc(r.why || "")}</div></div>`).join("") || `<div class="muted">本次运行无审校风险</div>`}
+      </div>
+      <div class="panel">
+        <h3>证据置信度分布 <small>已入选证据的分数分档</small></h3>
+        <div class="tierrow">
+          <div class="tier"><b>${num(tiers["高"] || 0)}</b><span>高（≥0.8）</span></div>
+          <div class="tier"><b>${num(tiers["中"] || 0)}</b><span>中（0.5–0.8）</span></div>
+          <div class="tier"><b>${num(tiers["低"] || 0)}</b><span>低（&lt;0.5）</span></div>
+        </div>
+        <div class="hint">证据分 = 0.4×来源可信度 + 0.4×来源等级权重 + 0.2×陈述强度；每个证据的代入式可在第六幕逐条查看。</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ---------------------------------------------------------------- 第六幕
+function renderTrace(stage, d) {
+  const items = d.evidence.items;
+  const a = d.audit || {}, s = a.summary || {};
+  const ck = d.selfcheck || {};
+  stage.innerHTML = `
+  <div class="act">
+    <div class="eyebrow">第 6 幕 · 溯源与审计</div>
+    <h2>从证据回到原句，从日志验证未被改动</h2>
+    <div class="tracegrid">
+      <div class="panel">
+        <h3>证据清单 <small>${items.length} 条（支撑 ${(d.evidence.counts.support || 0)} / 冲突 ${(d.evidence.counts.conflict || 0)}）</small></h3>
+        <div class="tabs">
+          <button class="btn ${S.tab === "support" ? "primary" : "ghost"}" data-tab="support">支撑</button>
+          <button class="btn ${S.tab === "conflict" ? "primary" : "ghost"}" data-tab="conflict">冲突</button>
+        </div>
+        <div class="evlist" id="evlist"></div>
+      </div>
+      <div class="stack">
+        <div class="panel" id="srcPanel"></div>
+        <div class="panel">
+          <h3>审计哈希链 <small>改一条就断链</small></h3>
+          <div class="auditrow">
+            <div class="auditbox"><div class="n">${num(s.records || 0)}</div><div class="l">链上记录</div></div>
+            <div class="auditbox"><div class="n">${num(s.agent_calls || 0)}</div><div class="l">智能体调用</div></div>
+            <div class="auditbox"><div class="n ${a.ok ? "ok" : "bad"}">${a.ok ? "通过" : "失败"}</div><div class="l">当前校验</div></div>
+          </div>
+          <div class="hint mono" style="margin-bottom:8px">链头 ${esc((s.head || "").slice(0, 32))}… · ${esc(s.algo || "")}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn primary" id="verifyAudit">校验审计链</button>
+            <button class="btn danger" id="tamperAudit">篡改一条再校验</button>
+            <a class="btn ghost" href="/api/export" download style="text-decoration:none">导出证据链 JSON</a>
+          </div>
+          <div id="auditResult"></div>
+        </div>
+        <div class="panel">
+          <h3>交卷自检 <small>字段 / 引文定位 / 支撑证据</small></h3>
+          <div class="kvline"><b class="${ck.ok ? "ok" : "bad"}">${ck.ok ? "全部通过" : ck.ok === false ? "有问题" : "未执行"}</b>
+            <span class="dim">错误 ${(ck.errors || []).length} 项 · 提醒 ${(ck.warnings || []).length} 项</span></div>
+          ${(ck.errors || []).length ? `<ul class="problems">${ck.errors.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<div class="hint">文件齐全、字段与样例一致、quote 可逐字定位、每题有支撑证据。</div>`}
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  const paintList = () => {
+    const list = items.filter(x => x.side === S.tab || (S.tab === "conflict" && x.side === "both"));
+    $("#evlist").innerHTML = list.map((x, i) => `
+      <div class="evitem ${x.para_id === S.evSel ? "active" : ""}" data-pid="${esc(x.para_id)}">
+        <div class="top"><span class="chip ${x.side === "support" ? "teal" : "red"}">${x.side === "support" ? "支撑" : "冲突"}</span>
+          <span class="chip">${esc(trunc(x.source_level || "-", 10))}</span>
+          ${x.score != null ? `<span class="chip">${Number(x.score).toFixed(2)} · ${esc(x.tier || "")}</span>` : ""}</div>
+        <div class="txt">${esc(x.fact_des || x.quote || "")}</div>
+      </div>`).join("") || `<div class="muted">本类暂无证据</div>`;
+    $("#evlist").querySelectorAll(".evitem").forEach(el => el.onclick = () => { S.evSel = el.dataset.pid; paintList(); paintSource(); });
+  };
+  const paintSource = () => {
+    const x = items.find(i => i.para_id === S.evSel) || items.find(i => i.side === S.tab) || items[0];
+    if (!x) { $("#srcPanel").innerHTML = `<h3>原文定位</h3><div class="muted">无证据</div>`; return; }
+    S.evSel = x.para_id;
+    const doc = x.doc || {};
+    let content = doc.content || "";
+    let st = x.char_start, en = x.char_end;
+    if ((st == null || en == null) && x.quote) { const k = content.indexOf(x.quote); if (k >= 0) { st = k; en = k + x.quote.length; } }
+    let snippet = content, offset = 0;
+    if (st != null && en != null) {
+      const para = (doc.paras || []).find(p => p[0] === x.para_id);
+      const ps = para ? para[1] : Math.max(0, st - 260);
+      const pe = para ? para[2] : Math.min(content.length, en + 260);
+      snippet = content.slice(ps, pe);
+      offset = ps;
+    }
+    const q0 = (st != null ? st - offset : -1), q1 = (en != null ? en - offset : -1);
+    let html;
+    if (q0 >= 0 && q1 > q0) html = esc(snippet.slice(0, q0)) + "<mark>" + esc(snippet.slice(q0, q1)) + "</mark>" + esc(snippet.slice(q1));
+    else html = esc(snippet);
+    $("#srcPanel").innerHTML = `
+      <h3>原文定位 <small>来源等级 ${esc(x.source_level || "-")} · 证据分 ${x.score == null ? "-" : Number(x.score).toFixed(2)}</small></h3>
+      <div class="dochead"><div class="t">${esc(doc.title || "未知来源")}</div>
+        <div class="m">${esc(doc.publish_time || "")} · 可信度 ${doc.cred == null ? "-" : Number(doc.cred).toFixed(2)} · 段落 ${esc(x.para_id)}</div>
+        <div class="m">${esc(doc.url || "")}</div></div>
+      <div class="srctext">${html}</div>
+      <div class="dl" style="margin-top:10px">
+        <dt>系统理解</dt><dd>${esc(x.fact_des || "")}</dd>
+        <dt>原句引文</dt><dd>${esc(x.quote || "")}</dd>
+        ${x.calc ? `<dt>证据分算法</dt><dd class="mono">${esc(x.calc)}</dd>` : ""}
+        ${x.resolution_type ? `<dt>冲突处理</dt><dd>${esc(x.resolution_type)}</dd>` : ""}
+      </div>`;
+  };
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; S.evSel = null; renderTrace(stage, d); });
+  paintList(); paintSource();
+
+  const showAudit = (title, ok, problems, extra = "") => {
+    $("#auditResult").innerHTML = `<div class="listitem" style="margin-top:10px">
+      <b class="${ok ? "ok" : "bad"}">${esc(title)}：${ok ? "通过" : "未通过"}</b>${esc(extra)}
+      ${problems && problems.length ? `<ul class="problems">${problems.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div>`;
+  };
+  $("#verifyAudit").onclick = async () => {
+    const btn = $("#verifyAudit"); btn.disabled = true;
+    try {
+      const r = await fetchJSON("/api/audit");
+      showAudit("原目录校验", r.ok, r.problems, ` · ${r.summary.records} 条记录 · ${r.summary.agent_calls} 次调用`);
+    } catch (e) { showAudit("原目录校验", false, [String(e)]); }
+    btn.disabled = false;
+  };
+  $("#tamperAudit").onclick = async () => {
+    const btn = $("#tamperAudit"); btn.disabled = true;
+    $("#auditResult").innerHTML = `<div class="hint" style="margin-top:10px">正在复制一份日志并改动第 … 条，重新校验…</div>`;
+    try {
+      const r = await fetchJSON("/api/audit/tamper");
+      showAudit("篡改后校验", r.ok_after, r.problems,
+        ` · 改动第 ${r.changed_seq} 条（${r.changed_kind}），${r.elapsed_ms} ms 内定位`);
+    } catch (e) { showAudit("篡改后校验", false, [String(e)]); }
+    btn.disabled = false;
+  };
+}
+
+// ---------------------------------------------------------------- 启动与计时
+function tick() {
+  const now = Date.now();
+  $("#clock").textContent = new Date().toTimeString().slice(0, 8);
+  const ae = Math.floor((now - S.actStart) / 1000);
+  const te = Math.floor((now - S.totalStart) / 1000);
+  $("#actTimer").textContent = fmtT(ae);
+  $("#totalTimer").textContent = fmtT(te);
+  const over = ae > ACTS[S.idx].budget;
+  $("#actTimer").classList.toggle("over", over);
+}
+
+async function boot() {
+  $("#acts").innerHTML = railHTML();
+  $("#dots").innerHTML = ACTS.map((a, k) => `<button class="dotbtn ${k === 0 ? "active" : ""}" data-go="${k}"></button>`).join("");
+  try {
+    const [c, st, g, sc, ev, au, ck] = await Promise.all([
+      fetchJSON("/api/case"), fetchJSON("/api/stages"), fetchJSON("/api/graph"),
+      fetchJSON("/api/score"), fetchJSON("/api/evidence"), fetchJSON("/api/audit"), fetchJSON("/api/selfcheck"),
+    ]);
+    S.data = { case: c, stages: st.stages, graph: g, score: sc, evidence: ev, audit: au, selfcheck: ck };
+    $("#caseTitle").textContent = `${c.topic} · ${c.qid} · ${c.question}`;
+    $("#runBadge").textContent = `离线回放 · ${c.run} · 0 次实时调用`;
+  } catch (e) {
+    S.error = String(e);
+    S.data = {};
+  }
+  S.loading = false;
+  S.totalStart = Date.now();
+  S.actStart = Date.now();
+  go(0);
+  setInterval(tick, 250);
+  tick();
+}
+
+$("#prev").onclick = () => go(S.idx - 1);
+$("#next").onclick = () => go(S.idx + 1);
+$("#reset").onclick = () => { S.totalStart = Date.now(); S.actStart = Date.now(); tick(); };
+document.addEventListener("keydown", e => {
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(S.idx + 1); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(S.idx - 1); }
+});
+boot();
+</script>
+</body>
+</html>
