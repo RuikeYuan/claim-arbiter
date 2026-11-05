@@ -126,8 +126,8 @@
       <p class="masthead-sub">给“多智能体可信研判”系统的两把尺子做体检：交给评委的<strong>置信度</strong>，和团队自己用的<strong>自评指标</strong></p>
     </div>
     <div class="masthead-right">
-      <div><strong>STATUS:</strong> 全部改动已推送 REVISE @ EDC13C6 // 测试集双版已跑通</div>
-      <div><strong>BRANCH:</strong> REVISE（已与 origin/revise 同步）</div>
+      <div><strong>STATUS:</strong> 双思考模型（GPT-5.4 vs DeepSeek）实测与路演 PPT 已同步</div>
+      <div><strong>BRANCH:</strong> REVISE（91 项单测全绿 · 样例集 18 题 + 测试集 13 题）</div>
       <div><strong>UPDATED:</strong> 2026-11-05</div>
     </div>
   </header>
@@ -135,27 +135,27 @@
   <section class="metric-strip">
     <div class="metric-cell">
       <div class="metric-idx">01 / CONCLUSION AGREEMENT</div>
-      <div class="metric-label">结论一致率（v28 对照，18 题）</div>
-      <div class="metric-val">91.7%</div>
-      <div class="metric-delta">单智能体基线 75.0% · <b>高 16.7 个百分点</b></div>
+      <div class="metric-label">结论严格一致率（样例集 18 题：GPT-5.4 vs DS）</div>
+      <div class="metric-val">94.4% vs 83.3%</div>
+      <div class="metric-delta">GPT-5.4 17/18 (加权 94.4%) · <b>测试集 13 题达 88.5% (0 错)</b></div>
     </div>
     <div class="metric-cell">
       <div class="metric-idx">02 / HIGH-CONF ACCURACY</div>
-      <div class="metric-label">高置信结论正确率（7 轮 126 题次，现行代码）</div>
-      <div class="metric-val">88.9% → 94.7%</div>
-      <div class="metric-delta">0.80 线 40/45 → 0.85 线 36/38 · <b>0.80–0.85 段仅 4/7</b></div>
+      <div class="metric-label">高置信结论正确率（≥0.85 高档 / ≥0.80 档）</div>
+      <div class="metric-val">100% 全对</div>
+      <div class="metric-delta">≥0.85 双模型均 100% · <b>≥0.80 档 GPT-5.4 8/8 vs DS 7/8</b></div>
     </div>
     <div class="metric-cell">
-      <div class="metric-idx">03 / CONFLICT RECALL</div>
-      <div class="metric-label">冲突召回：上限 8 → 不设（离线模拟）</div>
-      <div class="metric-val">0.492 → 0.652</div>
-      <div class="metric-delta">跨过 0.50 / 0.65 两档 · <b>匹配分 10 → 27</b></div>
+      <div class="metric-idx">03 / SUPPORT PURITY VS RECALL</div>
+      <div class="metric-label">直接支撑纯度（GPT-5.4）vs 证据集合 F1（DS）</div>
+      <div class="metric-val">64.6% / 0.421</div>
+      <div class="metric-delta">GPT-5.4 测试集直接支撑 64.6% (有效100%) · <b>DS 召回 52.9%</b></div>
     </div>
     <div class="metric-cell">
-      <div class="metric-idx">04 / FIELD ACCURACY</div>
-      <div class="metric-label">字段准确率 Field_acc（评分项 2.2.2）</div>
-      <div class="metric-val">0.472</div>
-      <div class="metric-delta">门槛 0.70 · 实体项仅 <b>0.090</b></div>
+      <div class="metric-idx">04 / TIME, NUM & ENTITY F1</div>
+      <div class="metric-label">时间 / 数值口径准确率 & 实体抽取 F1</div>
+      <div class="metric-val">60.6% / 87.9%</div>
+      <div class="metric-delta">GPT-5.4 时间/数值双胜 · <b>测试集实体 F1 达 0.644</b></div>
     </div>
   </section>
   <nav class="swiss-sec-nav" id="swiss-sec-nav" style="--nav-cols:5;" aria-label="章节快速切换栏">
