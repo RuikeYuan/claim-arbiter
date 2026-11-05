@@ -82,8 +82,9 @@ W = {"S_src": 0.35, "S_indep": 0.25, "S_consist": 0.20, "S_chain": 0.20}
 # 存在未消解冲突组（并列/不可判定）时结论整体打折，避免未定论题因支撑证据多而进入高档（qzp-v28 第 8 节）；
 # DUOZHI_CONF_UNRESOLVED_CAP=0 关闭
 UNRESOLVED_FACTOR = 0.85 if os.getenv("DUOZHI_CONF_UNRESOLVED_CAP", "1") != "0" else 1.0
-# 结论"高"档分数线 0.85（证据自身的分档仍按 tier() 的 0.8）：本地样例集 7 轮 126 个题次复算，C 在 0.80–0.85 的结论
-# 只对 3/7，0.85 以上 39/40；留一专题交叉验证（分数线只用其余专题选）合计 40/41。DUOZHI_CONF_HIGH_THRESHOLD 可调
+# 结论"高"档分数线 0.85（证据自身的分档仍按 tier() 的 0.8）：本地样例集 7 轮 126 个题次按现行代码逐条重算，C 在
+# 0.80–0.85 的结论只对 4/7（0.70–0.80 段为 23/27），≥0.85 且独立来源 ≥2 的为 36/38（0.80 线下为 40/45）；
+# 留一专题交叉验证（分数线只用其余专题选）合计 37/39。见 tools/conf_offline_eval.py。DUOZHI_CONF_HIGH_THRESHOLD 可调
 HIGH_THRESHOLD = float(os.getenv("DUOZHI_CONF_HIGH_THRESHOLD", "0.85"))
 # "高"档另需至少 2 个独立来源：S_consist、S_chain 在没有并列时几乎恒为 1，单条"官方程序记录"证据即可算到 0.875；
 # 与因果"强"档的独立来源要求一致。审校高风险（×0.6）已使 C ≤ 0.6，不必另设条件。DUOZHI_CONF_HIGH_MIN_INDEP=0 关闭
