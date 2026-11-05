@@ -172,7 +172,7 @@ def _verify_loc_in_quote(loc: str, quote: str) -> str:
     return cleaned.strip("；;、，, ")
 
 
-def _split_subject(raw: str) -> Tuple[str, str]:
+def _split_subject(raw: str) -> tuple[str, str]:
     """「主体（XX转述）」→ (主体, 转述渠道)；若为「网站（转述XX）」则不剥离括号"""
     txt = (raw or "").strip()
     m = _PAREN_TAIL.match(txt)
@@ -804,23 +804,53 @@ class TopicRun:
                 - (0.0 if gate_ok(p) else 1.0)
             )
 
-        def pick(pids, cap, per_cluster=1, core_per_cluster=None):
-            """按 rank_score 排序，每个同源簇最多留 per_cluster 条；core_per_cluster 给挑选员标为 core 的证据单独放宽"""
+        # 自适应证据选择上限：根据断言复杂度与高质量独立簇数量动态调整
+        # 避免简单问题固定塞满 8 条稀释精确率（2.4.2 / 2.5.2），也避免复杂争议因 8 条硬截断丢失召回率（2.4.1 / 2.5.1）
+        claims = next((p.get("claims", []) for p in self.trace.get("parse", []) if p.get("question_id") == qid), [])
+        is_parallel = bool(any(d.get("parallel") for d in arbiter.get("decisions", []))) or any(
+            w in concl for w in ("并列", "不可判定", "并存", "尚待")
+        )
+
+        sup_clusters = {by_pid[p]["cluster"] for p in sup if p in by_pid}
+        conf_pids_raw = [c["para_id"] for c in conf if c["para_id"] in by_pid]
+        conf_clusters = {by_pid[p]["cluster"] for p in conf_pids_raw}
+
+        adaptive_on = os.getenv("DUOZHI_ADAPTIVE_CAP", "1") != "0"
+        if adaptive_on:
+            n_clm = max(2, len(claims))
+            # 支撑侧：每个主要断言预留 2-3 条支撑，多断言/并列争议适当放宽；同时结合实际独立簇丰富度
+            base_sup = max(3, n_clm * 2 + (2 if is_parallel else 1))
+            sup_max = min(12, max(base_sup, min(len(sup_clusters) * 2, 10)))
+
+            # 冲突侧：并列或双方各执一词时需要更多冲突证据展现分歧；单方确定的问题则精炼呈现被排除论据
+            base_conf = max(3, n_clm * 2 if is_parallel else 4)
+            conf_max = min(12, max(base_conf, min(len(conf_clusters) * 2, 10)))
+        else:
+            sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "8"))
+            conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
+
+        def pick(pids, cap, per_cluster=1, core_per_cluster=None, min_score_ratio=0.50):
+            """按 rank_score 排序，每个同源簇最多留 per_cluster 条；core 优先；边际弱证据自然截断"""
             pids = sorted(pids, key=lambda p: -rank_score(p))
+            if not pids:
+                return []
+            top_s = rank_score(pids[0])
             out, seen = [], {}
             for p in pids:
+                # 超过保底 3 条后，若非 core 核心证据且得分相比最高分跌幅过大（<50%），自然截断不强行灌水
+                if adaptive_on and len(out) >= 3 and items.get(p, {}).get("weight") != "core" and top_s > 0:
+                    if rank_score(p) < top_s * min_score_ratio:
+                        break
                 cl = by_pid[p]["cluster"]
-                lim = core_per_cluster if core_per_cluster and items[p].get("weight") == "core" else per_cluster
+                lim = core_per_cluster if core_per_cluster and items.get(p, {}).get("weight") == "core" else per_cluster
                 if seen.get(cl, 0) >= lim:
                     continue
                 seen[cl] = seen.get(cl, 0) + 1
                 out.append(p)
-            return out[:cap]
+                if len(out) >= cap:
+                    break
+            return out
 
-        # 默认采用 C 组参数（qzp-v28 第 8 节提议）：支撑上限 8、core 每簇 2、关精选员。样例集冲突召回 0.488→0.534，
-        # 练习集有效冲突证据 34→42 条（冲突有效率 72%→65%，仍高于 55%）
-        sup_max = int(os.getenv("DUOZHI_SELECT_SUP_MAX", "8"))
-        conf_max = int(os.getenv("DUOZHI_SELECT_CONF_MAX", "8"))
         conf_pc = int(os.getenv("DUOZHI_CONF_PER_CLUSTER", "2"))
         if os.getenv("DUOZHI_SUP_ONLY_CORE", "1") != "0":
             sup_cores = [p for p in sup if items[p].get("weight") == "core"]
@@ -832,9 +862,10 @@ class TopicRun:
         # core 支撑证据每簇可留几条；设 1 恢复原行为
         sup_core_pc = int(os.getenv("DUOZHI_SUP_CORE_PER_CLUSTER", "2"))
         sup_sel = pick(sup, sup_max, core_per_cluster=sup_core_pc if sup_core_pc > 1 else None)
-        # 同源簇每簇只留 1 条时凑不满上限：允许每簇再留 1 条补足（同一权威通稿的不同段落、或参考答案在同簇选了 2 条）
-        if len(sup_sel) < sup_max and os.getenv("DUOZHI_SUP_FILL", "1") != "0":
-            sup_sel += [p for p in pick(sup, sup_max, per_cluster=2) if p not in sup_sel][: sup_max - len(sup_sel)]
+        # 保底补足：若有效支撑不足保底（自适应模式保底 3 条，否则为 sup_max），允许同簇再留 1 条补足
+        min_floor = 3 if adaptive_on else sup_max
+        if len(sup_sel) < min_floor and os.getenv("DUOZHI_SUP_FILL", "1") != "0":
+            sup_sel += [p for p in pick(sup, min_floor, per_cluster=2) if p not in sup_sel][: min_floor - len(sup_sel)]
         # 冲突一侧：同一冲突说法常被多家媒体分别报道，参考答案会分别列出，所以同源簇允许多留一条、上限放宽
         conf_ids = pick(
             [c["para_id"] for c in conf if c["para_id"] not in sup_sel or c.get("label") == "both"], conf_max, conf_pc

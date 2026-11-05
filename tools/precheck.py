@@ -76,11 +76,12 @@ def check(topic_dir: Path, sub_dir: Path) -> list[dict]:
                 )
             # 5 字段
             arg = e.get("argument") or {}
+            title = docs.get(key[0], {}).get("title", "") or ""
             for f in ("主体", "地点"):
                 v = str(arg.get(f, "")).strip()
                 if v in PLACEHOLDER:
                     problems.append({"level": "WARN", "code": "PLACEHOLDER", "detail": f"{key[1]} 的 {f} 是占位符「{v}」"})
-                elif v and quote and v not in quote and v not in span:
+                elif v and quote and v not in quote and v not in span and v not in title:
                     problems.append({"level": "WARN", "code": "FIELD_NOT_IN_QUOTE", "detail": f"{key[1]} 的 {f}「{v}」不在原文里"})
 
     # 3 & 4 结论

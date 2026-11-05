@@ -97,7 +97,7 @@ python -m duozhi.audit runs/<运行>/<专题>    # 校验审计哈希链与输�
 
 见 [docs/部署说明.md](docs/部署说明.md)：现场演示用 Windows 原生（`console.bat`），服务器部署用 Docker（`docker compose up -d --build`，必须设置访问密码 `DUOZHI_CONSOLE_PASSWORD`）。
 
-## 可视化面板
+## 可视化与全景看板
 
 ```bash
 python -m duozhi.viz <样例集或测试集根目录> <运行输出根目录>    # 生成 <运行输出根目录>/panel.html，浏览器直接打开
@@ -107,6 +107,8 @@ python -m duozhi.viz <样例集或测试集根目录> <运行输出根目录>   
 多智能体协同流程与完整推理轨迹（辩护人、核查员、仲裁者、证据挑选员、审校员）；冲突消解（含少数意见、重启条件）与因果；
 人工调整证据归属、来源等级、陈述完整度、改判说法裁决、修改结论（自动数字回查）或驳回审校风险后，置信度按与系统相同的公式即时重算，可导出修改结果。
 地址栏可直达：`panel.html#topic=0&q=1&tab=trace`（tab 取 graph / ev / trace / res / causal / conf）。
+
+- **指标改进全景看板**：面向研发治理与答辩备答，见 [docs/指标改进全景看板.html](docs/指标改进全景看板.html)（同名 [docs/claim-arbiter_ponyo_board.html](docs/claim-arbiter_ponyo_board.html)），包含两把尺子指标体检、44 项技术改进 Checklist（支持本地持久化勾选）与 23 项通俗术语表，浏览器双击直接打开。
 
 ## 自评工具
 
