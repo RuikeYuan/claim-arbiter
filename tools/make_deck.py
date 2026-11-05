@@ -14,7 +14,7 @@ ACCENT = RGBColor(0xC8, 0x6B, 0x2E)
 TEAL = RGBColor(0x1F, 0x6F, 0x8B)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 
-TEAM = "多智研判（Claim-Arbiter）团队"
+TEAM = "北京和润诚科技有限公司"
 
 prs = Presentation()
 prs.slide_width = Inches(13.333)
@@ -84,9 +84,13 @@ def bullets(s, items, x=0.9, y=1.72, w=11.5, size=17):
     return text(s, x, y, w, min(4.3, 7.15 - y), runs, spacing=1.12)
 
 
-def footer(s, page):
+_PAGE = [1]
+
+
+def footer(s, page=None):
+    _PAGE[0] += 1
     text(s, 0.75, 6.98, 9.5, 0.32, ["多智能体可信研判与证据链溯源 · 拓尔思榜单"], size=9, color=GREY)
-    text(s, 11.9, 6.98, 0.9, 0.32, [str(page)], size=9, color=GREY, align=PP_ALIGN.RIGHT)
+    text(s, 11.9, 6.98, 0.9, 0.32, [str(_PAGE[0])], size=9, color=GREY, align=PP_ALIGN.RIGHT)
 
 
 def table(s, rows, widths, x=0.9, y=1.7, size=11, height=None):
@@ -117,7 +121,9 @@ text(s, 1.35, 2.0, 11, 0.9, ["多智能体可信研判与证据链溯源"], size
 text(s, 1.35, 2.95, 11, 0.6, ["在封闭语料内对争议说法做可溯源的多智能体研判"], size=20, color=RGBColor(0xB8, 0xC6, 0xD4))
 text(s, 1.35, 3.75, 11, 0.5, ["2026 怀柔科学城 AI for Science · OPC 创新挑战赛"], size=15, color=RGBColor(0x8F, 0xA3, 0xB6))
 text(s, 1.35, 4.25, 11, 0.5, ["“揭榜挂帅”赛道 · 拓尔思：多智能体可信研判与证据链溯源"], size=15, color=RGBColor(0x8F, 0xA3, 0xB6))
-text(s, 1.35, 6.3, 11, 0.4, [f"揭榜方：{TEAM}    |    汇报时间：2026 年 11 月 6 日"], size=13, color=RGBColor(0x8F, 0xA3, 0xB6))
+text(s, 1.35, 6.15, 11, 0.4, [f"揭榜方：{TEAM}"], size=14, color=RGBColor(0x8F, 0xA3, 0xB6))
+text(s, 1.35, 6.55, 11, 0.4, ["汇报人：袁瑞柯    ｜    项目组：袁瑞柯、年志君、秦祉霈    ｜    2026 年 11 月 6 日"],
+     size=12, color=RGBColor(0x8F, 0xA3, 0xB6))
 
 # ========== 第二部分 需求理解 ==========
 s = slide_header("需求理解：发榜方点出的四个难点，我们逐条对上", "第二部分 · 需求理解")
@@ -168,6 +174,47 @@ text(s, 0.9, 5.72, 11.8, 0.9, [
     ("关键指标承诺：溯源 100% 可定位 · 置信度可复算 · 全过程写入哈希链审计日志（audit.jsonl）", {"size": 12, "color": INK}),
 ], spacing=1.2)
 footer(s, 3)
+
+# ========== 架构全貌（前端 + 后端） ==========
+s = slide_header("架构全貌：前端展示层 与 后端流水线层", "第三部分 · 方案总览")
+
+
+def layer_band(y, h, label):
+    box(s, 0.75, y, 11.82, h, fill=None, line=RGBColor(0x8F, 0x9E, 0xAD), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    text(s, 0.95, y + 0.1, 11.4, 0.3, [label], size=10, color=GREY, bold=True)
+
+
+def module(x, y, w, h, no, name, tech, desc):
+    box(s, x, y, w, h, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    text(s, x + 0.16, y + 0.09, w - 0.3, 0.30, [f"{no} {name}"], size=12, color=NAVY, bold=True)
+    text(s, x + 0.16, y + 0.38, w - 0.3, 0.24, [tech], size=9, color=TEAL)
+    text(s, x + 0.16, y + 0.63, w - 0.3, h - 0.67, [desc], size=9, color=GREY)
+
+
+# 前端层
+layer_band(1.62, 2.05, "前端展示与交互层")
+module(0.95, 1.95, 5.5, 1.55, "①", "路演演示站", "duozhi.demo · http://127.0.0.1:8789",
+       "六幕剧情回放 · 现场篡改哈希审计演示")
+module(6.85, 1.95, 5.5, 1.55, "②", "研判下钻面板", "duozhi.viz · panel.html",
+       "四层推理图 · 字符级原文高亮 · 人工干预沙盘")
+
+# 中间数据流箭头
+for ax, label in ((3.4, "离线 JSON 渲染"), (9.4, "HTTP API")):
+    box(s, ax, 3.78, 0.26, 0.5, fill=ACCENT, shape=MSO_SHAPE.UP_ARROW)
+    text(s, ax - 1.25, 3.86, 1.2, 0.3, [label], size=9, color=ACCENT, bold=True, align=PP_ALIGN.RIGHT)
+
+# 后端层
+layer_band(4.35, 2.4, "后端智能体与校验流水线层")
+module(0.95, 4.7, 3.6, 1.85, "③", "标准 MCP 接口服务", "duozhi.mcp_server",
+       "为 Claude / Cursor / 外部 Agent 提供 6 大工具")
+module(4.95, 4.56, 7.4, 0.98, "①", "多智能体研判流水线", "duozhi.pipeline",
+       "四阶段十二角色 · 同源去重 · 仲裁裁决 · 审校扣减")
+module(4.95, 5.68, 7.4, 0.98, "②", "确定性符号校验器", "duozhi.deterministic",
+       "C=B×R×U 公式 · 数字回查 · 字符级 quote 定位")
+
+box(s, 4.28, 4.95, 0.4, 0.55, fill=GREY, shape=MSO_SHAPE.RIGHT_ARROW)
+box(s, 8.52, 5.55, 0.26, 0.12, fill=ACCENT, shape=MSO_SHAPE.DOWN_ARROW)
+footer(s, 4)
 
 # ========== 第四部分 技术路线与创新点 ==========
 s = slide_header("技术路线与创新点：为什么不只是一个「会搜索的模型」", "第四部分 · 关键技术路线")
@@ -290,16 +337,16 @@ bullets(
 footer(s, 10)
 
 # ========== 第六部分 实测效果 ==========
-s = slide_header("实测效果与验证：三项硬指标全绿", "第六部分 · 实测效果与验证")
+s = slide_header("实测效果与验证：客观分与六项质量指标", "第六部分 · 实测效果与验证")
 table(
     s,
     [
         ["指标", "结果", "测试方法与说明"],
-        ["结论一致率（多智能体）", "91.7%", "单智能体基线 75.0%（18 题中 15 一致、3 部分一致）"],
-        ["证据匹配分（32 分制）", "7.67", "评分标准 2.2.1 + 2.4 + 2.5 折算（冲突召回 69.5%）"],
-        ["证据有效率 / 支撑有效率", "81.5% / 88.0%", "含较弱支撑有效率达 89.7%，符合 ≥80% 验收线"],
-        ["高置信度结论正确率", "85.7% / 90.0%", "≥0.8 档 85.7%，≥0.7 档 90.0%，均高于 85% 验收线"],
-        ["引用可定位率 / 审计通过率", "100%", "6 专题 0 条不可定位，哈希链与打包自检 100% 通过"],
+        ["客观分（50 分制）", "27.5 – 29.5", "罗马仕 29.5 / 王虹 28 / 巴阿 27.5，按评分标准 2.2–2.5 逐项折算"],
+        ["证据匹配（32 分制）", "15 – 18", "上述三专题的 2.2.1 + 2.4 + 2.5 小计；单专题最高 18 / 32"],
+        ["证据有效率", "90.6%", "5 个练习专题、133 条证据逐条按原文判定"],
+        ["冲突检出率", "100%", "正式测试集专题 3/3 题均给出对立面证据"],
+        ["引用可定位 / 溯源覆盖", "100%", "6 专题 0 条不可定位，quote 与原文逐字一致"],
     ],
     widths=[3.6, 2.6, 6.1],
     y=1.7,
@@ -339,29 +386,38 @@ s = slide_header("团队与资源", "第八部分 · 团队与资源")
 bullets(
     s,
     [
-        ("团队构成", f"{TEAM}，算法、工程、评测三类角色齐备，具备情报分析与大模型应用落地经验"),
-        ("分工协作", "算法负责流水线与提示词；工程负责面板、部署与运维；评测负责口径校准与回归测试"),
+        ("团队构成", f"{TEAM} 项目组，3 人：年志君、袁瑞柯、秦祉霈（揭榜挂帅要求团队不少于 2 人）"),
+        ("分工协作", "年志君：项目负责人与汇报；袁瑞柯：研判流水线与评测口径；秦祉霈：面板、部署与运维"),
         ("技术栈匹配", "Python + OpenAI 兼容客户端；DeepSeek / Gemini 多端点可切换；Docker 一键部署"),
         ("资源匹配", "开发机、测试账号、样例集与 5 个自建练习集均已就绪；路演现场自带环境与备用 Demo"),
     ],
     size=16,
 )
-text(s, 0.9, 5.65, 11.6, 0.8, [("（此处补：成员姓名、所属单位、与榜单相关的项目经历 2–3 项）", {"size": 12, "color": GREY})])
+text(s, 0.9, 5.65, 11.6, 0.8, [("（可补充：三人与榜单相关的项目经历 2–3 项，含客户、承担角色与可量化成效）", {"size": 12, "color": GREY})])
 footer(s, 13)
 
 # ========== 现场 Demo（最后一页） ==========
-s = slide_header("现场 Demo", "现场 Demo")
-box(s, 0.9, 1.65, 11.5, 3.25, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-text(s, 0.9, 2.05, 11.5, 1.0, ["【嵌入录屏：操作台 → 推理图 → 三级下钻 → 冲突消解 → 置信度 → 人工介入】"],
-     size=15, color=GREY, align=PP_ALIGN.CENTER)
-text(s, 0.9, 3.0, 11.5, 1.3, ["主线：柬泰边境争端「谁先开火」—— 该题同时具备并列不可判定、冲突消解、少数意见与重启条件"],
-     size=13, color=INK, align=PP_ALIGN.CENTER)
-text(s, 0.9, 5.15, 11.5, 1.2, [
-    ("演示覆盖验收关键点：三级溯源可下钻、冲突有消解依据、置信度可复算、人工改判后即时重算",
-     {"size": 12, "color": TEAL, "bold": True}),
-    ("现场备选：本地 console + 已跑好的运行结果，断网也可演示（模型结果走磁盘缓存）", {"size": 12, "color": GREY}),
+s = slide_header("操作台实机演示（录屏）", "现场 Demo")
+import os
+
+_mp4 = "docs/assets/demo.mp4"
+_poster = "docs/assets/demo-poster.png"
+if os.path.exists(_mp4):
+    s.shapes.add_movie(
+        _mp4, Inches(3.1), Inches(1.52), Inches(7.1), Inches(4.0),
+        poster_frame_image=_poster if os.path.exists(_poster) else None,
+        mime_type="video/mp4",
+    )
+else:
+    box(s, 3.1, 1.52, 7.1, 4.0, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    text(s, 3.1, 3.2, 7.1, 0.6, ["【Demo 录屏】"], size=16, color=GREY, align=PP_ALIGN.CENTER)
+text(s, 0.9, 5.68, 11.6, 1.3, [
+    ("录屏内容：选题运行 → 四层推理图下钻到原文段落 → 冲突消解与少数意见 → 置信度分项复算 → 人工改判后即时重算",
+     {"size": 12, "color": INK}),
+    ("覆盖验收关键点：三级溯源可下钻、冲突有消解依据、置信度可复算、全过程写入哈希链审计日志；现场另备本地运行结果，断网也可演示。",
+     {"size": 11, "color": TEAL, "bold": True}),
 ], spacing=1.25)
-footer(s, 14)
+footer(s, 15)
 
 out = "docs/技术方案-多智能体可信研判与证据链溯源.pptx"
 prs.save(out)

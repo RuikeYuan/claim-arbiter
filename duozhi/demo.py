@@ -703,6 +703,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if u.path == "/":
                 return self._send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+            if u.path in ("/panel", "/panel.html"):
+                p = self.case.run_dir / "panel.html"
+                if not p.exists():
+                    p = CODE / "runs" / "ds-v28-B" / "panel.html"
+                if p.exists():
+                    return self._send(200, p.read_bytes(), "text/html; charset=utf-8")
             if u.path == "/api/case":
                 return self._json({**c.case(), "server": {"started_secs": round(time.time() - self.t_start, 2)}})
             if u.path == "/api/stages":

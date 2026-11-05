@@ -222,7 +222,8 @@ class LLM:
         max_tokens = max_tokens or self.max_tokens
         cp = self._cache_path(task, system, user)
         t0 = time.time()
-        if cp.exists():
+        no_cache = os.getenv("DUOZHI_NO_CACHE", "0") == "1"
+        if cp.exists() and not no_cache:
             self.usage["cached"] += 1
             data = json.loads(cp.read_text(encoding="utf-8"))
             self._dump(task, system, user, data, True)
