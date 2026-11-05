@@ -112,12 +112,14 @@ def table(s, rows, widths, x=0.9, y=1.7, size=11, height=None):
 # ========== 第一部分 封面 ==========
 s = prs.slides.add_slide(BLANK)
 box(s, 0, 0, 13.333, 7.5, fill=NAVY)
-box(s, 0.9, 2.05, 0.12, 2.2, fill=ACCENT)
-text(s, 1.35, 2.0, 11, 0.9, ["多智能体可信研判与证据链溯源"], size=40, color=WHITE, bold=True)
-text(s, 1.35, 2.95, 11, 0.6, ["在封闭语料内对争议说法做可溯源的多智能体研判"], size=20, color=RGBColor(0xB8, 0xC6, 0xD4))
-text(s, 1.35, 3.75, 11, 0.5, ["2026 怀柔科学城 AI for Science · OPC 创新挑战赛"], size=15, color=RGBColor(0x8F, 0xA3, 0xB6))
-text(s, 1.35, 4.25, 11, 0.5, ["“揭榜挂帅”赛道 · 拓尔思：多智能体可信研判与证据链溯源"], size=15, color=RGBColor(0x8F, 0xA3, 0xB6))
-text(s, 1.35, 6.3, 11, 0.4, [f"揭榜方：{TEAM}    |    汇报时间：2026 年 11 月 6 日"], size=13, color=RGBColor(0x8F, 0xA3, 0xB6))
+box(s, 0.9, 1.85, 0.12, 2.4, fill=ACCENT)
+text(s, 1.35, 0.9, 11, 0.4, ["2026 怀柔科学城 AI for Science · OPC 创新挑战赛        北京和润诚科技有限公司"], size=12, color=RGBColor(0x8F, 0xA3, 0xB6))
+text(s, 1.35, 1.7, 11, 0.9, ["多智能体可信研判与证据链溯源"], size=38, color=WHITE, bold=True)
+text(s, 1.35, 2.75, 11, 0.6, ["在封闭语料内裁决争议说法：结论、证据、原文逐句可复核；模型不可用时仍可离线完整演示。"], size=15, color=RGBColor(0xB8, 0xC6, 0xD4))
+text(s, 1.35, 3.65, 11, 0.45, ["揭榜挂帅 · 拓尔思榜  |  团队：claim-arbiter"], size=15, color=RGBColor(0xE5, 0xA9, 0x3C), bold=True)
+text(s, 1.35, 4.35, 11, 0.45, ["项目组：年志君、袁瑞柯、秦祉霈"], size=16, color=WHITE, bold=True)
+text(s, 1.35, 4.85, 11, 0.45, ["分工：方案与研判 · 工程与演示 · 评测与数据"], size=13, color=RGBColor(0x8F, 0xA3, 0xB6))
+text(s, 1.35, 6.3, 11, 0.4, ["单位：北京和润诚科技有限公司    |    时间：2026 年 11 月"], size=13, color=RGBColor(0x8F, 0xA3, 0xB6))
 
 # ========== 第二部分 需求理解 ==========
 s = slide_header("需求理解：发榜方点出的四个难点，我们逐条对上", "第二部分 · 需求理解")
@@ -334,33 +336,49 @@ text(s, 0.9, 4.55, 11.6, 2.0, [
 ], spacing=1.3)
 footer(s, 12)
 
-# ========== 第八部分 团队与资源 ==========
-s = slide_header("团队与资源", "第八部分 · 团队与资源")
-bullets(
-    s,
-    [
-        ("团队构成", f"{TEAM}，算法、工程、评测三类角色齐备，具备情报分析与大模型应用落地经验"),
-        ("分工协作", "算法负责流水线与提示词；工程负责面板、部署与运维；评测负责口径校准与回归测试"),
-        ("技术栈匹配", "Python + OpenAI 兼容客户端；DeepSeek / Gemini 多端点可切换；Docker 一键部署"),
-        ("资源匹配", "开发机、测试账号、样例集与 5 个自建练习集均已就绪；路演现场自带环境与备用 Demo"),
-    ],
-    size=16,
-)
-text(s, 0.9, 5.65, 11.6, 0.8, [("（此处补：成员姓名、所属单位、与榜单相关的项目经历 2–3 项）", {"size": 12, "color": GREY})])
+# ========== 第八部分 团队与分工 ==========
+s = slide_header("团队与分工：三条工作线，一人一条主责", "第八部分 · 团队与分工")
+box(s, 0.9, 1.55, 11.5, 0.72, fill=NAVY, line=NAVY, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+text(s, 1.1, 1.62, 11.1, 0.35, ["北京和润诚科技有限公司  |  项目组 3 人"], size=14, color=WHITE, bold=True)
+text(s, 1.1, 1.95, 11.1, 0.3, ["参赛团队 claim-arbiter ｜ 揭榜挂帅 · 拓尔思榜 ｜ 2026 怀柔科学城 AI for Science · OPC 创新挑战赛"], size=10, color=RGBColor(0x8F, 0xA3, 0xB6))
+
+cards = [
+    ("年志君", "方案与研判", "主责：九角色流水线、四级仲裁、口径对齐；答辩主讲", ["duozhi/pipeline.py：同源聚类、口径组裁决、三级溯源", "duozhi/agents.py：九角色定义与四级仲裁规则"]),
+    ("袁瑞柯", "工程与演示", "主责：离线演示服务、六幕前端面板、哈希链审计与现场保障", ["duozhi/demo.py：本地服务、6 个 API、--selftest", "duozhi/web/demo.html：六幕演示面板与兜底"]),
+    ("秦祉霈", "评测与数据", "主责：语料清洗与标注、受控消融评测、指标复算与报表", ["duozhi/eval/：结论一致率、支撑/冲突召回、冲突有效率", "runs/：消融运行现场与每次调用的 audit.jsonl"]),
+]
+
+for i, (name, role, main_duty, codes) in enumerate(cards):
+    cx = 0.9 + i * 3.9
+    box(s, cx, 2.38, 3.7, 3.65, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    text(s, cx + 0.2, 2.5, 3.3, 0.45, [name], size=18, color=NAVY, bold=True)
+    box(s, cx + 0.2, 2.98, 1.3, 0.32, fill=RGBColor(0xEA, 0xF2, 0xFF), line=ACCENT, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+    text(s, cx + 0.2, 3.02, 1.3, 0.28, [role], size=11, color=ACCENT, bold=True, align=PP_ALIGN.CENTER)
+    text(s, cx + 0.2, 3.45, 3.3, 0.8, [(main_duty, {"size": 11, "color": INK})], spacing=1.2)
+    text(s, cx + 0.2, 4.4, 3.3, 1.4, [(c, {"size": 10, "color": GREY}) for c in codes], spacing=1.15)
+
+box(s, 0.9, 6.15, 11.5, 0.55, fill=RGBColor(0xFB, 0xF7, 0xED), line=RGBColor(0xE5, 0xA9, 0x3C), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+text(s, 1.1, 6.27, 11.1, 0.35, ["三条线覆盖：九角色流水线 · 四级仲裁 · 同源聚类与口径对齐 · 三级溯源 · C=B×R×U · 哈希链审计 · 受控消融 · 离线演示"], size=11, color=INK, bold=True)
 footer(s, 13)
 
 # ========== 现场 Demo（最后一页） ==========
-s = slide_header("现场 Demo", "现场 Demo")
-box(s, 0.9, 1.65, 11.5, 3.25, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
-text(s, 0.9, 2.05, 11.5, 1.0, ["【嵌入录屏：操作台 → 推理图 → 三级下钻 → 冲突消解 → 置信度 → 人工介入】"],
-     size=15, color=GREY, align=PP_ALIGN.CENTER)
-text(s, 0.9, 3.0, 11.5, 1.3, ["主线：柬泰边境争端「谁先开火」—— 该题同时具备并列不可判定、冲突消解、少数意见与重启条件"],
+s = slide_header("现场 Demo：六幕固定剧本与离线保障", "现场 Demo")
+box(s, 0.9, 1.55, 11.5, 3.3, fill=LIGHT, line=RGBColor(0xD3, 0xDC, 0xE5), shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+text(s, 0.9, 1.8, 11.5, 0.6, ["【操作台演示：推理图 → 三级下钻 → 冲突消解 → 置信度 → 人工介入】"],
+     size=16, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
+text(s, 0.9, 2.5, 11.5, 0.8, ["主线实操：柬泰边境争端「谁先开火」/ 黄天鹅「角黄素争议」—— 演示并列判定、少数意见与重启条件"],
      size=13, color=INK, align=PP_ALIGN.CENTER)
-text(s, 0.9, 5.15, 11.5, 1.2, [
-    ("演示覆盖验收关键点：三级溯源可下钻、冲突有消解依据、置信度可复算、人工改判后即时重算",
-     {"size": 12, "color": TEAL, "bold": True}),
-    ("现场备选：本地 console + 已跑好的运行结果，断网也可演示（模型结果走磁盘缓存）", {"size": 12, "color": GREY}),
-], spacing=1.25)
+text(s, 0.9, 3.4, 11.5, 1.2, [
+    ("现场 3 动作：① 字符级 quote 逐字高亮定位  ② 冲突点消解类型与少数意见  ③ 现场改判证据、置信度即时重算",
+     {"size": 13, "color": TEAL, "bold": True}),
+    ("极速启动：冷启动 4.78 秒，一条命令 python -m duozhi.demo 跑起本地服务，断网也能完整离线回放！", {"size": 12, "color": GREY}),
+], spacing=1.25, align=PP_ALIGN.CENTER)
+
+# 底部结束寄语与团队
+box(s, 0.9, 5.0, 11.5, 1.8, fill=NAVY, line=NAVY, shape=MSO_SHAPE.ROUNDED_RECTANGLE)
+text(s, 1.2, 5.15, 10.9, 0.5, ["让每一个结论：站得住、找得到、改得动"], size=22, color=WHITE, bold=True)
+text(s, 1.2, 5.75, 10.9, 0.4, ["结论 → 证据 → 原文，三级可溯源；110 条哈希链记录，全程可验证。"], size=13, color=RGBColor(0xB8, 0xC6, 0xD4))
+text(s, 1.2, 6.25, 10.9, 0.35, ["参赛团队：claim-arbiter ｜ 北京和润诚科技有限公司 ｜ 项目组：年志君、袁瑞柯、秦祉霈"], size=11, color=RGBColor(0x8F, 0xA3, 0xB6))
 footer(s, 14)
 
 out = "docs/技术方案-多智能体可信研判与证据链溯源.pptx"
