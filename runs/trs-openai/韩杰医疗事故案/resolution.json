@@ -1,0 +1,172 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "韩杰的违反诊疗常规和漏诊延误行为应被认定为医疗过失罪 ⟷ 韩杰的行为不构成医疗过失罪，或应认定为其他罪名",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "韩杰的违反诊疗常规和漏诊延误行为应被认定为医疗过失罪"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "韩杰的行为不构成医疗过失罪，或应认定为其他罪名"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "A基于法院一审、二审判决及权威医学会鉴定，认定韩杰违反诊疗常规、漏诊嵌顿疝，延误救治导致患儿死亡，构成医疗事故罪，且判决程序合法，证据充分。",
+  "why_rejected": "B主要依赖专家评论和自媒体转述，缺乏权威司法判决和正式鉴定文件支持；且其将临床判断失误等同于不构成刑事责任，忽视法院基于诊疗规范违反及因果关系的认定事实，存在越权推断。",
+  "adopted_key_evidence": [
+   "doc_002#p5",
+   "doc_005#p4",
+   "doc_005#p7",
+   "doc_006#p4",
+   "doc_006#p7",
+   "doc_002#p7",
+   "doc_002#p1",
+   "doc_009#p2"
+  ],
+  "rejected_key_evidence": [
+   "doc_025#p5",
+   "doc_009#p4",
+   "doc_006#p9",
+   "doc_005#p10",
+   "doc_013#p3",
+   "doc_013#p6"
+  ],
+  "evidence_count": {
+   "adopted_linked": 73,
+   "rejected_linked": 39
+  },
+  "intermediate_conclusion": "韩杰违反诊疗常规、漏诊延误行为构成医疗事故罪，法院判决认定其行为严重不负责任，与患儿死亡存在刑法意义上的因果关系。",
+  "minority_opinion": "辩护方及部分专家认为韩杰行为属临床判断失误和经验不足，未达到刑法中严重不负责任标准，且缺乏尸检导致死因存疑，刑事责任不应全部归于韩杰。",
+  "reopen_if": "出现法医尸检报告或权威司法机关对严重不负责任标准的明确细化解释"
+ },
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "韩杰的违反诊疗常规和漏诊延误行为应被认定为医疗过失罪 ⟷ 韩杰的行为不构成医疗过失罪，或应认定为其他罪名",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "韩杰的违反诊疗常规和漏诊延误行为应被认定为医疗过失罪"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "韩杰的行为不构成医疗过失罪，或应认定为其他罪名"
+  },
+  "resolution_type": "Other",
+  "why_adopted": "A基于法院一审、二审判决及权威医学会鉴定，认定韩杰违反诊疗常规、漏诊嵌顿疝，延误救治导致患儿死亡，构成医疗事故罪，且判决程序合法，证据充分。",
+  "why_rejected": "B提出废除医疗事故罪等法律政策主张，超出本案事实和证据范围，不属于本案定罪依据。",
+  "adopted_key_evidence": [
+   "doc_002#p5",
+   "doc_005#p4",
+   "doc_005#p7",
+   "doc_006#p4",
+   "doc_006#p7",
+   "doc_002#p7",
+   "doc_002#p1",
+   "doc_009#p2"
+  ],
+  "rejected_key_evidence": [
+   "doc_025#p5",
+   "doc_009#p4",
+   "doc_006#p9",
+   "doc_005#p10",
+   "doc_013#p3",
+   "doc_013#p6"
+  ],
+  "evidence_count": {
+   "adopted_linked": 73,
+   "rejected_linked": 39
+  },
+  "intermediate_conclusion": "韩杰违反诊疗常规、漏诊延误行为构成医疗事故罪，法院判决认定其行为严重不负责任，与患儿死亡存在刑法意义上的因果关系。",
+  "minority_opinion": "辩护方及部分专家认为韩杰行为属临床判断失误和经验不足，未达到刑法中严重不负责任标准，且缺乏尸检导致死因存疑，刑事责任不应全部归于韩杰。",
+  "reopen_if": "出现法医尸检报告或权威司法机关对严重不负责任标准的明确细化解释"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "韩杰对腹股沟区域的疏漏构成医疗过失 ⟷ 韩杰对腹股沟区域的疏漏不构成医疗过失",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "韩杰对腹股沟区域的疏漏构成医疗过失"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "韩杰对腹股沟区域的疏漏不构成医疗过失"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "A方证据包括官方医学会鉴定、法院判决及司法鉴定专家意见，认定韩杰未按诊疗规范检查腹股沟区，漏诊嵌顿疝，导致患儿死亡，构成医疗过失且存在刑法意义上的因果关系。B方虽提出异议，但缺乏客观证据支持，且未能否定官方鉴定和判决。",
+  "why_rejected": "B方主要依赖韩杰个人陈述及未公开的上级医师查房情况，缺乏独立第三方证据支持，且存在越权推断和程序事实缺失。A方依据官方医学会鉴定、法院判决及司法鉴定专家意见，证据权威且具体。",
+  "adopted_key_evidence": [
+   "doc_002#p5",
+   "doc_005#p3",
+   "doc_002#p2",
+   "doc_009#p2",
+   "doc_008#p3",
+   "doc_009#p7",
+   "doc_012#p2",
+   "doc_008#p6"
+  ],
+  "rejected_key_evidence": [
+   "doc_004#p4",
+   "doc_004#p16",
+   "doc_004#p11",
+   "doc_004#p12",
+   "doc_004#p8",
+   "doc_004#p9",
+   "doc_013#p7"
+  ],
+  "evidence_count": {
+   "adopted_linked": 43,
+   "rejected_linked": 17
+  },
+  "intermediate_conclusion": "韩杰对腹股沟区域的疏漏构成医疗过失，且漏诊行为与患儿死亡存在因果关系。",
+  "minority_opinion": "韩杰及其辩护方认为疏漏存在但不构成严重医疗过失，质疑死因及责任划分，强调交班后责任不应由其承担。",
+  "reopen_if": "出现尸检报告或正式会诊及转诊流程文件，或有独立第三方证据支持韩杰辩护观点时应重新评估。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "韩杰被判处具体刑罚及量刑结果 ⟷ 韩杰未被判处具体刑罚或量刑结果存在争议",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "韩杰被判处具体刑罚及量刑结果"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "韩杰未被判处具体刑罚或量刑结果存在争议"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "多份权威媒体报道及官方法院判决记录一致确认，韩杰因医疗事故罪被判处有期徒刑一年，禁止从事医疗行业三年，判决经二审维持，且已刑满释放。",
+  "why_rejected": "B的争议主要基于当事人自述和律师观点，缺乏官方复议或撤销判决的公开证据支持，且判决已由法院二审维持，官方程序记录明确判决事实。",
+  "adopted_key_evidence": [
+   "doc_006#p6",
+   "doc_002#p4",
+   "doc_048#p6",
+   "doc_059#p5",
+   "doc_063#p3",
+   "doc_061#p4"
+  ],
+  "rejected_key_evidence": [
+   "doc_048#p7"
+  ],
+  "evidence_count": {
+   "adopted_linked": 21,
+   "rejected_linked": 3
+  },
+  "intermediate_conclusion": "韩杰被法院判处有期徒刑一年实刑，禁止从事医疗行业三年，二审维持原判。",
+  "minority_opinion": "韩杰本人及部分律师对判决事实和刑责适用提出质疑，认为未做尸检导致死因存疑，责任认定存在争议。",
+  "reopen_if": "出现官方司法复议、撤销判决或新的权威司法文件时应重新评估"
+ }
+]

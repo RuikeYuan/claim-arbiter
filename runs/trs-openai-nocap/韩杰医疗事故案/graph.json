@@ -1,0 +1,3718 @@
+[
+ {
+  "question_id": "q_001",
+  "nodes": [
+   {
+    "id": "q_001",
+    "type": "question",
+    "label": "韩杰违反诊疗常规、漏诊延误的行为，如何定罪？"
+   },
+   {
+    "id": "q_001/C",
+    "type": "conclusion",
+    "label": "韩杰违反诊疗常规，漏诊嵌顿性腹股沟斜疝，延误救治导致患儿死亡，法院认定其行为构成医疗事故罪，并依据《刑法》第335条及相关司法解释判处有期徒刑一年，禁止从医三年。法院认为其行为属于严重不负责任，且漏诊行为与患儿死亡存在刑法意义上的因果关系。韩杰对判决结果提出异议，认为自身存在诊疗疏漏但不至于构成刑事犯罪，且指出未进行尸检影响死因认定。医疗事故罪的成立及“严重不负责任”标准在法律适用上存在争议，专家和业内人士对此持不同观点，部分认为应严格区分技术性失误与刑事责任，强调刑法应保持谦抑原则，避免过度刑事化追责。",
+    "confidence": 0.54,
+    "tier": "中"
+   },
+   {
+    "id": "q_001/G1",
+    "type": "intermediate",
+    "label": "法院认定韩杰构成医疗事故罪，行为严重不负责任，且漏诊与患儿死亡存在因果关系；韩杰及部分专家对此持异议，认为诊疗疏漏不等同刑事犯罪，且缺乏尸检影响死因认定，医疗事故罪成立标准存在争议。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_001/A",
+    "type": "claim",
+    "label": "韩杰的违反诊疗常规和漏诊延误行为应被认定为医疗过失罪",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/B",
+    "type": "claim",
+    "label": "韩杰的行为不构成医疗过失罪，或应认定为其他罪名",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/doc_002#p1",
+    "type": "evidence",
+    "para_id": "doc_002#p1",
+    "doc_id": "doc_002",
+    "label": "法院认为韩杰违反诊疗常规，漏诊延误病情，导致患儿死亡，构成医疗事故罪。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_002#p5",
+    "type": "evidence",
+    "para_id": "doc_002#p5",
+    "doc_id": "doc_002",
+    "label": "二审法院认定韩杰严重违反诊疗常规，未按规范查体和辅助检查，导致漏诊。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_001/doc_002#p6",
+    "type": "evidence",
+    "para_id": "doc_002#p6",
+    "doc_id": "doc_002",
+    "label": "法院认定韩杰未密切关注患儿病情变化，未排除外科情况，延误救治，构成严重不负责任。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_002#p7",
+    "type": "evidence",
+    "para_id": "doc_002#p7",
+    "doc_id": "doc_002",
+    "label": "法院认定韩杰漏诊行为与患儿死亡有直接因果关系，构成医疗事故罪。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_004#p3",
+    "type": "evidence",
+    "para_id": "doc_004#p3",
+    "doc_id": "doc_004",
+    "label": "法院判决韩杰犯医疗事故罪，判刑一年缓刑一年，禁止从医三年。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_005#p10",
+    "type": "evidence",
+    "para_id": "doc_005#p10",
+    "doc_id": "doc_005",
+    "label": "基层医生工作压力大，韩杰虽有漏查过错，但不足以构成刑罚。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_005#p4",
+    "type": "evidence",
+    "para_id": "doc_005#p4",
+    "doc_id": "doc_005",
+    "label": "司法鉴定认定抚州健强第五医院医生诊疗过错与患儿死亡存在主要因果关系。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_001/doc_005#p5",
+    "type": "evidence",
+    "para_id": "doc_005#p5",
+    "doc_id": "doc_005",
+    "label": "韩杰被刑拘且医院认定其承担主要责任，但上级医师责任存在争议。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_005#p6",
+    "type": "evidence",
+    "para_id": "doc_005#p6",
+    "doc_id": "doc_005",
+    "label": "韩杰不服判决，认为漏诊事实不清且鉴定缺乏依据，患儿转院家属有责任。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_005#p7",
+    "type": "evidence",
+    "para_id": "doc_005#p7",
+    "doc_id": "doc_005",
+    "label": "法院依据临床诊疗指南认定韩杰严重违背诊疗规范，漏诊嵌顿疝，罪名成立。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_001/doc_005#p8",
+    "type": "evidence",
+    "para_id": "doc_005#p8",
+    "doc_id": "doc_005",
+    "label": "法院认定韩杰漏诊与患儿死亡有直接因果关系，未做尸检不影响责任认定。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_006#p4",
+    "type": "evidence",
+    "para_id": "doc_006#p4",
+    "doc_id": "doc_006",
+    "label": "司法鉴定认定抚州健强第五医院医生诊疗过错与患儿死亡存在主要因果关系。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_001/doc_006#p5",
+    "type": "evidence",
+    "para_id": "doc_006#p5",
+    "doc_id": "doc_006",
+    "label": "韩杰作为首诊医生，因违反肠梗阻诊疗规范被刑拘，医院承担85%责任。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_006#p7",
+    "type": "evidence",
+    "para_id": "doc_006#p7",
+    "doc_id": "doc_006",
+    "label": "二审认定韩杰严重违背诊疗规范，未落实相关排查工作，罪名成立，维持原判。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_001/doc_006#p9",
+    "type": "evidence",
+    "para_id": "doc_006#p9",
+    "doc_id": "doc_006",
+    "label": "韩杰漏诊与患儿死亡有直接因果关系，但缺乏尸检影响死因认定，韩杰认为责任不应全部归于他。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_008#p11",
+    "type": "evidence",
+    "para_id": "doc_008#p11",
+    "doc_id": "doc_008",
+    "label": "判决书认定韩杰的漏诊行为与患儿死亡具有直接因果关系，且采取的不合理治疗延误病情。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_008#p4",
+    "type": "evidence",
+    "para_id": "doc_008#p4",
+    "doc_id": "doc_008",
+    "label": "2025年1月24日司法鉴定认定抚州健强第五医院存在漏诊延误病情过错，与患儿死亡有因果关系。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_008#p9",
+    "type": "evidence",
+    "para_id": "doc_008#p9",
+    "doc_id": "doc_008",
+    "label": "判决认定韩杰未落实医师首诊负责制，首诊医生未做关键检查导致后续诊疗基于错误信息，其责任不可忽视。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_009#p1",
+    "type": "evidence",
+    "para_id": "doc_009#p1",
+    "doc_id": "doc_009",
+    "label": "2026年江西抚州韩杰案二审判决，韩杰因医疗事故罪获刑一年，引发医疗事故追责边界讨论。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_009#p2",
+    "type": "evidence",
+    "para_id": "doc_009#p2",
+    "doc_id": "doc_009",
+    "label": "2025年11月17日，抚州市临川区人民法院认定韩杰违反诊疗常规，漏诊延误病情，构成医疗事故罪。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_001/doc_009#p3",
+    "type": "evidence",
+    "para_id": "doc_009#p3",
+    "doc_id": "doc_009",
+    "label": "抚州市医学会鉴定该病例为一级甲等医疗事故，医方承担主要责任，韩杰被行政处罚并刑事立案侦查。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_009#p4",
+    "type": "evidence",
+    "para_id": "doc_009#p4",
+    "doc_id": "doc_009",
+    "label": "专家和律师指出医疗事故鉴定不能直接作为刑事定罪证据，刑事定罪标准更严。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_009#p5",
+    "type": "evidence",
+    "para_id": "doc_009#p5",
+    "doc_id": "doc_009",
+    "label": "专家建议医疗事故罪立案需证据确实充分，排除合理怀疑，强调严重不负责任标准模糊。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_009#p6",
+    "type": "evidence",
+    "para_id": "doc_009#p6",
+    "doc_id": "doc_009",
+    "label": "专家认为医疗事故罪应保持克制，过度刑事化追责会导致医生防御性医疗和人才流失。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_010#p10",
+    "type": "evidence",
+    "para_id": "doc_010#p10",
+    "doc_id": "doc_010",
+    "label": "专家认为医疗过失多应由民法追责，医疗事故罪界定难，影响医生执法积极性。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_010#p11",
+    "type": "evidence",
+    "para_id": "doc_010#p11",
+    "doc_id": "doc_010",
+    "label": "专家认为多数医疗过失不应用刑法规制，应通过民事赔偿解决。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_010#p12",
+    "type": "evidence",
+    "para_id": "doc_010#p12",
+    "doc_id": "doc_010",
+    "label": "医疗事故罪作为独立罪名设立，旨在惩戒严重失职行为，保护医疗秩序和患者生命安全。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_010#p13",
+    "type": "evidence",
+    "para_id": "doc_010#p13",
+    "doc_id": "doc_010",
+    "label": "专家指出医疗事故罪刑期较短，体现对医疗行为的宽容，强调应严格把握入罪标准，避免轻易刑事追责。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_010#p2",
+    "type": "evidence",
+    "para_id": "doc_010#p2",
+    "doc_id": "doc_010",
+    "label": "医疗事故罪构成要件中“严重不负责任”是核心且具争议，司法解释存在模糊地带，案件边界尚未清晰。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_010#p3",
+    "type": "evidence",
+    "para_id": "doc_010#p3",
+    "doc_id": "doc_010",
+    "label": "专家认为医疗事故罪中“严重不负责任”条款范围过宽，刑事定罪需审慎区分技术性失误与责任性失误。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_010#p4",
+    "type": "evidence",
+    "para_id": "doc_010#p4",
+    "doc_id": "doc_010",
+    "label": "理论上医生若未处理应处理事项，可能被认定为责任问题，司法实践中标准模糊自由裁量空间大。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_010#p5",
+    "type": "evidence",
+    "para_id": "doc_010#p5",
+    "doc_id": "doc_010",
+    "label": "立法者认识到医疗行为高度专业且不确定，技术性失误不宜轻易刑事追诉，医疗事故鉴定结果常作为司法判断依据。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_010#p6",
+    "type": "evidence",
+    "para_id": "doc_010#p6",
+    "doc_id": "doc_010",
+    "label": "医疗事故技术鉴定不能在当事人已向法院提起民事诉讼或法院已调解判决后进行，导致医疗事故罪认定困难。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_010#p8",
+    "type": "evidence",
+    "para_id": "doc_010#p8",
+    "doc_id": "doc_010",
+    "label": "医疗事故技术鉴定对象是医疗机构而非具体医生，且缺乏尸检导致医疗事故罪案件难以成立。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_010#p9",
+    "type": "evidence",
+    "para_id": "doc_010#p9",
+    "doc_id": "doc_010",
+    "label": "医疗事故罪案件立案缺乏专业人士参与，建议由中华医学会进行鉴定或专家论证。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_011#p10",
+    "type": "evidence",
+    "para_id": "doc_011#p10",
+    "doc_id": "doc_011",
+    "label": "多数医疗纠纷不构成犯罪，民事和行政处罚后再刑事追诉导致三重处罚问题。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_011#p11",
+    "type": "evidence",
+    "para_id": "doc_011#p11",
+    "doc_id": "doc_011",
+    "label": "复旦学者高解春建议废除医疗事故罪，将极端恶性案件纳入故意伤害罪或过失杀人罪等现有刑法体系。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_011#p12",
+    "type": "evidence",
+    "para_id": "doc_011#p12",
+    "doc_id": "doc_011",
+    "label": "医疗事故罪立法初衷与司法实践存在鸿沟，建议废除医疗事故罪，极端案件按现有刑法处理。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_011#p13",
+    "type": "evidence",
+    "para_id": "doc_011#p13",
+    "doc_id": "doc_011",
+    "label": "高解春认为医疗事故罪应提高立案门槛或废除，极端案件应用故意伤害罪或过失杀人罪定罪。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_011#p15",
+    "type": "evidence",
+    "para_id": "doc_011#p15",
+    "doc_id": "doc_011",
+    "label": "复旦学者建议废除医疗事故罪，认为不应轻易以刑事定罪方式处理医疗事故。",
+    "confidence": 0.48
+   },
+   {
+    "id": "q_001/doc_011#p5",
+    "type": "evidence",
+    "para_id": "doc_011#p5",
+    "doc_id": "doc_011",
+    "label": "复旦学者高解春认为医疗事故罪争议大，医生难接受因诊疗失误被刑事追责。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_011#p8",
+    "type": "evidence",
+    "para_id": "doc_011#p8",
+    "doc_id": "doc_011",
+    "label": "医疗事故罪立法初衷是惩治极端不负责任医生，但实际适用模糊，国际上多通过民事诉讼解决医疗纠纷，韩杰案不符合过失杀人等刑事罪名。",
+    "confidence": 0.48
+   },
+   {
+    "id": "q_001/doc_011#p9",
+    "type": "evidence",
+    "para_id": "doc_011#p9",
+    "doc_id": "doc_011",
+    "label": "复旦学者指出医疗事故罪中严重不负责任标准模糊，韩杰案判刑时间短且判实刑，反映法律适用争议。",
+    "confidence": 0.56
+   },
+   {
+    "id": "q_001/doc_012#p1",
+    "type": "evidence",
+    "para_id": "doc_012#p1",
+    "doc_id": "doc_012",
+    "label": "2024年2月17日韩杰接诊2岁患儿，腹部平片提示肠梗阻，收入院保守补液治疗，患儿后死亡，韩杰被判医疗事故罪。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_012#p3",
+    "type": "evidence",
+    "para_id": "doc_012#p3",
+    "doc_id": "doc_012",
+    "label": "临川区卫健委对韩杰及上级医师警告、暂停执业6个月，警方以医疗事故罪立案，韩杰被刑拘并一审判定医疗事故罪。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_012#p4",
+    "type": "evidence",
+    "para_id": "doc_012#p4",
+    "doc_id": "doc_012",
+    "label": "韩杰辩称查体疏忽属于临床判断失误，不是严重不负责任。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_012#p5",
+    "type": "evidence",
+    "para_id": "doc_012#p5",
+    "doc_id": "doc_012",
+    "label": "《刑法》第335条规定医疗事故罪需达到严重不负责任程度，韩杰被判医疗事故罪引发争议。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_013#p1",
+    "type": "evidence",
+    "para_id": "doc_013#p1",
+    "doc_id": "doc_013",
+    "label": "医疗事故罪定罪门槛高，刑事追责与民事赔偿、行政处罚不同，韩杰案属少数被刑事判决的案例。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_013#p10",
+    "type": "evidence",
+    "para_id": "doc_013#p10",
+    "doc_id": "doc_013",
+    "label": "韩杰在急诊条件下做出合理诊疗处置，不应被认定为犯罪，否则将导致防御性医疗。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_013#p2",
+    "type": "evidence",
+    "para_id": "doc_013#p2",
+    "doc_id": "doc_013",
+    "label": "民事认定主要责任不等于刑事构成严重不负责任，缺乏尸检和死因不明是无罪关键。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_013#p3",
+    "type": "evidence",
+    "para_id": "doc_013#p3",
+    "doc_id": "doc_013",
+    "label": "刘希河案法院认为其存在技术失误但不构成严重不负责任，死亡系多因素所致。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_013#p4",
+    "type": "evidence",
+    "para_id": "doc_013#p4",
+    "doc_id": "doc_013",
+    "label": "谢房检案中法院认为其虽有过失但不构成严重不负责任，最终宣告无罪。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_013#p5",
+    "type": "evidence",
+    "para_id": "doc_013#p5",
+    "doc_id": "doc_013",
+    "label": "法院审查韩杰行为不符合七种严重不负责任情形，宣告无罪。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_013#p6",
+    "type": "evidence",
+    "para_id": "doc_013#p6",
+    "doc_id": "doc_013",
+    "label": "医疗事故鉴定不能直接推导刑事责任，只有严重违反规章制度才构成刑事责任。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_013#p8",
+    "type": "evidence",
+    "para_id": "doc_013#p8",
+    "doc_id": "doc_013",
+    "label": "韩杰凌晨3点接诊患儿，交班后上级医师未提出异议，患儿下午病情恶化后转运无医护，最终心脏骤停。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_013#p9",
+    "type": "evidence",
+    "para_id": "doc_013#p9",
+    "doc_id": "doc_013",
+    "label": "韩杰完成交班后，后续管理存在多环节漏洞，刑事责任不应全部归于韩杰。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_015#p1",
+    "type": "evidence",
+    "para_id": "doc_015#p1",
+    "doc_id": "doc_015",
+    "label": "行政处罚对医护人员一并追责，民事赔偿由医院承担，但刑事责任仅追究首诊医生韩杰。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_017#p10",
+    "type": "evidence",
+    "para_id": "doc_017#p10",
+    "doc_id": "doc_017",
+    "label": "未完成尸检情况下，若证据完整，医务人员仍可能被立案定罪，但刑法要求行为与死亡结果有直接因果关系。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_017#p3",
+    "type": "evidence",
+    "para_id": "doc_017#p3",
+    "doc_id": "doc_017",
+    "label": "抚州市医学会认定韩杰案为一级甲等医疗事故，医院承担主要责任，韩杰及上级医师被行政处罚。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_017#p4",
+    "type": "evidence",
+    "para_id": "doc_017#p4",
+    "doc_id": "doc_017",
+    "label": "韩杰因涉嫌医疗事故罪被判刑，案件引发关注因刑事追责严重影响医生职业生涯。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_017#p5",
+    "type": "evidence",
+    "para_id": "doc_017#p5",
+    "doc_id": "doc_017",
+    "label": "医疗事故罪刑事责任门槛高，一级甲等医疗事故未必刑事立案，相关案例未判刑。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_017#p8",
+    "type": "evidence",
+    "para_id": "doc_017#p8",
+    "doc_id": "doc_017",
+    "label": "医疗过失刑事责任界限难划分，严重不负责任行为界定模糊，司法审判高度依赖鉴定意见。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_018#p1",
+    "type": "evidence",
+    "para_id": "doc_018#p1",
+    "doc_id": "doc_018",
+    "label": "江西抚州韩杰案二审认定其构成医疗事故罪，韩杰本人不认同触犯刑法。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_020#p2",
+    "type": "evidence",
+    "para_id": "doc_020#p2",
+    "doc_id": "doc_020",
+    "label": "韩杰在急诊诊疗中未对患儿进行腹股沟区体格检查，存在诊疗疏漏。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_020#p3",
+    "type": "evidence",
+    "para_id": "doc_020#p3",
+    "doc_id": "doc_020",
+    "label": "法院认定韩杰严重违反诊疗规范、未落实首诊负责制，诊疗过失与患儿死亡存在因果关系，构成医疗事故罪。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_022#p2",
+    "type": "evidence",
+    "para_id": "doc_022#p2",
+    "doc_id": "doc_022",
+    "label": "2024年2月，韩杰因漏诊嵌顿性腹股沟斜疝并未及时会诊，导致患儿死亡，被医学会鉴定为一级甲等医疗事故，医方承担主要责任。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_022#p3",
+    "type": "evidence",
+    "para_id": "doc_022#p3",
+    "doc_id": "doc_022",
+    "label": "法院以严重违反诊疗规范、未落实首诊负责制及因果关系为依据定罪韩杰医疗事故罪。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_022#p4",
+    "type": "evidence",
+    "para_id": "doc_022#p4",
+    "doc_id": "doc_022",
+    "label": "《刑法》第335条规定医务人员严重不负责任造成患者死亡或严重伤害的，处三年以下有期徒刑或拘役。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_022#p5",
+    "type": "evidence",
+    "para_id": "doc_022#p5",
+    "doc_id": "doc_022",
+    "label": "医疗技术事故一般承担民事赔偿，触碰硬性诊疗规范底线达到严重不负责任标准才具备刑事追责基础。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_022#p6",
+    "type": "evidence",
+    "para_id": "doc_022#p6",
+    "doc_id": "doc_022",
+    "label": "医疗事故罪追诉需医疗事故鉴定、违反诊疗规范书证及因果链条三大证据。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_024#p6",
+    "type": "evidence",
+    "para_id": "doc_024#p6",
+    "doc_id": "doc_024",
+    "label": "医疗事故罪认定标准模糊，严重不负责任有具体情形但韩杰案不符合，李建雪、温红案均无罪。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_025#p13",
+    "type": "evidence",
+    "para_id": "doc_025#p13",
+    "doc_id": "doc_025",
+    "label": "医生应履行谨慎注意义务，及时请示上级医师协助诊疗。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_025#p2",
+    "type": "evidence",
+    "para_id": "doc_025#p2",
+    "doc_id": "doc_025",
+    "label": "最高检和公安部发布标准，医疗事故罪认定需符合严重不负责任的具体情形。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_025#p3",
+    "type": "evidence",
+    "para_id": "doc_025#p3",
+    "doc_id": "doc_025",
+    "label": "医疗事故罪入罪前提是构成医疗事故且医务人员严重不负责任，需结合代入性思维考虑地方和学科差异。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_025#p5",
+    "type": "evidence",
+    "para_id": "doc_025#p5",
+    "doc_id": "doc_025",
+    "label": "法院认为韩杰有过错但是否严重不负责任、应否入刑存在争议，过错更多由经验不足引起。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_026#p1",
+    "type": "evidence",
+    "para_id": "doc_026#p1",
+    "doc_id": "doc_026",
+    "label": "建议废除医疗事故罪，极端恶性案件直接纳入刑法体系。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_026#p3",
+    "type": "evidence",
+    "para_id": "doc_026#p3",
+    "doc_id": "doc_026",
+    "label": "漏诊嵌顿疝导致患者死亡，医疗事故鉴定为一级甲等医疗事故，医院和韩杰有过错并承担主要责任。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_026#p4",
+    "type": "evidence",
+    "para_id": "doc_026#p4",
+    "doc_id": "doc_026",
+    "label": "韩杰被羁押一年判实刑一年，案件引发医生行业寒蝉效应，医疗事故罪立法初衷与实际适用存在问题。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_026#p5",
+    "type": "evidence",
+    "para_id": "doc_026#p5",
+    "doc_id": "doc_026",
+    "label": "高解春指出国际上医疗事故罪不普遍，极端情况纳入过失杀人罪或故意伤害罪，韩杰案不符合入罪条件。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_026#p6",
+    "type": "evidence",
+    "para_id": "doc_026#p6",
+    "doc_id": "doc_026",
+    "label": "高解春指出医疗事故罪法律适用存在争议，严重不负责任标准模糊，多数案例不构成犯罪。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_026#p8",
+    "type": "evidence",
+    "para_id": "doc_026#p8",
+    "doc_id": "doc_026",
+    "label": "高解春建议废除医疗事故罪，将极端恶性案件纳入现有刑法体系如故意伤害罪、过失杀人罪。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_027#p1",
+    "type": "evidence",
+    "para_id": "doc_027#p1",
+    "doc_id": "doc_027",
+    "label": "2024年2月17日，韩杰诊断患儿肠梗阻并保守治疗，患儿转院途中死亡，二审维持医疗事故罪判决。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_027#p3",
+    "type": "evidence",
+    "para_id": "doc_027#p3",
+    "doc_id": "doc_027",
+    "label": "2025年6月10日警方以涉嫌医疗事故罪立案，韩杰被刑事拘留并判实刑，医疗事故罪判决引发医界震动。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_028#p1",
+    "type": "evidence",
+    "para_id": "doc_028#p1",
+    "doc_id": "doc_028",
+    "label": "韩杰案二审维持医疗事故罪判决，判处有期徒刑一年缓刑一年，禁止医疗行业三年。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_028#p3",
+    "type": "evidence",
+    "para_id": "doc_028#p3",
+    "doc_id": "doc_028",
+    "label": "法院认定韩杰构成医疗事故罪，理由包括未落实首诊负责制、严重违反诊疗规范及漏诊与患儿死亡存在因果关系。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_028#p4",
+    "type": "evidence",
+    "para_id": "doc_028#p4",
+    "doc_id": "doc_028",
+    "label": "医疗事故罪要求医务人员严重不负责任，违反诊疗技术规范或常规。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_028#p5",
+    "type": "evidence",
+    "para_id": "doc_028#p5",
+    "doc_id": "doc_028",
+    "label": "韩杰案争议焦点为是否达到刑事犯罪标准，临床现实与诊疗规范存在张力，上级医师未被追责引发公平质疑。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_028#p6",
+    "type": "evidence",
+    "para_id": "doc_028#p6",
+    "doc_id": "doc_028",
+    "label": "儿科急诊诊疗环境复杂，漏诊不等同刑事犯罪，诊疗规范与临床实践存在差距。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_028#p8",
+    "type": "evidence",
+    "para_id": "doc_028#p8",
+    "doc_id": "doc_028",
+    "label": "医疗事故罪追究遵循谦抑性原则，需区分技术过失与刑事过错，韩杰案凸显入罪标准模糊。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_030#p1",
+    "type": "evidence",
+    "para_id": "doc_030#p1",
+    "doc_id": "doc_030",
+    "label": "法院以医疗事故罪判处韩杰有期徒刑一年缓刑一年，禁止从医三年，韩杰认可诊疗疏漏但不承认严重不负责任。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_030#p12",
+    "type": "evidence",
+    "para_id": "doc_030#p12",
+    "doc_id": "doc_030",
+    "label": "韩杰称诊疗方案由他制定，科主任查房后可修正，未主动请外科会诊属常规做法。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_030#p20",
+    "type": "evidence",
+    "para_id": "doc_030#p20",
+    "doc_id": "doc_030",
+    "label": "韩杰不服医疗事故罪判决，称诊疗有疏漏但不能认罪，医院未积极为其辩护。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_030#p21",
+    "type": "evidence",
+    "para_id": "doc_030#p21",
+    "doc_id": "doc_030",
+    "label": "韩杰认为自己做的是初步诊断，漏诊指控是省儿童医院最终诊断草率强加的，他不认可漏诊且认为自己有过错但不至于刑事犯罪。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_030#p3",
+    "type": "evidence",
+    "para_id": "doc_030#p3",
+    "doc_id": "doc_030",
+    "label": "法院以医疗事故罪判处韩杰有期徒刑一年缓刑一年，禁止从医三年。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_031#p3",
+    "type": "evidence",
+    "para_id": "doc_031#p3",
+    "doc_id": "doc_031",
+    "label": "韩杰认为自己存在过错但不至于触犯刑法，医疗事故罪法律适用存在争议，严重不负责任标准模糊。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_032#p10",
+    "type": "evidence",
+    "para_id": "doc_032#p10",
+    "doc_id": "doc_032",
+    "label": "认定医疗刑事责任应坚守刑法谦抑原则，厘清过失与犯罪边界。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_032#p2",
+    "type": "evidence",
+    "para_id": "doc_032#p2",
+    "doc_id": "doc_032",
+    "label": "韩杰案因漏诊导致患儿死亡，医学会鉴定为一级甲等医疗事故，法院判决构成医疗事故罪。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_032#p3",
+    "type": "evidence",
+    "para_id": "doc_032#p3",
+    "doc_id": "doc_032",
+    "label": "首诊医师未查体、未及时会诊，漏诊致命急症，符合刑法上“严重不负责任”，与死亡存在因果关系。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_032#p6",
+    "type": "evidence",
+    "para_id": "doc_032#p6",
+    "doc_id": "doc_032",
+    "label": "急诊医学存在高度不确定性，技术瑕疵不等于刑事犯罪，韩杰案中韩杰执业仅四个月。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_033#p2",
+    "type": "evidence",
+    "para_id": "doc_033#p2",
+    "doc_id": "doc_033",
+    "label": "2002年《医疗事故处理条例》废除责任事故与技术事故的区分，导致医疗过失刑事责任认定标准不明确。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_035#p1",
+    "type": "evidence",
+    "para_id": "doc_035#p1",
+    "doc_id": "doc_035",
+    "label": "韩杰医疗事故罪二审维持原判，医生面临刑事处罚，呼吁区分普通医疗过失与刑事犯罪。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_035#p11",
+    "type": "evidence",
+    "para_id": "doc_035#p11",
+    "doc_id": "doc_035",
+    "label": "医疗事故罪法律条文模糊，司法解释缺失，导致不同案件判决差异大，医生面临法律风险。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_035#p3",
+    "type": "evidence",
+    "para_id": "doc_035#p3",
+    "doc_id": "doc_035",
+    "label": "韩杰未对患儿腹股沟区进行基础体格检查，夜间无B超医师，未能进一步排查嵌顿疝。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_035#p4",
+    "type": "evidence",
+    "para_id": "doc_035#p4",
+    "doc_id": "doc_035",
+    "label": "法院认定韩杰严重违反诊疗规范，未落实首诊负责制，诊疗过失与患儿死亡有刑法因果关系，构成医疗事故罪。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_001/doc_035#p5",
+    "type": "evidence",
+    "para_id": "doc_035#p5",
+    "doc_id": "doc_035",
+    "label": "本案未开展法医尸检，医学会鉴定依纸面病历推断过错，刑事定罪标准高于民事，存在程序瑕疵。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_035#p6",
+    "type": "evidence",
+    "para_id": "doc_035#p6",
+    "doc_id": "doc_035",
+    "label": "李建雪案因全程规范履职且未进行尸检，法院判无罪，案件核心分歧在于司法对“严重不负责任”的裁量。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_035#p7",
+    "type": "evidence",
+    "para_id": "doc_035#p7",
+    "doc_id": "doc_035",
+    "label": "韩杰未完成强制性基础查体，被法院界定为触碰诊疗规范底线，医疗事故罪中“严重不负责任”的认定标准法律层面尚缺乏统一界定。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_040#p1",
+    "type": "evidence",
+    "para_id": "doc_040#p1",
+    "doc_id": "doc_040",
+    "label": "2024年2月17日，江西抚州健强第五医院韩杰接诊患儿，患儿病情恶化后转院。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_040#p10",
+    "type": "evidence",
+    "para_id": "doc_040#p10",
+    "doc_id": "doc_040",
+    "label": "韩杰完成接诊和规范交班，但漏查腹股沟部位，违反诊疗规范，是否等同严重不负责任存在争议。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_040#p2",
+    "type": "evidence",
+    "para_id": "doc_040#p2",
+    "doc_id": "doc_040",
+    "label": "抚州市医学会鉴定为一级甲等医疗事故，医方承担主要责任，韩杰被行政处罚并刑事拘留。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_044#p1",
+    "type": "evidence",
+    "para_id": "doc_044#p1",
+    "doc_id": "doc_044",
+    "label": "2024年2月17日，韩杰作为首诊医生漏诊患儿腹股沟未检查，患儿最终死亡，韩杰因医疗事故罪获刑一年。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_044#p11",
+    "type": "evidence",
+    "para_id": "doc_044#p11",
+    "doc_id": "doc_044",
+    "label": "判断医生是否严重不负责任需结合具体诊疗行为、病历及医疗资源等多方面因素。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_044#p12",
+    "type": "evidence",
+    "para_id": "doc_044#p12",
+    "doc_id": "doc_044",
+    "label": "若医务人员严重违反诊疗规范并造成严重后果，刑法介入保障医疗秩序和患者权利。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_044#p2",
+    "type": "evidence",
+    "para_id": "doc_044#p2",
+    "doc_id": "doc_044",
+    "label": "一审法院认定韩杰严重违反诊疗常规导致患儿死亡，构成医疗事故罪，二审维持原判。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_044#p5",
+    "type": "evidence",
+    "para_id": "doc_044#p5",
+    "doc_id": "doc_044",
+    "label": "法院依据刑法及相关司法解释认定韩杰严重违反诊疗技术规范，构成医疗事故罪。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_044#p6",
+    "type": "evidence",
+    "para_id": "doc_044#p6",
+    "doc_id": "doc_044",
+    "label": "裁定书指出韩杰因未将腹股沟及阴囊部位暴露检查造成漏诊，法院认定其具有五年儿科经验且对相关疾病诊断有清晰认识。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_044#p7",
+    "type": "evidence",
+    "para_id": "doc_044#p7",
+    "doc_id": "doc_044",
+    "label": "2024年6月抚州市医学会鉴定韩杰存在漏诊及未请外科会诊等过失，医院及韩杰被警告并暂停执业，二审裁定确认漏诊与患儿死亡因果关系。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_044#p9",
+    "type": "evidence",
+    "para_id": "doc_044#p9",
+    "doc_id": "doc_044",
+    "label": "法院认定韩杰在8小时内未进行必要检查，违反诊疗规范，漏诊可能导致患儿死亡。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_048#p3",
+    "type": "evidence",
+    "para_id": "doc_048#p3",
+    "doc_id": "doc_048",
+    "label": "韩杰违反诊疗常规，未对患儿进行详细体格检查和必要辅助检查，未请外科会诊，采取保守治疗。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_048#p5",
+    "type": "evidence",
+    "para_id": "doc_048#p5",
+    "doc_id": "doc_048",
+    "label": "医学会鉴定认定韩杰漏诊腹股沟嵌顿疝，未及时解除肠梗阻，属一级甲等医疗事故，承担主要责任。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_048#p7",
+    "type": "evidence",
+    "para_id": "doc_048#p7",
+    "doc_id": "doc_048",
+    "label": "二审判决认定韩杰严重违反诊疗规范，漏诊嵌顿性腹股沟疝，未排查外科情况，未密切关注病情变化，导致患儿死亡。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_048#p8",
+    "type": "evidence",
+    "para_id": "doc_048#p8",
+    "doc_id": "doc_048",
+    "label": "二审判决认定韩杰漏诊及不合理治疗延误患儿病情，与患儿死亡有直接因果关系，但未有尸检验证。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_048#p9",
+    "type": "evidence",
+    "para_id": "doc_048#p9",
+    "doc_id": "doc_048",
+    "label": "缺少尸检导致韩杰案因果关系无法确定，医学界一般不认定医方主责。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_049#p10",
+    "type": "evidence",
+    "para_id": "doc_049#p10",
+    "doc_id": "doc_049",
+    "label": "专家认为医疗事故罪中的严重不负责任应严格界定，临床经验不足不应直接等同刑事责任。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_049#p9",
+    "type": "evidence",
+    "para_id": "doc_049#p9",
+    "doc_id": "doc_049",
+    "label": "专家认为韩杰已受民事和行政处罚，再以医疗事故罪追责刑事责任理由牵强，不符合刑法谦抑性原则。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_050#p2",
+    "type": "evidence",
+    "para_id": "doc_050#p2",
+    "doc_id": "doc_050",
+    "label": "医疗事故罪需满足医生极度不负责任且造成恶劣后果，缺一不可，无主观恶意不构成医疗事故罪。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_001/doc_051#p7",
+    "type": "evidence",
+    "para_id": "doc_051#p7",
+    "doc_id": "doc_051",
+    "label": "法院一审认定韩杰违反诊疗规范延误病情，构成严重不负责任，判处监禁一年及禁业三年。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_058#p2",
+    "type": "evidence",
+    "para_id": "doc_058#p2",
+    "doc_id": "doc_058",
+    "label": "2024年2月16日，患儿入院，韩杰查体不规范及医院诊疗秩序不完善与患儿死亡存在因果关系。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_058#p3",
+    "type": "evidence",
+    "para_id": "doc_058#p3",
+    "doc_id": "doc_058",
+    "label": "抚州市医学会认定韩杰案为一级甲等医疗事故，韩杰因严重不负责任被判刑一年，禁止从医三年。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_060#p15",
+    "type": "evidence",
+    "para_id": "doc_060#p15",
+    "doc_id": "doc_060",
+    "label": "法院依据医学会和司法鉴定机构的鉴定认定韩杰案为一级甲等医疗事故，医方承担主要责任。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_060#p9",
+    "type": "evidence",
+    "para_id": "doc_060#p9",
+    "doc_id": "doc_060",
+    "label": "法院以医疗事故罪判处韩杰有期徒刑一年，禁止从医三年，医院承担85%过错赔偿146万。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_061#p4",
+    "type": "evidence",
+    "para_id": "doc_061#p4",
+    "doc_id": "doc_061",
+    "label": "法院判决韩杰一年实刑，禁止从事医疗行业三年，否认判一缓一传言。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_062#p3",
+    "type": "evidence",
+    "para_id": "doc_062#p3",
+    "doc_id": "doc_062",
+    "label": "2024年2月17日凌晨，韩杰漏诊患儿腹股沟未检查，未留相关病历，因常规操作缺失被判刑。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_062#p5",
+    "type": "evidence",
+    "para_id": "doc_062#p5",
+    "doc_id": "doc_062",
+    "label": "经抚州市医学会鉴定，韩杰的诊疗疏漏构成一级甲等医疗事故，医院承担85%责任，韩杰被警告并暂停执业6个月，后被刑拘并判医疗事故罪。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_062#p7",
+    "type": "evidence",
+    "para_id": "doc_062#p7",
+    "doc_id": "doc_062",
+    "label": "法院依据刑法第335条规定，认定韩杰因严重不负责任构成医疗事故罪。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_062#p8",
+    "type": "evidence",
+    "para_id": "doc_062#p8",
+    "doc_id": "doc_062",
+    "label": "韩杰被归入严重违反诊疗技术规范类别，漏诊行为发生在其当班期间，延误救治因果链条已形成。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_062#p9",
+    "type": "evidence",
+    "para_id": "doc_062#p9",
+    "doc_id": "doc_062",
+    "label": "韩杰严重违反诊疗规范，漏诊嵌顿疝延误救治，导致患儿死亡，存在刑法意义上的因果关系。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_063#p11",
+    "type": "evidence",
+    "para_id": "doc_063#p11",
+    "doc_id": "doc_063",
+    "label": "医生张强认为若医生疏漏导致患儿死亡且有主观恶意，刑事处罚有惩戒作用。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_063#p12",
+    "type": "evidence",
+    "para_id": "doc_063#p12",
+    "doc_id": "doc_063",
+    "label": "模糊的责任界定可能导致医生防御性医疗和医疗资源浪费，影响医生职业选择。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_063#p2",
+    "type": "evidence",
+    "para_id": "doc_063#p2",
+    "doc_id": "doc_063",
+    "label": "医学鉴定认定韩杰案为一级甲等医疗事故，医院承担主要责任，韩杰因涉嫌医疗事故罪被追究刑事责任。",
+    "confidence": 0.76
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_001/C",
+    "to": "q_001",
+    "type": "answers"
+   },
+   {
+    "from": "q_001/G1",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/A",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/B",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/doc_002#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_002#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_002#p6",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_002#p7",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_004#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_005#p10",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_005#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_005#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_005#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_005#p6",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_005#p7",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_005#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_006#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_006#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_006#p7",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_006#p9",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_006#p9",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_008#p11",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_008#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_008#p9",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_009#p1",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_009#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_009#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_009#p4",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_009#p5",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_009#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p10",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p11",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p12",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p13",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_010#p2",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p3",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_010#p4",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p6",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p8",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p9",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_011#p10",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_011#p11",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_011#p12",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_011#p13",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_011#p15",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_011#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_011#p8",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_011#p9",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_012#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_012#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_012#p4",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_012#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_013#p1",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_013#p10",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_013#p2",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_013#p3",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_013#p4",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_013#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_013#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_013#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_013#p9",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_015#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_017#p10",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_017#p3",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_017#p4",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_017#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_017#p8",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_018#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_020#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_020#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_022#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_022#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_022#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_022#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_022#p6",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_024#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_025#p13",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_025#p2",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_025#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_025#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_026#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_026#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_026#p4",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_026#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_026#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_026#p8",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_027#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_027#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_028#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_028#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_028#p4",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_028#p5",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_028#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_028#p8",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_030#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_030#p12",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_030#p20",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_030#p21",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_030#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_031#p3",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_032#p10",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_032#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_032#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_032#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_033#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p11",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_035#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p6",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_035#p7",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_040#p1",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_040#p10",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_040#p10",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_040#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_044#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_044#p11",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_044#p12",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_044#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_044#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_044#p6",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_044#p7",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_044#p9",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_048#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_048#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_048#p7",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_048#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_048#p9",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_049#p10",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_049#p9",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_050#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_051#p7",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_058#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_058#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_060#p15",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_060#p9",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_061#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_062#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_062#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_062#p7",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_062#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_062#p9",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_063#p11",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_063#p12",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_063#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_002#p5",
+    "doc_005#p7",
+    "doc_005#p4",
+    "doc_006#p4",
+    "doc_006#p7",
+    "doc_002#p1",
+    "doc_002#p7",
+    "doc_009#p2",
+    "doc_002#p6",
+    "doc_008#p4",
+    "doc_004#p3",
+    "doc_009#p3",
+    "doc_009#p4",
+    "doc_008#p11",
+    "doc_005#p8",
+    "doc_009#p5",
+    "doc_009#p6",
+    "doc_012#p3",
+    "doc_013#p8",
+    "doc_012#p4",
+    "doc_018#p1",
+    "doc_012#p1",
+    "doc_020#p3",
+    "doc_017#p3",
+    "doc_017#p4",
+    "doc_025#p2",
+    "doc_022#p2",
+    "doc_022#p6",
+    "doc_022#p3",
+    "doc_022#p4",
+    "doc_022#p5",
+    "doc_020#p2",
+    "doc_026#p3",
+    "doc_028#p3",
+    "doc_027#p1",
+    "doc_028#p4",
+    "doc_028#p1",
+    "doc_032#p2",
+    "doc_030#p3",
+    "doc_026#p4",
+    "doc_032#p3",
+    "doc_030#p1",
+    "doc_040#p2",
+    "doc_035#p3",
+    "doc_035#p1",
+    "doc_048#p8",
+    "doc_048#p5",
+    "doc_048#p3",
+    "doc_048#p7",
+    "doc_035#p4",
+    "doc_044#p5",
+    "doc_044#p1",
+    "doc_044#p9",
+    "doc_051#p7",
+    "doc_044#p2",
+    "doc_040#p1",
+    "doc_040#p10",
+    "doc_044#p7",
+    "doc_044#p6",
+    "doc_062#p3",
+    "doc_062#p5",
+    "doc_060#p9",
+    "doc_063#p2",
+    "doc_062#p8",
+    "doc_062#p7",
+    "doc_062#p9",
+    "doc_060#p15"
+   ],
+   "conflict": [
+    "doc_048#p8",
+    "doc_048#p7",
+    "doc_048#p9",
+    "doc_006#p9",
+    "doc_005#p10",
+    "doc_005#p6",
+    "doc_013#p6",
+    "doc_013#p4",
+    "doc_013#p3",
+    "doc_013#p2",
+    "doc_013#p5",
+    "doc_013#p10",
+    "doc_011#p5",
+    "doc_011#p9",
+    "doc_011#p8",
+    "doc_024#p6",
+    "doc_026#p6",
+    "doc_026#p1",
+    "doc_026#p8",
+    "doc_049#p9",
+    "doc_049#p10",
+    "doc_050#p2",
+    "doc_063#p11",
+    "doc_063#p12"
+   ]
+  }
+ },
+ {
+  "question_id": "q_002",
+  "nodes": [
+   {
+    "id": "q_002",
+    "type": "question",
+    "label": "韩杰对腹股沟区域的疏漏，具体应该怎样认定？"
+   },
+   {
+    "id": "q_002/C",
+    "type": "conclusion",
+    "label": "韩杰未按诊疗规范检查患儿腹股沟区，漏诊嵌顿性腹股沟疝，导致肠梗阻未及时解除，患儿死亡，构成医疗过失，且漏诊行为与患儿死亡存在刑法意义上的因果关系。",
+    "confidence": 0.966,
+    "tier": "高"
+   },
+   {
+    "id": "q_002/G1",
+    "type": "intermediate",
+    "label": "韩杰对腹股沟区域的疏漏构成医疗过失，且漏诊行为与患儿死亡存在因果关系。",
+    "status": "decided"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "韩杰对腹股沟区域的疏漏构成医疗过失",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "韩杰对腹股沟区域的疏漏不构成医疗过失",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "B方主要依赖韩杰个人陈述及未公开的上级医师查房情况，缺乏独立第三方证据支持，且存在越权推断和程序事实缺失。A方依据官方医学会鉴定、法院判决及司法鉴定专家意见，证据权威且具体。"
+   },
+   {
+    "id": "q_002/doc_002#p2",
+    "type": "evidence",
+    "para_id": "doc_002#p2",
+    "doc_id": "doc_002",
+    "label": "判决书认定韩杰未按诊疗规范检查患儿腹股沟区，未安排辅助检查，存在疏漏。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_002#p5",
+    "type": "evidence",
+    "para_id": "doc_002#p5",
+    "doc_id": "doc_002",
+    "label": "抚州市人民检察院认为韩杰严重不负责任，未尽体格检查和辅助检查义务，其过错与患儿死亡存在因果关系。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_004#p11",
+    "type": "evidence",
+    "para_id": "doc_004#p11",
+    "doc_id": "doc_004",
+    "label": "韩杰认为自己下班后没有接到通知，不认可为意外情况负责。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_004#p12",
+    "type": "evidence",
+    "para_id": "doc_004#p12",
+    "doc_id": "doc_004",
+    "label": "韩杰称转诊过程中存在流程不规范，且不清楚外科医生是否查体确认患儿情况。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_004#p16",
+    "type": "evidence",
+    "para_id": "doc_004#p16",
+    "doc_id": "doc_004",
+    "label": "韩杰认为漏诊不存在，是省儿童医院诊断强加给他的。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_004#p4",
+    "type": "evidence",
+    "para_id": "doc_004#p4",
+    "doc_id": "doc_004",
+    "label": "韩杰不认漏诊，称初诊未查腹股沟但查房时补查，且未接到紧急通知。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_004#p8",
+    "type": "evidence",
+    "para_id": "doc_004#p8",
+    "doc_id": "doc_004",
+    "label": "韩杰称交班时未发现腹股沟疝气和嵌顿，认为嵌顿疝肉眼可见不可能漏诊。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_004#p9",
+    "type": "evidence",
+    "para_id": "doc_004#p9",
+    "doc_id": "doc_004",
+    "label": "韩杰称上级医师曾支持其诊疗方案，未修改，且外科未参与会诊。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_005#p3",
+    "type": "evidence",
+    "para_id": "doc_005#p3",
+    "doc_id": "doc_005",
+    "label": "2024年6月13日抚州市医学会鉴定认定患儿腹股沟嵌顿疝漏诊延误救治，存在三处过失。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_002/doc_005#p5",
+    "type": "evidence",
+    "para_id": "doc_005#p5",
+    "doc_id": "doc_005",
+    "label": "医疗事故鉴定专家组认为医院主责承担85%责任，韩杰被刑拘且医院未为其辩护。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_008#p3",
+    "type": "evidence",
+    "para_id": "doc_008#p3",
+    "doc_id": "doc_008",
+    "label": "抚州市医学会2024年6月13日鉴定认定韩杰漏诊腹股沟嵌顿疝，未及时解除肠梗阻，存在多项过失。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_008#p6",
+    "type": "evidence",
+    "para_id": "doc_008#p6",
+    "doc_id": "doc_008",
+    "label": "韩杰承认未触诊腹股沟区域，存在疏漏，错误认为胃肠炎肠梗阻，构成严重违反诊疗规范。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_008#p7",
+    "type": "evidence",
+    "para_id": "doc_008#p7",
+    "doc_id": "doc_008",
+    "label": "韩杰称上级主任医师罗某曾对患儿腹股沟区进行过检查，罗某不认可医学会鉴定，医院有检查但无记录。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_008#p8",
+    "type": "evidence",
+    "para_id": "doc_008#p8",
+    "doc_id": "doc_008",
+    "label": "张海生认为韩杰未做腹股沟区检查和未寻求外科会诊体现医生经验和医院局限性。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_009#p2",
+    "type": "evidence",
+    "para_id": "doc_009#p2",
+    "doc_id": "doc_009",
+    "label": "法院认定韩杰未检查腹股沟区且未采取措施，构成医疗事故罪。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_002/doc_009#p7",
+    "type": "evidence",
+    "para_id": "doc_009#p7",
+    "doc_id": "doc_009",
+    "label": "韩杰主观认定患儿无疝气，未检查腹股沟区，患儿最终因嵌顿性腹股沟疝死亡。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_011#p6",
+    "type": "evidence",
+    "para_id": "doc_011#p6",
+    "doc_id": "doc_011",
+    "label": "复旦学者认为韩杰未做腹股沟检查导致漏诊嵌顿疝，是患者死亡直接原因。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_012#p2",
+    "type": "evidence",
+    "para_id": "doc_012#p2",
+    "doc_id": "doc_012",
+    "label": "抚州市医学会认定韩杰首诊未做腹股沟检查，漏诊嵌顿性腹股沟斜疝，属一级甲等医疗事故。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_013#p7",
+    "type": "evidence",
+    "para_id": "doc_013#p7",
+    "doc_id": "doc_013",
+    "label": "因无尸检，无法确证嵌顿疝导致死亡，且查房后患儿未转外科，说明无明确疝气嵌顿指征。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_018#p5",
+    "type": "evidence",
+    "para_id": "doc_018#p5",
+    "doc_id": "doc_018",
+    "label": "2024年行政处罚决定书认定韩杰医生未对患者腹股沟进行详细体格检查，违反诊疗常规，构成一级甲等医疗事故。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_019#p5",
+    "type": "evidence",
+    "para_id": "doc_019#p5",
+    "doc_id": "doc_019",
+    "label": "2024年6月13日抚州市医学会鉴定抚州健强第五医院诊疗存在三处过失，导致患儿腹股沟嵌顿疝漏诊延误肠梗阻救治。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_019#p6",
+    "type": "evidence",
+    "para_id": "doc_019#p6",
+    "doc_id": "doc_019",
+    "label": "抚州健强第五医院诊疗过错与患儿死亡存在主要因果关系，医院过错占比85%-95%。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_020#p4",
+    "type": "evidence",
+    "para_id": "doc_020#p4",
+    "doc_id": "doc_020",
+    "label": "诊疗流程存在客观限制和多重介入因素，医学会鉴定仅依托纸面病历作出过错推断，刑事定罪存在法律适用争议。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_022#p2",
+    "type": "evidence",
+    "para_id": "doc_022#p2",
+    "doc_id": "doc_022",
+    "label": "2024年2月韩杰未对患儿开展腹股沟体格检查，漏诊嵌顿性腹股沟斜疝，医学会鉴定为一级甲等医疗事故。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_024#p2",
+    "type": "evidence",
+    "para_id": "doc_024#p2",
+    "doc_id": "doc_024",
+    "label": "高解春认为韩杰作为小儿内科医生对小儿外科情况不够敏感，做了排查但未做腹股沟检查。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_024#p3",
+    "type": "evidence",
+    "para_id": "doc_024#p3",
+    "doc_id": "doc_024",
+    "label": "医学鉴定认定为一级甲等医疗事故，医院过错与患儿死亡存在因果关系，医院承担主要责任。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_025#p6",
+    "type": "evidence",
+    "para_id": "doc_025#p6",
+    "doc_id": "doc_025",
+    "label": "韩杰未请外科会诊且未对腹股沟部位进行专项体格检查，存在医疗过错。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_025#p7",
+    "type": "evidence",
+    "para_id": "doc_025#p7",
+    "doc_id": "doc_025",
+    "label": "韩杰查体疏漏可能因经验不足，且其儿科执业时间较短。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_025#p8",
+    "type": "evidence",
+    "para_id": "doc_025#p8",
+    "doc_id": "doc_025",
+    "label": "二审法院认为韩杰有五年儿科经验，对相关病症有清晰认识，过错属于技术水平限制。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_026#p2",
+    "type": "evidence",
+    "para_id": "doc_026#p2",
+    "doc_id": "doc_026",
+    "label": "腹股沟嵌顿疝是小儿肠梗阻常见机械性原因，简单腹股沟检查可发现。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_026#p3",
+    "type": "evidence",
+    "para_id": "doc_026#p3",
+    "doc_id": "doc_026",
+    "label": "漏诊腹股沟嵌顿疝是导致患儿死亡的直接原因。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_027#p2",
+    "type": "evidence",
+    "para_id": "doc_027#p2",
+    "doc_id": "doc_027",
+    "label": "抚州市医学会鉴定韩杰对腹股沟嵌顿疝漏诊为一级甲等医疗事故，医方承担85%主要责任，卫健委对韩杰及当班上级医师做出警告和暂停执业6个月的行政处罚。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_028#p2",
+    "type": "evidence",
+    "para_id": "doc_028#p2",
+    "doc_id": "doc_028",
+    "label": "2024年2月17日韩杰未对患儿进行腹股沟区体格检查，导致漏诊，抚州市医学会鉴定为一级甲等医疗事故，医方承担主要责任，卫健委对韩杰及上级医师作出警告和暂停执业6个月的行政处罚。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_028#p3",
+    "type": "evidence",
+    "para_id": "doc_028#p3",
+    "doc_id": "doc_028",
+    "label": "法院二审维持原判认定韩杰构成医疗事故罪，理由包括未落实首诊负责制、严重违反诊疗规范及漏诊行为与患儿死亡存在刑法意义上的因果关系。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_028#p4",
+    "type": "evidence",
+    "para_id": "doc_028#p4",
+    "doc_id": "doc_028",
+    "label": "《刑法》第335条规定医务人员因严重不负责任造成患者死亡构成医疗事故罪，最高检和公安部解释包括严重违反诊疗规范，本案归入此类，但“严重”标准难以量化。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_030#p11",
+    "type": "evidence",
+    "para_id": "doc_030#p11",
+    "doc_id": "doc_030",
+    "label": "韩杰认为嵌顿疝和腹股沟斜疝是肉眼可见的鼓包，不可能漏诊，且上级医师查房全面未发现疝气。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_030#p13",
+    "type": "evidence",
+    "para_id": "doc_030#p13",
+    "doc_id": "doc_030",
+    "label": "韩杰说明医院会诊制度不完善，儿科主任负责决定是否转外科，会诊流程未启动。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_030#p14",
+    "type": "evidence",
+    "para_id": "doc_030#p14",
+    "doc_id": "doc_030",
+    "label": "韩杰描述转诊流程及家属自行开车转诊情况，强调正规流程应有医护陪同。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_030#p2",
+    "type": "evidence",
+    "para_id": "doc_030#p2",
+    "doc_id": "doc_030",
+    "label": "司法鉴定专家认为医院体格检查不详细，漏诊腹股沟疝，过错与患儿死亡存在直接因果关系，建议医疗过错参与度85%~95%。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_030#p3",
+    "type": "evidence",
+    "para_id": "doc_030#p3",
+    "doc_id": "doc_030",
+    "label": "司法鉴定采纳专家意见判医院担责85%，卫健委对韩杰及上级医师作出警告和暂停执业6个月行政处罚，法院以医疗事故罪判处韩杰有期徒刑一年缓刑一年，禁止从医三年。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_032#p2",
+    "type": "evidence",
+    "para_id": "doc_032#p2",
+    "doc_id": "doc_032",
+    "label": "韩杰案中，医学会鉴定为一级甲等医疗事故，医方主要责任，法院判定韩杰构成医疗事故罪。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_032#p3",
+    "type": "evidence",
+    "para_id": "doc_032#p3",
+    "doc_id": "doc_032",
+    "label": "首诊医师未实施腹股沟查体，未及时组织外科会诊，漏诊致命急症，属于刑法意义上的严重不负责任。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_035#p3",
+    "type": "evidence",
+    "para_id": "doc_035#p3",
+    "doc_id": "doc_035",
+    "label": "韩杰未对幼儿开展腹股沟区基础体格检查，病历无相关查体记录，夜间无B超医师，无法进一步排查嵌顿疝。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_035#p4",
+    "type": "evidence",
+    "para_id": "doc_035#p4",
+    "doc_id": "doc_035",
+    "label": "医学会鉴定本案为一级甲等医疗事故，医方承担主要责任，法院认定韩杰构成医疗事故罪，理由包括未开展腹股沟查体和未及时外科会诊。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_035#p7",
+    "type": "evidence",
+    "para_id": "doc_035#p7",
+    "doc_id": "doc_035",
+    "label": "韩杰未完成强制性基础查体，被法院界定为触碰诊疗规范底线。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_040#p5",
+    "type": "evidence",
+    "para_id": "doc_040#p5",
+    "doc_id": "doc_040",
+    "label": "韩杰未查腹股沟，未请外科会诊，患儿病情突变时医生缺位，家属质疑其医疗过失。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_044#p3",
+    "type": "evidence",
+    "para_id": "doc_044#p3",
+    "doc_id": "doc_044",
+    "label": "法院认定韩杰漏诊嵌顿性腹股沟疝，患儿最终死亡。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_044#p4",
+    "type": "evidence",
+    "para_id": "doc_044#p4",
+    "doc_id": "doc_044",
+    "label": "韩杰承认未触诊患儿腹股沟，专家认为这是明确诊疗过错。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_044#p6",
+    "type": "evidence",
+    "para_id": "doc_044#p6",
+    "doc_id": "doc_044",
+    "label": "裁定书指出小儿急性腹痛应常规暴露腹股沟部位，刘鑫认为法院需说明适用范围和约束力。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_044#p8",
+    "type": "evidence",
+    "para_id": "doc_044#p8",
+    "doc_id": "doc_044",
+    "label": "韩杰首诊时是否检查腹股沟存在争议，交班后未立即离院，后续医生接手患儿诊疗。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_044#p9",
+    "type": "evidence",
+    "para_id": "doc_044#p9",
+    "doc_id": "doc_044",
+    "label": "法院认定韩杰未排查小儿疝气，漏诊嵌顿性腹股沟斜疝可能导致患儿死亡。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_048#p3",
+    "type": "evidence",
+    "para_id": "doc_048#p3",
+    "doc_id": "doc_048",
+    "label": "韩杰未检查患儿腹股沟区，未请外科会诊，存在诊疗疏漏。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_048#p5",
+    "type": "evidence",
+    "para_id": "doc_048#p5",
+    "doc_id": "doc_048",
+    "label": "医学会鉴定认定医方漏诊腹股沟嵌顿疝，导致患儿死亡，医方承担主要责任。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_002/doc_048#p7",
+    "type": "evidence",
+    "para_id": "doc_048#p7",
+    "doc_id": "doc_048",
+    "label": "一二审判决认定韩杰漏诊嵌顿性腹股沟疝，导致患儿死亡，判定其严重不负责任。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_049#p6",
+    "type": "evidence",
+    "para_id": "doc_049#p6",
+    "doc_id": "doc_049",
+    "label": "小儿外科学指南要求排查腹股沟嵌顿疝，但基层儿内科医生掌握较为苛刻。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_049#p7",
+    "type": "evidence",
+    "para_id": "doc_049#p7",
+    "doc_id": "doc_049",
+    "label": "儿科患儿难以准确表达病痛，家属未告知腹股沟包块病史且首诊查体未发现异常，漏诊风险高，不能简单以成年人标准苛求儿科临床。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_049#p8",
+    "type": "evidence",
+    "para_id": "doc_049#p8",
+    "doc_id": "doc_049",
+    "label": "病历无腹股沟查体记录，查体环节未落实，韩杰处于经验积累阶段，应有上级医师指导，但主要责任落在韩杰身上。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_050#p6",
+    "type": "evidence",
+    "para_id": "doc_050#p6",
+    "doc_id": "doc_050",
+    "label": "嵌顿疝是肠子卡在腹股沟皮肤下导致缺血坏死，韩杰自述嵌顿疝出现时间不明确，不能简单认定一直存在且医生漏诊。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_051#p8",
+    "type": "evidence",
+    "para_id": "doc_051#p8",
+    "doc_id": "doc_051",
+    "label": "韩杰承认因夜间B超室无人值班且患儿无疝气病史，未触诊腹股沟存在疏漏，但次日上级医生查房未调整方案，他质疑不应将全部责任归于首诊医生。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_051#p9",
+    "type": "evidence",
+    "para_id": "doc_051#p9",
+    "doc_id": "doc_051",
+    "label": "男童死后未进行尸检，鉴定仅凭有限病历资料推断嵌顿性腹股沟疝气并肠阻塞，难以厘清其他致命因素。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_058#p2",
+    "type": "evidence",
+    "para_id": "doc_058#p2",
+    "doc_id": "doc_058",
+    "label": "2024年2月16日患儿入院，韩杰查体不规范及医院诊疗秩序不完善，被认定与患儿死亡存在因果关系。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_058#p3",
+    "type": "evidence",
+    "para_id": "doc_058#p3",
+    "doc_id": "doc_058",
+    "label": "抚州市医学会认定韩杰案为一级甲等医疗事故，韩杰因严重不负责任被判刑一年，禁止从医三年。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_060#p15",
+    "type": "evidence",
+    "para_id": "doc_060#p15",
+    "doc_id": "doc_060",
+    "label": "抚州市医学会鉴定韩杰案为一级甲等医疗事故，医方承担主要责任，法院判定医院承担85%过错。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_061#p3",
+    "type": "evidence",
+    "para_id": "doc_061#p3",
+    "doc_id": "doc_061",
+    "label": "韩杰承认处置疏漏，但不认同构成医疗事故罪的严重程度。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_061#p5",
+    "type": "evidence",
+    "para_id": "doc_061#p5",
+    "doc_id": "doc_061",
+    "label": "韩杰案判决存在多处疑点，质疑其作为医疗事故罪入刑的合理性。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_062#p4",
+    "type": "evidence",
+    "para_id": "doc_062#p4",
+    "doc_id": "doc_062",
+    "label": "患儿死因为嵌顿性腹股沟斜疝导致机械性肠梗阻等，韩杰完成交班后患儿病情恶化死亡，未做尸检。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_062#p5",
+    "type": "evidence",
+    "para_id": "doc_062#p5",
+    "doc_id": "doc_062",
+    "label": "经抚州市医学会鉴定，韩杰首诊阶段未完善腹股沟区体格检查，存在诊疗流程过失，构成一级甲等医疗事故。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_062#p9",
+    "type": "evidence",
+    "para_id": "doc_062#p9",
+    "doc_id": "doc_062",
+    "label": "韩杰未按常规检查腹股沟部位，导致嵌顿疝漏诊，延误病情致患儿死亡，构成诊疗过失。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_063#p5",
+    "type": "evidence",
+    "para_id": "doc_063#p5",
+    "doc_id": "doc_063",
+    "label": "韩杰承认腹部常规查体中漏查腹股沟区域，但否认漏诊腹股沟嵌顿疝，认为不存在漏诊。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_063#p6",
+    "type": "evidence",
+    "para_id": "doc_063#p6",
+    "doc_id": "doc_063",
+    "label": "韩杰指出认定漏诊依据为江西省儿童医院的五项最终死亡诊断，但未做尸检。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_063#p8",
+    "type": "evidence",
+    "para_id": "doc_063#p8",
+    "doc_id": "doc_063",
+    "label": "韩杰称若当时查出嵌顿疝应立即转外科手术，患儿留儿科观察说明无疝气无嵌顿，故不存在漏诊。",
+    "confidence": 0.66
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_002/C",
+    "to": "q_002",
+    "type": "answers"
+   },
+   {
+    "from": "q_002/G1",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_002/doc_002#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_002#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_004#p11",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_004#p12",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_004#p16",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_004#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_004#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_004#p9",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_005#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_005#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_008#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_008#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_008#p7",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_008#p8",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_009#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_009#p7",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_011#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_012#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_013#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_018#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_019#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_019#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_020#p4",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_022#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_024#p2",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_024#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_025#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_025#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_025#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_026#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_026#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_027#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_028#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_028#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_028#p4",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_030#p11",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_030#p13",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_030#p14",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_030#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_030#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_032#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_032#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p7",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_040#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_044#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_044#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_044#p6",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_044#p8",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_044#p9",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_048#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_048#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_048#p7",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_049#p6",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_049#p7",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_049#p8",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_050#p6",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_051#p8",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_051#p9",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_058#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_058#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_060#p15",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_061#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_061#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_062#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_062#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_062#p9",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_063#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_063#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_063#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_002#p5",
+    "doc_005#p3",
+    "doc_002#p2",
+    "doc_009#p2",
+    "doc_008#p3",
+    "doc_009#p7",
+    "doc_012#p2",
+    "doc_008#p6",
+    "doc_004#p4",
+    "doc_019#p5",
+    "doc_019#p6",
+    "doc_022#p2",
+    "doc_024#p3",
+    "doc_026#p3",
+    "doc_027#p2",
+    "doc_028#p3",
+    "doc_028#p2",
+    "doc_030#p2",
+    "doc_030#p3",
+    "doc_032#p2",
+    "doc_032#p3",
+    "doc_044#p3",
+    "doc_035#p4",
+    "doc_035#p3",
+    "doc_048#p5",
+    "doc_040#p5",
+    "doc_044#p4",
+    "doc_048#p3",
+    "doc_048#p7",
+    "doc_044#p9",
+    "doc_058#p2",
+    "doc_058#p3",
+    "doc_060#p15",
+    "doc_062#p9",
+    "doc_062#p5",
+    "doc_062#p4"
+   ],
+   "conflict": [
+    "doc_004#p4",
+    "doc_004#p16",
+    "doc_004#p11",
+    "doc_004#p12",
+    "doc_004#p9",
+    "doc_004#p8",
+    "doc_008#p7",
+    "doc_013#p7",
+    "doc_020#p4",
+    "doc_030#p14",
+    "doc_030#p11",
+    "doc_050#p6",
+    "doc_051#p9",
+    "doc_051#p8",
+    "doc_061#p3",
+    "doc_061#p5",
+    "doc_063#p5",
+    "doc_063#p6",
+    "doc_063#p8"
+   ]
+  }
+ },
+ {
+  "question_id": "q_003",
+  "nodes": [
+   {
+    "id": "q_003",
+    "type": "question",
+    "label": "韩杰的真实量刑情况是怎样的？"
+   },
+   {
+    "id": "q_003/C",
+    "type": "conclusion",
+    "label": "韩杰因医疗事故罪被判处有期徒刑一年实刑，禁止从事医疗行业三年，判决经2026年5月二审法院维持，已于2026年6月11日刑满释放。",
+    "confidence": 0.939,
+    "tier": "高"
+   },
+   {
+    "id": "q_003/G1",
+    "type": "intermediate",
+    "label": "韩杰被法院判处有期徒刑一年实刑，禁止从事医疗行业三年，二审维持原判。",
+    "status": "decided"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "韩杰被判处具体刑罚及量刑结果",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "韩杰未被判处具体刑罚或量刑结果存在争议",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "B的争议主要基于当事人自述和律师观点，缺乏官方复议或撤销判决的公开证据支持，且判决已由法院二审维持，官方程序记录明确判决事实。"
+   },
+   {
+    "id": "q_003/doc_002#p4",
+    "type": "evidence",
+    "para_id": "doc_002#p4",
+    "doc_id": "doc_002",
+    "label": "2025年11月17日，抚州市临川区人民法院一审判处韩杰有期徒刑一年，禁止其三年内从事医疗行业。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_004#p1",
+    "type": "evidence",
+    "para_id": "doc_004#p1",
+    "doc_id": "doc_004",
+    "label": "2026年7月，法院以医疗事故罪判处韩杰有期徒刑一年、缓刑一年，禁止从事医疗行业三年，二审维持原判。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_004#p15",
+    "type": "evidence",
+    "para_id": "doc_004#p15",
+    "doc_id": "doc_004",
+    "label": "韩杰于2025年11月一审被判医疗事故罪，判处有期徒刑一年，禁止医疗行业三年，二审维持原判。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_004#p3",
+    "type": "evidence",
+    "para_id": "doc_004#p3",
+    "doc_id": "doc_004",
+    "label": "2025年4月，抚州市临川区卫健委对韩杰作出行政处罚，警告和暂停执业6个月，医院承担民事赔偿146万余元。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_004#p5",
+    "type": "evidence",
+    "para_id": "doc_004#p5",
+    "doc_id": "doc_004",
+    "label": "韩杰不服医疗事故鉴定结论，认为未做尸检，死因不明确，且医院未申请复议。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_003/doc_006#p1",
+    "type": "evidence",
+    "para_id": "doc_006#p1",
+    "doc_id": "doc_006",
+    "label": "2026年7月，韩杰因医疗事故罪被判处实刑一年，并被禁止从事医疗行业三年，判决经二审维持。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_006#p6",
+    "type": "evidence",
+    "para_id": "doc_006#p6",
+    "doc_id": "doc_006",
+    "label": "2024年11月17日，抚州市临川区人民法院一审判决韩杰医疗事故罪成立，判处一年有期徒刑，三年内禁止从业医疗行业。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_003/doc_008#p1",
+    "type": "evidence",
+    "para_id": "doc_008#p1",
+    "doc_id": "doc_008",
+    "label": "韩杰因医疗事故罪被判刑一年，法院认定其漏诊延误病情导致患儿死亡，责任严重。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_019#p1",
+    "type": "evidence",
+    "para_id": "doc_019#p1",
+    "doc_id": "doc_019",
+    "label": "韩杰因医疗事故罪被判处实刑一年，并被禁止从事医疗行业三年，判决经二审法院裁定维持。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_025#p11",
+    "type": "evidence",
+    "para_id": "doc_025#p11",
+    "doc_id": "doc_025",
+    "label": "一审判决书认定韩杰作为首诊医生存在严重不负责任的行为，承担独立刑事责任。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_003/doc_025#p12",
+    "type": "evidence",
+    "para_id": "doc_025#p12",
+    "doc_id": "doc_025",
+    "label": "二审裁定书认定韩杰漏诊行为与患儿死亡具有直接因果关系。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_003/doc_027#p1",
+    "type": "evidence",
+    "para_id": "doc_027#p1",
+    "doc_id": "doc_027",
+    "label": "2026年7月，韩杰因医疗事故罪被判处有期徒刑一年，实刑，并禁止从事医疗行业三年。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_003/doc_030#p18",
+    "type": "evidence",
+    "para_id": "doc_030#p18",
+    "doc_id": "doc_030",
+    "label": "韩杰手上只有一份判决书，刑事追责发生在2025年6月。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_003/doc_030#p19",
+    "type": "evidence",
+    "para_id": "doc_030#p19",
+    "doc_id": "doc_030",
+    "label": "韩杰一审判处医疗事故罪有期徒刑一年，禁止医疗行业三年，二审维持原判。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_030#p3",
+    "type": "evidence",
+    "para_id": "doc_030#p3",
+    "doc_id": "doc_030",
+    "label": "韩杰被行政处罚及民事赔偿后，因涉嫌医疗事故罪被刑拘并判刑。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_031#p3",
+    "type": "evidence",
+    "para_id": "doc_031#p3",
+    "doc_id": "doc_031",
+    "label": "韩杰被判医疗事故罪，获刑一年，禁止从事医疗行业三年。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_035#p1",
+    "type": "evidence",
+    "para_id": "doc_035#p1",
+    "doc_id": "doc_035",
+    "label": "2026年7月，江西抚州儿科医生韩杰医疗事故罪二审裁定维持一审判决，有期徒刑一年，缓刑一年。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_040#p3",
+    "type": "evidence",
+    "para_id": "doc_040#p3",
+    "doc_id": "doc_040",
+    "label": "2025年11月一审认定韩杰构成医疗事故罪，二审维持原判，判处有期徒刑一年，禁止从事医疗行业三年。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_044#p1",
+    "type": "evidence",
+    "para_id": "doc_044#p1",
+    "doc_id": "doc_044",
+    "label": "江西儿科医生韩杰因医疗事故罪被判处有期徒刑一年，并禁止从事医疗行业三年，现已刑满获释。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_048#p6",
+    "type": "evidence",
+    "para_id": "doc_048#p6",
+    "doc_id": "doc_048",
+    "label": "抚州市临川区人民法院判决韩杰犯医疗事故罪，判处有期徒刑一年，禁止从事医疗行业三年，二审法院维持原判，韩杰已刑满释放。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_003/doc_048#p7",
+    "type": "evidence",
+    "para_id": "doc_048#p7",
+    "doc_id": "doc_048",
+    "label": "韩杰对漏诊指控及量刑提出质疑，认为自己不应承担刑事责任，且对首诊负责制的适用存在争议。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_003/doc_059#p5",
+    "type": "evidence",
+    "para_id": "doc_059#p5",
+    "doc_id": "doc_059",
+    "label": "韩杰被判处一年实刑，非缓刑。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_060#p9",
+    "type": "evidence",
+    "para_id": "doc_060#p9",
+    "doc_id": "doc_060",
+    "label": "法院判决韩杰因医疗事故罪被判处有期徒刑一年，禁止从事医疗行业三年。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_061#p4",
+    "type": "evidence",
+    "para_id": "doc_061#p4",
+    "doc_id": "doc_061",
+    "label": "法院判决韩杰一年实刑，且禁止从事医疗行业三年。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_062#p2",
+    "type": "evidence",
+    "para_id": "doc_062#p2",
+    "doc_id": "doc_062",
+    "label": "韩杰被认定构成医疗事故罪，承担刑事责任。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_003/doc_062#p6",
+    "type": "evidence",
+    "para_id": "doc_062#p6",
+    "doc_id": "doc_062",
+    "label": "二审法院维持原判，判决引发医疗界对刑责边界及责任制度的广泛讨论。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_063#p3",
+    "type": "evidence",
+    "para_id": "doc_063#p3",
+    "doc_id": "doc_063",
+    "label": "一审、二审法院判决韩杰有罪，判处有期徒刑一年实刑。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_063#p9",
+    "type": "evidence",
+    "para_id": "doc_063#p9",
+    "doc_id": "doc_063",
+    "label": "韩杰本人否认判一缓一的传言，确认判一年实刑。",
+    "confidence": 0.66
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_003/C",
+    "to": "q_003",
+    "type": "answers"
+   },
+   {
+    "from": "q_003/G1",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_003/doc_002#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_004#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_004#p15",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_004#p3",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_004#p5",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_006#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_006#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_008#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_019#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_025#p11",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_025#p12",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_027#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_030#p18",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_030#p19",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_030#p3",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_031#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_035#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_040#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_044#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_048#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_048#p7",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_059#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_060#p9",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_061#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_062#p2",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_062#p6",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_063#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_063#p9",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_006#p6",
+    "doc_002#p4",
+    "doc_048#p6",
+    "doc_059#p5",
+    "doc_063#p3",
+    "doc_061#p4",
+    "doc_062#p6",
+    "doc_063#p9",
+    "doc_062#p2"
+   ],
+   "conflict": [
+    "doc_048#p7",
+    "doc_004#p1",
+    "doc_030#p3",
+    "doc_035#p1"
+   ]
+  }
+ }
+]

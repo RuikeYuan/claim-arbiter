@@ -1,0 +1,127 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "事故发生时间为官方通报的19时29分 ⟷ 事故发生时间为财新与新浪报道的19时35分",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "事故发生时间为官方通报的19时29分"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "事故发生时间为财新与新浪报道的19时35分"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "官方通报及多家权威媒体明确事故发生时间为2026年5月22日19时29分，且有井下生产视频记录支持，官方调查组成立及多次新闻发布会均采用该时间点，权威信息覆盖了部分媒体初期报道的19时35分。",
+  "why_rejected": "官方及多家权威媒体后续报道均确认事故发生时间为19时29分，且有井下生产视频记录支持，部分媒体初期报道19时35分的时间已被官方权威信息覆盖；财新与新浪报道时间为19时35分，缺乏官方或技术层面直接证据支持，且多为现场初步信息或转述，存在信息来源单一且可能为初期混乱导致的误差。",
+  "adopted_key_evidence": [
+   "doc_003#p1",
+   "doc_004#p2",
+   "doc_004#p3",
+   "doc_004#p4",
+   "doc_004#p1",
+   "doc_007#p1",
+   "doc_010#p2",
+   "doc_015#p1"
+  ],
+  "rejected_key_evidence": [
+   "doc_021#p2",
+   "doc_036#p2",
+   "doc_030#p1",
+   "doc_039#p7",
+   "doc_040#p44",
+   "doc_058#p2",
+   "doc_061#p11"
+  ],
+  "evidence_count": {
+   "adopted_linked": 26,
+   "rejected_linked": 7
+  },
+  "intermediate_conclusion": "事故发生时间应以官方通报的19时29分为基准。",
+  "minority_opinion": "财新与新浪等媒体报道事故发生时间为19时35分，认为现场混乱可能导致时间认定偏差。",
+  "reopen_if": "出现官方发布详细时间校对过程或权威技术证据支持19时35分时应重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "截至5月23日，事故遇难人数为官方公布的数字 ⟷ 截至5月23日，事故遇难人数为其他报道或非官方数字",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "截至5月23日，事故遇难人数为官方公布的数字"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "截至5月23日，事故遇难人数为其他报道或非官方数字"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "官方多次权威媒体和官方发布会通报事故遇难人数为82人，失联人数2至9人不等，数据高度一致且为最新官方统计，具有最高来源优先级和可信度。",
+  "why_rejected": "非官方报道的90人遇难数字未被后续官方通报确认，官方多次发布82人遇难数据，显示官方数字为权威且后续更新版本；B缺乏官方确认且主要依赖单一非官方媒体报道，可信度较低。",
+  "adopted_key_evidence": [
+   "doc_004#p11",
+   "doc_005#p1",
+   "doc_004#p10",
+   "doc_007#p2",
+   "doc_046#p2",
+   "doc_041#p2",
+   "doc_065#p2"
+  ],
+  "rejected_key_evidence": [
+   "doc_061#p11",
+   "doc_017#p1",
+   "doc_030#p1",
+   "doc_029#p1",
+   "doc_066#p1",
+   "doc_067#p1"
+  ],
+  "evidence_count": {
+   "adopted_linked": 20,
+   "rejected_linked": 6
+  },
+  "intermediate_conclusion": "截至5月23日，事故遇难人数官方公布为82人，失联人数存在不同口径，救援仍在进行中。",
+  "minority_opinion": "部分非官方报道称遇难人数为90人，反映现场混乱和统计不清，但缺乏官方确认。",
+  "reopen_if": "出现官方发布确认遇难人数显著高于82人的权威数据时重新评估"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "矿工未佩戴定位卡的状况主要归因于企业管理环节的责任 ⟷ 矿工未佩戴定位卡的状况主要归因于企业其他环节的责任",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "矿工未佩戴定位卡的状况主要归因于企业管理环节的责任"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "矿工未佩戴定位卡的状况主要归因于企业其他环节的责任"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "A说法基于权威媒体报道、当事人自述及官方调查事实，具体指出矿方管理层故意不发定位卡以规避监管，且事故当班队组18人几乎无人佩戴定位卡且无人要求佩戴，矿工台账造假、定位管理形同虚设，企业安全监管不力，责任明确。",
+  "why_rejected": "B主要依据矿工自述和媒体报道，缺乏官方或企业正式文件佐证，且忽视了矿方管理层故意不发定位卡的事实，存在责任推脱的越权推断。A有权威媒体及当事人自述等多源证据支持，内容具体且有程序事实佐证。",
+  "adopted_key_evidence": [
+   "doc_040#p7",
+   "doc_049#p4",
+   "doc_005#p6",
+   "doc_005#p3",
+   "doc_005#p2"
+  ],
+  "rejected_key_evidence": [
+   "doc_040#p8",
+   "doc_040#p9"
+  ],
+  "evidence_count": {
+   "adopted_linked": 11,
+   "rejected_linked": 2
+  },
+  "intermediate_conclusion": "矿工未佩戴定位卡主要归因于企业管理环节责任，尤其是矿方故意不发定位卡以规避监管。",
+  "minority_opinion": "B认为外包承包模式导致矿方不直接管理人员，是未佩戴定位卡的关键因素，但缺乏官方文件支持，且忽视矿方管理层责任。",
+  "reopen_if": "出现矿方与外包队管理职责明确的官方合同或管理文件，或权威机构对责任边界的明确认定。"
+ }
+]
