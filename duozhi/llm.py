@@ -179,6 +179,8 @@ class LLM:
         # 每分钟请求上限：角色单独指定（DUOZHI_<ROLE>_RPM）优先，否则用 DUOZHI_LLM_RPM；0 不限
         self.rpm = rpm if rpm is not None else float(os.getenv("DUOZHI_LLM_RPM", "0") or 0)
         self.temperature = temperature
+        # 部分新模型（Claude 5 系 / GPT-5 系）不接受 temperature：先按配置尝试，报错后自动省略
+        self._omit_temperature = os.getenv("DUOZHI_OMIT_TEMPERATURE", "0") == "1"
         # 厂商专有参数，例：智谱 '{"thinking":{"type":"enabled","effort":"low"}}'
         self.extra_body = (
             extra_body if extra_body is not None else json.loads(os.getenv("DUOZHI_LLM_EXTRA", "{}") or "{}")
@@ -240,9 +242,8 @@ class LLM:
             try:
                 # 流式接收：思考模型单次请求可能超过 5 分钟，非流式长连接会被网络中间层切断
                 _rate_wait(self.base_url, self.rpm)
-                stream = self.client.chat.completions.create(
+                kwargs = dict(
                     model=self.model,
-                    temperature=self.temperature,
                     max_tokens=max_tokens,
                     extra_body=self.extra_body or None,
                     stream=True,
@@ -252,6 +253,10 @@ class LLM:
                         {"role": "user", "content": user},
                     ],
                 )
+                # 新一代模型（如 Claude 5 系、GPT-5 系）不再接受 temperature，报错后自动去掉并记住
+                if not self._omit_temperature:
+                    kwargs["temperature"] = self.temperature
+                stream = self.client.chat.completions.create(**kwargs)
                 parts, finish, pt, ct = [], None, 0, 0
                 for chunk in stream:
                     if getattr(chunk, "usage", None):
@@ -278,8 +283,14 @@ class LLM:
                 raise
             except Exception as e:  # noqa: BLE001
                 last_err = e
+                msg = str(e)
+                if "temperature" in msg and ("deprecated" in msg or "unsupported" in msg.lower() or "not support" in msg.lower()):
+                    if not self._omit_temperature:
+                        self._omit_temperature = True
+                        logger.warning(f"[{task}] 该模型不接受 temperature，后续请求将自动省略")
+                        continue  # 立刻重试一次，不计退避
                 self.usage["errors"] += 1
-                logger.warning(f"[{task}] 第 {attempt + 1} 次调用失败：{str(e)[:200]}")
+                logger.warning(f"[{task}] 第 {attempt + 1} 次调用失败：{msg[:200]}")
                 time.sleep(min(60, 3 * 2**attempt))  # 限流/过载时退避
         raise RuntimeError(f"[{task}] 调用失败：{last_err}")
 
