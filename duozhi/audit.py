@@ -129,8 +129,11 @@ def verify(out_dir: Path, key: Optional[str] = None) -> Tuple[bool, List[str], D
             fp = Path(out_dir) / name
             if not fp.exists():
                 problems.append(f"{name} 已被删除")
-            elif sha256(fp.read_bytes()) != h:
-                problems.append(f"{name} 在运行结束后被修改")
+            else:
+                raw = fp.read_bytes()
+                # 兼容 Windows 跨平台换行符（Git 自动将 LF 检出为 CRLF）
+                if sha256(raw) != h and sha256(raw.replace(b"\r\n", b"\n")) != h:
+                    problems.append(f"{name} 在运行结束后被修改")
     if unsigned:
         problems.append("日志使用 HMAC 签名，未提供 DUOZHI_AUDIT_KEY，只校验了链接关系，未校验签名")
     summary = {
@@ -144,6 +147,11 @@ def verify(out_dir: Path, key: Optional[str] = None) -> Tuple[bool, List[str], D
 
 
 def main(argv: List[str]) -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8")
+        except Exception:
+            pass
     if not argv:
         print(__doc__)
         return 2
