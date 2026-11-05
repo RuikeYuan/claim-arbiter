@@ -27,22 +27,26 @@ from loguru import logger
 CACHE_DIR = Path(os.getenv("DUOZHI_CACHE_DIR", Path(__file__).parent / ".cache"))
 
 
+def _is_private_host(host: str) -> bool:
+    host = (host or "").strip("[]").lower()
+    if not host:
+        return False
+    if host == "localhost" or host.startswith("127.") or host.startswith("10.") or host.startswith("192.168."):
+        return True
+    if host.startswith("172."):
+        parts = host.split(".")
+        if len(parts) > 1 and parts[1].isdigit() and 16 <= int(parts[1]) <= 31:
+            return True
+    return False
+
+
 def _lan_http_client(base_url: str):
     """局域网 / 虚拟网地址直连：显式关掉 trust_env，避免本机 VPN/梯子把请求拦走。
 
     公网端点仍走默认（受 HTTP(S)_PROXY 影响），只有 127.* / 10.* / 192.168.* / 172.16-31.* / localhost 才直连。
     """
     host = (base_url or "").split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0].strip("[]").lower()
-    if not host:
-        return None
-    private = (
-        host in ("localhost",)
-        or host.startswith("127.")
-        or host.startswith("10.")
-        or host.startswith("192.168.")
-        or (host.startswith("172.") and 16 <= int(host.split(".")[1] or 0) <= 31)
-    )
-    if not private:
+    if not _is_private_host(host):
         return None
     try:
         import httpx
@@ -53,10 +57,10 @@ def _lan_http_client(base_url: str):
 
 
 def _ensure_no_proxy(*urls: str) -> None:
-    """把 base_url 的主机名与 DUOZHI_NO_PROXY 里的地址并入 NO_PROXY。
+    """把局域网 base_url 的主机名与 DUOZHI_NO_PROXY 里的地址并入 NO_PROXY。
 
     局域网/虚拟网（ZeroTier 等）的网关如果经本机代理转发会连不上，这里统一兜住；
-    只追加、不覆盖用户已有的 NO_PROXY。
+    公网域名（如 api.openai.com）不并入 NO_PROXY，避免绕过 HTTP(S)_PROXY；只追加、不覆盖用户已有的 NO_PROXY。
     """
     parts = [p.strip() for p in (os.environ.get("NO_PROXY") or "").split(",") if p.strip()]
     hosts = []
@@ -64,7 +68,7 @@ def _ensure_no_proxy(*urls: str) -> None:
         if not url:
             continue
         host = url.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0]
-        if host:
+        if host and _is_private_host(host):
             hosts.append(host)
     hosts += [p.strip() for p in (os.getenv("DUOZHI_NO_PROXY") or "").split(",") if p.strip()]
     changed = False
