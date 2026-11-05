@@ -1,13 +1,24 @@
 """
 按《多智能体可信研判与证据链溯源系统 评分标准》复现客观分（50 分）中可程序化的部分。
 
-已实现：第一阶段精确匹配（doc_id + para_id）下的
-  2.2.1 证据条目 P/R/F1（7 分）
-  2.4   支撑证据完整性/准确率（12 分）
-  2.5   冲突证据完整性/准确率（13 分）
-未实现（需大模型判定，预留 semantic_judge 钩子）：第二阶段语义匹配、2.2.2 字段准确率、2.3 结论一致性。
+匹配：第一阶段精确匹配 doc_id + para_id；judge 不为 None 时，剩余条目再交大模型做第二阶段语义判定（一对一）。
+已实现的评分项与汇总口径（团队提分方案所记官方口径："证据 F1 和冲突按全量计数，支撑逐条结论计算后按标准规模加权"）：
+  2.2.1 证据条目 P/R/F1（7 分）：全专题全量计数
+  2.4   支撑证据完整性/准确率（12 分）：逐题（逐条结论）算 P/R，再按该题标准证据规模加权
+  2.5   冲突证据完整性/准确率（13 分）：全量计数，跨该专题所有题 P = Σ命中/Σ提交，R = Σ命中/Σ标准。
+        旧口径（逐题 P/R × 该题标准条数加权）放在返回值 conflicting_weighted_legacy 里便于对比：
+        旧口径下标准冲突为 0 条的题权重为 0，该题多交的冲突证据不进精确率分母，精确率虚高。
+未实现（需大模型判定）：2.2.2 字段准确率、2.3 结论一致性。
 
-用法：python -m duozhi.eval.scorer <标准答案专题目录> <提交目录>
+计数口径（官方按条目还是按段计数，待向赛方确认）。标准答案里同一段落会以多个 fact_id 重复列出，两种口径都报，见返回值 counting：
+  by_para （默认，用于得分）：按 (doc_id, para_id) 去重后计数，一段只算一条。
+  by_entry：按条目计数，不去重。
+    召回：每个标准条目单独算，其 (doc_id, para_id) 被命中即召回一条；分母 = 标准条目数。
+    精确率：每个提交条目单独算，其 (doc_id, para_id) 被命中即算正确一条；分母 = 提交条目数
+            （同一段重复提交会同时进分子和分母）。
+  两种口径共用同一次按段的两阶段匹配，只是计数方式不同；支撑侧加权的"标准规模"随口径取该题标准段数 / 标准条目数。
+
+用法：python -m duozhi.eval.scorer <标准答案专题目录> <提交目录> [--semantic]
 提交目录内需有 evidence.json、conclusions.json，结构与样例同构。
 """
 
@@ -113,7 +124,82 @@ def _prf_counts(n_hit_p, n_pred, n_hit_g, n_gold):
     return p, r, f
 
 
+# 一组计数：(提交侧命中数, 提交数, 标准侧命中数, 标准数)
+Counts = Tuple[int, int, int, int]
+MODES = ("by_para", "by_entry")
+
+
+def _mkey(it: dict) -> Key:
+    """与 _match 相同的条目键"""
+    return (it["doc_id"], it.get("para_id"))
+
+
+def _tally(pred: List[dict], gold: List[dict], hit_p: Set[Key], hit_g: Set[Key]) -> Dict[str, Counts]:
+    """单题单侧在两种口径下的计数；by_para 与旧实现逐题计数完全相同"""
+    return {
+        "by_para": (len(hit_p), len(_keys(pred)), len(hit_g), len(_keys(gold))),
+        "by_entry": (
+            sum(_mkey(x) in hit_p for x in pred),
+            len(pred),
+            sum(_mkey(x) in hit_g for x in gold),
+            len(gold),
+        ),
+    }
+
+
+def _sum4(rows: List[Counts]) -> Counts:
+    return tuple(sum(c) for c in zip(*rows, strict=True)) or (0, 0, 0, 0)
+
+
+def _weighted(rows: List[Counts]) -> Tuple[float, float]:
+    """逐题 P/R，按各题标准数加权（标准为 0 条的题权重为 0）"""
+    wp = wr = wsum = 0.0
+    for hp, n_pred, hg, n_gold in rows:
+        qp, qr, _ = _prf_counts(hp, n_pred, hg, n_gold)
+        wp += qp * n_gold
+        wr += qr * n_gold
+        wsum += n_gold
+    return (wp / wsum, wr / wsum) if wsum else (0.0, 0.0)
+
+
+def _pooled(rows: List[Counts]) -> Tuple[float, float]:
+    """全量计数：Σ命中/Σ提交、Σ命中/Σ标准"""
+    p, r, _ = _prf_counts(*_sum4(rows))
+    return p, r
+
+
+def _ev_points(p: float, r: float, f: float) -> float:
+    return 7 if (f >= 0.85 and p >= 0.8 and r >= 0.8) else tier(f, [(0.75, 5), (0.65, 3)])
+
+
+def _sup_points(p: float, r: float) -> float:
+    return tier(r, [(0.85, 6), (0.70, 4), (0.55, 2)]) + tier(p, [(0.90, 6), (0.80, 4), (0.70, 2)])
+
+
+def _conf_points(p: float, r: float) -> float:
+    return tier(r, [(0.80, 7), (0.65, 5), (0.50, 3)]) + tier(p, [(0.85, 6), (0.70, 4), (0.55, 2)])
+
+
+def _r3(d: Dict) -> Dict:
+    return {k: round(v, 3) if isinstance(v, float) else v for k, v in d.items()}
+
+
 def score(gold_dir: Path, sub_dir: Path, judge=None) -> Dict:
+    """对一个专题打客观分。judge=None 时只做精确匹配（零 API）。
+
+    返回值（P/R 均保留 3 位小数；得分一律按 by_para 口径、用未取整的值分档）：
+      evidence      {P, R, F1, points_of_7}                 2.2.1，全量计数
+      supporting    {P, R, points_of_12, per_question}      2.4，逐题加权
+      conflicting   {P, R, points_of_13, per_question, counts}
+                    2.5，全量计数；counts = {hit_pred, pred, hit_gold, gold} 为跨题合计（按段去重）
+      conflicting_weighted_legacy {P, R, points_of_13}      2.5 旧口径（逐题 P/R × 标准条数加权），仅供对比
+      counting      {by_para: {...}, by_entry: {...}}       两种计数口径（官方口径待向赛方确认），
+                    各含 evidence{P,R,F1,points_of_7}、supporting{P,R,points_of_12}、conflicting{P,R,points_of_13}
+      exact_match_points_of_32  = evidence + supporting + conflicting 三项得分
+      matching / note
+    per_question 明细为按段去重口径：{question_id, P, R, pred, gold, hit}。
+    只按标准答案里的题目逐题匹配；提交中标准没有的 question_id 不计入。
+    """
     g_ev = json.loads((gold_dir / "evidence_samples.json").read_text(encoding="utf-8"))
     g_cl = json.loads((gold_dir / "conclusions.json").read_text(encoding="utf-8"))
     s_ev = json.loads((sub_dir / "evidence.json").read_text(encoding="utf-8"))
@@ -137,58 +223,73 @@ def score(gold_dir: Path, sub_dir: Path, judge=None) -> Dict:
             hp, hg = _match(sp, [g_all.get(k, v) for k, v in gd.items()], judge, texts)
             hit_p_all |= hp
             hit_g_all |= hg
-    p, r, f = _prf_counts(len(hit_p_all & set(s_all)), len(s_all), len(hit_g_all & set(g_all)), len(g_all))
-    ev_pts = 7 if (f >= 0.85 and p >= 0.8 and r >= 0.8) else tier(f, [(0.75, 5), (0.65, 3)])
+    ev_counts = {
+        "by_para": (len(hit_p_all & set(s_all)), len(s_all), len(hit_g_all & set(g_all)), len(g_all)),
+        "by_entry": (
+            sum(_mkey(e) in hit_p_all for e in s_ev),
+            len(s_ev),
+            sum(_mkey(e) in hit_g_all for e in g_ev),
+            len(g_ev),
+        ),
+    }
 
-    # 2.4 / 2.5：逐题计算，按标准答案规模加权
+    # 2.4 / 2.5：逐题匹配（每题每侧只匹配一次，两种口径、新旧汇总共用同一匹配结果）
     sub_by_q = {q["question_id"]: q for q in s_cl}
-    agg = {}
-    for side in ("supporting_facts", "conflicting_facts"):
-        wp = wr = wsum = 0.0
-        per_q = []
+    rows = {side: {m: [] for m in MODES} for side in ("supporting_facts", "conflicting_facts")}
+    per_q = {side: [] for side in rows}
+    for side in rows:
         for gq in g_cl:
             gold = gq.get(side, [])
             pred = sub_by_q.get(gq["question_id"], {}).get(side, [])
             hp, hg = _match(pred, gold, judge, texts)
-            n_pred, n_gold = len(_keys(pred)), len(_keys(gold))
-            qp, qr, _ = _prf_counts(len(hp), n_pred, len(hg), n_gold)
-            w = n_gold
-            wp += qp * w
-            wr += qr * w
-            wsum += w
-            per_q.append(
+            t = _tally(pred, gold, hp, hg)
+            for m in MODES:
+                rows[side][m].append(t[m])
+            n_hit_p, n_pred, n_hit_g, n_gold = t["by_para"]
+            qp, qr, _ = _prf_counts(n_hit_p, n_pred, n_hit_g, n_gold)
+            per_q[side].append(
                 {
                     "question_id": gq["question_id"],
                     "P": round(qp, 3),
                     "R": round(qr, 3),
                     "pred": n_pred,
                     "gold": n_gold,
-                    "hit": len(hg),
+                    "hit": n_hit_g,
                 }
             )
-        agg[side] = {"P": wp / wsum if wsum else 0, "R": wr / wsum if wsum else 0, "per_question": per_q}
 
-    sup, conf = agg["supporting_facts"], agg["conflicting_facts"]
-    sup_pts = tier(sup["R"], [(0.85, 6), (0.70, 4), (0.55, 2)]) + tier(sup["P"], [(0.90, 6), (0.80, 4), (0.70, 2)])
-    conf_pts = tier(conf["R"], [(0.80, 7), (0.65, 5), (0.50, 3)]) + tier(conf["P"], [(0.85, 6), (0.70, 4), (0.55, 2)])
+    # 汇总：证据、冲突全量计数；支撑逐题加权（未取整，用于分档）
+    raw = {}
+    for m in MODES:
+        p, r, f = _prf_counts(*ev_counts[m])
+        sp, sr = _weighted(rows["supporting_facts"][m])
+        cp, cr = _pooled(rows["conflicting_facts"][m])
+        raw[m] = {
+            "evidence": {"P": p, "R": r, "F1": f, "points_of_7": _ev_points(p, r, f)},
+            "supporting": {"P": sp, "R": sr, "points_of_12": _sup_points(sp, sr)},
+            "conflicting": {"P": cp, "R": cr, "points_of_13": _conf_points(cp, cr)},
+        }
+    top = raw["by_para"]
+    lp, lr = _weighted(rows["conflicting_facts"]["by_para"])
+    c_hp, c_pred, c_hg, c_gold = _sum4(rows["conflicting_facts"]["by_para"])
+    ev_pts = top["evidence"]["points_of_7"]
+    sup_pts = top["supporting"]["points_of_12"]
+    conf_pts = top["conflicting"]["points_of_13"]
 
     return {
-        "evidence": {"P": round(p, 3), "R": round(r, 3), "F1": round(f, 3), "points_of_7": ev_pts},
-        "supporting": {
-            "P": round(sup["P"], 3),
-            "R": round(sup["R"], 3),
-            "points_of_12": sup_pts,
-            "per_question": sup["per_question"],
-        },
+        "evidence": _r3(top["evidence"]),
+        "supporting": {**_r3(top["supporting"]), "per_question": per_q["supporting_facts"]},
         "conflicting": {
-            "P": round(conf["P"], 3),
-            "R": round(conf["R"], 3),
-            "points_of_13": conf_pts,
-            "per_question": conf["per_question"],
+            **_r3(top["conflicting"]),
+            "per_question": per_q["conflicting_facts"],
+            "counts": {"hit_pred": c_hp, "pred": c_pred, "hit_gold": c_hg, "gold": c_gold},
         },
+        "conflicting_weighted_legacy": {"P": round(lp, 3), "R": round(lr, 3), "points_of_13": _conf_points(lp, lr)},
+        "counting": {m: {k: _r3(v) for k, v in raw[m].items()} for m in MODES},
         "exact_match_points_of_32": ev_pts + sup_pts + conf_pts,
         "matching": "精确+语义" if judge is not None else "仅精确",
-        "note": "字段准确率(3)、结论一致性(15)未计入",
+        "note": "字段准确率(3)、结论一致性(15)未计入；冲突为全量计数（旧逐题加权见 conflicting_weighted_legacy）；"
+        "得分按段去重计数，按条目计数见 counting.by_entry，官方口径待向赛方确认",
     }
 
 
