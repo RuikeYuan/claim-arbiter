@@ -297,7 +297,7 @@ const AGENTS = {
 /* ---------- 人工修改状态 ---------- */
 function st(q = quest(), k = `${T}/${q.qid}`) {
   if (!edits[k]) edits[k] = {support: new Set(q.support), conflict: new Map(q.conflict.map(c => [c.para_id, c.resolution_type])),
-                             level: {}, strength: {}, dismissed: new Set(), claim: {}, concl: undefined, log: []};
+                             level: {}, strength: {}, dismissed: new Set(), claim: {}, concl: undefined, log: [], side: {}};
   return edits[k];
 }
 const peek = (q, ti = T) => edits[`${ti}/${q.qid}`];
@@ -365,6 +365,7 @@ function evConf(e, s) {
   return {score, c, lw, sw, calc: `0.4×${c} + 0.4×${lw} + 0.2×${sw} = ${score.toFixed(3)}`};
 }
 function conclConf(q, s) {
+  if (useV2(q)) return conclConfV2(q, s);
   const sup = [...s.support].map(p => evOf(q, p)).filter(Boolean);
   if (!sup.length) return {score: 0, tier: '低', terms: {}, calc: '无支撑证据'};
   const decs = decisionsOf(q, s);
@@ -394,6 +395,91 @@ function conclConf(q, s) {
     terms: {S_src: r3(s_src), S_indep: r3(s_indep), n_independent_sources: n, S_consist: r3(s_cons), unresolved_conflict_groups: unresolved,
             S_chain: r3(s_chain), chain_steps: steps, chain_steps_with_evidence: withEv, B: r3(B), R: r3(R), U: r3(U), risks, ...(capped ? {tier_capped: capped} : {})},
     calc: `(0.35×${s_src.toFixed(3)} + 0.25×${s_indep.toFixed(3)} + 0.20×${s_cons.toFixed(3)} + 0.20×${s_chain.toFixed(3)}) × ${R.toFixed(3)} × ${U.toFixed(3)} = ${B.toFixed(3)} × ${R.toFixed(3)} × ${U.toFixed(3)} = ${score.toFixed(3)}`};
+}
+// 置信度 v2：与 duozhi/deterministic.py claim_confidence_v2 一致。DATA.params.CONF_V2 为真、或系统输出带 formula_version=v2 时启用；
+// 否则 conclConf 走上面的现行公式，行为不变
+const useV2 = q => !!P.CONF_V2 || (q.conf && q.conf.terms && q.conf.terms.formula_version === 'v2');
+const selOf = (q, pid) => (q.selector || []).find(i => i.para_id === pid) || {};
+function evScoreV2(e, s, q) {   // 陈述完整度：人工修改 > 挑选员 directness（direct→full，inferred→partial）> 原 strength
+  const d = selOf(q, e.para_id).directness;
+  const sg = s.strength[e.para_id] ?? (d === 'direct' ? 'full' : d === 'inferred' ? 'partial' : e.strength);
+  const c = e.source_credibility == null || e.source_credibility === '' ? 0.5 : parseFloat(e.source_credibility);
+  return r3(0.4 * c + 0.4 * (P.LEVEL_WEIGHT[levelOf(e, s)] ?? 0.5) + 0.2 * (P.STRENGTH_WEIGHT[sg] ?? 0.6));
+}
+function poolV2(q, s) {   // 挑选员标 support/both 的全部候选，人工设为支撑/冲突/剔除的按人工；为空时退回交卷支撑
+  const lab = new Map((q.selector || []).map(i => [i.para_id, i.label]));
+  const pool = q.cands.filter(e => s.side[e.para_id] ? s.side[e.para_id] === 'sup' : ['support', 'both'].includes(lab.get(e.para_id)));
+  return pool.length ? pool : q.cands.filter(e => s.support.has(e.para_id));
+}
+function conclConfV2(q, s) {
+  const pool = poolV2(q, s);
+  if (!pool.length) return {score: 0, tier: '低', terms: {formula_version: 'v2'}, calc: '无支撑证据'};
+  const decs = decisionsOf(q, s), LAM = P.OPP_LAMBDA || {}, lam = rt => LAM[rt] ?? 1.0;
+  const ids = new Set(pool.map(e => e.para_id)), sc = new Map();
+  const best = new Map();   // cluster -> {para_id, score}
+  const clOf = e => e.cluster || e.para_id;   // 没有聚类结果的证据自成一簇，与 deterministic._cluster_of 一致
+  for (const e of pool) { const v = evScoreV2(e, s, q); sc.set(e.para_id, v); const b = best.get(clOf(e)); if (!b || v > b.score) best.set(clOf(e), {para_id: e.para_id, score: v}); }
+  const top = [...best.values()].map(b => b.score).sort((a, b) => b - a).slice(0, 5);
+  const s_src = top.reduce((a, b) => a + b, 0) / top.length, n = best.size, s_indep = 1 - Math.pow(0.5, n);
+  let m_sup = 0; for (const b of best.values()) m_sup += b.score;
+  // 反方证据：主张被排除说法（按其消解类型取 λ）或否定采信/并列说法（λ=1）
+  const kept = new Set(decs.flatMap(d => [...(d.adopted || []), ...(d.parallel || [])])), rej = new Map();
+  for (const d of decs) for (const r of d.rejected || []) {
+    if (kept.has(r.claim_id)) continue;
+    const rt = r.resolution_type || 'Other', old = rej.get(r.claim_id);
+    if (old === undefined || lam(rt) > lam(old)) rej.set(r.claim_id, rt);
+  }
+  const ob = new Map();   // cluster -> {para_id, score, type, lambda}
+  for (const e of q.cands) {
+    if (ids.has(e.para_id)) continue;
+    let hit = null;
+    for (const l of e.links || []) {
+      let c = null;
+      if (l.relation === 'asserts' && rej.has(l.claim_id)) { const rt = rej.get(l.claim_id) in LAM ? rej.get(l.claim_id) : 'Other'; c = [LAM[rt], rt]; }
+      else if (l.relation === 'refutes' && kept.has(l.claim_id)) c = [1.0, 'Refutes_Adopted'];
+      if (c && (!hit || c[0] > hit[0])) hit = c;
+    }
+    if (!hit) continue;
+    const v = evScoreV2(e, s, q), b = ob.get(clOf(e));
+    if (!b) { ob.set(clOf(e), {para_id: e.para_id, score: v, type: hit[1], lambda: hit[0]}); continue; }
+    if (v > b.score) { b.para_id = e.para_id; b.score = v; }
+    if (hit[0] > b.lambda) { b.type = hit[1]; b.lambda = hit[0]; }
+  }
+  const mOpp = new Map(), lamOf = {};
+  for (const b of ob.values()) { mOpp.set(b.type, (mOpp.get(b.type) ?? 0) + b.score); lamOf[b.type] = b.lambda; }
+  let oppW = 0; for (const [t, m] of mOpp) oppW += lamOf[t] * m;
+  const s_cons = m_sup / (m_sup + oppW);
+  const unresolved = decs.filter(d => (d.parallel || []).length > 1).length;
+  let gwe = 0;
+  for (const d of decs) {
+    const kp = new Set([...(d.adopted || []), ...(d.parallel || [])]), rj = new Set((d.rejected || []).map(r => r.claim_id));
+    if (pool.some(e => (e.links || []).some(l => (kp.has(l.claim_id) && ['asserts', 'context'].includes(l.relation)) || (rj.has(l.claim_id) && l.relation === 'refutes')))) gwe++;
+  }
+  const steps = decs.length + 1, withEv = gwe + 1;
+  // 结论数字（去掉问题原文里的）被支撑池原文覆盖的个数，与 deterministic.number_coverage 一致（只认半角数字）
+  const re = /[0-9]+(?:\.[0-9]+)?/g, qn = new Set(q.question.match(re) || []);
+  const nums = [...new Set(conclOf(q, s).match(re) || [])].filter(x => !qn.has(x));
+  const pn = new Set(pool.map(e => e.quote || '').join(' ').match(re) || []);
+  const hit = nums.filter(x => pn.has(x)), miss = nums.filter(x => !pn.has(x));
+  const s_chain = steps + nums.length ? (withEv + hit.length) / (steps + nums.length) : 0;
+  const B = P.W.S_src * s_src + P.W.S_indep * s_indep + P.W.S_consist * s_cons + P.W.S_chain * s_chain;
+  // 审校风险：按 code 去重取最高严重度（系数最小）后连乘，下限 R_FLOOR_V2
+  const byCode = new Map(), rf = r => P.RISK_FACTOR[r.severity] ?? 0.85;
+  risksOf(q, s).forEach((r, i) => { const k = r.code || `_${i}`, o = byCode.get(k); if (!o || rf(r) < rf(o)) byCode.set(k, r); });
+  const risks = [...byCode.values()];
+  const R = Math.max(P.R_FLOOR_V2 ?? 0.5, risks.reduce((a, r) => a * rf(r), 1));
+  const U = unresolved > 0 ? (P.UNRESOLVED_FACTOR ?? 1) : 1;
+  const score = r3(B * R * U), tier = claimTierOf(score, n);
+  const capped = score >= HIGH_T && n < HIGH_MIN ? `C=${score.toFixed(3)} ≥ ${HIGH_T}，但独立来源 ${n} 个 < ${HIGH_MIN}，降为中` : undefined;
+  const oppExpr = [...mOpp.keys()].sort().map(t => `${lamOf[t]}×${mOpp.get(t).toFixed(3)}`).join(' + ') || '0';
+  return {score, tier,
+    terms: {formula_version: 'v2', S_src: r3(s_src), S_indep: r3(s_indep), n_independent_sources: n, pool_size: pool.length, pool_clusters: n,
+            M_sup: r3(m_sup), M_opp_weighted: r3(oppW), M_opp_by_type: Object.fromEntries([...mOpp.keys()].sort().map(t => [t, r3(mOpp.get(t))])), opp_clusters: ob.size,
+            S_consist: r3(s_cons), unresolved_conflict_groups: unresolved, S_chain: r3(s_chain), chain_steps: steps, chain_steps_with_evidence: withEv,
+            numbers_covered: `${hit.length}/${nums.length}`, numbers_hit: hit, numbers_miss: miss, B: r3(B), R: r3(R), U: r3(U), risks, ...(capped ? {tier_capped: capped} : {})},
+    calc: `S_src = 前${top.length}簇均值 ${s_src.toFixed(3)}；S_indep = 1 − 0.5^${n} = ${s_indep.toFixed(3)}；S_consist = ${m_sup.toFixed(3)} / (${m_sup.toFixed(3)} + ${oppExpr}) = ${s_cons.toFixed(3)}；`
+      + `S_chain = (${withEv} + ${hit.length}) / (${steps} + ${nums.length}) = ${s_chain.toFixed(3)}；`
+      + `(0.35×${s_src.toFixed(3)} + 0.25×${s_indep.toFixed(3)} + 0.20×${s_cons.toFixed(3)} + 0.20×${s_chain.toFixed(3)}) × ${R.toFixed(3)} × ${U.toFixed(3)} = ${B.toFixed(3)} × ${R.toFixed(3)} × ${U.toFixed(3)} = ${score.toFixed(3)}`};
 }
 function confNow(q, ti = T) { const s = peek(q, ti); return s ? conclConf(q, s) : {score: q.conf.score ?? 0, tier: q.conf.tier ?? claimTierOf(q.conf.score ?? 0, (q.conf.terms || {}).n_independent_sources ?? 0), terms: q.conf.terms || {}}; }
 
@@ -442,7 +528,8 @@ function renderNav() {
 function hero(q, s, c) {
   const t = c.terms || {};
   const dims = [['信源可信度', 'S_src', t.S_src], ['证据数量', 'S_indep', t.S_indep, `${t.n_independent_sources ?? '–'} 个独立来源`],
-                ['一致性', 'S_consist', t.S_consist, `${t.unresolved_conflict_groups ?? 0} 组未消解`], ['推理链完整性', 'S_chain', t.S_chain, `${t.chain_steps_with_evidence ?? '–'}/${t.chain_steps ?? '–'} 环有证据`],
+                ['一致性', 'S_consist', t.S_consist, t.formula_version === 'v2' ? `支撑 ${t.M_sup} / 反方 Σλ·M ${t.M_opp_weighted}` : `${t.unresolved_conflict_groups ?? 0} 组未消解`],
+                ['推理链完整性', 'S_chain', t.S_chain, `${t.chain_steps_with_evidence ?? '–'}/${t.chain_steps ?? '–'} 环有证据${t.formula_version === 'v2' ? `，结论数字覆盖 ${t.numbers_covered}` : ''}`],
                 ['审校风险系数', 'R', t.R, `${(t.risks || []).length} 项风险`], ['未消解冲突系数', 'U', t.U ?? 1, (t.U ?? 1) < 1 ? '有未消解冲突' : '无']];
   const bad = s.concl !== undefined ? unsupportedNumbers(s.concl, q) : [];
   return `<div class="card hero"><div style="min-width:0">
@@ -708,8 +795,14 @@ function tabCausal(q) {
 
 /* ---------- 置信度计算 ---------- */
 function tabConfidence(q, s) {
-  const now = conclConf(q, s), orig = q.conf || {}, ot = orig.terms || {};
-  const rows = [['S_src 信源可信度', 'S_src', '支撑证据置信度最高 5 条均值'], ['S_indep 证据数量', 'S_indep', '1 − 0.5^n'], ['n 独立来源数', 'n_independent_sources', '同源转载聚为一簇'], ['S_consist 一致性', 'S_consist', '1 / (1 + 未消解组数)'],
+  const now = conclConf(q, s), orig = q.conf || {}, ot = orig.terms || {}, v2 = useV2(q);
+  const rows = v2 ? [['支撑池证据数', 'pool_size', '挑选员标为支撑的全部候选（截断前）'], ['n 独立来源数', 'n_independent_sources', '支撑池同源簇数'],
+    ['S_src 信源可信度', 'S_src', '各簇最佳分最高 5 个均值（完整度按挑选员 directness）'], ['S_indep 证据数量', 'S_indep', '1 − 0.5^n'],
+    ['M_sup 支撑强度', 'M_sup', '各簇最佳分之和'], ['Σλ·M_opp 反方强度', 'M_opp_weighted', '反方各簇最佳分 × 消解类型系数 λ'], ['S_consist 一致性', 'S_consist', 'M_sup / (M_sup + Σλ·M_opp)'],
+    ['未消解冲突口径组', 'unresolved_conflict_groups', '只由 U 扣分'], ['结论数字覆盖', 'numbers_covered', '支撑池原文出现的结论数字 / 结论数字'],
+    ['S_chain 推理链完整性', 'S_chain', '(有证据环节 + 覆盖数字) / (环节 + 数字)'], ['B 证据基础分', 'B', '加权和'],
+    ['R 审校风险系数', 'R', `按 code 去重取最高严重度连乘，下限 ${P.R_FLOOR_V2 ?? 0.5}`], ['U 未消解冲突系数', 'U', `有未消解组 ×${P.UNRESOLVED_FACTOR ?? 1}，否则 1`]]
+    : [['S_src 信源可信度', 'S_src', '支撑证据置信度最高 5 条均值'], ['S_indep 证据数量', 'S_indep', '1 − 0.5^n'], ['n 独立来源数', 'n_independent_sources', '同源转载聚为一簇'], ['S_consist 一致性', 'S_consist', '1 / (1 + 未消解组数)'],
     ['未消解冲突口径组', 'unresolved_conflict_groups', '并列不可判定计为未消解'], ['S_chain 推理链完整性', 'S_chain', '有证据的环节 / 环节总数'], ['B 证据基础分', 'B', '加权和'], ['R 审校风险系数', 'R', '高×0.6 中×0.85 低×0.95'], ['U 未消解冲突系数', 'U', `有未消解组 ×${P.UNRESOLVED_FACTOR ?? 1}，否则 1`]];
   const cell = (a, b) => `<td class="num ${a !== b && b !== undefined ? 'diff' : ''}">${a ?? '–'}</td>`;
   const same = Math.abs((orig.score ?? 0) - now.score) < 0.0015 && !isEdited(key());
@@ -717,7 +810,7 @@ function tabConfidence(q, s) {
   const bins = Array.from({length: 10}, (_, i) => scores.filter(x => Math.min(9, Math.floor(x * 10)) === i).length), mx = Math.max(1, ...bins);
   const dist = {高: scores.filter(x => x >= 0.8).length, 中: scores.filter(x => x >= 0.5 && x < 0.8).length, 低: scores.filter(x => x < 0.5).length};
   return `<div class="card"><h3><span class="bar"></span>结论置信度</h3>
-    <p class="small">C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U　分档：高 ≥${HIGH_T} 且独立来源 ≥${HIGH_MIN}（来源不足降为中），中 0.5–${HIGH_T}，低 &lt;0.5（证据置信度仍按 0.8 / 0.5 分档）。修改证据归属、来源等级、陈述完整度、说法裁决、结论文本或驳回审校风险后，按同一公式即时重算。</p>
+    <p class="small">${v2 ? '<b>公式 v2</b>　' : ''}C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U　分档：高 ≥${HIGH_T} 且独立来源 ≥${HIGH_MIN}（来源不足降为中），中 0.5–${HIGH_T}，低 &lt;0.5（证据置信度仍按 0.8 / 0.5 分档）。修改证据归属、来源等级、陈述完整度、说法裁决、结论文本或驳回审校风险后，按同一公式即时重算。</p>
     <table><tr><th>分项</th><th>计算</th><th style="text-align:right">系统输出</th><th style="text-align:right">当前（含人工修改）</th></tr>
     ${rows.map(([n, k, f]) => `<tr><td>${n}</td><td class="small">${f}</td><td class="num">${ot[k] ?? '–'}</td>${cell(now.terms[k], ot[k])}</tr>`).join('')}
     <tr><td><b>结论置信度 C</b></td><td></td><td class="num"><b>${orig.score ?? '–'}</b> ${esc(orig.tier ?? '')}</td>${cell(now.score.toFixed(3) + ' ' + now.tier, (orig.score ?? 0).toFixed(3) + ' ' + (orig.tier ?? ''))}</tr></table>
@@ -750,6 +843,7 @@ function render() {
 
 function setSide(q, s, pid, to) {
   const was = s.support.has(pid) ? '支撑' : s.conflict.has(pid) ? '冲突' : '候选';
+  s.side[pid] = to;   // v2 支撑池按人工归属增删（现行公式不读这一项）
   s.support.delete(pid); s.conflict.delete(pid);
   if (to === 'sup') s.support.add(pid);
   if (to === 'conf') s.conflict.set(pid, (q.selector || []).find(i => i.para_id === pid)?.resolution_type || 'Other');
@@ -820,10 +914,10 @@ function openNode(id, keep) {
     return showDrawer(crumbOf([q.qid, '最终结论']), '最终结论', `置信度 ${c.score.toFixed(3)}（${c.tier}）`,
       `<div class="concl">${esc(conclOf(q, s))}</div><div class="calc">${esc(c.calc)}</div>
        <table style="margin-top:10px"><tr><th>维度</th><th style="text-align:right">值</th><th>说明</th></tr>
-       <tr><td>S_src 信源可信度</td><td class="num">${t.S_src ?? '–'}</td><td class="small">支撑证据置信度最高 5 条均值</td></tr>
+       <tr><td>S_src 信源可信度</td><td class="num">${t.S_src ?? '–'}</td><td class="small">${t.formula_version === 'v2' ? `支撑池 ${t.pool_size} 条，各簇最佳分最高 5 个均值` : '支撑证据置信度最高 5 条均值'}</td></tr>
        <tr><td>S_indep 证据数量</td><td class="num">${t.S_indep ?? '–'}</td><td class="small">${t.n_independent_sources ?? '–'} 个独立来源</td></tr>
-       <tr><td>S_consist 一致性</td><td class="num">${t.S_consist ?? '–'}</td><td class="small">${t.unresolved_conflict_groups ?? 0} 组未消解</td></tr>
-       <tr><td>S_chain 推理链完整性</td><td class="num">${t.S_chain ?? '–'}</td><td class="small">${t.chain_steps_with_evidence ?? '–'}/${t.chain_steps ?? '–'} 环有证据</td></tr>
+       <tr><td>S_consist 一致性</td><td class="num">${t.S_consist ?? '–'}</td><td class="small">${t.formula_version === 'v2' ? `支撑 ${t.M_sup} / (支撑 + 反方 Σλ·M ${t.M_opp_weighted})` : `${t.unresolved_conflict_groups ?? 0} 组未消解`}</td></tr>
+       <tr><td>S_chain 推理链完整性</td><td class="num">${t.S_chain ?? '–'}</td><td class="small">${t.chain_steps_with_evidence ?? '–'}/${t.chain_steps ?? '–'} 环有证据${t.formula_version === 'v2' ? `，结论数字覆盖 ${t.numbers_covered}` : ''}</td></tr>
        <tr><td>R 审校风险系数</td><td class="num">${t.R ?? '–'}</td><td class="small">${(t.risks || []).map(r => esc(r.code)).join('、') || '无风险'}</td></tr>
        <tr><td>U 未消解冲突系数</td><td class="num">${t.U ?? 1}</td><td class="small">${t.unresolved_conflict_groups ?? 0} 组未消解</td></tr></table>
        <h3><span class="bar"></span>支撑证据（${s.support.size}）</h3>${[...s.support].map(p => evOf(q, p)).filter(Boolean).map(e => `<div class="box2"><span class="chip" data-open="${esc(e.para_id)}">${esc(e.para_id)}</span> ${esc(e.fact_des)}</div>`).join('') || '<div class="empty">无</div>'}`);
