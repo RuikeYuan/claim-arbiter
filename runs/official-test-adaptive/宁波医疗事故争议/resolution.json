@@ -1,0 +1,118 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "医院原始病历不存在篡改，诊断结论与手术记录一致 ⟷ 医院原始病历存在多处篡改，诊断结论与手术记录不一致",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "医院原始病历不存在篡改，诊断结论与手术记录一致"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "医院原始病历存在多处篡改，诊断结论与手术记录不一致"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "专家组和第三方鉴定机构的权威复核报告确认病历封存和提供程序合规，诊断结论与手术记录一致，虽存在书写不规范但无篡改证据。",
+  "why_rejected": "2026年2月专家组复核及鉴定报告为最新权威结论，确认病历在家属签字确认后封存并如实提供，未确认存在篡改，仅认定病历书写不规范，且缺乏篡改前后病历版本对比等直接证据支持篡改指控。家属指控主要基于单方声明和尸检报告解读，缺乏客观记录佐证。",
+  "adopted_key_evidence": [
+   "doc_011#p6"
+  ],
+  "rejected_key_evidence": [
+   "doc_013#p4",
+   "doc_041#p2",
+   "doc_051#p4"
+  ],
+  "evidence_count": {
+   "adopted_linked": 3,
+   "rejected_linked": 10
+  },
+  "intermediate_conclusion": "医院原始病历未被确认存在篡改，诊断结论与手术记录一致，但病历书写存在不规范和不全面问题。",
+  "minority_opinion": "家属及部分早期报道指控病历存在多处篡改和诊断与手术记录不符，基于尸检报告和单方声明。",
+  "reopen_if": "出现病历篡改前后版本对比记录、电子病历修改日志或完整手术室监控录像等直接证据时应重新评估"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "缺损虽小但手术必要 ⟷ 缺损仅3毫米可自愈，手术非必要",
+  "parallel_claims": [
+   {
+    "claim_id": "B",
+    "text": "缺损虽小但手术必要",
+    "key_evidence": [
+     "doc_001#p4",
+     "doc_004#p4",
+     "doc_012#p4",
+     "doc_009#p7",
+     "doc_038#p3",
+     "doc_039#p4",
+     "doc_055#p9",
+     "doc_050#p2",
+     "doc_056#p10",
+     "doc_039#p3",
+     "doc_058#p5"
+    ]
+   },
+   {
+    "claim_id": "A",
+    "text": "缺损仅3毫米可自愈，手术非必要",
+    "key_evidence": [
+     "doc_053#p3",
+     "doc_055#p4",
+     "doc_056#p8"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "存在多个缺损尺寸口径（3毫米和1.0cm×0.9cm）并存，且双方均有依据，缺损大小及手术必要性公开信息层面不可判定。",
+  "intermediate_conclusion": "患儿存在3毫米和7毫米混合型房间隔缺损，伴肺动脉高压，权威专家和医院认为手术必要；家属及韩红认为缺损仅3毫米可自愈，手术非必要，双方观点并存，公开信息层面不可判定。",
+  "minority_opinion": "家属及韩红依据尸检报告称缺损仅3毫米，认为有自愈可能，手术非必要，且手术存在多项过失。",
+  "reopen_if": "出现独立权威医学机构关于3毫米房间隔缺损自愈可能性的系统医学评估报告，或完整的术前多学科讨论及充分术前评估文件。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "术中操作存在重大失误，导致尸检报告所示问题 ⟷ 尸检报告所示问题不属于术中操作失误范畴",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "术中操作存在重大失误，导致尸检报告所示问题"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "尸检报告所示问题不属于术中操作失误范畴"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "多项权威官方调查和通报确认手术存在操作过失，包括手术风险评估不足、操作失误、术中突发情况未及时告知及术后监护缺陷，且主刀医师被吊销执业证书，相关医师和领导受到处分，体现术中操作存在重大失误。",
+  "why_rejected": "后续官方调查报告（doc_024#p4-p6, doc_046#p13）确认手术存在操作失误及相关处分，体现对B说法的更新和补充，且B侧部分官方声明被删除，信息不完整。B侧虽有专家解释部分未缝合符合常规，但整体证据显示术中存在重大失误。",
+  "adopted_key_evidence": [
+   "doc_024#p4",
+   "doc_024#p5",
+   "doc_024#p3",
+   "doc_046#p8",
+   "doc_051#p4",
+   "doc_046#p13",
+   "doc_053#p6",
+   "doc_055#p3",
+   "doc_055#p6",
+   "doc_050#p3"
+  ],
+  "rejected_key_evidence": [
+   "doc_019#p7",
+   "doc_001#p7",
+   "doc_019#p8"
+  ],
+  "evidence_count": {
+   "adopted_linked": 21,
+   "rejected_linked": 4
+  },
+  "intermediate_conclusion": "尸检报告中所示未缝合切口和残留材料反映了术中操作存在重大失误，责任应归于手术操作环节。",
+  "minority_opinion": "部分专家及医方解释部分未缝合切口符合诊疗常规，尸检报告问题不直接等同于术中操作失误，责任需医疗事故鉴定委员会判定。",
+  "reopen_if": "出现完整手术录像或医疗事故技术鉴定结果明确否定术中操作失误时应重新评估"
+ }
+]

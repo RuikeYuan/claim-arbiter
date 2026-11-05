@@ -531,7 +531,10 @@ class TopicRun:
     def _fmt_evidence(self, qid: str) -> str:
         rows = []
         for e in self.evidence[qid]:
-            links = "; ".join(f"{lk['claim_id']}:{lk['relation']}/{lk['strength']}" for lk in e["links"])
+            links = "; ".join(
+                f"{lk.get('claim_id', '')}:{lk.get('relation', 'supports')}/{lk.get('strength', 'partial')}"
+                for lk in e["links"]
+            )
             rows.append(
                 f"【{e['para_id']}】时间{e['publish_time'][:16]} 可信度{e['source_credibility']} "
                 f"等级{e['source_level']} 同源簇{e['cluster']} 口径{e['argument'].get('数值口径', '')}\n"

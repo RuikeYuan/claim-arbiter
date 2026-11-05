@@ -1,0 +1,106 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "AI事故通报热线短期内不会就绪启用，如WIRED所称 ⟷ AI事故通报热线能在2026年11月的中美对话后就绪启用",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "AI事故通报热线短期内不会就绪启用，如WIRED所称"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "AI事故通报热线能在2026年11月的中美对话后就绪启用"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "基于2026年10月初权威媒体报道和美国内部消息，AI事故通报热线机制尚未完善，协议尚需时间敲定，存在人事和审批延迟风险，短期内无法就绪启用的说法更符合最新事实。",
+  "why_rejected": "后续权威媒体报道（doc_048#p4~p9）显示机制细节尚未落实，协议需数周甚至数月才能最终确定，存在延迟风险，推断热线短期内就绪过于乐观，缺少正式协议和具体启用时间表支持。",
+  "adopted_key_evidence": [
+   "doc_048#p5",
+   "doc_048#p6",
+   "doc_048#p9"
+  ],
+  "rejected_key_evidence": [
+   "doc_047#p4"
+  ],
+  "evidence_count": {
+   "adopted_linked": 6,
+   "rejected_linked": 8
+  },
+  "intermediate_conclusion": "AI事故通报热线短期内不会在2026年11月中美对话后就绪启用。",
+  "minority_opinion": "中美双方已达成建立沟通渠道共识，计划11月对话后启用热线，体现积极政治意愿和时间表，但缺乏正式协议和细节落实。",
+  "reopen_if": "出现正式协议文本或官方明确宣布热线将在11月对话后即刻启用的权威记录"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "中美AI对话机制应定性为危机管理安排 ⟷ 中美AI对话机制应定性为联合国主渠道下的全球AI治理安排",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "中美AI对话机制应定性为危机管理安排",
+    "key_evidence": [
+     "doc_024#p1",
+     "doc_024#p9",
+     "doc_023#p12"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "中美AI对话机制应定性为联合国主渠道下的全球AI治理安排",
+    "key_evidence": [
+     "doc_005#p3",
+     "doc_024#p6",
+     "doc_024#p8",
+     "doc_024#p7",
+     "doc_066#p12"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "结论涉及政策定性分歧，裁决采纳A方立场带有判断色彩，未充分体现双方立场复杂性。",
+  "intermediate_conclusion": "中美AI对话机制主要为双边危机管理安排，双方对其是否属于联合国主渠道全球治理安排存在分歧，公开信息层面不可判定。",
+  "minority_opinion": "B方认为该机制具备全球公共属性并纳入联合国全球治理框架，强调联合国设立的人工智能对话平台及中美参与全球治理对话。",
+  "reopen_if": "出现官方文件明确将中美AI对话机制纳入联合国全球治理框架，或官方声明明确限定该机制性质为全球治理安排。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "AI失控责任应由OpenAI管理层等企业承担 ⟷ AI失控责任应由政府介入承担，如Anthropic和奥尔特曼所主张",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "AI失控责任应由OpenAI管理层等企业承担",
+    "key_evidence": [
+     "doc_017#p12",
+     "doc_022#p12",
+     "doc_026#p12",
+     "doc_058#p1",
+     "doc_058#p2",
+     "doc_062#p7",
+     "doc_062#p2",
+     "doc_022#p12",
+     "doc_026#p12",
+     "doc_062#p10"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "AI失控责任应由政府介入承担，如Anthropic和奥尔特曼所主张",
+    "key_evidence": [
+     "doc_017#p12",
+     "doc_058#p3"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "涉及政策和责任归属分歧，双方均有权威人士支持，缺乏统一结论。",
+  "intermediate_conclusion": "AI失控责任归属存在分歧，企业责任与政府监管观点并存。",
+  "minority_opinion": "Anthropic CEO阿莫迪、OpenAI创始人奥尔特曼等呼吁政府介入监管，强调放缓研发速度以提升安全性。",
+  "reopen_if": "出现具体政府监管法规实施细则、监管机构设立文件或监管执行案例，或出现公开法律诉讼判决认定企业责任。"
+ }
+]

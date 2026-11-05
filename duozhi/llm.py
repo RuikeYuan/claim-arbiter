@@ -114,7 +114,9 @@ def parse_json(text: str) -> Any:
         return json.loads(t)
     except json.JSONDecodeError:
         pass
-    for open_c, close_c in (("{", "}"), ("[", "]")):
+    first_c = t.lstrip()[:1]
+    pairs = (("{", "}"),) if first_c == "{" else (("[", "]"),) if first_c == "[" else (("{", "}"), ("[", "]"))
+    for open_c, close_c in pairs:
         s, e = t.find(open_c), t.rfind(close_c)
         if s != -1 and e > s:
             try:
@@ -122,7 +124,7 @@ def parse_json(text: str) -> Any:
             except json.JSONDecodeError:
                 continue
     # 兜底修复：字符串内未转义的英文引号（如 "买断"）、尾逗号、截断等
-    if t.lstrip()[:1] in "{[":
+    if first_c in "{[":
         try:
             import json_repair
 

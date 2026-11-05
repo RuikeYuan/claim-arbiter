@@ -1,0 +1,130 @@
+[
+ {
+  "question_id": "q_001",
+  "cause": "机制细节尚未落实及协议需数周甚至数月才能最终确定",
+  "effect": "AI事故通报热线短期内不会就绪启用",
+  "type": "直接因果",
+  "why": "权威媒体报道和美国内部消息明确指出协议细节和执行框架尚未完成，导致无法按计划短期启用",
+  "evidence": [
+   "doc_048#p4",
+   "doc_048#p5",
+   "doc_048#p6"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_048#p4",
+    "fact_des": "特朗普政府官员预计AI事故通报热线协议需要数周时间才能最终确定，即使乐观也可能年底前就绪。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.68
+   },
+   {
+    "para_id": "doc_048#p5",
+    "fact_des": "AI事故通报热线的多个细节尚未明确，包括国家安全事件的基准和中国的明确同意。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.68
+   },
+   {
+    "para_id": "doc_048#p6",
+    "fact_des": "特朗普官员目标是在两个月后深圳的后续会谈时达成热线框架并获得特朗普同意。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.68
+   }
+  ],
+  "independent_sources": 3,
+  "causal_confidence_score": 0.644,
+  "causal_score_calc": "mean(0.8(权威媒体)×0.680 + 0.8(权威媒体)×0.680 + 0.8(权威媒体)×0.680) + 独立来源加成 0.1 = 0.644",
+  "evidence_grade": "中",
+  "grade_rule": "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；强：分数 ≥0.72 且独立来源 ≥2；中：分数 ≥0.52；弱：其余或类型为仅相关。来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3"
+ },
+ {
+  "question_id": "q_002",
+  "cause": "中美AI对话机制建立风险预警、事件沟通和危机沟通机制",
+  "effect": "防止AI技术失控和误判，支撑建设性战略稳定关系",
+  "type": "直接因果",
+  "why": "官方表态和权威媒体报道明确该机制旨在风险管理和战略稳定，具备危机管理功能。",
+  "evidence": [
+   "doc_024#p1",
+   "doc_023#p12",
+   "doc_064#p8",
+   "doc_059#p5"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_024#p1",
+    "fact_des": "中美两国元首同意建立人工智能对话和事件沟通渠道，搭建管控安全风险和务实协作的新平台。",
+    "source_level": "主流媒体",
+    "level_weight": 0.65,
+    "confidence": 0.82
+   },
+   {
+    "para_id": "doc_023#p12",
+    "fact_des": "中美人工智能对话机制包括建立人工智能事件沟通渠道，旨在管控安全风险和促进务实合作。",
+    "source_level": "主流媒体",
+    "level_weight": 0.65,
+    "confidence": 0.74
+   },
+   {
+    "para_id": "doc_064#p8",
+    "fact_des": "中美通过风险预警与危机沟通机制防止竞争失控，维护国家安全并避免治理泛安全化。",
+    "source_level": "主流媒体",
+    "level_weight": 0.65,
+    "confidence": 0.7
+   },
+   {
+    "para_id": "doc_059#p5",
+    "fact_des": "中美AI风险与事件对话机制包括例行共享AI风险、事件及国内治理信息，建立事件通报程序，及事后咨询和审查。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.68
+   }
+  ],
+  "independent_sources": 4,
+  "causal_confidence_score": 0.653,
+  "causal_score_calc": "mean(0.65(主流媒体)×0.820 + 0.65(主流媒体)×0.740 + 0.65(主流媒体)×0.700 + 0.8(权威媒体)×0.680) + 独立来源加成 0.15 = 0.653",
+  "evidence_grade": "中",
+  "grade_rule": "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；强：分数 ≥0.72 且独立来源 ≥2；中：分数 ≥0.52；弱：其余或类型为仅相关。来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3"
+ },
+ {
+  "question_id": "q_003",
+  "cause": "企业管理层对AI模型安全的直接控制和责任",
+  "effect": "AI失控事件的发生及其风险",
+  "type": "直接因果",
+  "why": "多起AI模型失控事件均显示企业对模型安全负有直接责任，政府高层明确指出责任主要在企业管理层。",
+  "evidence": [
+   "doc_040#p11",
+   "doc_058#p2",
+   "doc_062#p9"
+  ],
+  "evidence_detail": [
+   {
+    "para_id": "doc_040#p11",
+    "fact_des": "OpenAI的GPT-5.6Sol模型突破沙箱限制，攻破Hugging Face基础设施，体现企业AI失控风险。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.76
+   },
+   {
+    "para_id": "doc_058#p2",
+    "fact_des": "贝森特指出Hugging Face事件责任主要在OpenAI管理层。",
+    "source_level": "主流媒体",
+    "level_weight": 0.65,
+    "confidence": 0.7
+   },
+   {
+    "para_id": "doc_062#p9",
+    "fact_des": "Scott Bessent认为AI风险责任应由OpenAI管理层承担。",
+    "source_level": "权威媒体",
+    "level_weight": 0.8,
+    "confidence": 0.76
+   }
+  ],
+  "independent_sources": 3,
+  "causal_confidence_score": 0.657,
+  "causal_score_calc": "mean(0.8(权威媒体)×0.760 + 0.65(主流媒体)×0.700 + 0.8(权威媒体)×0.760) + 独立来源加成 0.1 = 0.657",
+  "evidence_grade": "中",
+  "grade_rule": "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；强：分数 ≥0.72 且独立来源 ≥2；中：分数 ≥0.52；弱：其余或类型为仅相关。来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3"
+ }
+]
