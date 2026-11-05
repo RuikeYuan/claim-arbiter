@@ -30,10 +30,27 @@ VALID_JUDGE = """你是评审专家。系统针对一个问题给出了结论，
 - invalid：归类不成立（与结论无关、站错了边、或原文并未陈述该内容）
 必须对每一条都给出判断。输出 {"items":[{"id":"S1","verdict":"valid|partial|invalid","why":"一句话"}]}"""
 
+RETRY_NOTE = "以下条目在上一次判定中被遗漏，请只对这些条目逐条给出判断（编号保持不变）。"
+VERDICTS = ("valid", "partial", "invalid")
+MISSING_WHY = "重问后评测仍未给出判断"
+
 
 def _quote(ev_by_fid: dict, f: dict) -> str:
     e = ev_by_fid.get(f["fact_id"], f)
     return (e.get("quote") or f.get("quote") or "")[:500]
+
+
+def _parse_items(r) -> dict:
+    """裁判输出 → {id: item}，只收 verdict 合法的条目（缺失或乱填的 verdict 视同漏判，交给重问）"""
+    items = (r.get("items") or []) if isinstance(r, dict) else r
+    got = {}
+    for it in items if isinstance(items, list) else []:
+        if not isinstance(it, dict):
+            continue
+        vd = str(it.get("verdict") or "").strip().lower()
+        if vd in VERDICTS:
+            got[str(it.get("id") or "").strip().upper()] = {**it, "verdict": vd}
+    return got
 
 
 def _work_topic(td: Path, out: Path, judge) -> dict | None:
@@ -47,35 +64,52 @@ def _work_topic(td: Path, out: Path, judge) -> dict | None:
     mine = json.loads((od / "conclusions.json").read_text(encoding="utf-8"))
     gold = {q["question_id"]: q for q in json.loads((td / "conclusions.json").read_text(encoding="utf-8"))}
 
-    # 有效率：每题一次判定
+    # 有效率：每题一次判定；裁判漏掉的条目只针对这些编号再问一次，仍缺的记 missing（不计入有效率分母）
     def judge_q(q):
-        items = [("S", f) for f in q.get("supporting_facts", [])] + [
-            ("C", f) for f in q.get("conflicting_facts", [])
-        ]
-        ids, lines, n = [], [], {"S": 0, "C": 0}
+        items = [("S", f) for f in q.get("supporting_facts", [])] + [("C", f) for f in q.get("conflicting_facts", [])]
+        ids, lines, n = [], {}, {"S": 0, "C": 0}
         for side, f in items:
             n[side] += 1
             iid = f"{side}{n[side]}"
             ids.append((iid, side, f))
-            lines.append(f"{iid}【{f['fact_id']}】{_quote(ev, f)}")
+            lines[iid] = f"{iid}【{f['fact_id']}】{_quote(ev, f)}"
         if not ids:
-            return []
-        r = judge.json(
-            "validjudge", VALID_JUDGE, f"问题：{q['question']}\n结论：{q['conclusion']}\n\n" + "\n\n".join(lines)
-        )
-        got = {it.get("id"): it for it in (r.get("items", []) if isinstance(r, dict) else r) if isinstance(it, dict)}
-        return [(iid, side, f, got.get(iid, {"verdict": "invalid", "why": "评测未给出判断"})) for iid, side, f in ids]
+            return [], 0
+        head = f"问题：{q['question']}\n结论：{q['conclusion']}\n\n"
+        got = _parse_items(judge.json("validjudge", VALID_JUDGE, head + "\n\n".join(lines.values())))
+        lost = [iid for iid, _, _ in ids if iid not in got]
+        if lost:
+            try:
+                again = _parse_items(
+                    judge.json(
+                        "validjudge-retry",
+                        VALID_JUDGE,
+                        head + RETRY_NOTE + "\n\n" + "\n\n".join(lines[i] for i in lost),
+                    )
+                )
+            except Exception:  # noqa: BLE001  重问是补救，失败时这些条目记 missing，不中断整轮评测
+                again = {}
+            got.update({i: again[i] for i in lost if i in again})
+        miss = {"verdict": "missing", "why": MISSING_WHY}
+        return [(iid, side, f, got.get(iid, miss)) for iid, side, f in ids], len(lost)
 
     judged = pmap(judge_q, mine)
     t_valid = {"valid": 0, "partial": 0, "invalid": 0}
     t_side = {"支撑": {"valid": 0, "partial": 0, "invalid": 0}, "冲突": {"valid": 0, "partial": 0, "invalid": 0}}
+    n_missing = {"支撑": 0, "冲突": 0}
+    n_retried = 0
     rows = []
-    for q, res in zip(mine, judged, strict=True):
+    for q, (res, n_lost) in zip(mine, judged, strict=True):
+        n_retried += n_lost
         for _iid, side, f, v in res:
-            vd = v.get("verdict") if v.get("verdict") in t_valid else "invalid"
+            vd = v.get("verdict")
             sd = "支撑" if side == "S" else "冲突"
-            t_valid[vd] += 1
-            t_side[sd][vd] += 1
+            if vd in t_valid:
+                t_valid[vd] += 1
+                t_side[sd][vd] += 1
+            else:
+                vd = "missing"
+                n_missing[sd] += 1
             rows.append(
                 {
                     "专题": td.name,
@@ -110,10 +144,23 @@ def _work_topic(td: Path, out: Path, judge) -> dict | None:
         "supporting": {k: s["supporting"][k] for k in ("P", "R")},
         "conflicting": {k: s["conflicting"][k] for k in ("P", "R")},
         "validity": t_valid,
+        # 有效率分母只含裁判给出判断的条目；missing = 重问后仍漏判的条数，retried = 首轮漏判、发起重问的条数
         "valid_rate": round(t_valid["valid"] / n_items, 3) if n_items else None,
+        "missing": sum(n_missing.values()),
+        "missing_by_side": n_missing,
+        "retried": n_retried,
         "conclusions": labels,
     }
-    return {"name": td.name, "entry": entry, "rows": rows, "valid": t_valid, "side": t_side, "labels": labels}
+    return {
+        "name": td.name,
+        "entry": entry,
+        "rows": rows,
+        "valid": t_valid,
+        "side": t_side,
+        "missing": n_missing,
+        "retried": n_retried,
+        "labels": labels,
+    }
 
 
 def main(root: str, out: str):
@@ -125,10 +172,15 @@ def main(root: str, out: str):
     report, rows = {"topics": {}}, []
     tot = {"valid": 0, "partial": 0, "invalid": 0}
     tot_side = {s: {"valid": 0, "partial": 0, "invalid": 0} for s in ("支撑", "冲突")}
+    tot_missing = {s: 0 for s in ("支撑", "冲突")}
+    tot_retried = 0
     concl_pts, concl_n, concl_exact = 0.0, 0, 0
     for r in done:
         report["topics"][r["name"]] = r["entry"]
         rows.extend(r["rows"])
+        tot_retried += r["retried"]
+        for s in tot_missing:
+            tot_missing[s] += r["missing"][s]
         for k in tot:
             tot[k] += r["valid"][k]
             tot_side["支撑"][k] += r["side"]["支撑"][k]
@@ -160,18 +212,22 @@ def main(root: str, out: str):
             "冲突有效率": wilson(tot_side["冲突"]["valid"], sum(tot_side["冲突"].values())),
             "结论严格一致率": wilson(concl_exact, concl_n),
         },
+        # 证据条数（各有效率与 95CI 的分母）不含 missing；missing 单列，retried 为首轮漏判后发起重问的条数
         "n": {"证据条数": n_all, "题数": concl_n},
+        "missing": sum(tot_missing.values()),
+        "missing_by_side": tot_missing,
+        "retried": tot_retried,
     }
     (out / "eval_valid.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(out / "抽查表.csv", "w", encoding="utf-8-sig", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()) if rows else ["专题"])
         w.writeheader()
         w.writerows(rows)
-    print(f"{'专题':<14}{'匹配分':>7}{'证据R':>7}{'支撑R':>7}{'冲突R':>7}{'有效率':>7}  结论")
+    print(f"{'专题':<14}{'匹配分':>7}{'证据R':>7}{'支撑R':>7}{'冲突R':>7}{'有效率':>7}{'漏判':>5}  结论")
     for name, t in report["topics"].items():
         print(
             f"{name[:12]:<14}{t['match_points_of_32']:>7}{t['evidence']['R']:>7}{t['supporting']['R']:>7}"
-            f"{t['conflicting']['R']:>7}{t['valid_rate']:>7}  "
+            f"{t['conflicting']['R']:>7}{t['valid_rate'] if t['valid_rate'] is not None else '–':>7}{t['missing']:>5}  "
             + " ".join(f"{c['question_id'][-1]}{c['label']}" for c in t["conclusions"])
         )
     print(json.dumps(report["summary"], ensure_ascii=False, indent=1))
