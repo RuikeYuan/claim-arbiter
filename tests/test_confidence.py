@@ -5,10 +5,65 @@
 
 import unittest
 
-from duozhi.deterministic import UNRESOLVED_FACTOR, claim_confidence
+from duozhi.deterministic import (
+    HIGH_MIN_INDEP,
+    UNRESOLVED_FACTOR,
+    chain_coverage,
+    claim_confidence,
+    claim_tier,
+    unresolved_groups,
+)
+from duozhi.eval.stats import wilson
 
 SUPPORT = [{"confidence": {"score": 0.9}, "cluster": "S1"}, {"confidence": {"score": 0.8}, "cluster": "S2"}]
 REVIEW = {"risks": [{"code": "R4", "severity": "medium", "why": "…"}]}
+OFFICIAL = {"confidence": {"score": 0.92}}  # 官方表态 + 完整陈述：0.4×0.9 + 0.4×0.9 + 0.2×1.0
+
+
+class TierGateTest(unittest.TestCase):
+    """高档另需独立来源 ≥2：单条官方证据算到 0.847 也只能是中档"""
+
+    def test_single_source_capped(self):
+        c = claim_confidence([OFFICIAL | {"cluster": "S1"}], 0, 2, 2, None)
+        self.assertEqual(c["score"], 0.847)
+        self.assertEqual(c["tier"], "中" if HIGH_MIN_INDEP >= 2 else "高")
+        if HIGH_MIN_INDEP >= 2:
+            self.assertIn("独立来源 1 个", c["terms"]["tier_capped"])
+
+    def test_two_sources_high(self):
+        c = claim_confidence([OFFICIAL | {"cluster": "S1"}, OFFICIAL | {"cluster": "S2"}], 0, 2, 2, None)
+        self.assertEqual(c["tier"], "高")
+        self.assertNotIn("tier_capped", c["terms"])
+
+    def test_gate_only_lowers_high(self):
+        self.assertEqual(claim_tier(0.6, 1), ("中", ""))
+        self.assertEqual(claim_tier(0.4, 5), ("低", ""))
+
+
+class CountingTest(unittest.TestCase):
+    def test_unresolved_counts_groups_not_claims(self):
+        decisions = [
+            {"group_id": "G1", "adopted": [], "parallel": ["A", "B", "C"], "rejected": []},
+            {"group_id": "G2", "adopted": ["D"], "parallel": ["D"], "rejected": []},  # 单个"并列"等于采信
+            {"group_id": "G3", "adopted": ["E"], "parallel": [], "rejected": [{"claim_id": "F"}]},
+        ]
+        self.assertEqual(unresolved_groups(decisions), 1)
+
+    def test_chain_ignores_refuting_adopted_claim(self):
+        decisions = [{"group_id": "G1", "adopted": ["A"], "parallel": [], "rejected": [{"claim_id": "B"}]}]
+        refutes_adopted = [{"links": [{"claim_id": "A", "relation": "refutes"}]}]
+        self.assertEqual(chain_coverage(decisions, refutes_adopted), (2, 1))  # 只剩"最终结论"一环有证据
+        refutes_rejected = [{"links": [{"claim_id": "B", "relation": "refutes"}]}]
+        self.assertEqual(chain_coverage(decisions, refutes_rejected), (2, 2))
+        asserts_adopted = [{"links": [{"claim_id": "A", "relation": "asserts"}]}]
+        self.assertEqual(chain_coverage(decisions, asserts_adopted), (2, 2))
+
+
+class WilsonTest(unittest.TestCase):
+    def test_values(self):
+        self.assertEqual(wilson(7, 8), [0.529, 0.978])
+        self.assertEqual(wilson(6, 8), [0.409, 0.929])
+        self.assertIsNone(wilson(0, 0))
 
 
 class ConfidenceTest(unittest.TestCase):

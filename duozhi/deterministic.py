@@ -82,6 +82,32 @@ W = {"S_src": 0.35, "S_indep": 0.25, "S_consist": 0.20, "S_chain": 0.20}
 # 存在未消解冲突组（并列/不可判定）时结论整体打折，避免未定论题因支撑证据多而进入高档（qzp-v28 第 8 节）；
 # DUOZHI_CONF_UNRESOLVED_CAP=0 关闭
 UNRESOLVED_FACTOR = 0.85 if os.getenv("DUOZHI_CONF_UNRESOLVED_CAP", "1") != "0" else 1.0
+# "高"档另需至少 2 个独立来源：S_consist、S_chain 在没有并列时几乎恒为 1，单条官方证据即可算到 0.847；
+# 与因果"强"档的独立来源要求一致。审校高风险（×0.6）已使 C ≤ 0.6，不必另设条件。DUOZHI_CONF_HIGH_MIN_INDEP=0 关闭
+HIGH_MIN_INDEP = int(os.getenv("DUOZHI_CONF_HIGH_MIN_INDEP", "2"))
+TIER_RULE = f"高：C ≥ 0.8 且独立来源 ≥ {HIGH_MIN_INDEP}（不足时降为中）；中：0.5–0.8；低：< 0.5"
+
+
+def unresolved_groups(decisions: List[Dict]) -> int:
+    """未消解冲突口径组数：裁决为并列（两个及以上说法并列、不可判定）的口径组个数，组内并列几个说法都只算一组"""
+    return sum(1 for d in decisions if len(d.get("parallel") or []) > 1)
+
+
+def chain_coverage(decisions: List[Dict], support: List[Dict]) -> tuple:
+    """推理链：环节 = 各口径组的中间结论 + 最终结论。某口径组有支撑证据主张（asserts/context）其采信或并列说法、
+    或否定（refutes）其被排除说法，该环节记为有证据；否定采信说法的证据不算。返回 (环节总数, 有证据的环节数)"""
+    with_ev = 0
+    for d in decisions:
+        kept = set(d.get("adopted") or []) | set(d.get("parallel") or [])
+        rejected = {r.get("claim_id") for r in d.get("rejected") or [] if isinstance(r, dict)}
+        if any(
+            (lk.get("claim_id") in kept and lk.get("relation") in ("asserts", "context"))
+            or (lk.get("claim_id") in rejected and lk.get("relation") == "refutes")
+            for e in support
+            for lk in e.get("links") or []
+        ):
+            with_ev += 1
+    return len(decisions) + 1, with_ev + (1 if support else 0)
 
 
 def claim_confidence(
@@ -96,11 +122,11 @@ def claim_confidence(
       B（证据基础分）= 0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain
         S_src     信源可信度：支撑证据置信度最高的 5 条取均值
         S_indep   证据数量：1 - 0.5^n，n 为支撑证据的独立来源（同源簇）数
-        S_consist 一致性：1 / (1 + 未消解冲突口径组数)
-        S_chain   推理链完整度：有证据支撑的推理环节 / 推理环节总数
+        S_consist 一致性：1 / (1 + 未消解冲突口径组数)，口径组数见 unresolved_groups
+        S_chain   推理链完整度：有证据支撑的推理环节 / 推理环节总数，见 chain_coverage
       R（审校风险系数）= 审校员指出的每项风险相乘：高风险 ×0.6，中风险 ×0.85，低风险 ×0.95；无风险为 1
       U（未消解冲突系数）= 有未消解冲突口径组时 0.85，否则 1
-    分档：高 ≥0.8，中 0.5–0.8，低 <0.5。没有任何风险、且证据充分的结论才可能进入"高"。
+    分档见 claim_tier：高 ≥0.8 且独立来源 ≥2，中 0.5–0.8，低 <0.5。
     """
     if not support:
         return {"score": 0.0, "tier": "低", "formula": "无支撑证据", "terms": {}, "calc": "0"}
@@ -117,9 +143,11 @@ def claim_confidence(
         r_factor *= RISK_FACTOR.get(r.get("severity"), 0.85)
     u_factor = UNRESOLVED_FACTOR if conflict_unresolved > 0 else 1.0
     score = base * r_factor * u_factor
+    t, capped = claim_tier(round(score, 3), n_indep)
     return {
         "score": round(score, 3),
-        "tier": tier(score),
+        "tier": t,
+        "tier_rule": TIER_RULE,
         "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U",
         "terms": {
             "S_src": round(s_src, 3),
@@ -134,6 +162,7 @@ def claim_confidence(
             "R": round(r_factor, 3),
             "U": round(u_factor, 3),
             "risks": [{k: r.get(k) for k in ("code", "severity", "why")} for r in risks],
+            **({"tier_capped": capped} if capped else {}),
         },
         "calc": (
             f"(0.35×{s_src:.3f} + 0.25×{s_indep:.3f} + 0.20×{s_cons:.3f} + 0.20×{s_chain:.3f}) × {r_factor:.3f} × {u_factor:.3f}"
@@ -144,6 +173,14 @@ def claim_confidence(
 
 def tier(score: float) -> str:
     return "高" if score >= 0.8 else ("中" if score >= 0.5 else "低")
+
+
+def claim_tier(score: float, n_indep: int) -> tuple:
+    """结论分档：分数 ≥0.8 且独立来源 ≥ HIGH_MIN_INDEP 才是"高"，来源不足降为"中"。返回 (档位, 降档原因)"""
+    t = tier(score)
+    if t == "高" and n_indep < HIGH_MIN_INDEP:
+        return "中", f"C={score:.3f} ≥ 0.8，但独立来源 {n_indep} 个 < {HIGH_MIN_INDEP}，降为中"
+    return t, ""
 
 
 # ---------- 结论数字回查 ----------

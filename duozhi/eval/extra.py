@@ -10,6 +10,8 @@ import json
 import sys
 from pathlib import Path
 
+from duozhi.deterministic import claim_tier
+from duozhi.eval.stats import wilson
 from duozhi.llm import get_llm, pmap
 
 FIELD_JUDGE = """你是评测员，按评分标准逐字段判断"提交值"是否与"标准值"一致（语义一致即可，不要求文字相同）：
@@ -103,6 +105,12 @@ def main(root: str, out: str):
                     "topic": td.name,
                     "question_id": c["question_id"],
                     "score": c["conclusion_confidence"]["score"],
+                    # 按当前分档规则用分数与独立来源数重算，旧运行结果（门槛上线前）也能直接比较
+                    "tier": claim_tier(
+                        c["conclusion_confidence"]["score"],
+                        (c["conclusion_confidence"].get("terms") or {}).get("n_independent_sources", 0),
+                    )[0],
+                    "tier_stored": c["conclusion_confidence"].get("tier"),
                     "label": lab,
                 }
             )
@@ -113,13 +121,33 @@ def main(root: str, out: str):
     report["support"] = {
         **s_tot,
         "yes_rate": round(s_tot["yes"] / n_sup, 3) if n_sup else None,
+        "yes_rate_95CI": wilson(s_tot["yes"], n_sup),
         "yes_or_partial_rate": round((s_tot["yes"] + s_tot["partial"]) / n_sup, 3) if n_sup else None,
     }
+    # 高置信正确率附 95% Wilson 区间与覆盖率（进入该档的题占比）：只放 1 题进高档也能 100%，必须同时看覆盖率
+    confs_all = report["confidence"]
+    n_all = len(confs_all)
+
+    def bucket(hi, lo):
+        k_hi = sum(c["label"] == "一致" for c in hi)
+        k_lo = sum(c["label"] == "一致" for c in lo)
+        return {
+            "n_high": len(hi),
+            "acc_high": round(k_hi / len(hi), 3) if hi else None,
+            "acc_high_95CI": wilson(k_hi, len(hi)),
+            "coverage_high": round(len(hi) / n_all, 3) if n_all else None,
+            "n_low": len(lo),
+            "acc_low": round(k_lo / len(lo), 3) if lo else None,
+        }
+
     for th in (0.8, 0.7):
-        hi = [c for c in report["confidence"] if c["score"] >= th]
-        lo = [c for c in report["confidence"] if c["score"] < th]
-        acc = lambda xs: round(sum(c["label"] == "一致" for c in xs) / len(xs), 3) if xs else None  # noqa: E731
-        report[f"conf_ge_{th}"] = {"n_high": len(hi), "acc_high": acc(hi), "n_low": len(lo), "acc_low": acc(lo)}
+        report[f"conf_ge_{th}"] = bucket(
+            [c for c in confs_all if c["score"] >= th], [c for c in confs_all if c["score"] < th]
+        )
+    # 按档位统计（"高"档另需独立来源 ≥2，见 deterministic.claim_tier）：答辩口径的"高置信结论正确率"取这一项
+    report["conf_tier_high"] = bucket(
+        [c for c in confs_all if c.get("tier") == "高"], [c for c in confs_all if c.get("tier") != "高"]
+    )
     print(json.dumps({k: v for k, v in report.items() if k != "confidence"}, ensure_ascii=False, indent=1))
     print("各题置信度：", [(c["topic"][:4], c["question_id"], c["score"], c["label"]) for c in report["confidence"]])
     (Path(out) / "eval_extra.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")

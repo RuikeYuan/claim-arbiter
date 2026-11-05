@@ -32,10 +32,12 @@ from duozhi.audit import AuditedLLM, AuditLog, canonical, sha256
 from duozhi.corpus import TopicCorpus
 from duozhi.deterministic import (
     LEVEL_WEIGHT,
+    chain_coverage,
     claim_confidence,
     evidence_confidence,
     normalize_dates,
     same_source_clusters,
+    unresolved_groups,
     unsupported_numbers,
 )
 from duozhi.llm import OutputTruncated, get_llm, pmap
@@ -972,14 +974,8 @@ class TopicRun:
         # 置信度
         sup_ids = {s["para_id"] for s in support}
         sup_ev = [e for e in self.evidence[qid] if e["para_id"] in sup_ids]
-        unresolved = sum(max(0, len(d.get("parallel", [])) - 1) for d in decisions)
-        groups_with_ev = 0
-        for d in decisions:
-            cl = set(d.get("adopted", [])) | set(d.get("parallel", []))
-            if any(lk["claim_id"] in cl for e in sup_ev for lk in e["links"]):
-                groups_with_ev += 1
-        steps = len(decisions) + 1
-        with_ev = groups_with_ev + (1 if sup_ev else 0)
+        unresolved = unresolved_groups(decisions)
+        steps, with_ev = chain_coverage(decisions, sup_ev)
         conf = claim_confidence(sup_ev, unresolved, steps, with_ev, arb.get("review"))
 
         # 冲突消解记录：每条记录对应一个被排除的说法或一组并列说法

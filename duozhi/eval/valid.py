@@ -17,6 +17,7 @@ from pathlib import Path
 
 from duozhi.eval.conclusion import PROMPT as CONCL_PROMPT
 from duozhi.eval.scorer import score
+from duozhi.eval.stats import wilson
 from duozhi.llm import get_llm, pmap
 
 VALID_JUDGE = """你是评审专家。系统针对一个问题给出了结论，并列出了它认为的支撑证据（S）和冲突证据（C）。请只依据每条证据的原文，判断系统的归类是否成立：
@@ -124,7 +125,7 @@ def main(root: str, out: str):
     report, rows = {"topics": {}}, []
     tot = {"valid": 0, "partial": 0, "invalid": 0}
     tot_side = {s: {"valid": 0, "partial": 0, "invalid": 0} for s in ("支撑", "冲突")}
-    concl_pts, concl_n = 0.0, 0
+    concl_pts, concl_n, concl_exact = 0.0, 0, 0
     for r in done:
         report["topics"][r["name"]] = r["entry"]
         rows.extend(r["rows"])
@@ -134,6 +135,7 @@ def main(root: str, out: str):
             tot_side["冲突"][k] += r["side"]["冲突"][k]
         for lab in r["labels"]:
             concl_pts += {"一致": 1.0, "部分一致": 0.5}.get(lab.get("label"), 0.0)
+            concl_exact += lab.get("label") == "一致"
             concl_n += 1
 
     n_all = sum(tot.values())
@@ -149,6 +151,16 @@ def main(root: str, out: str):
         "证据召回": avg(lambda t: t["evidence"]["R"]),
         "匹配分_修订版_语义": avg(lambda t: t["match_points_of_32"] or 0),
         "结论一致率_修订版": round(concl_pts / concl_n, 3) if concl_n else None,
+        # 95% Wilson 区间：样本小，两组差异落在区间内时不能据此改默认配置；"严格一致"不把部分一致记 0.5
+        "结论严格一致率": round(concl_exact / concl_n, 3) if concl_n else None,
+        "95CI": {
+            "有效率": wilson(tot["valid"], n_all),
+            "有效率_含较弱": wilson(tot["valid"] + tot["partial"], n_all),
+            "支撑有效率": wilson(tot_side["支撑"]["valid"], sum(tot_side["支撑"].values())),
+            "冲突有效率": wilson(tot_side["冲突"]["valid"], sum(tot_side["冲突"].values())),
+            "结论严格一致率": wilson(concl_exact, concl_n),
+        },
+        "n": {"证据条数": n_all, "题数": concl_n},
     }
     (out / "eval_valid.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     with open(out / "抽查表.csv", "w", encoding="utf-8-sig", newline="") as fh:

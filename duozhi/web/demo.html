@@ -734,9 +734,9 @@ function renderScore(stage, d) {
       <div class="panel">
         <h3>证据置信度分布 <small>已入选证据的分数分档</small></h3>
         <div class="tierrow">
-          <div class="tier"><b>${num(tiers["高"] || 0)}</b><span>高（≥0.75）</span></div>
-          <div class="tier"><b>${num(tiers["中"] || 0)}</b><span>中（0.55–0.75）</span></div>
-          <div class="tier"><b>${num(tiers["低"] || 0)}</b><span>低（&lt;0.55）</span></div>
+          <div class="tier"><b>${num(tiers["高"] || 0)}</b><span>高（≥0.8）</span></div>
+          <div class="tier"><b>${num(tiers["中"] || 0)}</b><span>中（0.5–0.8）</span></div>
+          <div class="tier"><b>${num(tiers["低"] || 0)}</b><span>低（&lt;0.5）</span></div>
         </div>
         <div class="hint">证据分 = 0.4×来源可信度 + 0.4×来源等级权重 + 0.2×陈述强度；每个证据的代入式可在第六幕逐条查看。</div>
       </div>

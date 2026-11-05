@@ -9,6 +9,7 @@ import json
 import sys
 from pathlib import Path
 
+from duozhi.eval.stats import fmt_ci, wilson
 from duozhi.llm import get_llm
 
 # 判定标准逐条照抄《评分标准》2.3（含"评判要点"），使自评与赛方评判程序口径一致
@@ -52,6 +53,8 @@ def main(root: str, out: str):
     for r in rows:
         print(f"{r['topic'][:10]:<12}{r['question_id']}  {r.get('label', '?'):<5} {r.get('why', '')[:80]}")
     print(f"一致率（部分一致记 0.5）：{s:.1f} / {len(rows)}")
+    k = sum(r.get("label") == "一致" for r in rows)
+    print(f"严格一致：{k} / {len(rows)}，95% 区间 {fmt_ci(wilson(k, len(rows)))}")
     (Path(out) / "conclusion_judge.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

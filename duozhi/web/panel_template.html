@@ -268,6 +268,9 @@ const edits = {};   // `${t}/${qid}` -> 人工修改状态，见 st()
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const r3 = x => Number(x.toFixed(3));   // 与 Python round() 一致的十进制舍入
 const tierOf = s => s >= 0.8 ? '高' : (s >= 0.5 ? '中' : '低');
+// 结论分档：与 duozhi/deterministic.py claim_tier 一致，"高"另需独立来源 ≥ HIGH_MIN_INDEP
+const HIGH_MIN = P.HIGH_MIN_INDEP ?? 0;
+const claimTierOf = (s, n) => tierOf(s) === '高' && n < HIGH_MIN ? '中' : tierOf(s);
 const topic = () => DATA.topics[T];
 const quest = () => topic().questions[Q];
 const key = () => `${T}/${quest().qid}`;
@@ -368,12 +371,14 @@ function conclConf(q, s) {
   const s_src = top.reduce((a, b) => a + b, 0) / top.length;
   const n = new Set(sup.map(e => e.cluster)).size;
   const s_indep = 1 - Math.pow(0.5, n);
-  const unresolved = decs.reduce((a, d) => a + Math.max(0, (d.parallel || []).length - 1), 0);
+  // 与 deterministic.unresolved_groups / chain_coverage 一致
+  const unresolved = decs.filter(d => (d.parallel || []).length > 1).length;
   const s_cons = 1 / (1 + unresolved);
   let gwe = 0;
   for (const d of decs) {
-    const cl = new Set([...(d.adopted || []), ...(d.parallel || [])]);
-    if (sup.some(e => (e.links || []).some(l => cl.has(l.claim_id)))) gwe++;
+    const kept = new Set([...(d.adopted || []), ...(d.parallel || [])]);
+    const rej = new Set((d.rejected || []).map(r => r.claim_id));
+    if (sup.some(e => (e.links || []).some(l => (kept.has(l.claim_id) && ['asserts', 'context'].includes(l.relation)) || (rej.has(l.claim_id) && l.relation === 'refutes')))) gwe++;
   }
   const steps = decs.length + 1, withEv = gwe + (sup.length ? 1 : 0);
   const s_chain = steps ? withEv / steps : 0;
@@ -382,9 +387,11 @@ function conclConf(q, s) {
   const R = risks.reduce((a, r) => a * (P.RISK_FACTOR[r.severity] ?? 0.85), 1);
   const U = unresolved > 0 ? (P.UNRESOLVED_FACTOR ?? 1) : 1;
   const score = r3(B * R * U);
-  return {score, tier: tierOf(score),
+  const tier = claimTierOf(score, n);
+  const capped = tier !== tierOf(score) ? `C=${score.toFixed(3)} ≥ 0.8，但独立来源 ${n} 个 < ${HIGH_MIN}，降为中` : undefined;
+  return {score, tier,
     terms: {S_src: r3(s_src), S_indep: r3(s_indep), n_independent_sources: n, S_consist: r3(s_cons), unresolved_conflict_groups: unresolved,
-            S_chain: r3(s_chain), chain_steps: steps, chain_steps_with_evidence: withEv, B: r3(B), R: r3(R), U: r3(U), risks},
+            S_chain: r3(s_chain), chain_steps: steps, chain_steps_with_evidence: withEv, B: r3(B), R: r3(R), U: r3(U), risks, ...(capped ? {tier_capped: capped} : {})},
     calc: `(0.35×${s_src.toFixed(3)} + 0.25×${s_indep.toFixed(3)} + 0.20×${s_cons.toFixed(3)} + 0.20×${s_chain.toFixed(3)}) × ${R.toFixed(3)} × ${U.toFixed(3)} = ${B.toFixed(3)} × ${R.toFixed(3)} × ${U.toFixed(3)} = ${score.toFixed(3)}`};
 }
 function confNow(q, ti = T) { const s = peek(q, ti); return s ? conclConf(q, s) : {score: q.conf.score ?? 0, tier: q.conf.tier ?? tierOf(q.conf.score ?? 0), terms: q.conf.terms || {}}; }
@@ -709,10 +716,11 @@ function tabConfidence(q, s) {
   const bins = Array.from({length: 10}, (_, i) => scores.filter(x => Math.min(9, Math.floor(x * 10)) === i).length), mx = Math.max(1, ...bins);
   const dist = {高: scores.filter(x => x >= 0.8).length, 中: scores.filter(x => x >= 0.5 && x < 0.8).length, 低: scores.filter(x => x < 0.5).length};
   return `<div class="card"><h3><span class="bar"></span>结论置信度</h3>
-    <p class="small">C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U　分档：高 ≥0.8，中 0.5–0.8，低 &lt;0.5。修改证据归属、来源等级、陈述完整度、说法裁决、结论文本或驳回审校风险后，按同一公式即时重算。</p>
+    <p class="small">C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U　分档：高 ≥0.8 且独立来源 ≥${HIGH_MIN}（来源不足降为中），中 0.5–0.8，低 &lt;0.5。修改证据归属、来源等级、陈述完整度、说法裁决、结论文本或驳回审校风险后，按同一公式即时重算。</p>
     <table><tr><th>分项</th><th>计算</th><th style="text-align:right">系统输出</th><th style="text-align:right">当前（含人工修改）</th></tr>
     ${rows.map(([n, k, f]) => `<tr><td>${n}</td><td class="small">${f}</td><td class="num">${ot[k] ?? '–'}</td>${cell(now.terms[k], ot[k])}</tr>`).join('')}
     <tr><td><b>结论置信度 C</b></td><td></td><td class="num"><b>${orig.score ?? '–'}</b> ${esc(orig.tier ?? '')}</td>${cell(now.score.toFixed(3) + ' ' + now.tier, (orig.score ?? 0).toFixed(3) + ' ' + (orig.tier ?? ''))}</tr></table>
+    ${now.terms.tier_capped ? `<div class="warn">分档：${esc(now.terms.tier_capped)}</div>` : ''}
     <div class="calc">当前：${esc(now.calc)}</div>
     ${same ? '<p class="small" style="color:var(--sup)">✓ 面板复算结果与系统输出一致</p>' : ''}
     <h3><span class="bar"></span>审校风险</h3>${(now.terms.risks || []).map(r => `<div class="risk"><span class="sev sev-${esc(r.severity)}">${esc(r.code)}</span><span style="flex:1">${esc(r.why)}</span><span class="pid">×${P.RISK_FACTOR[r.severity] ?? 0.85}</span></div>`).join('') || '<div class="empty">无（R = 1）</div>'}
