@@ -1,0 +1,106 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "王虹所说的 discouraged 原意并非指北大的教学环境或特定教师让她气馁 ⟷ 王虹所说的 discouraged 原意指北大的教学环境或特定教师让她气馁",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "王虹所说的 discouraged 原意并非指北大的教学环境或特定教师让她气馁"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "王虹所说的 discouraged 原意指北大的教学环境或特定教师让她气馁"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "王虹本人及多份权威媒体报道均明确表示‘discouraged’主要指数学难度和自身努力过程中的正常情绪反应，且她获得北大师生支持，未指责教学环境或教师，‘discouraged’被媒体和公众过度解读。",
+  "why_rejected": "权威媒体报道及王虹本人多次公开采访中澄清‘discouraged’主要源于数学难度和自律要求，且北大师生支持鼓励，未指责北大教学环境或教师，部分早期推测被后续权威报道驳斥；且支持A的证据多为公众推测和自媒体转述，缺乏王虹本人明确指认，属于间接推断和解读过度。",
+  "adopted_key_evidence": [
+   "doc_004#p5",
+   "doc_001#p1",
+   "doc_015#p5"
+  ],
+  "rejected_key_evidence": [
+   "doc_017#p1",
+   "doc_010#p4",
+   "doc_034#p2"
+  ],
+  "evidence_count": {
+   "adopted_linked": 18,
+   "rejected_linked": 7
+  },
+  "intermediate_conclusion": "王虹所说的‘discouraged’原意并非指北大的教学环境或特定教师让她气馁。",
+  "minority_opinion": "部分公众和自媒体基于‘discouraged’词语被动语态及语境推测，认为其含义涉及北大学习环境或教师导致气馁。",
+  "reopen_if": "出现王虹本人或权威机构明确指认北大教学环境或特定教师导致其‘discouraged’的书面声明或官方文件"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法不属实或无可核查证据 ⟷ 流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法属实",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法不属实或无可核查证据"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法属实"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "多份权威媒体报道及北大官方表态明确指出王虹成绩优异，具备保研资格但选择出国深造，多位数学系教师为其写推荐信，且参加了本科毕业合照，网络传言被官方多次澄清为不实或断章取义。",
+  "why_rejected": "说法A主要基于网络流传的负面传言，缺乏官方程序记录和权威媒体支持，且被北大数学科学学院及原院长陈大岳等多次官方公开澄清，证据缺乏可核验的推荐信原件、保研资格公示及毕业合照名单等程序性文件。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_010#p5"
+  ],
+  "evidence_count": {
+   "adopted_linked": 10,
+   "rejected_linked": 1
+  },
+  "intermediate_conclusion": "流传的“北大无人肯写推荐信”“因绩点不足未保研”“缺席毕业合照”等说法均不属实，官方及权威媒体证据充分反驳相关传言。",
+  "minority_opinion": "存在网络流传的负面传言，但缺乏官方或权威证据支持，真实性无法成立。",
+  "reopen_if": "出现官方程序记录或权威媒体发布新的证据支持说法A时应重新评估"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "王虹本人对北大的评价是正面 ⟷ 王虹本人对北大的评价是负面",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "王虹本人对北大的评价是正面"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "王虹本人对北大的评价是负面"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "A的正面评价得到多条权威媒体和当事人自述证据支持，内容具体且可核验，体现王虹对北大数学学院学习氛围、师生支持和学术训练的认可。",
+  "why_rejected": "B的负面评价主要基于王虹面对学业压力的情绪反应，缺乏王虹本人明确的负面评价声明，且部分证据来自可信度较低的自媒体转述，属于过度推断。",
+  "adopted_key_evidence": [
+   "doc_005#p3",
+   "doc_003#p3",
+   "doc_003#p5",
+   "doc_003#p4",
+   "doc_062#p4",
+   "doc_059#p12",
+   "doc_064#p6"
+  ],
+  "rejected_key_evidence": [
+   "doc_034#p2"
+  ],
+  "evidence_count": {
+   "adopted_linked": 24,
+   "rejected_linked": 1
+  },
+  "intermediate_conclusion": "王虹本人对北大的整体评价为正面，负面情绪为正常学业挑战反应，不构成整体负面评价。",
+  "minority_opinion": "存在部分媒体和自媒体解读王虹学业压力为负面评价，但缺乏王虹本人明确支持。",
+  "reopen_if": "出现王虹本人明确表达对北大整体负面评价的权威记录时重新评估"
+ }
+]

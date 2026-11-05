@@ -1,0 +1,3383 @@
+[
+ {
+  "question_id": "q_001",
+  "nodes": [
+   {
+    "id": "q_001",
+    "type": "question",
+    "label": "吉隆口岸泥石流灾害的起始时刻，应以官方通稿的8月26日10时30分许为准，还是以监控记录的10时52分至59分为准？"
+   },
+   {
+    "id": "q_001/C",
+    "type": "conclusion",
+    "label": "吉隆口岸泥石流灾害起始时刻应以官方通稿和程序记录的2026年8月26日10时30分许为准。",
+    "confidence": 0.957,
+    "tier": "高"
+   },
+   {
+    "id": "q_001/G1",
+    "type": "intermediate",
+    "label": "官方通稿及程序记录口径统一采用8月26日10时30分许为泥石流灾害起始时刻。",
+    "status": "decided"
+   },
+   {
+    "id": "q_001/A",
+    "type": "claim",
+    "label": "吉隆口岸泥石流灾害的起始时刻为官方通稿的8月26日10时30分许。",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/B",
+    "type": "claim",
+    "label": "吉隆口岸泥石流灾害的起始时刻为监控记录的10时52分至59分。",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "官方通稿及程序记录为权威官方来源，统一采用8月26日10时30分许作为灾害起始时刻，监控记录虽具体但未获官方正式认可，且缺乏官方说明为何不采用监控时间。"
+   },
+   {
+    "id": "q_001/doc_001#p162",
+    "type": "evidence",
+    "para_id": "doc_001#p162",
+    "doc_id": "doc_001",
+    "label": "2026年8月26日，吉隆口岸泥石流灾害发生后，中国联通西藏分公司启动应急通信保障预案，派遣抢险人员赶赴现场。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_001/doc_001#p2",
+    "type": "evidence",
+    "para_id": "doc_001#p2",
+    "doc_id": "doc_001",
+    "label": "2026年8月26日10时52分左右，尼泊尔境内冰川断裂形成泥石流，约6至7分钟后冲击吉隆口岸。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_001/doc_001#p21",
+    "type": "evidence",
+    "para_id": "doc_001#p21",
+    "doc_id": "doc_001",
+    "label": "2026年8月26日10时52分左右，冰川断裂引发泥石流，冲击吉隆口岸，造成重大破坏。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_001/doc_001#p230",
+    "type": "evidence",
+    "para_id": "doc_001#p230",
+    "doc_id": "doc_001",
+    "label": "官方通稿称吉隆口岸泥石流灾害起始时刻为2026年8月26日上午10点30分左右。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_001/doc_001#p237",
+    "type": "evidence",
+    "para_id": "doc_001#p237",
+    "doc_id": "doc_001",
+    "label": "中科院成都山地所团队认为泥石流起始时刻为2026年8月26日上午10时52分左右。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_001/doc_001#p80",
+    "type": "evidence",
+    "para_id": "doc_001#p80",
+    "doc_id": "doc_001",
+    "label": "2026年8月26日10时30分许，西藏自治区防灾减灾救灾委员会发布通知称泥石流灾害发生。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_001/doc_004#p2",
+    "type": "evidence",
+    "para_id": "doc_004#p2",
+    "doc_id": "doc_004",
+    "label": "官方通稿称吉隆口岸泥石流灾害起始时刻为8月26日10时30分许。",
+    "confidence": 0.92
+   },
+   {
+    "id": "q_001/doc_012#p1",
+    "type": "evidence",
+    "para_id": "doc_012#p1",
+    "doc_id": "doc_012",
+    "label": "新华社报道吉隆口岸泥石流灾害起始时刻为8月26日10时30分许。",
+    "confidence": 0.872
+   },
+   {
+    "id": "q_001/doc_019#p143",
+    "type": "evidence",
+    "para_id": "doc_019#p143",
+    "doc_id": "doc_019",
+    "label": "官方发布会确认吉隆口岸泥石流灾害起始时刻为8月26日10时许。",
+    "confidence": 0.936
+   },
+   {
+    "id": "q_001/doc_027#p1",
+    "type": "evidence",
+    "para_id": "doc_027#p1",
+    "doc_id": "doc_027",
+    "label": "官方通稿称吉隆口岸泥石流灾害起始时刻为8月26日10时30分许。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_001/doc_033#p2",
+    "type": "evidence",
+    "para_id": "doc_033#p2",
+    "doc_id": "doc_033",
+    "label": "报道称8月26日10时30分许尼泊尔一侧发生泥石流灾害，造成吉隆口岸重大伤亡失联。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_034#p4",
+    "type": "evidence",
+    "para_id": "doc_034#p4",
+    "doc_id": "doc_034",
+    "label": "报道称8月26日10时30分由海拔5200米高处冰崩引发的巨型泥石流。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_035#p100",
+    "type": "evidence",
+    "para_id": "doc_035#p100",
+    "doc_id": "doc_035",
+    "label": "官方融媒发布通报称8月26日10时59分吉隆口岸区域发生重大泥石流灾害。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_038#p1",
+    "type": "evidence",
+    "para_id": "doc_038#p1",
+    "doc_id": "doc_038",
+    "label": "官方通稿称2026年8月26日10时30分许尼泊尔一侧发生泥石流灾害，导致吉隆口岸重大人员伤亡和失联。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_001/doc_040#p4",
+    "type": "evidence",
+    "para_id": "doc_040#p4",
+    "doc_id": "doc_040",
+    "label": "专家分析认为8月26日10时许尼泊尔境内冰川断裂引发泥石流，约6至7分钟后冲击吉隆口岸。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_045#p5",
+    "type": "evidence",
+    "para_id": "doc_045#p5",
+    "doc_id": "doc_045",
+    "label": "官方报道和USGS数据显示8月26日10时30分泥石流灾害发生，10时52分发生4.4级地震，地震与冰岩崩相关。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_001/doc_055#p8",
+    "type": "evidence",
+    "para_id": "doc_055#p8",
+    "doc_id": "doc_055",
+    "label": "2026年8月26日10时30分许尼泊尔高山冰岩体失稳崩塌，约6至7分钟后泥石流冲击吉隆口岸。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_001/doc_058#p4",
+    "type": "evidence",
+    "para_id": "doc_058#p4",
+    "doc_id": "doc_058",
+    "label": "监测显示8月26日10时52分左右尼泊尔冰川断裂发生冰岩崩，约6至7分钟后泥石流冲击吉隆口岸。",
+    "confidence": 0.812
+   },
+   {
+    "id": "q_001/doc_060#p4",
+    "type": "evidence",
+    "para_id": "doc_060#p4",
+    "doc_id": "doc_060",
+    "label": "地震台站记录冰崩发生时间为10时52分15秒，冰崩体速度接近190 km/h。",
+    "confidence": 0.888
+   },
+   {
+    "id": "q_001/doc_061#p16",
+    "type": "evidence",
+    "para_id": "doc_061#p16",
+    "doc_id": "doc_061",
+    "label": "2026年8月26日10时52分15秒尼泊尔一侧发生冰崩，引发跨境链式泥石流灾害，冰崩体积超过7000万立方米。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_001/doc_064#p5",
+    "type": "evidence",
+    "para_id": "doc_064#p5",
+    "doc_id": "doc_064",
+    "label": "监测显示冰崩发生时间为10时52分15秒，地震台站记录此次冰崩及灾害链造成5.2级地震。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_073#p24",
+    "type": "evidence",
+    "para_id": "doc_073#p24",
+    "doc_id": "doc_073",
+    "label": "2026年8月26日尼泊尔北部发生高位冰岩崩，灾害链最终冲击吉隆口岸，造成重大人员伤亡。",
+    "confidence": 0.628
+   },
+   {
+    "id": "q_001/doc_076#p3",
+    "type": "evidence",
+    "para_id": "doc_076#p3",
+    "doc_id": "doc_076",
+    "label": "中科院成都山地所团队认定8月26日10时52分左右尼泊尔蓝塘里壤峰南坡冰川断裂发生冰岩崩。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_001/doc_079#p1",
+    "type": "evidence",
+    "para_id": "doc_079#p1",
+    "doc_id": "doc_079",
+    "label": "8月26日上午10时52分尼泊尔蓝塘里壤峰南坡冰川断裂发生冰岩崩，约6至7分钟后冲击吉隆口岸。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_001/doc_085#p1",
+    "type": "evidence",
+    "para_id": "doc_085#p1",
+    "doc_id": "doc_085",
+    "label": "中方通报中尼边境泥石流灾害发生时间约为8月26日早上10时半。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_088#p3",
+    "type": "evidence",
+    "para_id": "doc_088#p3",
+    "doc_id": "doc_088",
+    "label": "专家分析显示泥石流起始于8月26日10时52分左右冰川断裂引发。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_001/doc_089#p6",
+    "type": "evidence",
+    "para_id": "doc_089#p6",
+    "doc_id": "doc_089",
+    "label": "泥石流于8月26日10时52分在尼泊尔蓝塘里壤峰北坡发生，7分钟后10时59分抵达吉隆口岸。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_110#p6",
+    "type": "evidence",
+    "para_id": "doc_110#p6",
+    "doc_id": "doc_110",
+    "label": "官方通稿称吉隆口岸泥石流灾害起始时刻为8月26日10时30分许，监控记录显示冰川断裂发生时间为10时52分左右。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_124#p8",
+    "type": "evidence",
+    "para_id": "doc_124#p8",
+    "doc_id": "doc_124",
+    "label": "泥石流灾害源头为8月26日尼泊尔境内错坚河上游冰川崩塌，冰崩碎屑流沿河谷高速下泄，形成泥石流。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_132#p10",
+    "type": "evidence",
+    "para_id": "doc_132#p10",
+    "doc_id": "doc_132",
+    "label": "官方通稿称8月26日尼泊尔一侧发生泥石流灾害，造成吉隆口岸562人死亡失踪。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_145#p42",
+    "type": "evidence",
+    "para_id": "doc_145#p42",
+    "doc_id": "doc_145",
+    "label": "2026年8月26日10时30分许，尼泊尔一侧发生泥石流灾害，造成西藏日喀则市吉隆县吉隆口岸重大人员伤亡、失联。",
+    "confidence": 0.712
+   },
+   {
+    "id": "q_001/doc_161#p1",
+    "type": "evidence",
+    "para_id": "doc_161#p1",
+    "doc_id": "doc_161",
+    "label": "2026年8月26日10时30分许，尼泊尔一侧发生泥石流灾害，导致吉隆口岸道路通信电力中断及重大人员伤亡失联。",
+    "confidence": 0.988
+   },
+   {
+    "id": "q_001/doc_180#p10",
+    "type": "evidence",
+    "para_id": "doc_180#p10",
+    "doc_id": "doc_180",
+    "label": "官方通稿称8月26日10时30分许尼泊尔一侧发生泥石流灾害，导致吉隆口岸重大人员伤亡和失联。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_180#p8",
+    "type": "evidence",
+    "para_id": "doc_180#p8",
+    "doc_id": "doc_180",
+    "label": "官方报道确认8月26日10时30分许尼泊尔一侧发生泥石流灾害，造成重大人员伤亡和失联。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_200#p5",
+    "type": "evidence",
+    "para_id": "doc_200#p5",
+    "doc_id": "doc_200",
+    "label": "官方通报称8月26日10时30分许尼泊尔一侧发生泥石流灾害，造成吉隆口岸重大人员伤亡和失联。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_214#p8",
+    "type": "evidence",
+    "para_id": "doc_214#p8",
+    "doc_id": "doc_214",
+    "label": "官方通报称8月26日10时59分吉隆口岸区域发生泥石流灾害，造成重大灾情。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_272#p31",
+    "type": "evidence",
+    "para_id": "doc_272#p31",
+    "doc_id": "doc_272",
+    "label": "2026年8月26日10时52分左右，冰川断裂引发泥石流，6至7分钟内冲击吉隆口岸，造成重大人员伤亡和失联。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_001/doc_272#p5",
+    "type": "evidence",
+    "para_id": "doc_272#p5",
+    "doc_id": "doc_272",
+    "label": "2026年8月26日10时30分许，因尼泊尔一侧发生泥石流灾害，造成吉隆口岸重大人员伤亡、失联。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_001/doc_273#p20",
+    "type": "evidence",
+    "para_id": "doc_273#p20",
+    "doc_id": "doc_273",
+    "label": "泥石流以50米/秒速度7分钟抵达吉隆口岸，暗示灾害发生时间与监控记录相关。",
+    "confidence": 0.668
+   },
+   {
+    "id": "q_001/doc_275#p1",
+    "type": "evidence",
+    "para_id": "doc_275#p1",
+    "doc_id": "doc_275",
+    "label": "官方通稿称吉隆口岸泥石流灾害起始时刻为8月26日10时30分许。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_001/doc_318#p1",
+    "type": "evidence",
+    "para_id": "doc_318#p1",
+    "doc_id": "doc_318",
+    "label": "专家确认8月26日10时30分许尼泊尔一侧发生泥石流灾害，导致吉隆口岸重大人员伤亡。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_330#p9",
+    "type": "evidence",
+    "para_id": "doc_330#p9",
+    "doc_id": "doc_330",
+    "label": "科技日报报道8月26日10时30分许尼泊尔发生泥石流灾害，造成吉隆口岸重大人员伤亡。",
+    "confidence": 0.888
+   },
+   {
+    "id": "q_001/doc_336#p29",
+    "type": "evidence",
+    "para_id": "doc_336#p29",
+    "doc_id": "doc_336",
+    "label": "官方通稿称吉隆口岸泥石流灾害起始时刻为8月26日10时30分许。",
+    "confidence": 0.752
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_001/C",
+    "to": "q_001",
+    "type": "answers"
+   },
+   {
+    "from": "q_001/G1",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/A",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/B",
+    "to": "q_001/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_001/doc_001#p162",
+    "to": "q_001/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p162",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_001#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_001#p21",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_001#p230",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_001#p237",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_001#p80",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_004#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_012#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_019#p143",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_027#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_033#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_034#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_035#p100",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_038#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_040#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_045#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_045#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_055#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_058#p4",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_060#p4",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_061#p16",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_064#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_073#p24",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_076#p3",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_079#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_085#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_088#p3",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_089#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_110#p6",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_124#p8",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_132#p10",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_145#p42",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_161#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_180#p10",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_180#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_200#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_214#p8",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_272#p31",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_272#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_273#p20",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_275#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_318#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_330#p9",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_336#p29",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_004#p2",
+    "doc_019#p143",
+    "doc_012#p1",
+    "doc_027#p1",
+    "doc_001#p80",
+    "doc_001#p230",
+    "doc_040#p4",
+    "doc_034#p4"
+   ],
+   "conflict": [
+    "doc_001#p237",
+    "doc_001#p2",
+    "doc_060#p4",
+    "doc_058#p4",
+    "doc_061#p16",
+    "doc_110#p6",
+    "doc_035#p100",
+    "doc_064#p5"
+   ]
+  }
+ },
+ {
+  "question_id": "q_002",
+  "nodes": [
+   {
+    "id": "q_002",
+    "type": "question",
+    "label": "中方称泥石流、联合国与尼泊尔称洪灾或山崩，评估伤亡与受灾统计时应采用哪一口径？"
+   },
+   {
+    "id": "q_002/C",
+    "type": "conclusion",
+    "label": "评估伤亡与受灾统计时，应采用中方称的泥石流口径作为吉隆口岸灾害的伤亡与受灾统计依据。联合国与尼泊尔的洪灾或山洪口径反映更广泛区域的灾害影响，存在口径差异和跨境复杂性，统计数据不可直接替代中方泥石流口径。",
+    "confidence": 0.966,
+    "tier": "高"
+   },
+   {
+    "id": "q_002/G1",
+    "type": "intermediate",
+    "label": "中方泥石流口径为吉隆口岸灾害伤亡统计的权威依据。",
+    "status": "decided"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "应采用中方称的泥石流口径进行伤亡与受灾统计。",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/doc_001#p108",
+    "type": "evidence",
+    "para_id": "doc_001#p108",
+    "doc_id": "doc_001",
+    "label": "2026年8月26日，西藏吉隆县人民政府通报泥石流灾害，组织多方力量开展抢险救援工作。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_002/doc_001#p112",
+    "type": "evidence",
+    "para_id": "doc_001#p112",
+    "doc_id": "doc_001",
+    "label": "2026年8月30日，西藏吉隆召开泥石流灾害新闻发布会，介绍搜救和善后工作进展。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_002/doc_001#p120",
+    "type": "evidence",
+    "para_id": "doc_001#p120",
+    "doc_id": "doc_001",
+    "label": "2026年8月26日吉隆口岸发生泥石流灾害，地质灾害技术指导中心确认灾害性质为泥石流，救援难度大且存在次生灾害风险。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p182",
+    "type": "evidence",
+    "para_id": "doc_001#p182",
+    "doc_id": "doc_001",
+    "label": "2026年8月31日，吉隆口岸泥石流灾害现场抢险作业持续推进，采取多种措施克服水流冲击和地形限制。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p183",
+    "type": "evidence",
+    "para_id": "doc_001#p183",
+    "doc_id": "doc_001",
+    "label": "2026年9月1日，应急管理部调派中国安能救援力量持续推进吉隆县G216国道泥石流灾害路段抢通。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p184",
+    "type": "evidence",
+    "para_id": "doc_001#p184",
+    "doc_id": "doc_001",
+    "label": "2026年9月2日，G216国道抢通作业推进至吉隆口岸泥石流灾害核心区，救援人员可通过陆路进入核心区搜救。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p250",
+    "type": "evidence",
+    "para_id": "doc_001#p250",
+    "doc_id": "doc_001",
+    "label": "2026年8月30日至9月6日，西藏自治区政府多次发布泥石流灾害遇难及失联人员家属安抚和身份核实工作情况。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p291",
+    "type": "evidence",
+    "para_id": "doc_001#p291",
+    "doc_id": "doc_001",
+    "label": "中国外交部称2026年8月26日尼泊尔一侧发生泥石流灾害，造成中尼两国重大人员伤亡。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_002/doc_001#p293",
+    "type": "evidence",
+    "para_id": "doc_001#p293",
+    "doc_id": "doc_001",
+    "label": "外交部发言人郭嘉昆称中尼专家和官方机构分析灾害成因是尼泊尔境内高位冰川崩塌引发。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_002/doc_001#p37",
+    "type": "evidence",
+    "para_id": "doc_001#p37",
+    "doc_id": "doc_001",
+    "label": "截至2026年8月26日20时，中方初步核实此次泥石流灾害已造成3人遇难，265人失联。",
+    "confidence": 0.628
+   },
+   {
+    "id": "q_002/doc_001#p419",
+    "type": "evidence",
+    "para_id": "doc_001#p419",
+    "doc_id": "doc_001",
+    "label": "中国自然资源航空物探遥感中心专家通过遥感图像研判，吉隆口岸泥石流由尼泊尔境内高位冰崩引发的高速碎屑流演变而成。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p424",
+    "type": "evidence",
+    "para_id": "doc_001#p424",
+    "doc_id": "doc_001",
+    "label": "尼泊尔官员确认喜马拉雅山脉尼泊尔境内冰川崩塌形成堤坝决堤引发毁灭性洪水灾害。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p425",
+    "type": "evidence",
+    "para_id": "doc_001#p425",
+    "doc_id": "doc_001",
+    "label": "专家指出吉隆口岸泥石流灾害核心诱因是尼泊尔境内冰崩，灾害呈链式效应，泥石流破坏力大且速度快。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p426",
+    "type": "evidence",
+    "para_id": "doc_001#p426",
+    "doc_id": "doc_001",
+    "label": "中国专家称吉隆口岸灾害为泥石流，形成堰塞湖并带来救援风险。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p43",
+    "type": "evidence",
+    "para_id": "doc_001#p43",
+    "doc_id": "doc_001",
+    "label": "截至2026年9月2日12时，8·26吉隆口岸泥石流灾害造成遇难21人，失联541人，发现遗物847件。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_002/doc_001#p430",
+    "type": "evidence",
+    "para_id": "doc_001#p430",
+    "doc_id": "doc_001",
+    "label": "多位专家指出吉隆口岸泥石流灾害为冰崩—碎屑流—泥石流接续演变的灾害链，泥石流速度约50米/秒，破坏力极大。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p44",
+    "type": "evidence",
+    "para_id": "doc_001#p44",
+    "doc_id": "doc_001",
+    "label": "截至2026年9月4日18时，8·26吉隆口岸泥石流灾害造成31人遇难，531人失联，发现遗物987件。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_002/doc_001#p45",
+    "type": "evidence",
+    "para_id": "doc_001#p45",
+    "doc_id": "doc_001",
+    "label": "截至2026年9月5日18时，8·26吉隆口岸泥石流灾害致43人遇难，519人失联，成功救出2人，涉及23个国家261名外籍失联人员。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_002/doc_001#p46",
+    "type": "evidence",
+    "para_id": "doc_001#p46",
+    "doc_id": "doc_001",
+    "label": "截至2026年9月18日，8·26吉隆口岸泥石流灾害造成西藏日喀则市吉隆县吉隆口岸562人死亡失踪。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_002/doc_001#p482",
+    "type": "evidence",
+    "para_id": "doc_001#p482",
+    "doc_id": "doc_001",
+    "label": "尼泊尔山洪导致384名游客失联。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_001#p508",
+    "type": "evidence",
+    "para_id": "doc_001#p508",
+    "doc_id": "doc_001",
+    "label": "西藏吉隆泥石流灾害已造成3人遇难558人失联。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_004#p5",
+    "type": "evidence",
+    "para_id": "doc_004#p5",
+    "doc_id": "doc_004",
+    "label": "2026年8月26日西藏日喀则市吉隆县发生泥石流灾害，造成多人遇难和失联。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_002/doc_012#p1",
+    "type": "evidence",
+    "para_id": "doc_012#p1",
+    "doc_id": "doc_012",
+    "label": "2026年8月26日尼泊尔北部发生洪灾，造成大量人员伤亡和失联。",
+    "confidence": 0.912
+   },
+   {
+    "id": "q_002/doc_019#p22",
+    "type": "evidence",
+    "para_id": "doc_019#p22",
+    "doc_id": "doc_019",
+    "label": "截至2026年9月5日18时，西藏吉隆县泥石流灾害致43人遇难、519人失联。",
+    "confidence": 0.976
+   },
+   {
+    "id": "q_002/doc_019#p28",
+    "type": "evidence",
+    "para_id": "doc_019#p28",
+    "doc_id": "doc_019",
+    "label": "西藏日喀则市吉隆县泥石流灾害已致43人遇难，519人失联。",
+    "confidence": 0.976
+   },
+   {
+    "id": "q_002/doc_019#p29",
+    "type": "evidence",
+    "para_id": "doc_019#p29",
+    "doc_id": "doc_019",
+    "label": "截至2026年9月5日18时，吉隆泥石流灾害已致43人遇难、519人失联。",
+    "confidence": 0.896
+   },
+   {
+    "id": "q_002/doc_022#p43",
+    "type": "evidence",
+    "para_id": "doc_022#p43",
+    "doc_id": "doc_022",
+    "label": "泥石流已致中国一侧11人失联，尼泊尔一侧6名中方施工人员失联，总计17人遇难。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_002/doc_023#p56",
+    "type": "evidence",
+    "para_id": "doc_023#p56",
+    "doc_id": "doc_023",
+    "label": "截至2026年8月26日20时，吉隆口岸洪水泥石流灾害已造成3人遇难、265人失联。",
+    "confidence": 0.488
+   },
+   {
+    "id": "q_002/doc_025#p11",
+    "type": "evidence",
+    "para_id": "doc_025#p11",
+    "doc_id": "doc_025",
+    "label": "尼泊尔寻获157具遗体，专家称致命山洪或因冰川崩塌引发。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_031#p4",
+    "type": "evidence",
+    "para_id": "doc_031#p4",
+    "doc_id": "doc_031",
+    "label": "截至2025年9月5日，中方统计43人遇难、519人失联，尼方统计1377人遇难、超5000人失联。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_033#p4",
+    "type": "evidence",
+    "para_id": "doc_033#p4",
+    "doc_id": "doc_033",
+    "label": "2025年7月8日吉隆口岸发生山洪泥石流灾害，导致11人失联。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_002/doc_035#p10",
+    "type": "evidence",
+    "para_id": "doc_035#p10",
+    "doc_id": "doc_035",
+    "label": "尼泊尔国家减灾与管理署公布死亡579人，失踪1924人。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_035#p101",
+    "type": "evidence",
+    "para_id": "doc_035#p101",
+    "doc_id": "doc_035",
+    "label": "尼泊尔警方称当地大规模洪水造成8人死亡，军方部署直升机和灾害应变人员收集灾情。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_035#p11",
+    "type": "evidence",
+    "para_id": "doc_035#p11",
+    "doc_id": "doc_035",
+    "label": "红十字会估计9.3万人受灾。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_035#p46",
+    "type": "evidence",
+    "para_id": "doc_035#p46",
+    "doc_id": "doc_035",
+    "label": "尼泊尔国家减少灾害风险管理局称26日山洪已找到165具遇难者遗体，另有826人失踪。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_035#p5",
+    "type": "evidence",
+    "para_id": "doc_035#p5",
+    "doc_id": "doc_035",
+    "label": "截至2025年8月29日，尼泊尔政府称灾害遇难人数626人，失联2426人。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_035#p56",
+    "type": "evidence",
+    "para_id": "doc_035#p56",
+    "doc_id": "doc_035",
+    "label": "西藏日喀则市吉隆县泥石流灾害已造成3人遇难，265人失联。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_035#p7",
+    "type": "evidence",
+    "para_id": "doc_035#p7",
+    "doc_id": "doc_035",
+    "label": "截至2025年8月29日1时，吉隆泥石流灾害已造成7人遇难，554人失联。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_035#p71",
+    "type": "evidence",
+    "para_id": "doc_035#p71",
+    "doc_id": "doc_035",
+    "label": "截至8月26日20时，泥石流灾害已造成中方3人遇难，265人失联。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_039#p5",
+    "type": "evidence",
+    "para_id": "doc_039#p5",
+    "doc_id": "doc_039",
+    "label": "尼泊尔与中国西藏边境发生山洪及泥石流，尼泊尔警方寻获157具遗体，中方确认3人死亡。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_043#p5",
+    "type": "evidence",
+    "para_id": "doc_043#p5",
+    "doc_id": "doc_043",
+    "label": "尼泊尔警方称尼泊尔北部地区山洪造成389人死亡，泥石流7分钟抵达吉隆口岸，灾害由冰川崩塌引发的碎屑流链式灾害形成泥石流。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_002/doc_045#p5",
+    "type": "evidence",
+    "para_id": "doc_045#p5",
+    "doc_id": "doc_045",
+    "label": "专家研判此次灾害由尼泊尔境内高位冰岩体失稳崩塌引发泥石流，造成吉隆口岸灾情，泥石流沿河谷高速运动并造成重大人员伤亡。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_055#p12",
+    "type": "evidence",
+    "para_id": "doc_055#p12",
+    "doc_id": "doc_055",
+    "label": "吉隆口岸泥石流从冰川断裂到泥石流冲毁仅6、7分钟，缺乏跨境自动化警报，传统行政通知来不及传达。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_056#p25",
+    "type": "evidence",
+    "para_id": "doc_056#p25",
+    "doc_id": "doc_056",
+    "label": "截至8月27日上午，西藏日喀则市吉隆县泥石流灾害已致3人遇难，558人失联，其中包括260名外籍人员。",
+    "confidence": 0.692
+   },
+   {
+    "id": "q_002/doc_056#p27",
+    "type": "evidence",
+    "para_id": "doc_056#p27",
+    "doc_id": "doc_056",
+    "label": "中国自然资源航空物探遥感中心称灾害成因是冰崩引发的碎屑流，演变为泥石流冲击口岸及境外区域，造成重大人员伤亡。",
+    "confidence": 0.872
+   },
+   {
+    "id": "q_002/doc_056#p28",
+    "type": "evidence",
+    "para_id": "doc_056#p28",
+    "doc_id": "doc_056",
+    "label": "专家称吉隆泥石流由冰崩碎屑流形成，速度约每秒50米，灾害损失惨重，防灾减灾需设防标准高于内地。",
+    "confidence": 0.692
+   },
+   {
+    "id": "q_002/doc_061#p25",
+    "type": "evidence",
+    "para_id": "doc_061#p25",
+    "doc_id": "doc_061",
+    "label": "西藏日喀则市吉隆县吉隆口岸遭受泥石流破坏，造成重大人员伤亡和失联。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_002/doc_061#p27",
+    "type": "evidence",
+    "para_id": "doc_061#p27",
+    "doc_id": "doc_061",
+    "label": "尼泊尔北部地区山洪造成大量死亡和失联，灾害影响范围包括尼泊尔境内。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_002/doc_073#p24",
+    "type": "evidence",
+    "para_id": "doc_073#p24",
+    "doc_id": "doc_073",
+    "label": "2026年8月26日尼泊尔北部发生冰岩崩，导致冰崩转化为泥石流，造成西藏吉隆口岸重大人员伤亡和失联。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_002/doc_079#p1",
+    "type": "evidence",
+    "para_id": "doc_079#p1",
+    "doc_id": "doc_079",
+    "label": "2026年8月26日尼泊尔境内冰川断裂引发冰岩崩和山洪泥石流，造成中尼边境重大伤亡和失联，灾害具有跨境属性。",
+    "confidence": 0.668
+   },
+   {
+    "id": "q_002/doc_085#p1",
+    "type": "evidence",
+    "para_id": "doc_085#p1",
+    "doc_id": "doc_085",
+    "label": "中方称中尼边境发生泥石流，近百名中国公民失踪，专家估计由喜马拉雅山冰川崩塌引发。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_089#p32",
+    "type": "evidence",
+    "para_id": "doc_089#p32",
+    "doc_id": "doc_089",
+    "label": "美国地质调查局最初认为尼泊尔和西藏边境发生4.4级地震，后修正为冰川崩塌和碎屑流产生的地震信号。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_089#p33",
+    "type": "evidence",
+    "para_id": "doc_089#p33",
+    "doc_id": "doc_089",
+    "label": "成都山地灾害与环境研究所初步判定灾害原因疑似冰崩，美国地质调查局将地震信号修正为冰川崩塌和碎屑流产生。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_115#p15",
+    "type": "evidence",
+    "para_id": "doc_115#p15",
+    "doc_id": "doc_115",
+    "label": "联合国秘书长古特雷斯对尼泊尔和中国严重洪灾造成的人员伤亡和破坏表示哀悼。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_115#p16",
+    "type": "evidence",
+    "para_id": "doc_115#p16",
+    "doc_id": "doc_115",
+    "label": "联合国协调尼泊尔救灾工作，称尼泊尔北部遭遇严重洪灾和山洪，造成大量人员伤亡和失踪。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_115#p8",
+    "type": "evidence",
+    "para_id": "doc_115#p8",
+    "doc_id": "doc_115",
+    "label": "尼泊尔拉苏瓦地区遭受毁灭性山洪袭击，导致严重泥潭困境。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_116#p3",
+    "type": "evidence",
+    "para_id": "doc_116#p3",
+    "doc_id": "doc_116",
+    "label": "国际山地综合发展中心认为洪灾可能由冰岩崩引发，岩石多于冰。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_127#p5",
+    "type": "evidence",
+    "para_id": "doc_127#p5",
+    "doc_id": "doc_127",
+    "label": "尼泊尔专家称8月26日冰川崩塌引发严重泥石流灾害，规模和破坏程度前所未有。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_002/doc_132#p7",
+    "type": "evidence",
+    "para_id": "doc_132#p7",
+    "doc_id": "doc_132",
+    "label": "中国官方称西藏吉隆县泥石流灾害造成562人死亡失踪，灾情正在核查。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_137#p15",
+    "type": "evidence",
+    "para_id": "doc_137#p15",
+    "doc_id": "doc_137",
+    "label": "联合国称尼泊尔洪灾由冰川崩塌引发，死亡987人，失踪4247人。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_138#p2",
+    "type": "evidence",
+    "para_id": "doc_138#p2",
+    "doc_id": "doc_138",
+    "label": "尼泊尔外交部称8月26日洪灾造成1385人死亡，灾后重建需47.8亿美元。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_141#p7",
+    "type": "evidence",
+    "para_id": "doc_141#p7",
+    "doc_id": "doc_141",
+    "label": "尼泊尔拉苏瓦山区8月26日山洪导致至少8人死亡，384名游客失联。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_146#p6",
+    "type": "evidence",
+    "para_id": "doc_146#p6",
+    "doc_id": "doc_146",
+    "label": "西藏吉隆县泥石流灾害新闻发布会称8月26日泥石流造成3人遇难、558人失联。",
+    "confidence": 0.984
+   },
+   {
+    "id": "q_002/doc_158#p8",
+    "type": "evidence",
+    "para_id": "doc_158#p8",
+    "doc_id": "doc_158",
+    "label": "2026年8月26日尼泊尔境内冰川崩塌引发泥石流，冲击西藏吉隆口岸，造成重大人员伤亡。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_161#p1",
+    "type": "evidence",
+    "para_id": "doc_161#p1",
+    "doc_id": "doc_161",
+    "label": "2026年8月26日尼泊尔一侧发生泥石流灾害，造成西藏日喀则市吉隆县重大人员伤亡和失联。",
+    "confidence": 0.988
+   },
+   {
+    "id": "q_002/doc_162#p17",
+    "type": "evidence",
+    "para_id": "doc_162#p17",
+    "doc_id": "doc_162",
+    "label": "2026年8月26日西藏吉隆口岸附近再次发生泥石流灾害，造成道路通信中断及人员失联。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_164#p10",
+    "type": "evidence",
+    "para_id": "doc_164#p10",
+    "doc_id": "doc_164",
+    "label": "截至2026年8月29日1时，西藏吉隆泥石流灾害已造成7人遇难，554人失联。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_166#p4",
+    "type": "evidence",
+    "para_id": "doc_166#p4",
+    "doc_id": "doc_166",
+    "label": "截至2026年8月27日上午8时，西藏吉隆泥石流灾害已造成3人遇难、558人失联。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_002/doc_168#p26",
+    "type": "evidence",
+    "para_id": "doc_168#p26",
+    "doc_id": "doc_168",
+    "label": "截至2026年8月29日18时，西藏吉隆泥石流灾害造成16人遇难，546人失联。",
+    "confidence": 0.692
+   },
+   {
+    "id": "q_002/doc_169#p1",
+    "type": "evidence",
+    "para_id": "doc_169#p1",
+    "doc_id": "doc_169",
+    "label": "2026年8月26日尼泊尔一侧发生泥石流灾害，导致西藏日喀则市吉隆县重大人员伤亡和失联。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_170#p2",
+    "type": "evidence",
+    "para_id": "doc_170#p2",
+    "doc_id": "doc_170",
+    "label": "西藏吉隆县8·26泥石流灾害已致43人遇难、519人失联，中方通过外交渠道通报相关国家。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_002/doc_170#p8",
+    "type": "evidence",
+    "para_id": "doc_170#p8",
+    "doc_id": "doc_170",
+    "label": "尼泊尔一侧发生冰川崩塌，吉隆边境口岸成为灾难象征，存在山体滑坡风险。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_002/doc_180#p8",
+    "type": "evidence",
+    "para_id": "doc_180#p8",
+    "doc_id": "doc_180",
+    "label": "8月26日因尼泊尔一侧泥石流灾害，西藏吉隆口岸发生重大人员伤亡和失联。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_187#p6",
+    "type": "evidence",
+    "para_id": "doc_187#p6",
+    "doc_id": "doc_187",
+    "label": "尼泊尔北部发生山洪灾害，已致157人死亡，游客失踪数达403人。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_209#p4",
+    "type": "evidence",
+    "para_id": "doc_209#p4",
+    "doc_id": "doc_209",
+    "label": "8月26日尼泊尔一侧发生泥石流灾害，造成西藏吉隆口岸重大人员伤亡和失联，尼泊尔北部山洪已致157人死亡。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_002/doc_219#p3",
+    "type": "evidence",
+    "para_id": "doc_219#p3",
+    "doc_id": "doc_219",
+    "label": "中尼两国专家和官方机构研判此次灾害成因是尼泊尔境内高位冰川崩塌引发的泥石流。",
+    "confidence": 0.668
+   },
+   {
+    "id": "q_002/doc_222#p1",
+    "type": "evidence",
+    "para_id": "doc_222#p1",
+    "doc_id": "doc_222",
+    "label": "中方官方明确反驳外媒对泥石流灾害成因的恶意揣测，强调中尼专家研判为尼泊尔境内高位冰川崩塌引发泥石流。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_229#p14",
+    "type": "evidence",
+    "para_id": "doc_229#p14",
+    "doc_id": "doc_229",
+    "label": "西藏自治区吉隆县泥石流灾害造成16人遇难，546人失联。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_233#p1",
+    "type": "evidence",
+    "para_id": "doc_233#p1",
+    "doc_id": "doc_233",
+    "label": "2026年8月26日尼泊尔一侧发生泥石流灾害，导致西藏吉隆县吉隆口岸重大人员伤亡和失联。",
+    "confidence": 0.896
+   },
+   {
+    "id": "q_002/doc_237#p1",
+    "type": "evidence",
+    "para_id": "doc_237#p1",
+    "doc_id": "doc_237",
+    "label": "2026年8月26日尼泊尔拉苏瓦区发生洪灾，波及多个地区并造成远至多个县的死亡。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_246#p1",
+    "type": "evidence",
+    "para_id": "doc_246#p1",
+    "doc_id": "doc_246",
+    "label": "2026年8月26日尼泊尔和西藏遭受洪灾，已有1400人失踪，270具尸体被发现。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_272#p5",
+    "type": "evidence",
+    "para_id": "doc_272#p5",
+    "doc_id": "doc_272",
+    "label": "2026年8月26日尼泊尔一侧泥石流灾害导致吉隆口岸重大人员伤亡和失联。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_002/doc_273#p20",
+    "type": "evidence",
+    "para_id": "doc_273#p20",
+    "doc_id": "doc_273",
+    "label": "2026年泥石流以50米/秒速度7分钟内抵达吉隆口岸，造成巨大破坏和伤亡。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_002/doc_275#p1",
+    "type": "evidence",
+    "para_id": "doc_275#p1",
+    "doc_id": "doc_275",
+    "label": "尼泊尔警方2026年8月27日通报山洪死亡人数升至270人。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_295#p1",
+    "type": "evidence",
+    "para_id": "doc_295#p1",
+    "doc_id": "doc_295",
+    "label": "2026年9月尼泊尔洪灾可能由喜马拉雅山冰川崩塌引发，形成洪水和土石流。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_313#p8",
+    "type": "evidence",
+    "para_id": "doc_313#p8",
+    "doc_id": "doc_313",
+    "label": "青藏高原冰川消融退缩和冻土融化加剧冰崩、泥石流和冰湖溃决洪水等灾害风险，灾害链破坏力逐级放大。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_002/doc_318#p1",
+    "type": "evidence",
+    "para_id": "doc_318#p1",
+    "doc_id": "doc_318",
+    "label": "8月26日10时30分许，尼泊尔一侧发生泥石流灾害，造成西藏日喀则市吉隆县吉隆口岸重大人员伤亡、失联。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_002/doc_326#p4",
+    "type": "evidence",
+    "para_id": "doc_326#p4",
+    "doc_id": "doc_326",
+    "label": "权威专家指出此次灾害核心诱因是尼泊尔境内冰崩，冰崩引发冰岩崩，最终形成泥石流灾害。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_329#p6",
+    "type": "evidence",
+    "para_id": "doc_329#p6",
+    "doc_id": "doc_329",
+    "label": "中国科学院院士姚檀栋等专家确认灾害核心诱因是尼泊尔境内冰崩，冰崩引发冰岩崩，形成泥石流灾害。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_329#p7",
+    "type": "evidence",
+    "para_id": "doc_329#p7",
+    "doc_id": "doc_329",
+    "label": "专家详细解释冰崩引发泥石流的机理及其破坏力，强调泥石流是此次灾害的主要表现形式。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_334#p6",
+    "type": "evidence",
+    "para_id": "doc_334#p6",
+    "doc_id": "doc_334",
+    "label": "专家指出冰岩崩—泥石流链式灾害源头位于尼泊尔境内，灾害过程涉及洪峰和堰塞湖次生风险，建议推进跨境科研合作与预警协同机制。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_335#p10",
+    "type": "evidence",
+    "para_id": "doc_335#p10",
+    "doc_id": "doc_335",
+    "label": "截至9月5日18时，吉隆泥石流灾害已致43人遇难、519人失联，官方正在对灾害风险进行深入评估。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_339#p12",
+    "type": "evidence",
+    "para_id": "doc_339#p12",
+    "doc_id": "doc_339",
+    "label": "中国科学院水利部成都山地灾害与环境研究所研究员刘维明称此次灾害为冰崩后直接转化成泥石流，速度非常快且罕见。",
+    "confidence": 0.808
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_002/C",
+    "to": "q_002",
+    "type": "answers"
+   },
+   {
+    "from": "q_002/G1",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/doc_001#p108",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_001#p112",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_001#p120",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p182",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p183",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p184",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p250",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p291",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p293",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_001#p37",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_001#p419",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p424",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p425",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p426",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p43",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_001#p430",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p44",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_001#p45",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_001#p46",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_001#p482",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_001#p508",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_004#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_012#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_019#p22",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_019#p28",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_019#p29",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_022#p43",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_023#p56",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_025#p11",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_031#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_033#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p10",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p101",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p11",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p46",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p56",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p7",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_035#p71",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_039#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_043#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_045#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_055#p12",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_056#p25",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_056#p27",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_056#p28",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_061#p25",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_061#p27",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_073#p24",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_079#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_085#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_089#p32",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_089#p33",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_115#p15",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_115#p16",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_115#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_116#p3",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_127#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_132#p7",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_137#p15",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_138#p2",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_141#p7",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_146#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_158#p8",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_158#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_161#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_162#p17",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_164#p10",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_166#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_168#p26",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_169#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_170#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_170#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_180#p8",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_187#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_209#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_209#p4",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_219#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_222#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_229#p14",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_233#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_237#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_246#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_272#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_273#p20",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_275#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_295#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_313#p8",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_313#p8",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_318#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_326#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_329#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_329#p7",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_334#p6",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_335#p10",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_339#p12",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_019#p28",
+    "doc_019#p22",
+    "doc_004#p5",
+    "doc_019#p29",
+    "doc_001#p291",
+    "doc_001#p120",
+    "doc_001#p508",
+    "doc_001#p108"
+   ],
+   "conflict": [
+    "doc_012#p1",
+    "doc_031#p4",
+    "doc_161#p1",
+    "doc_115#p16",
+    "doc_115#p15",
+    "doc_137#p15",
+    "doc_158#p8",
+    "doc_001#p482"
+   ]
+  }
+ },
+ {
+  "question_id": "q_003",
+  "nodes": [
+   {
+    "id": "q_003",
+    "type": "question",
+    "label": "官方与中科院认定的海拔约5200米冰川断裂冰岩崩，与媒体所称上游冰湖溃决，哪一说法成立？"
+   },
+   {
+    "id": "q_003/C",
+    "type": "conclusion",
+    "label": "官方与中科院认定的海拔约5200米冰川断裂冰岩崩说法成立，媒体所称上游冰湖溃决说法不成立。",
+    "confidence": 0.952,
+    "tier": "高"
+   },
+   {
+    "id": "q_003/G1",
+    "type": "intermediate",
+    "label": "2026年8月26日吉隆泥石流灾害主因是尼泊尔境内海拔约5200米冰川断裂冰岩崩，冰湖溃决为2025年事件，2026年事件中冰湖溃决为次生风险或未被确认。",
+    "status": "decided"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "官方与中科院认定的海拔约5200米冰川断裂冰岩崩说法成立。",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "媒体所称的上游冰湖溃决说法成立。",
+    "status": "rejected",
+    "resolution_type": "Most_Recent",
+    "why": "2026年8月26日及之后官方与中科院多次权威发布确认冰川断裂冰岩崩为主因，否认冰湖溃决为主因，取代了部分媒体早期报道或推测的冰湖溃决说法；且缺乏官方权威确认2026年事件主因是冰湖溃决的书面通知或程序文件。"
+   },
+   {
+    "id": "q_003/doc_001#p120",
+    "type": "evidence",
+    "para_id": "doc_001#p120",
+    "doc_id": "doc_001",
+    "label": "2026年8月27日，救援专家陈红旗指出灾害发生地地形复杂，山体顶部存在冰川和冰湖，堰塞湖不稳定可能引发次生灾害。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_003/doc_001#p209",
+    "type": "evidence",
+    "para_id": "doc_001#p209",
+    "doc_id": "doc_001",
+    "label": "2026年8月29日，水利部通过卫星遥感监测吉隆口岸及上游冰川岩屑和堰塞湖，开展灾害成因及风险研判。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_003/doc_001#p230",
+    "type": "evidence",
+    "para_id": "doc_001#p230",
+    "doc_id": "doc_001",
+    "label": "2026年8月28日，卫星影像显示灾害路径上游尼泊尔境内新识别一处堰塞湖，靠近冰岩崩塌源区，具备冰湖溃决特征。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_003/doc_001#p233",
+    "type": "evidence",
+    "para_id": "doc_001#p233",
+    "doc_id": "doc_001",
+    "label": "自然资源部专家分析此次灾害由尼泊尔境内高位冰川崩塌引发的碎屑流链式灾害。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_001#p237",
+    "type": "evidence",
+    "para_id": "doc_001#p237",
+    "doc_id": "doc_001",
+    "label": "中科院成都山地所认定尼泊尔境内蓝塘里壤峰北坡海拔约5200米冰川断裂发生冰岩崩。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_001#p238",
+    "type": "evidence",
+    "para_id": "doc_001#p238",
+    "doc_id": "doc_001",
+    "label": "四川大学联合专家组开展堰塞湖溃决风险研判和次生灾害风险分析。",
+    "confidence": 0.628
+   },
+   {
+    "id": "q_003/doc_001#p293",
+    "type": "evidence",
+    "para_id": "doc_001#p293",
+    "doc_id": "doc_001",
+    "label": "外交部发言人郭嘉昆表示中方和尼泊尔专家认定灾害成因是尼泊尔境内高位冰川崩塌。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_001#p417",
+    "type": "evidence",
+    "para_id": "doc_001#p417",
+    "doc_id": "doc_001",
+    "label": "成都理工大学专家许强分析此次泥石流由冰岩崩转化而成，源区海拔约5000米。",
+    "confidence": 0.628
+   },
+   {
+    "id": "q_003/doc_001#p418",
+    "type": "evidence",
+    "para_id": "doc_001#p418",
+    "doc_id": "doc_001",
+    "label": "2026年8月26日，中科院研究员胡凯衡表示吉隆泥石流事故由尼泊尔一侧高山冰崩引发。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_003/doc_001#p419",
+    "type": "evidence",
+    "para_id": "doc_001#p419",
+    "doc_id": "doc_001",
+    "label": "专家通过遥感图像确认吉隆口岸上游尼泊尔境内发生高位冰崩，灾害成因不同于2025年冰湖溃决事件。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_003/doc_001#p420",
+    "type": "evidence",
+    "para_id": "doc_001#p420",
+    "doc_id": "doc_001",
+    "label": "2026年8月27日，自然资源部专家郭兆成分析吉隆泥石流由尼泊尔错坚河上游海拔5200～5500米冰川高位冰崩引发。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_003/doc_001#p421",
+    "type": "evidence",
+    "para_id": "doc_001#p421",
+    "doc_id": "doc_001",
+    "label": "自然资源部专家郭兆成称吉隆泥石流由尼泊尔高位冰川崩塌引发，冰崩碎屑流速度约每秒50米，破坏力大于冰湖溃决。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_003/doc_001#p422",
+    "type": "evidence",
+    "para_id": "doc_001#p422",
+    "doc_id": "doc_001",
+    "label": "专家许强称吉隆泥石流由尼泊尔高位冰川崩塌引发，堰塞湖由滑坡堵塞河道形成，非冰湖溃决所致。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_003/doc_001#p423",
+    "type": "evidence",
+    "para_id": "doc_001#p423",
+    "doc_id": "doc_001",
+    "label": "专家分析吉隆泥石流破坏力大因冰岩崩规模大、转变为高速泥石流及人口建筑集中。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_003/doc_001#p424",
+    "type": "evidence",
+    "para_id": "doc_001#p424",
+    "doc_id": "doc_001",
+    "label": "尼泊尔官员确认冰川崩塌发生在尼泊尔境内蓝塘里壤峰，形成临时堤坝后决堤引发洪水。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_003/doc_001#p425",
+    "type": "evidence",
+    "para_id": "doc_001#p425",
+    "doc_id": "doc_001",
+    "label": "中科院院士姚檀栋等专家确认灾害核心诱因是尼泊尔境内高位冰岩崩，冰崩体高速破碎融化形成水量激增引发泥石流。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_001#p426",
+    "type": "evidence",
+    "para_id": "doc_001#p426",
+    "doc_id": "doc_001",
+    "label": "堰塞湖由冰岩崩堵塞河流形成，堰塞湖含水量高且坝体强度弱，存在溃决风险。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_003/doc_001#p427",
+    "type": "evidence",
+    "para_id": "doc_001#p427",
+    "doc_id": "doc_001",
+    "label": "中国自然资源航空物探遥感中心分析此次泥石流源头为尼泊尔境内高山冰崩，泥石流破坏力远超去年冰湖溃决灾害。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_001#p428",
+    "type": "evidence",
+    "para_id": "doc_001#p428",
+    "doc_id": "doc_001",
+    "label": "灾害源头位于尼泊尔境内5140米高程冰川，冰崩面积62万平方米，形成高速泥石流，7分钟内冲击吉隆口岸。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_003/doc_001#p431",
+    "type": "evidence",
+    "para_id": "doc_001#p431",
+    "doc_id": "doc_001",
+    "label": "中科院专家苏鹏程介绍冰岩崩发生在尼泊尔蓝塘里壤峰北坡海拔约5200米处，冰岩崩—泥石流链式灾害过程仅6～7分钟。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_001#p548",
+    "type": "evidence",
+    "para_id": "doc_001#p548",
+    "doc_id": "doc_001",
+    "label": "专家解析吉隆泥石流成因可能为高山冰崩引发的灾害链事件。",
+    "confidence": 0.628
+   },
+   {
+    "id": "q_003/doc_001#p573",
+    "type": "evidence",
+    "para_id": "doc_001#p573",
+    "doc_id": "doc_001",
+    "label": "自然资源部专家称西藏吉隆泥石流由尼泊尔高山冰崩引发。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_019#p109",
+    "type": "evidence",
+    "para_id": "doc_019#p109",
+    "doc_id": "doc_019",
+    "label": "普热普强藏布堰塞湖已完全泄洪，风险可控。",
+    "confidence": 0.856
+   },
+   {
+    "id": "q_003/doc_019#p143",
+    "type": "evidence",
+    "para_id": "doc_019#p143",
+    "doc_id": "doc_019",
+    "label": "中科院认定2026年8月26日尼泊尔蓝塘里壤峰南坡海拔约5200米冰川断裂发生冰岩崩，导致吉隆口岸泥石流灾害。",
+    "confidence": 0.936
+   },
+   {
+    "id": "q_003/doc_022#p40",
+    "type": "evidence",
+    "para_id": "doc_022#p40",
+    "doc_id": "doc_022",
+    "label": "2025年7月8日凌晨，东林藏布河发生由冰川冰面湖溃决引发的链式泥石流灾害。",
+    "confidence": 0.888
+   },
+   {
+    "id": "q_003/doc_022#p41",
+    "type": "evidence",
+    "para_id": "doc_022#p41",
+    "doc_id": "doc_022",
+    "label": "成都理工大学分析称普热普藏布上游冰川冰面湖溃决导致泥石流破坏力远超一般山洪。",
+    "confidence": 0.888
+   },
+   {
+    "id": "q_003/doc_025#p12",
+    "type": "evidence",
+    "para_id": "doc_025#p12",
+    "doc_id": "doc_025",
+    "label": "2025年7月吉隆口岸冰湖溃决洪水事件后，成都理工大学重点实验室研究指出冰湖溃决引发下游洪水或泥石流。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_031#p6",
+    "type": "evidence",
+    "para_id": "doc_031#p6",
+    "doc_id": "doc_031",
+    "label": "源区海拔约5200米处发生高位冰岩崩，沿22公里沟谷下泄形成泥石流，核心诱因是上游冰湖冰坝管涌溃决。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_034#p55",
+    "type": "evidence",
+    "para_id": "doc_034#p55",
+    "doc_id": "doc_034",
+    "label": "海拔5200米以上发生突发高位冰崩，冰川链式灾害启动迅速。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_034#p57",
+    "type": "evidence",
+    "para_id": "doc_034#p57",
+    "doc_id": "doc_034",
+    "label": "上游冰崩形成的洪水沿途捕获松散岩土，放大泥石流规模，造成跨境地质灾害。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_003/doc_034#p59",
+    "type": "evidence",
+    "para_id": "doc_034#p59",
+    "doc_id": "doc_034",
+    "label": "2024年7月8日吉隆-热索瓦口岸曾遭遇由上游冰湖溃决诱发的特大泥石流，冲断友谊桥，17人失联。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_038#p1",
+    "type": "evidence",
+    "para_id": "doc_038#p1",
+    "doc_id": "doc_038",
+    "label": "自然资源部专家表示此次灾害由尼泊尔境内高位冰川崩塌引发。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_003/doc_038#p3",
+    "type": "evidence",
+    "para_id": "doc_038#p3",
+    "doc_id": "doc_038",
+    "label": "自然资源部专家工作组初步判断灾害源头位于尼泊尔境内高位冰崩，形成高速碎屑流演变为泥石流。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_003/doc_038#p6",
+    "type": "evidence",
+    "para_id": "doc_038#p6",
+    "doc_id": "doc_038",
+    "label": "中国科学院成都山地灾害与环境研究所研究员介绍冰岩崩规模大，转变为高速泥石流，造成重大破坏。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_003/doc_040#p4",
+    "type": "evidence",
+    "para_id": "doc_040#p4",
+    "doc_id": "doc_040",
+    "label": "中国科学院成都山地所团队认定2026年8月26日尼泊尔境内蓝塘里壤峰北坡海拔约5200米冰川断裂发生冰岩崩，形成泥石流冲击吉隆口岸。",
+    "confidence": 0.98
+   },
+   {
+    "id": "q_003/doc_042#p2",
+    "type": "evidence",
+    "para_id": "doc_042#p2",
+    "doc_id": "doc_042",
+    "label": "自然资源部专家表示此次灾害由尼泊尔境内高位冰川崩塌引发。",
+    "confidence": 0.856
+   },
+   {
+    "id": "q_003/doc_042#p5",
+    "type": "evidence",
+    "para_id": "doc_042#p5",
+    "doc_id": "doc_042",
+    "label": "郭兆成介绍冰崩冲击力比冰湖溃决更大，影响距离更远。",
+    "confidence": 0.856
+   },
+   {
+    "id": "q_003/doc_045#p5",
+    "type": "evidence",
+    "para_id": "doc_045#p5",
+    "doc_id": "doc_045",
+    "label": "专家初步推断吉隆口岸泥石流灾害由尼泊尔境内蓝塘里壤峰北坡高位冰岩崩引发，非冰湖溃决。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_049#p12",
+    "type": "evidence",
+    "para_id": "doc_049#p12",
+    "doc_id": "doc_049",
+    "label": "尼泊尔蓝塘里壤峰北坡海拔约5200米冰川断裂发生冰岩崩，形成巨型泥石流。",
+    "confidence": 0.92
+   },
+   {
+    "id": "q_003/doc_055#p8",
+    "type": "evidence",
+    "para_id": "doc_055#p8",
+    "doc_id": "doc_055",
+    "label": "尼泊尔朗塘利隆峰北坡海拔约5190米冰岩体失稳崩塌，形成冰崩—碎屑流—泥石流链式反应。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_056#p26",
+    "type": "evidence",
+    "para_id": "doc_056#p26",
+    "doc_id": "doc_056",
+    "label": "自然资源部专家称灾害由尼泊尔境内高位冰川崩塌引发，冰崩碎屑流形成泥石流。",
+    "confidence": 0.872
+   },
+   {
+    "id": "q_003/doc_056#p39",
+    "type": "evidence",
+    "para_id": "doc_056#p39",
+    "doc_id": "doc_056",
+    "label": "卫星图像和外国专家分析指事故源头为海拔约5200米冰川下部崩塌，瞬间形成洪水。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_003/doc_061#p16",
+    "type": "evidence",
+    "para_id": "doc_061#p16",
+    "doc_id": "doc_061",
+    "label": "2026年8月26日，尼泊尔错坚河上游海拔约5140米冰川发生冰崩，形成链式泥石流灾害冲击吉隆口岸。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_003/doc_063#p5",
+    "type": "evidence",
+    "para_id": "doc_063#p5",
+    "doc_id": "doc_063",
+    "label": "专家推测冰崩体从海拔5200～5500米冰川区高位崩落，形成高速碎屑流，最终演变为泥石流。",
+    "confidence": 0.868
+   },
+   {
+    "id": "q_003/doc_073#p24",
+    "type": "evidence",
+    "para_id": "doc_073#p24",
+    "doc_id": "doc_073",
+    "label": "2026年8月26日，尼泊尔北部蓝塘里壤峰北侧约5200米冰川区发生高位冰岩崩，形成泥石流灾害冲击西藏吉隆口岸。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_003/doc_073#p39",
+    "type": "evidence",
+    "para_id": "doc_073#p39",
+    "doc_id": "doc_073",
+    "label": "专家研判尼泊尔境内蓝塘里壤峰北坡一带高位冰岩体失稳崩塌。",
+    "confidence": 0.628
+   },
+   {
+    "id": "q_003/doc_076#p3",
+    "type": "evidence",
+    "para_id": "doc_076#p3",
+    "doc_id": "doc_076",
+    "label": "中科院认定尼泊尔蓝塘里壤峰南坡海拔约5200米冰川断裂发生冰岩崩，形成巨型泥石流冲击吉隆口岸。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_003/doc_079#p1",
+    "type": "evidence",
+    "para_id": "doc_079#p1",
+    "doc_id": "doc_079",
+    "label": "2026年8月26日尼泊尔蓝塘里壤峰南坡冰川断裂发生冰岩崩，2025年7月吉隆上游发生冰湖溃决灾害。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_084#p5",
+    "type": "evidence",
+    "para_id": "doc_084#p5",
+    "doc_id": "doc_084",
+    "label": "此次灾害由尼泊尔蓝塘里壤峰北坡海拔约5200米处高位冰岩崩引发，冰川末端与基岩冰床可能同时断裂垮塌。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_088#p27",
+    "type": "evidence",
+    "para_id": "doc_088#p27",
+    "doc_id": "doc_088",
+    "label": "中科院成都山地灾害与环境研究所康世昌确认吉隆泥石流由海拔5200米至5400米高位冰岩崩和岩崩引发。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_003/doc_088#p3",
+    "type": "evidence",
+    "para_id": "doc_088#p3",
+    "doc_id": "doc_088",
+    "label": "中科院成都山地所认定尼泊尔蓝塘里壤峰南坡海拔约5200米冰川断裂发生冰岩崩，形成巨型泥石流冲击吉隆口岸。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_003/doc_089#p31",
+    "type": "evidence",
+    "para_id": "doc_089#p31",
+    "doc_id": "doc_089",
+    "label": "中国科学院和水利部成都山地灾害与环境研究所认定此次灾害为冰川崩塌导致。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_089#p32",
+    "type": "evidence",
+    "para_id": "doc_089#p32",
+    "doc_id": "doc_089",
+    "label": "多国专家研判此次灾害为冰川崩塌，地震监测机构捕捉到相关地震波信号。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_003/doc_089#p73",
+    "type": "evidence",
+    "para_id": "doc_089#p73",
+    "doc_id": "doc_089",
+    "label": "中国科学院成都山地灾害与环境研究所研究员胡凯衡称冰岩崩灾害隐蔽性强，预警时间窗口短。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_003/doc_092#p3",
+    "type": "evidence",
+    "para_id": "doc_092#p3",
+    "doc_id": "doc_092",
+    "label": "尼泊尔境内蓝塘里壤峰北坡海拔约5200米处发生冰岩崩，形成巨型泥石流冲击吉隆口岸。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_003/doc_110#p6",
+    "type": "evidence",
+    "para_id": "doc_110#p6",
+    "doc_id": "doc_110",
+    "label": "中国科学院成都山地所团队确认8月26日尼泊尔蓝塘里壤峰南坡海拔约5200米冰川断裂发生冰岩崩，形成泥石流冲击吉隆口岸。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_116#p14",
+    "type": "evidence",
+    "para_id": "doc_116#p14",
+    "doc_id": "doc_116",
+    "label": "尼泊尔专家确认此次事件属于岩冰崩，非冰川湖溃决洪水。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_124#p8",
+    "type": "evidence",
+    "para_id": "doc_124#p8",
+    "doc_id": "doc_124",
+    "label": "2026年8月尼泊尔境内错坚河上游发生大规模冰川崩塌，形成泥石流冲击吉隆口岸，造成重大损失。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_125#p16",
+    "type": "evidence",
+    "para_id": "doc_125#p16",
+    "doc_id": "doc_125",
+    "label": "2025年7月吉隆口岸发生冰湖溃决导致洪水，17人失联，口岸关闭修复。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_003/doc_125#p19",
+    "type": "evidence",
+    "para_id": "doc_125#p19",
+    "doc_id": "doc_125",
+    "label": "专家解释冰岩崩是冰川和岩石物质同时失稳进入沟道形成泥石流。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_003/doc_127#p5",
+    "type": "evidence",
+    "para_id": "doc_127#p5",
+    "doc_id": "doc_127",
+    "label": "尼泊尔专家称8月26日泥石流灾害主要由冰岩崩塌触发，非单纯冰湖溃决。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_161#p10",
+    "type": "evidence",
+    "para_id": "doc_161#p10",
+    "doc_id": "doc_161",
+    "label": "中国地质科学院认定此次灾害源头为海拔约5200米的冰川及岩体崩塌，形成碎屑流和泥石流。",
+    "confidence": 0.948
+   },
+   {
+    "id": "q_003/doc_166#p18",
+    "type": "evidence",
+    "para_id": "doc_166#p18",
+    "doc_id": "doc_166",
+    "label": "自然资源部专家表示此次灾害由尼泊尔境内高位冰川崩塌引发，形成泥石流冲击吉隆口岸。",
+    "confidence": 0.928
+   },
+   {
+    "id": "q_003/doc_166#p19",
+    "type": "evidence",
+    "para_id": "doc_166#p19",
+    "doc_id": "doc_166",
+    "label": "中国自然资源航空物探遥感中心专家郭兆成说明灾害成因是高位冰崩引发碎屑流，演变为泥石流冲击口岸。",
+    "confidence": 0.928
+   },
+   {
+    "id": "q_003/doc_166#p20",
+    "type": "evidence",
+    "para_id": "doc_166#p20",
+    "doc_id": "doc_166",
+    "label": "专家称冰崩碎屑流冲击力比冰湖溃决更大，速度约每秒50米，影响距离达20多公里。",
+    "confidence": 0.928
+   },
+   {
+    "id": "q_003/doc_170#p15",
+    "type": "evidence",
+    "para_id": "doc_170#p15",
+    "doc_id": "doc_170",
+    "label": "中国科学院成都山地研究所研究员苏鹏程指出冰岩崩—泥石流灾害链源头位于尼泊尔境内蓝塘里壤峰北坡，预警窗口仅几分钟。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_003/doc_211#p6",
+    "type": "evidence",
+    "para_id": "doc_211#p6",
+    "doc_id": "doc_211",
+    "label": "官方与中科院认定吉隆泥石流灾害源头为海拔约5200米处尼泊尔境内冰岩崩。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_229#p17",
+    "type": "evidence",
+    "para_id": "doc_229#p17",
+    "doc_id": "doc_229",
+    "label": "中科院研究员苏鹏程介绍灾害源头为尼泊尔境内海拔约5200米冰川断裂冰岩崩。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_246#p13",
+    "type": "evidence",
+    "para_id": "doc_246#p13",
+    "doc_id": "doc_246",
+    "label": "该事件目前看来并未涉及冰川湖溃决。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_248#p32",
+    "type": "evidence",
+    "para_id": "doc_248#p32",
+    "doc_id": "doc_248",
+    "label": "灾难由高山冰川崩塌引发，地震信号可能是冰岩崩和泥石流，而非构造地震。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_248#p33",
+    "type": "evidence",
+    "para_id": "doc_248#p33",
+    "doc_id": "doc_248",
+    "label": "冰川崩塌是洪灾触发因素，科学家认为气候变化是关键因素。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_248#p35",
+    "type": "evidence",
+    "para_id": "doc_248#p35",
+    "doc_id": "doc_248",
+    "label": "没有证据表明此次灾难是冰川湖溃决引起的。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_251#p1",
+    "type": "evidence",
+    "para_id": "doc_251#p1",
+    "doc_id": "doc_251",
+    "label": "尼泊尔拉苏瓦地区发生冰岩崩，非传统冰川湖溃决，导致泥石流和洪灾。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_272#p31",
+    "type": "evidence",
+    "para_id": "doc_272#p31",
+    "doc_id": "doc_272",
+    "label": "2026年8月26日，尼泊尔蓝塘里壤峰北坡海拔约5200米冰川断裂发生冰岩崩，形成泥石流冲击吉隆口岸。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_003/doc_273#p20",
+    "type": "evidence",
+    "para_id": "doc_273#p20",
+    "doc_id": "doc_273",
+    "label": "尼泊尔境内高位冰崩灾害引发泥石流，7分钟内抵达吉隆口岸，造成严重破坏和伤亡。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_003/doc_295#p1",
+    "type": "evidence",
+    "para_id": "doc_295#p1",
+    "doc_id": "doc_295",
+    "label": "尼泊尔洪灾可能与高山冰川崩塌相关，冰川湖溃决风险增加，威胁高山亚洲930万人。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_003/doc_313#p8",
+    "type": "evidence",
+    "para_id": "doc_313#p8",
+    "doc_id": "doc_313",
+    "label": "尼泊尔蓝塘里壤峰北坡海拔约5200米处冰川断裂发生冰岩崩，专家未见此前相关报道。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_003/doc_318#p3",
+    "type": "evidence",
+    "para_id": "doc_318#p3",
+    "doc_id": "doc_318",
+    "label": "吉隆县泥石流灾害区上游尼泊尔蓝塘里壤雪山1号冰川发生崩塌。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_326#p4",
+    "type": "evidence",
+    "para_id": "doc_326#p4",
+    "doc_id": "doc_326",
+    "label": "中国科学院院士姚檀栋等专家确认吉隆泥石流灾害核心诱因是尼泊尔境内海拔约5200米冰岩崩。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_003/doc_329#p6",
+    "type": "evidence",
+    "para_id": "doc_329#p6",
+    "doc_id": "doc_329",
+    "label": "中国科学院专家姚檀栋和康世昌确认吉隆泥石流灾害由尼泊尔境内海拔约5200米冰岩崩引发。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_329#p7",
+    "type": "evidence",
+    "para_id": "doc_329#p7",
+    "doc_id": "doc_329",
+    "label": "中国科学院权威专家认定吉隆泥石流灾害核心诱因是尼泊尔境内海拔约5200米冰川断裂冰岩崩。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_330#p9",
+    "type": "evidence",
+    "para_id": "doc_330#p9",
+    "doc_id": "doc_330",
+    "label": "自然资源部和中国科学院成都山地所初步分析吉隆泥石流源于尼泊尔境内高位冰崩引发的链式灾害。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_003/doc_334#p6",
+    "type": "evidence",
+    "para_id": "doc_334#p6",
+    "doc_id": "doc_334",
+    "label": "中国科学院成都山地研究所研究员苏鹏程确认冰岩崩发生在尼泊尔境内蓝塘里壤峰北坡海拔约5200米处，形成冰岩崩—泥石流链式灾害。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_339#p12",
+    "type": "evidence",
+    "para_id": "doc_339#p12",
+    "doc_id": "doc_339",
+    "label": "中国科学院成都山地灾害与环境研究所研究员刘维明指出吉隆泥石流由冰崩直接转化成泥石流，速度极快，是冰崩灾害。",
+    "confidence": 0.748
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_003/C",
+    "to": "q_003",
+    "type": "answers"
+   },
+   {
+    "from": "q_003/G1",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_003/doc_001#p120",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p120",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p209",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p209",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p230",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p233",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p237",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p238",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p293",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p417",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p418",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p419",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p419",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p420",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p420",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p421",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p421",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p422",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p422",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p423",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p424",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p425",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p426",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p427",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p428",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p431",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_001#p548",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_001#p573",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_019#p109",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_019#p143",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_022#p40",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_022#p41",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_025#p12",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_031#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_034#p55",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_034#p57",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_034#p59",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_038#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_038#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_038#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_040#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_042#p2",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_042#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_045#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_049#p12",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_055#p8",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_056#p26",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_056#p39",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_061#p16",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_063#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_073#p24",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_073#p39",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_076#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_079#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_079#p1",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_084#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_088#p27",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_088#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_089#p31",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_089#p32",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_089#p73",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_092#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_110#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_116#p14",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_124#p8",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_125#p16",
+    "to": "q_003/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_125#p19",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_127#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_161#p10",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_166#p18",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_166#p19",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_166#p20",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_170#p15",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_211#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_229#p17",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_246#p13",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_248#p32",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_248#p33",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_248#p35",
+    "to": "q_003/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_251#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_272#p31",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_273#p20",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_295#p1",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_313#p8",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_318#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_326#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_329#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_329#p7",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_330#p9",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_334#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_339#p12",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_019#p143",
+    "doc_040#p4",
+    "doc_001#p233",
+    "doc_001#p293",
+    "doc_001#p431",
+    "doc_001#p425",
+    "doc_001#p427",
+    "doc_001#p237"
+   ],
+   "conflict": [
+    "doc_022#p41",
+    "doc_001#p424",
+    "doc_001#p230",
+    "doc_031#p6",
+    "doc_079#p1",
+    "doc_125#p19",
+    "doc_295#p1"
+   ]
+  }
+ }
+]
