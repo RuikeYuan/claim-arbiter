@@ -224,8 +224,17 @@ def _fmt_para(p, limit: int, with_src: bool = False) -> str:
     return f"【{p.para_id}】({p.publish_time[:16]} | {p.title[:40]}{src})\n{t}"
 
 
+def _as_dict(x) -> Dict:
+    if isinstance(x, dict):
+        return x
+    if isinstance(x, list) and x and isinstance(x[0], dict):
+        return x[0]
+    return {}
+
+
 def vote_arbiters(samples: List[Dict]) -> Dict:
     """多次仲裁结果投票：支撑/冲突证据保留过半数样本选中的段落；结论、裁决取证据选择与投票结果最接近的那一次"""
+    samples = [_as_dict(s) for s in samples]
     if len(samples) == 1:
         return samples[0]
     need = len(samples) // 2 + 1
@@ -560,8 +569,10 @@ class TopicRun:
             q["claims"],
         )
         adv_txt = json.dumps(advocates, ensure_ascii=False)
-        checker = self.llms["checker"].json(
-            "checker", P.CHECKER, f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}"
+        checker = _as_dict(
+            self.llms["checker"].json(
+                "checker", P.CHECKER, f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}"
+            )
         )
         arb_user = (
             f"{head}\n\n===证据===\n{ev}\n\n===辩护人论证===\n{adv_txt}\n\n===核查报告===\n"
@@ -587,10 +598,12 @@ class TopicRun:
         bad = unsupported_numbers(arbiter.get("conclusion", ""), texts, q["question"])
         if bad:
             logger.warning(f"[{qid}] 结论含原文不存在的数字 {bad}，要求重写")
-            fix = self.llms["arbiter"].json(
-                "rewrite",
-                P.REWRITE_NUMBERS.replace("{bad}", "、".join(bad)),
-                f"原结论：{arbiter.get('conclusion', '')}\n\n===证据===\n{ev}",
+            fix = _as_dict(
+                self.llms["arbiter"].json(
+                    "rewrite",
+                    P.REWRITE_NUMBERS.replace("{bad}", "、".join(bad)),
+                    f"原结论：{arbiter.get('conclusion', '')}\n\n===证据===\n{ev}",
+                )
             )
             arbiter["conclusion_before_number_check"] = arbiter.get("conclusion", "")
             arbiter["conclusion"] = fix.get("conclusion", arbiter["conclusion"])
@@ -600,7 +613,7 @@ class TopicRun:
             }
         if os.getenv("DUOZHI_SELECTOR", "1") != "0":
             self.select_evidence(q, head, arbiter)
-        arbiter["review"] = self.review(q, head, arbiter)
+        arbiter["review"] = _as_dict(self.review(q, head, arbiter))
         if os.getenv("DUOZHI_CALIBRATE", "1") != "0":
             self.calibrate(q, head, ev, arbiter)
         return {"advocates": advocates, "checker": checker, "external": external, "arbiter": arbiter}
@@ -623,11 +636,13 @@ class TopicRun:
             ],
             ensure_ascii=False,
         )
-        r = self.llms["calibrator"].json(
-            "calibrator",
-            P.CALIBRATOR,
-            f"{head}\n\n===原结论===\n{arbiter.get('conclusion', '')}\n\n===裁决===\n{dec}\n\n"
-            f"===审校员指出的风险===\n{json.dumps(risks, ensure_ascii=False)}\n\n===证据===\n{ev}",
+        r = _as_dict(
+            self.llms["calibrator"].json(
+                "calibrator",
+                P.CALIBRATOR,
+                f"{head}\n\n===原结论===\n{arbiter.get('conclusion', '')}\n\n===裁决===\n{dec}\n\n"
+                f"===审校员指出的风险===\n{json.dumps(risks, ensure_ascii=False)}\n\n===证据===\n{ev}",
+            )
         )
         new = (r.get("conclusion") or "").strip() if isinstance(r, dict) else ""
         texts = [e["quote"] for e in self.evidence[q["question_id"]]]

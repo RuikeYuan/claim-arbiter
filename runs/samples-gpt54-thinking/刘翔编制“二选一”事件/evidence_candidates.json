@@ -1,0 +1,3039 @@
+[
+ {
+  "fact_id": "fact_001",
+  "doc_id": "doc_002",
+  "para_id": "doc_002#p2",
+  "quote": "刘翔同志是我国优秀田径运动员，也是镌刻上海历史的功勋运动员，为体育事业作出了突出贡献。前期，经与刘翔本人深入沟通，提供了包括田径中心负责人、技术总监、体育类高校等组织安置方向，刘翔最终选择自主择业，我们予以充分尊重。",
+  "char_start": 337,
+  "char_end": 445,
+  "fact_des": "上海市体育局与刘翔沟通安置方案，刘翔选择自主择业，体育局予以尊重。",
+  "argument": {
+   "时间": "",
+   "主体": "上海市体育局",
+   "地点": "上海",
+   "内容": "与刘翔沟通安置方案，刘翔选择自主择业，体育局予以尊重",
+   "影响": "说明刘翔选择自主择业的背景和体育局态度",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海市体育局",
+   "刘翔"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "context",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "partial",
+  "cluster": "S1",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.9,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_002",
+  "doc_id": "doc_002",
+  "para_id": "doc_002#p3",
+  "quote": "9月1日，刘翔递交了自愿选择自主择业申请表，并签署了有关协议；9月7日，人事关系手续基本办理完结，并按规定给予了自主择业经济补偿金。",
+  "char_start": 21,
+  "char_end": 87,
+  "fact_des": "刘翔于2026-09-01递交自主择业申请表，9月7日办理完毕并获得自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-07",
+   "主体": "上海市体育局",
+   "地点": "上海",
+   "内容": "刘翔递交自主择业申请表并按规定获得自主择业经济补偿金",
+   "影响": "支持该笔款项应认定为自主择业经济补偿金",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海市体育局",
+   "刘翔"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.9,
+  "confidence": 0.88
+ },
+ {
+  "fact_id": "fact_003",
+  "doc_id": "doc_006",
+  "para_id": "doc_006#p2",
+  "quote": "9月10日上午，刘翔再次发帖披露，其已获得49.4万元“买断费”，今后与体育局再无关联，并已将2015年4月7日宣布退役以来的所有工资补助等约98.29万余元捐给中华慈善总会用于西藏泥石流救灾。",
+  "char_start": 220,
+  "char_end": 317,
+  "fact_des": "刘翔于2026-09-10披露已获得49.4万元买断费，与体育局无关联。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔披露已获得49.4万元买断费，与体育局无关联",
+   "影响": "支持该笔款项应认定为买断费",
+   "数值口径": "刘翔口径"
+  },
+  "entities": [
+   "刘翔",
+   "中华慈善总会"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S3",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.85,
+  "confidence": 0.76
+ },
+ {
+  "fact_id": "fact_004",
+  "doc_id": "doc_008",
+  "para_id": "doc_008#p3",
+  "quote": "Liu said in a social media post earlier Thursday that he had received 494,000 yuan ($74,000) as a buyout payment. \"On Sept 1, I had already completed the buyout and received 494,000 yuan in buyout compensation,\" Liu said. \"From now on, I will have no further association with the sports bureau.\"",
+  "char_start": 810,
+  "char_end": 1105,
+  "fact_des": "刘翔于2026-09-10社媒发文称已完成买断，获得49.4万元买断补偿。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔社媒发文称已完成买断，获得49.4万元买断补偿",
+   "影响": "支持该笔款项应认定为买断费",
+   "数值口径": "刘翔口径"
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S7",
+  "publish_time": "2026-09-11",
+  "source_credibility": 0.9,
+  "confidence": 0.78
+ },
+ {
+  "fact_id": "fact_005",
+  "doc_id": "doc_012",
+  "para_id": "doc_012#p2",
+  "quote": "前期，经与刘翔本人深入沟通，提供了包括田径中心负责人、技术总监、体育类高校等组织安置方向，刘翔最终选择自主择业，我们予以充分尊重。9月1日，刘翔递交了自愿选择自主择业申请表，并签署了有关协议；9月7日，人事关系手续基本办理完结，并按规定给予了自主择业经济补偿金。",
+  "char_start": 136,
+  "char_end": 267,
+  "fact_des": "上海体育局2026-09-07通报刘翔办理自主择业手续并给予经济补偿金。",
+  "argument": {
+   "时间": "2026-09-07",
+   "主体": "上海体育局",
+   "地点": "上海",
+   "内容": "刘翔办理自主择业手续并按规定给予经济补偿金",
+   "影响": "支持该笔款项应认定为自主择业经济补偿金",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海体育局",
+   "刘翔"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.85,
+  "confidence": 0.86
+ },
+ {
+  "fact_id": "fact_006",
+  "doc_id": "doc_012",
+  "para_id": "doc_012#p6",
+  "quote": "《潮新闻》记者还表示：“体育局作为无形资产的管理方，理论上仍可参与收益分配，具体操作中，这十来年上海体育局有没有继续参与分成，不得而知。”\n9月10日早些时候，刘翔发文称，自己9月1日已选择“买断”，获49.4万元买断费，此后与体育局再无关联；",
+  "char_start": 669,
+  "char_end": 791,
+  "fact_des": "刘翔于2026年9月1日选择买断，获得49.4万元买断费，与上海体育局再无关联。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "上海体育局",
+   "地点": "上海",
+   "内容": "刘翔选择买断，获得49.4万元买断费，与体育局再无关联",
+   "影响": "支持该笔款项应认定为买断费",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S9",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.85,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_007",
+  "doc_id": "doc_014",
+  "para_id": "doc_014#p1",
+  "quote": "刘翔称已于9月1日“买断”\n新华社上海9月10日电（记者胡洁菲）针对此前引发关注的退役安置“买断”问题，2004年雅典奥运会男子110米栏冠军刘翔10日在个人微博上发文称，自己已于9月1日“买断”，获得49.4万元“买断费”。",
+  "char_start": 0,
+  "char_end": 113,
+  "fact_des": "刘翔于2026年9月1日买断，获得49.4万元买断费。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "新华社",
+   "地点": "上海",
+   "内容": "刘翔已于9月1日买断，获得49.4万元买断费",
+   "影响": "支持该笔款项应认定为买断费",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "新华社"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S13",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.9,
+  "confidence": 0.88
+ },
+ {
+  "fact_id": "fact_008",
+  "doc_id": "doc_016",
+  "para_id": "doc_016#p1",
+  "quote": "国际体育专业媒体报道刘翔接受49.4万元人民币的退役买断费用，结束了与中国国家体育系统的联系。文章引用了刘翔关于从未被告知拥有编制的言论。\n国际体育垂直媒体跟进报道；确认买断金额细节；引述刘翔对不知情编制的辩解",
+  "char_start": 0,
+  "char_end": 105,
+  "fact_des": "刘翔接受49.4万元人民币退役买断费用，结束与国家体育系统联系。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "insidethegames.biz",
+   "地点": "",
+   "内容": "刘翔接受49.4万元退役买断费用，结束与国家体育系统联系",
+   "影响": "支持该笔款项应认定为买断费",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "中国国家体育系统"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S15",
+  "publish_time": "2026-09-11",
+  "source_credibility": 0.6,
+  "confidence": 0.76
+ },
+ {
+  "fact_id": "fact_009",
+  "doc_id": "doc_017",
+  "para_id": "doc_017#p1",
+  "quote": "报道刘翔正式切断与上海市体育局的行政关系，通过买断方式结束长达11年的“在编不在岗”状态。文章详细列出了49.4万元补偿金及刘翔捐赠全部薪资的举动。\n英文媒体报道刘翔与体育局解绑；确认买断金额为49.4万元人民币；记录刘翔捐赠薪资的行为",
+  "char_start": 0,
+  "char_end": 118,
+  "fact_des": "刘翔通过买断方式结束与上海市体育局的行政关系，获得49.4万元补偿金。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "thestandard.com.hk",
+   "地点": "上海",
+   "内容": "刘翔买断结束与上海市体育局行政关系，获得49.4万元补偿金",
+   "影响": "支持该笔款项应认定为买断费",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S16",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.6,
+  "confidence": 0.76
+ },
+ {
+  "fact_id": "fact_010",
+  "doc_id": "doc_023",
+  "para_id": "doc_023#p1",
+  "quote": "刘翔称已于9月1日“买断”\n新华社上海9月10日电（记者胡洁菲）针对此前引发关注的退役安置“买断”问题，2004年雅典奥运会男子110米栏冠军刘翔10日在个人微博上发文称，自己已于9月1日“买断”，获得49.4万元“买断费”。",
+  "char_start": 0,
+  "char_end": 113,
+  "fact_des": "刘翔于2026年9月1日买断，获得49.4万元买断费。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "新华社",
+   "地点": "上海",
+   "内容": "刘翔已于9月1日买断，获得49.4万元买断费",
+   "影响": "支持该笔款项应认定为买断费",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "新华社"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S13",
+  "publish_time": "9月10日",
+  "source_credibility": 0.9,
+  "confidence": 0.88
+ },
+ {
+  "fact_id": "fact_011",
+  "doc_id": "doc_024",
+  "para_id": "doc_024#p1",
+  "quote": "上海体育局回应刘翔买断\n情况通报\n刘翔同志是我国优秀田径运动员，也是镌刻上海历史的功勋运动员，为体育事业作出了突出贡献。前期，经与刘翔本人深入沟通，提供了包括田径中心负责人、技术总监、体育类高校等组织安置方向，刘翔最终选择自主择业，我们予以充分尊重。9月1日，刘翔递交了自愿选择自主择业申请表，并签署了有关协议；",
+  "char_start": 0,
+  "char_end": 156,
+  "fact_des": "刘翔于2026年9月1日递交自主择业申请并签署相关协议。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "上海体育局",
+   "地点": "上海",
+   "内容": "刘翔递交自主择业申请表并签署有关协议",
+   "影响": "表明刘翔选择自主择业路径",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "partial",
+  "cluster": "S1",
+  "publish_time": "9月10日",
+  "source_credibility": 0.9,
+  "confidence": 0.84
+ },
+ {
+  "fact_id": "fact_012",
+  "doc_id": "doc_024",
+  "para_id": "doc_024#p2",
+  "quote": "9月7日，人事关系手续基本办理完结，并按规定给予了自主择业经济补偿金。对于刘翔同志将2015年4月以来全部工资收入捐赠用于西藏吉隆泥石流救灾的善举，我们深表敬意！\n本市运动员安置工作依据国家及本市事业单位人事管理、退役运动员安置相关政策实施。",
+  "char_start": 156,
+  "char_end": 277,
+  "fact_des": "2026年9月7日，上海体育局按规定给予刘翔自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-07",
+   "主体": "上海体育局",
+   "地点": "上海",
+   "内容": "按规定给予刘翔自主择业经济补偿金",
+   "影响": "支持将49.4万元认定为自主择业经济补偿金",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海体育局",
+   "刘翔"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "9月10日",
+  "source_credibility": 0.9,
+  "confidence": 0.92
+ },
+ {
+  "fact_id": "fact_013",
+  "doc_id": "doc_025",
+  "para_id": "doc_025#p6",
+  "quote": "在运动员退役安置的制度框架中，“买断”对应的表述是“自主择业”——依据2003年发布的《自主择业退役运动员经济补偿办法》，符合条件的运动员自愿放弃组织安置，领取一次性经济补偿，解除与体育系统的人事关系。\n这个制度设计的逻辑前提是：运动员在退役的当口，在充分知情的情况下，主动做出选择。但刘翔的处境不同。",
+  "char_start": 719,
+  "char_end": 870,
+  "fact_des": "2003年《自主择业退役运动员经济补偿办法》规定，自主择业运动员可领取一次性经济补偿。",
+  "argument": {
+   "时间": "2003",
+   "主体": "《自主择业退役运动员经济补偿办法》",
+   "地点": "",
+   "内容": "符合条件的运动员自愿放弃组织安置，领取一次性经济补偿，解除人事关系",
+   "影响": "提供自主择业经济补偿金的政策依据",
+   "数值口径": ""
+  },
+  "entities": [
+   "自主择业退役运动员经济补偿办法"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "context",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "partial",
+  "cluster": "S23",
+  "publish_time": "9月10日",
+  "source_credibility": 0.6,
+  "confidence": 0.68
+ },
+ {
+  "fact_id": "fact_014",
+  "doc_id": "doc_029",
+  "para_id": "doc_029#p6",
+  "quote": "以及买断金核算落差、历史商业代言分成等争议。\n2026年9月1日-2日: 刘翔正式办理买断，全额捐出退役后工资（后续微博披露）\n在未公开的情况下，双方于月初完成了人事关系的正式割离：\n9月1日：刘翔办理了自主择业手续，获得49.4万元买断费，正式与体育局解约。",
+  "char_start": 704,
+  "char_end": 834,
+  "fact_des": "2026年9月1日，刘翔办理自主择业手续，获得49.4万元买断费，与体育局正式解约。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "腾讯新闻",
+   "地点": "",
+   "内容": "刘翔办理自主择业手续，获得49.4万元买断费，正式与体育局解约",
+   "影响": "支持将49.4万元认定为买断费",
+   "数值口径": "49.4万元"
+  },
+  "entities": [
+   "刘翔",
+   "体育局",
+   "腾讯新闻"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S43",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.74
+ },
+ {
+  "fact_id": "fact_015",
+  "doc_id": "doc_029",
+  "para_id": "doc_029#p8",
+  "quote": "相关内容>>>\n9月10日: 刘翔发微博交代最终结果，回应争议并祝福恩师\n因等待多日未见官方发布最终结果，刘翔发文表态：“这么多天过去，等不到官方结果了，还是由我来说吧。”\n发文核心要点包括↓\n1、公布结果：已于9月1日买断并领取49.4万元买断费，今后与体育局再无关联。\n2、全额捐款：确认退役11年间获得的近98.3万元工资补助已全数捐出。",
+  "char_start": 1008,
+  "char_end": 1180,
+  "fact_des": "2026年9月10日，刘翔发微博确认已于9月1日买断并领取49.4万元买断费。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔发微博确认已买断并领取49.4万元买断费",
+   "影响": "刘翔本人认定该款项为买断费",
+   "数值口径": "49.4万元"
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S44",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.7
+ },
+ {
+  "fact_id": "fact_016",
+  "doc_id": "doc_030",
+  "para_id": "doc_030#p5",
+  "quote": "2026年8月26日他发求助，说组织给两条路，回岗当教练或者自主买断；当天上海竞体中心和市体育局沟通，口径是按组织安置、自主择业处理。\n9月1日他交自愿自主择业申请表，9月7日人事手续基本办完，自主择业经济补偿49.4万。",
+  "char_start": 710,
+  "char_end": 821,
+  "fact_des": "刘翔于2026年9月1日提交自主择业申请，9月7日完成手续，获得49.4万元自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-07",
+   "主体": "163.com",
+   "地点": "",
+   "内容": "刘翔完成自主择业手续并获得49.4万元自主择业经济补偿金",
+   "影响": "支持将49.4万元认定为自主择业经济补偿金",
+   "数值口径": "刘翔个人口径"
+  },
+  "entities": [
+   "刘翔",
+   "上海竞体中心",
+   "市体育局"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S46",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.74
+ },
+ {
+  "fact_id": "fact_017",
+  "doc_id": "doc_035",
+  "para_id": "doc_035#p7",
+  "quote": "9月7日，人事关系手续基本办理完结，并按规定给予了自主择业经济补偿金。对于刘翔同志将2015年4月以来全部工资收入捐赠用于西藏吉隆泥石流救灾的善举，我们深表敬意！\n本市运动员安置工作依据国家及本市事业单位人事管理、退役运动员安置相关政策实施。",
+  "char_start": 1151,
+  "char_end": 1272,
+  "fact_des": "2026年9月7日，刘翔完成手续并按规定获得自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-07",
+   "主体": "上观新闻",
+   "地点": "",
+   "内容": "刘翔完成手续并按规定获得自主择业经济补偿金",
+   "影响": "支持将49.4万元认定为自主择业经济补偿金",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.6,
+  "confidence": 0.76
+ },
+ {
+  "fact_id": "fact_018",
+  "doc_id": "doc_037",
+  "para_id": "doc_037#p2",
+  "quote": "9月1日，刘翔递交了自愿选择自主择业申请表，并签署了有关协议；9月7日，人事关系手续基本办理完结，并按规定给予了自主择业经济补偿金。对于刘翔同志将2015年4月以来全部工资收入捐赠用于西藏吉隆泥石流救灾的善举，我们深表敬意！\n本市运动员安置工作依据国家及本市事业单位人事管理、退役运动员安置相关政策实施。",
+  "char_start": 155,
+  "char_end": 307,
+  "fact_des": "上海市体育局2026年9月7日通报，刘翔完成手续并按规定获得自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-07",
+   "主体": "上海市体育局",
+   "地点": "上海",
+   "内容": "刘翔完成手续并按规定获得自主择业经济补偿金",
+   "影响": "官方确认49.4万元应认定为自主择业经济补偿金",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.6,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_019",
+  "doc_id": "doc_038",
+  "para_id": "doc_038#p1",
+  "quote": "上海市体育局：深入沟通 刘翔最终选择自主择业\n刘翔退役安置“买断”问题，上海体育局今天正式回应了。确认刘翔已自主选择择业安置，还发放了自主择业经济补偿金。\n上海市体育局表示，此前曾为他提供田径中心管理岗、技术总监、体育高校等组织安置方向，但刘翔最终选择自主择业，对此予以充分尊重。9月1日，刘翔递交了自愿选择自主择业申请表，并签署了有关协议。",
+  "char_start": 0,
+  "char_end": 171,
+  "fact_des": "上海市体育局确认刘翔选择自主择业，发放了自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "上海市体育局",
+   "地点": "上海",
+   "内容": "刘翔选择自主择业，上海体育局发放自主择业经济补偿金。",
+   "影响": "支持将49.4万元认定为自主择业经济补偿金。",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海市体育局",
+   "刘翔",
+   "上海"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.6,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_020",
+  "doc_id": "doc_039",
+  "para_id": "doc_039#p2",
+  "quote": "9月7日，人事关系手续基本办理完结，并按规定给予了自主择业经济补偿金。对于刘翔同志将2015年4月以来全部工资收入捐赠用于西藏吉隆泥石流救灾的善举，我们深表敬意！\n本市运动员安置工作依据国家及本市事业单位人事管理、退役运动员安置相关政策实施。",
+  "char_start": 156,
+  "char_end": 277,
+  "fact_des": "2026年9月7日，上海体育局按规定给予刘翔自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-07",
+   "主体": "新华网",
+   "地点": "上海",
+   "内容": "上海体育局按规定给予刘翔自主择业经济补偿金。",
+   "影响": "支持将49.4万元认定为自主择业经济补偿金。",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海体育局",
+   "刘翔",
+   "新华网",
+   "上海"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.9,
+  "confidence": 0.88
+ },
+ {
+  "fact_id": "fact_021",
+  "doc_id": "doc_042",
+  "para_id": "doc_042#p2",
+  "quote": "前期，经与刘翔本人深入沟通，提供了包括田径中心负责人、技术总监、体育类高校等组织安置方向，刘翔最终选择自主择业，我们予以充分尊重。9月1日，刘翔递交了自愿选择自主择业申请表，并签署了有关协议；9月7日，人事关系手续基本办理完结，并按规定给予了自主择业经济补偿金。",
+  "char_start": 113,
+  "char_end": 244,
+  "fact_des": "刘翔于2026年9月1日递交自主择业申请，9月7日办理完毕并获得自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "上海体育局",
+   "地点": "上海",
+   "内容": "刘翔递交自主择业申请并签署协议，9月7日办理完毕并获得自主择业经济补偿金。",
+   "影响": "支持将49.4万元认定为自主择业经济补偿金。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局",
+   "上海"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "官方程序记录",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "2026-09-01",
+  "source_credibility": 0.85,
+  "confidence": 0.94
+ },
+ {
+  "fact_id": "fact_022",
+  "doc_id": "doc_043",
+  "para_id": "doc_043#p2",
+  "quote": "据通报，刘翔9月1日递交了自愿选择自主择业申请表，并签署了有关协议；人事关系手续9月7日基本办理完结，并按规定给予了自主择业经济补偿金。\n上海体育局称，“对于刘翔将2015年4月以来全部工资收入捐赠用于西藏吉隆泥石流救灾的善举，我们深表敬意。”\n据介绍，上海市体育政策规定，组织安置和自主择业是运动员安置工作的两条途径。",
+  "char_start": 169,
+  "char_end": 329,
+  "fact_des": "上海体育局通报刘翔递交自主择业申请并按规定给予自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "联合早报网",
+   "地点": "上海",
+   "内容": "刘翔递交自主择业申请，人事手续办理完毕，按规定给予自主择业经济补偿金。",
+   "影响": "支持将49.4万元认定为自主择业经济补偿金。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局",
+   "联合早报网",
+   "上海"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.85,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_023",
+  "doc_id": "doc_043",
+  "para_id": "doc_043#p4",
+  "quote": "刘翔星期四上午在个人微博就自己的安置问题写道，已在9月1日完成买断，获得49.4万人民币（9.3万新元）买断费，与上海体育局再无关联。\n他并称，自己在9月2日将2015年4月退役至今所有收入98万2935元人民币全数捐给中华慈善总会用于西藏泥石流救灾。\n刘翔8月26日在微博发文，就上海体育局对他安置问题——买断或当教练上班，征询网民意见。",
+  "char_start": 475,
+  "char_end": 645,
+  "fact_des": "刘翔于2026年9月1日完成买断，获得49.4万元买断费，与上海体育局无关联。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "联合早报网",
+   "地点": "",
+   "内容": "刘翔完成买断，获得49.4万元买断费，与上海体育局无关联。",
+   "影响": "支持将49.4万元认定为买断费。",
+   "数值口径": "刘翔个人口径"
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局",
+   "联合早报网"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S51",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.85,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_024",
+  "doc_id": "doc_046",
+  "para_id": "doc_046#p9",
+  "quote": "二是自主择业，领取一次性经济补偿，即刘翔所说的“买断”。据凤凰网体育估算，以刘翔的成绩和履历，若选择买断，补偿大致在百万元级别。\n这一事件迅速在公众层面引发讨论，舆论呈现出分化。不少人认为刘翔作为功勋运动员，理应获得更人性化、差异化的安置方案；也有观点指出，清理“在编不在岗”是规范人事管理的必要举措，长期“编制在、人不在”对其他人并不公平。",
+  "char_start": 1186,
+  "char_end": 1357,
+  "fact_des": "自主择业领取一次性经济补偿即刘翔所说的买断，估算补偿约百万元级别。",
+  "argument": {
+   "时间": "",
+   "主体": "大众新闻",
+   "地点": "",
+   "内容": "自主择业领取一次性经济补偿即刘翔所说的买断，估算补偿约百万元级别。",
+   "影响": "部分支持将49.4万元认定为买断费，但金额估算与实际不符。",
+   "数值口径": "凤凰网体育估算"
+  },
+  "entities": [
+   "刘翔",
+   "大众新闻",
+   "凤凰网体育"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S59",
+  "publish_time": "",
+  "source_credibility": 0.6,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_025",
+  "doc_id": "doc_048",
+  "para_id": "doc_048#p2",
+  "quote": "9月1日，刘翔递交了自愿选择自主择业申请表，并签署了有关协议；9月7日，人事关系手续基本办理完结，并按规定给予了自主择业经济补偿金。对于刘翔同志将2015年4月以来全部工资收入捐赠用于西藏吉隆泥石流救灾的善举，我们深表敬意！\n本市运动员安置工作依据国家及本市事业单位人事管理、退役运动员安置相关政策实施。",
+  "char_start": 141,
+  "char_end": 293,
+  "fact_des": "9月7日，刘翔办理人事关系手续并按规定获得自主择业经济补偿金。",
+  "argument": {
+   "时间": "2026-09-07",
+   "主体": "上海市体育局",
+   "地点": "",
+   "内容": "刘翔办理人事关系手续并按规定获得自主择业经济补偿金",
+   "影响": "支持该笔款项应认定为自主择业经济补偿金",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "full",
+  "cluster": "S2",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.6,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_026",
+  "doc_id": "doc_050",
+  "para_id": "doc_050#p3",
+  "quote": "用微信扫码二维码\n分享至好友和朋友圈\n困扰许久的二选一难题，刘翔终于给出了最终答案。\n他选择收下 49.4 万买断款，就此和体育局划清所有关联，这场持续多日的安置争议尘埃落定。\n本以为故事到此收尾，可他紧接着做出的两个举动，完全超出网友预想。\n从当年站在奥运最高领奖台，到退役多年后面对安置抉择，\n刘翔这一次的选择，牵动着无数老观众的心。",
+  "char_start": 423,
+  "char_end": 592,
+  "fact_des": "刘翔选择收下49.4万元买断款，与体育局划清所有关联。",
+  "argument": {
+   "时间": "",
+   "主体": "163.com",
+   "地点": "",
+   "内容": "刘翔选择收下49.4万元买断款，与体育局划清所有关联",
+   "影响": "支持该笔款项应认定为买断费",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S62",
+  "publish_time": "",
+  "source_credibility": 0.7,
+  "confidence": 0.74
+ },
+ {
+  "fact_id": "fact_027",
+  "doc_id": "doc_051",
+  "para_id": "doc_051#p1",
+  "quote": "9月10日。刘翔再发文谈安置争议，全文如下：\n这么多天过去，等不到官方结果了，还是由我来说吧。\n第一，早在9月1日我已经买断，获得49.4万元买断费，今后与体育局再无关联。\n第二，从2015年4月7日至今，所有工资补助等，共收入982935元，我于9月2日全数捐给中华慈善总会用于西藏泥石流救灾。\n最后在这特别的日子，祝师父节日快乐，没有您的付出，也没有中国跨栏今天的辉煌。",
+  "char_start": 0,
+  "char_end": 187,
+  "fact_des": "刘翔9月1日已买断，获得49.4万元买断费，今后与体育局无关联。",
+  "argument": {
+   "时间": "2026-09-01",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔已买断，获得49.4万元买断费，今后与体育局无关联",
+   "影响": "支持该笔款项应认定为买断费",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S63",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.7
+ },
+ {
+  "fact_id": "fact_028",
+  "doc_id": "doc_051",
+  "para_id": "doc_051#p3",
+  "quote": "针对刘翔在个人微博发文情况，上海市体育局回应称，刘翔是上海的优秀运动员，为上海体育作出了突出贡献，是镌刻上海历史的功勋体育人。根据国家体育总局与本市关于运动员退役安置的有关规定，8月26日下午，上海市竞技体育训练管理中心与刘翔进行了沟通，拟依据相关规定，主要通过组织安置或自主择业对其予以妥善安置。上海市体育局、上海市竞技体育训练管理中心均将与其保持良好沟通交流，妥善做好各项保障安置工作。",
+  "char_start": 293,
+  "char_end": 488,
+  "fact_des": "上海市体育局回应刘翔退役安置情况，说明安置方式包括组织安置或自主择业。",
+  "argument": {
+   "时间": "2026-08-26",
+   "主体": "上海市体育局",
+   "地点": "上海",
+   "内容": "根据国家体育总局与本市规定，拟通过组织安置或自主择业对刘翔予以妥善安置。",
+   "影响": "提供判断刘翔退役安置性质的关键限定。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局",
+   "上海市竞技体育训练管理中心",
+   "国家体育总局"
+  ],
+  "question_id": "q_001",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "context",
+    "strength": "partial"
+   },
+   {
+    "claim_id": "B",
+    "relation": "context",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "partial",
+  "cluster": "S64",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.72
+ },
+ {
+  "fact_id": "fact_029",
+  "doc_id": "doc_012",
+  "para_id": "doc_012#p7",
+  "quote": "2015年4月7日至今，其工资补助共约一百万元，已于9月2日全数捐给中华慈善总会，用于西藏地区泥石流救灾。\n刘翔表示，他表示尊重规定、接受疏漏，但规定不是借口，迟到11年的安置“已不是选择”。他希望安置公开透明，让信息对等，推动社会秩序；也盼组织善待退役运动员，提供灵活多样出路，因他们付出了青春、健康甚至留下永久伤病。\n违反法律法规",
+  "char_start": 791,
+  "char_end": 958,
+  "fact_des": "刘翔表示尊重规定，迟到11年的安置已不是选择，呼吁安置公开透明和组织善待退役运动员。",
+  "argument": {
+   "时间": "2015-04-07",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "尊重规定，迟到11年的安置已不是选择，呼吁安置公开透明和组织善待退役运动员",
+   "影响": "刘翔表态安置迟缓非其意愿，暗示责任在组织方",
+   "数值口径": "工资补助约一百万元；2015年4月7日至今"
+  },
+  "entities": [
+   "刘翔",
+   "中华慈善总会",
+   "西藏地区"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "refutes",
+    "strength": "partial"
+   },
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "partial",
+  "cluster": "S10",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.85,
+  "confidence": 0.68
+ },
+ {
+  "fact_id": "fact_030",
+  "doc_id": "doc_013",
+  "para_id": "doc_013#p4",
+  "quote": "今年全国范围内的机关事业单位\"在编不在岗\"专项治理铺开，这种曾被默许的状态没法再延续。上海市委巡视组此前也点名批评过体育系统运动员管理\"宽松软\"。刘翔这次被要求二选一，只是这场清理里最显眼的一个案例。\n选项本身不稀奇，稀奇的是时间差\n退役运动员的安置，国内其实有成熟体系，主流就三条路：组织安置、自主择业、升学深造。",
+  "char_start": 581,
+  "char_end": 739,
+  "fact_des": "全国机关事业单位开展在编不在岗专项治理，上海市委巡视组批评体育系统管理宽松软，刘翔被要求二选一是清理中的典型案例。",
+  "argument": {
+   "时间": "2026",
+   "主体": "上海市委巡视组",
+   "地点": "上海",
+   "内容": "全国机关事业单位开展在编不在岗专项治理，上海市委巡视组批评体育系统管理宽松软，刘翔被要求二选一是清理中的典型案例",
+   "影响": "说明体育局推动安置是制度清理结果，非刘翔个人意愿",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海市委巡视组",
+   "体育系统",
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S12",
+  "publish_time": "",
+  "source_credibility": 0.7,
+  "confidence": 0.74
+ },
+ {
+  "fact_id": "fact_031",
+  "doc_id": "doc_014",
+  "para_id": "doc_014#p3",
+  "quote": "对此，刘翔10日发文回应：“我尊重规定，接受疏漏，但规定从来不是借口，就像当教练和买断，迟到了11年，也已经不是选择。”\n“把‘安置’这件事放在阳光下，不是为了让社会舆论施加压力寻求第三条路。",
+  "char_start": 278,
+  "char_end": 374,
+  "fact_des": "刘翔发文称尊重规定，迟到11年的安置已不是选择，不希望社会舆论施压寻求第三条路。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "尊重规定，迟到11年的安置已不是选择，不希望社会舆论施压寻求第三条路",
+   "影响": "刘翔明确表示安置迟缓非其选择，反驳其不愿意离开说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "refutes",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S14",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.9,
+  "confidence": 0.78
+ },
+ {
+  "fact_id": "fact_032",
+  "doc_id": "doc_019",
+  "para_id": "doc_019#p10",
+  "quote": "The sports bureau responded a few hours later in a statement, confirming that the two pathways — an arranged coaching or a buyout to be self-employed — are the only viable options \"in strict compliance with national and municipal regulations governing retired athletes' resettlement\", following a face-to-face conversation with Liu on Wedne",
+  "char_start": 1685,
+  "char_end": 2025,
+  "fact_des": "体育局声明退役运动员安置只能通过安排教练或买断两种方式，严格遵守国家和市级规定。",
+  "argument": {
+   "时间": "",
+   "主体": "体育局",
+   "地点": "",
+   "内容": "退役运动员安置只能通过安排教练或买断两种方式，严格遵守国家和市级规定",
+   "影响": "说明体育局未放行其他安置方式，限制了刘翔的选择",
+   "数值口径": ""
+  },
+  "entities": [
+   "体育局",
+   "国家和市级规定"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "partial",
+  "cluster": "S17",
+  "publish_time": "2026-08-28",
+  "source_credibility": 0.9,
+  "confidence": 0.84
+ },
+ {
+  "fact_id": "fact_033",
+  "doc_id": "doc_019",
+  "para_id": "doc_019#p7",
+  "quote": "According to Liu's first post, the bureau had asked him to either accept a full-time coaching job on the municipal team, or voluntarily sign on a one-off settlement to leave the State-run sports system and seek future career opportunities elsewhere.",
+  "char_start": 1212,
+  "char_end": 1461,
+  "fact_des": "体育局要求刘翔接受全职教练岗位或签署一次性买断协议离开体制。",
+  "argument": {
+   "时间": "",
+   "主体": "体育局",
+   "地点": "",
+   "内容": "要求刘翔接受全职教练岗位或签署一次性买断协议离开体制",
+   "影响": "体现体育局对刘翔安置的具体要求，说明安置由体育局主导",
+   "数值口径": ""
+  },
+  "entities": [
+   "体育局",
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "partial",
+  "cluster": "S18",
+  "publish_time": "2026-08-28",
+  "source_credibility": 0.9,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_034",
+  "doc_id": "doc_021",
+  "para_id": "doc_021#p2",
+  "quote": "体育局让我买断或当教练上班，我该怎么办？”\n发帖人是刘翔，配图是他在2004年雅典奥运会上夺冠的参赛号码布——1363，一个全中国都熟知的号码布。此时，距他在2004年雅典奥运会上110米栏惊世夺冠22周年的日子仅剩一天，而距他2015年4月7日宣布退役，已经过去了整整11年。",
+  "char_start": 181,
+  "char_end": 320,
+  "fact_des": "刘翔发帖质问体育局要求买断或当教练的选择，距其退役已11年。",
+  "argument": {
+   "时间": "2026-08-27",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔质问体育局要求买断或当教练的选择，距退役11年",
+   "影响": "提供刘翔退役时间和体育局要求的背景信息",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "体育局"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "context",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "partial",
+  "cluster": "S19",
+  "publish_time": "2026-08-27",
+  "source_credibility": 0.85,
+  "confidence": 0.68
+ },
+ {
+  "fact_id": "fact_035",
+  "doc_id": "doc_023",
+  "para_id": "doc_023#p2",
+  "quote": "刘翔同时表示：“从2015年4月7日至今，所有工资补助等，共收入982935元，我于9月2日全数捐给中华慈善总会用于西藏泥石流救灾。”\n此前，刘翔在微博发文称“体育局让我买断或当教练上班”，并就如何选择征求网友意见，引发关于其退役安置问题的关注。上海市体育局回应称，此举系执行国家体育总局与上海市关于运动员退役安置的有关规定。",
+  "char_start": 114,
+  "char_end": 277,
+  "fact_des": "上海市体育局回应刘翔买断事件称此举系执行国家体育总局与上海市关于运动员退役安置的有关规定。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "上海市体育局",
+   "地点": "上海",
+   "内容": "上海市体育局回应刘翔买断事件，称买断是执行国家体育总局与上海市关于运动员退役安置的规定。",
+   "影响": "表明体育局对安置有规定和控制权，间接支持体育局未放行说法。",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海市体育局",
+   "国家体育总局",
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "partial",
+  "cluster": "S20",
+  "publish_time": "9月10日",
+  "source_credibility": 0.9,
+  "confidence": 0.84
+ },
+ {
+  "fact_id": "fact_036",
+  "doc_id": "doc_023",
+  "para_id": "doc_023#p3",
+  "quote": "对此，刘翔10日发文回应：“我尊重规定，接受疏漏，但规定从来不是借口，就像当教练和买断，迟到了11年，也已经不是选择。”\n“把‘安置’这件事放在阳光下，不是为了让社会舆论施加压力寻求第三条路。",
+  "char_start": 278,
+  "char_end": 374,
+  "fact_des": "刘翔表示尊重规定，接受疏漏，安置迟到11年已不再是选择问题。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "尊重规定，接受疏漏，安置迟到11年已不再是选择问题",
+   "影响": "刘翔否认自己不愿意离开导致安置拖延",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "refutes",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S14",
+  "publish_time": "9月10日",
+  "source_credibility": 0.9,
+  "confidence": 0.78
+ },
+ {
+  "fact_id": "fact_037",
+  "doc_id": "doc_025",
+  "para_id": "doc_025#p3",
+  "quote": "真正值得追问的是：一个退役已逾11年的奥运冠军，为什么直到今天才被要求完成一次本该在退役时就完成的制度性切割？\n2015年他公开发文宣告退役，但人事档案层面的安置手续却一直悬而未决。十余年间，他保留了体育系统内的一个挂名身份——上海市体育局团委副书记，既没有落实具体的体制内岗位，也没有走自主择业的买断流程。\n这种状态，说白了就是“挂名”。",
+  "char_start": 287,
+  "char_end": 457,
+  "fact_des": "刘翔退役11年间保留体育系统挂名身份，未落实具体岗位也未买断。",
+  "argument": {
+   "时间": "",
+   "主体": "报道媒体",
+   "地点": "上海",
+   "内容": "刘翔退役11年间保留体育系统挂名身份，未落实具体岗位也未买断",
+   "影响": "说明体育局未及时完成安置手续，导致拖延",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S21",
+  "publish_time": "9月10日",
+  "source_credibility": 0.6,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_038",
+  "doc_id": "doc_025",
+  "para_id": "doc_025#p5",
+  "quote": "当2026年上海以“在编不在岗”问题要求体育系统整改时，过去暧昧的空间瞬间变成了必须做出选择的现实。刘翔质问：年年规范和整治“在编不在岗”问题，为何11年后这么急匆匆地让我二选一？\n这也暴露出运动员安置制度的现实短板。",
+  "char_start": 609,
+  "char_end": 718,
+  "fact_des": "2026年上海要求体育系统整改“在编不在岗”问题，迫使刘翔必须做出买断或教练选择。",
+  "argument": {
+   "时间": "2026",
+   "主体": "上海体育系统",
+   "地点": "上海",
+   "内容": "上海要求整改“在编不在岗”问题，迫使刘翔必须做出买断或教练选择",
+   "影响": "体现体育局未放行，施加压力促使刘翔选择",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海体育系统",
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S22",
+  "publish_time": "9月10日",
+  "source_credibility": 0.6,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_039",
+  "doc_id": "doc_025",
+  "para_id": "doc_025#p7",
+  "quote": "他是在退役11年后、在巡视整改的压力下、在“要么买断要么当教练”的限定框架中，被动地接受了这个选项。\n功勋运动员的出路，不该只有“二选一”。\n国家体育总局的数据显示，我国每年有约3000名运动员退役。刘翔有商业代言傍身，有社会影响力加持，他的“迷茫”尚且如此，那些没有光环的普通退役运动员，面对的又是什么？",
+  "char_start": 870,
+  "char_end": 1023,
+  "fact_des": "刘翔在退役11年后被迫在巡视整改压力下接受买断或当教练的二选一安置方案。",
+  "argument": {
+   "时间": "2026",
+   "主体": "报道媒体",
+   "地点": "",
+   "内容": "刘翔退役11年后在巡视整改压力下被迫接受买断或当教练的二选一方案",
+   "影响": "说明体育局未放行其他安置方式，导致拖延",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "国家体育总局"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S24",
+  "publish_time": "9月10日",
+  "source_credibility": 0.6,
+  "confidence": 0.7
+ },
+ {
+  "fact_id": "fact_040",
+  "doc_id": "doc_025",
+  "para_id": "doc_025#p9",
+  "quote": "刘翔说：“我更加希望组织认真去考虑每一位退役运动员的出路，善待他们，让退役安置灵活多样，让他们有更合适的选择，因为他们搭上了整个青春，甚至留下了永久的伤病。”刘翔不缺钱，缺的是那份尊重。\n运动员退役安置，不应该只有“留下当教练”和“拿钱走人”两个刚性选项。",
+  "char_start": 1136,
+  "char_end": 1264,
+  "fact_des": "刘翔希望退役安置灵活多样，表达了对现有安置方式不满，暗示自己不愿意简单接受现有选项。",
+  "argument": {
+   "时间": "",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔表示不满退役安置只有当教练或买断两个选项，缺乏尊重和灵活性。",
+   "影响": "部分支持刘翔不愿意走的说法。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "partial",
+  "cluster": "S25",
+  "publish_time": "9月10日",
+  "source_credibility": 0.6,
+  "confidence": 0.58
+ },
+ {
+  "fact_id": "fact_041",
+  "doc_id": "doc_026",
+  "para_id": "doc_026#p1",
+  "quote": "V财入门VIP38-27 08:13刘翔说：我一直没有离开，并不是我不想走，而是你没让我走。\n为什么会这样，体育局不让他走的原因可能有哪些？\n先说一个大背景：\n刘翔这条微博里面最关键一句话：“我一直没有离开，并不是我不想走，而是你没让我走，10年了，突然现在要安置我，教练或者买断二选一”",
+  "char_start": 0,
+  "char_end": 144,
+  "fact_des": "刘翔表示自己一直没有离开体育系统，不是他不想走，而是体育局不让他走。",
+  "argument": {
+   "时间": "",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔称自己一直没有离开，并不是不想走，而是体育局不让他走。",
+   "影响": "支持体育局未放行导致拖延安置的说法。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "体育局"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S26",
+  "publish_time": "",
+  "source_credibility": 0.55,
+  "confidence": 0.64
+ },
+ {
+  "fact_id": "fact_042",
+  "doc_id": "doc_026",
+  "para_id": "doc_026#p10",
+  "quote": "他又迟迟没有签字拿钱买断、彻底切割；\n作为顶级奥运冠军，上海体育局不能单方面直接将其除名清退；\n于是人事关系悬置，一拖就是10年；\n直到现在，再次正式落地：当教练，或者买断，二选一，没有第三条路。\n这就是刘翔发那条微博的来龙去脉。\n这10年刘翔参加商业活动的收入全归个人吗？还是体育局也有份？\n先说最关键结论：",
+  "char_start": 1358,
+  "char_end": 1513,
+  "fact_des": "刘翔迟迟没有签字买断，上海体育局不能单方面将其除名，人事关系悬置拖了10年。",
+  "argument": {
+   "时间": "",
+   "主体": "weibo.com",
+   "地点": "",
+   "内容": "刘翔未签字买断，上海体育局不能单方面除名，导致人事关系悬置拖延10年",
+   "影响": "说明体育局未能及时放行是拖延原因之一",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "partial",
+  "cluster": "S27",
+  "publish_time": "",
+  "source_credibility": 0.55,
+  "confidence": 0.66
+ },
+ {
+  "fact_id": "fact_043",
+  "doc_id": "doc_026",
+  "para_id": "doc_026#p2",
+  "quote": "通俗讲就是：退役之后，刘翔名义上仍然挂在上海体育系统编制内，属于在编待安置状态，一直没有正式完成离职手续，拖了10年。现在系统正式落地安置，给两个选项：留队当教练，或者拿钱买断彻底脱钩。\n先澄清：不是体育局派人拦着不让刘翔辞职出去做生意、做自媒体。",
+  "char_start": 145,
+  "char_end": 269,
+  "fact_des": "刘翔退役后名义上仍挂在上海体育系统编制内，属于待安置状态，拖了10年未完成离职手续。",
+  "argument": {
+   "时间": "",
+   "主体": "财入门VIP38-27",
+   "地点": "上海",
+   "内容": "刘翔退役后名义上仍挂在上海体育系统编制内，属于待安置状态，拖了10年未完成离职手续。",
+   "影响": "支持体育局未放行导致拖延安置的说法。",
+   "数值口径": "上海体育系统编制内；10年待安置"
+  },
+  "entities": [
+   "刘翔",
+   "上海体育系统"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "自媒体转述",
+  "strength": "full",
+  "cluster": "S28",
+  "publish_time": "",
+  "source_credibility": 0.55,
+  "confidence": 0.54
+ },
+ {
+  "fact_id": "fact_044",
+  "doc_id": "doc_026",
+  "para_id": "doc_026#p4",
+  "quote": "可以先保留在编身份过渡一段时间，慢慢选：要么接受体制内岗位，要么选择自主择业（买断补偿金）彻底脱离体系。\n正常情况下过渡两三年就做完选择办结手续。\n刘翔特殊之处，过渡状态持续了整整10年，一直悬而未决，人事关系挂着没有落地。\n为什么拖10年？核心矛盾来了：\n- 选项一：安排教练岗。刘翔本人不愿意。",
+  "char_start": 402,
+  "char_end": 551,
+  "fact_des": "刘翔拖了10年未完成安置，部分原因是他本人不愿意接受教练岗位。",
+  "argument": {
+   "时间": "",
+   "主体": "财入门",
+   "地点": "",
+   "内容": "刘翔特殊之处在于过渡状态持续了整整10年，核心矛盾之一是他本人不愿意接受教练岗位安排。",
+   "影响": "支持说法A，即刘翔不愿意离开是拖延安置的原因之一。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "财入门"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "自媒体转述",
+  "strength": "partial",
+  "cluster": "S29",
+  "publish_time": "",
+  "source_credibility": 0.55,
+  "confidence": 0.46
+ },
+ {
+  "fact_id": "fact_045",
+  "doc_id": "doc_026",
+  "para_id": "doc_026#p5",
+  "quote": "刘翔自己说得很直白：自己没有执教经验，直接上岗当主教练，是耽误年轻人。他本人不想做教练。\n- 选项二：自主择业，一次性买断拿钱走人。一旦签字，就和上海体育系统彻底切割，事业身份归零。\n刘翔迟迟没签买断协议，等于没有完成离职手续。\n站在体育局这边：运动员本人没有主动签字选择买断，按照规定，单位也不能单方面直接把一个奥运冠军从编制里面剔除出去。",
+  "char_start": 551,
+  "char_end": 722,
+  "fact_des": "刘翔不愿意做教练且未签买断协议，体育局因此不能单方面解除其编制。",
+  "argument": {
+   "时间": "",
+   "主体": "财入门",
+   "地点": "",
+   "内容": "刘翔不想做教练且未签买断协议，体育局按照规定不能单方面将其从编制中剔除。",
+   "影响": "同时支持说法A和说法B，说明双方原因均存在。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育系统",
+   "财入门"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   },
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "自媒体转述",
+  "strength": "full",
+  "cluster": "S30",
+  "publish_time": "",
+  "source_credibility": 0.55,
+  "confidence": 0.54
+ },
+ {
+  "fact_id": "fact_046",
+  "doc_id": "doc_026",
+  "para_id": "doc_026#p6",
+  "quote": "这就形成僵局：刘翔不接受教练岗位，又迟迟没有签字买断，单位不能单方面除名，档案和人事关系只能挂在系统里，一拖10年。\n这也是他那句“不是我不想走，而是没让我走”最主要的底层来由。\n2、奥运冠军属于重点安置对象，不能随便按普通员工“自动离职”处理\n普通事业编员工，长期不上班，单位可以依规辞退。",
+  "char_start": 723,
+  "char_end": 869,
+  "fact_des": "刘翔不接受教练岗位且未签买断协议，单位不能单方面除名，导致人事关系悬而未决。",
+  "argument": {
+   "时间": "",
+   "主体": "财入门",
+   "地点": "",
+   "内容": "刘翔不接受教练岗位且未签买断协议，单位不能单方面除名，档案和人事关系挂在系统里，形成僵局。",
+   "影响": "支持说法A和说法B，说明双方原因共同导致拖延。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "财入门"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   },
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "自媒体转述",
+  "strength": "full",
+  "cluster": "S31",
+  "publish_time": "",
+  "source_credibility": 0.55,
+  "confidence": 0.54
+ },
+ {
+  "fact_id": "fact_047",
+  "doc_id": "doc_026",
+  "para_id": "doc_026#p7",
+  "quote": "但是奥运冠军属于特殊安置对象，有专项安置政策，不能直接简单辞退除名。\n如果单方面直接把刘翔从编制清退，很容易引发巨大舆论风波，也不符合针对顶尖运动员退役安置的政策流程。\n所以单位不敢强行做清退动作，只能保留身份，反复沟通，等刘翔自己做出二选一的选择。\n3、还有一层客观原因：过去上海曾经想给他安排管理岗、教练岗，但是岗位、编制细节一直没有谈拢",
+  "char_start": 870,
+  "char_end": 1041,
+  "fact_des": "奥运冠军属于重点安置对象，单位不能随意辞退，且岗位安排细节未谈拢。",
+  "argument": {
+   "时间": "",
+   "主体": "财入门",
+   "地点": "",
+   "内容": "奥运冠军有专项安置政策，单位不能简单辞退，且过去上海体育局安排岗位细节未谈拢。",
+   "影响": "支持说法B，说明体育局未放行是拖延原因之一。",
+   "数值口径": ""
+  },
+  "entities": [
+   "奥运冠军",
+   "上海体育局",
+   "财入门"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "自媒体转述",
+  "strength": "partial",
+  "cluster": "S32",
+  "publish_time": "",
+  "source_credibility": 0.55,
+  "confidence": 0.46
+ },
+ {
+  "fact_id": "fact_048",
+  "doc_id": "doc_026",
+  "para_id": "doc_026#p8",
+  "quote": "很多人误以为安置就是给个教练岗位。其实刘翔级别高，当初可以考虑的岗位不止基层教练。\n但是合适的管理岗位，需要有空编、有空岗。长期没有匹配的合适岗位，安置方案一直落不了地，于是身份就继续挂着。\n二、网上流传的几个猜测，客观说一下能不能成立\n❌猜测1：体育局扣住刘翔不放，要限制他出去赚钱\n不成立。",
+  "char_start": 1042,
+  "char_end": 1189,
+  "fact_des": "长期没有匹配的合适岗位，安置方案未落实，身份继续挂着。",
+  "argument": {
+   "时间": "",
+   "主体": "财入门",
+   "地点": "",
+   "内容": "由于缺乏合适的管理岗位，安置方案一直未落实，身份继续挂着。",
+   "影响": "支持说法B，说明体育局未能提供合适岗位导致拖延。",
+   "数值口径": ""
+  },
+  "entities": [
+   "财入门"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "自媒体转述",
+  "strength": "partial",
+  "cluster": "S33",
+  "publish_time": "",
+  "source_credibility": 0.55,
+  "confidence": 0.46
+ },
+ {
+  "fact_id": "fact_049",
+  "doc_id": "doc_026",
+  "para_id": "doc_026#p9",
+  "quote": "这10年刘翔正常参加商业活动、自媒体运营、公开露面，并没有被限制自由和商业活动。\n卡住的只是人事档案、事业编制身份的办结手续，不是人身自由和商业活动。\n❌猜测2：体育局不愿意给巨额买断补偿金，拖着不办\n这个目前没有公开证据。上海买断金额虽然不公开，但是属于政策固定档位，不是体育局自由定价。\n✅客观总结整件事的矛盾点：\n刘翔不想当教练；",
+  "char_start": 1189,
+  "char_end": 1357,
+  "fact_des": "刘翔这10年未被限制商业活动和自由，体育局未限制其人身自由。",
+  "argument": {
+   "时间": "",
+   "主体": "财入门",
+   "地点": "",
+   "内容": "刘翔这10年正常参加商业活动和公开露面，没有被限制自由和商业活动。",
+   "影响": "部分反驳说法B中体育局限制刘翔自由的观点。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "财入门"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "refutes",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "自媒体转述",
+  "strength": "partial",
+  "cluster": "S34",
+  "publish_time": "",
+  "source_credibility": 0.55,
+  "confidence": 0.46
+ },
+ {
+  "fact_id": "fact_050",
+  "doc_id": "doc_027",
+  "para_id": "doc_027#p2",
+  "quote": "当晚上海体育局回应：刘翔是“镌刻上海历史的功勋体育人”，8月26日下午上海市竞技体育训练管理中心已与他沟通，拟依据相关规定，主要通过组织安置或自主择业对其予以妥善安置。\n刘翔不买账。深夜长文甩出来：“当教练或买断二选一，这才导致我一阵迷茫”。全文三次写下“迷茫”，最后补了一刀：“分广告费的时候怎么不依法依规安置我。”",
+  "char_start": 107,
+  "char_end": 266,
+  "fact_des": "上海体育局提出安置方案，刘翔不接受，称迷茫并质疑未依法安置。",
+  "argument": {
+   "时间": "2026-08-26",
+   "主体": "上海体育局",
+   "地点": "上海",
+   "内容": "上海体育局提出通过组织安置或自主择业安置刘翔，刘翔不接受方案并表达迷茫",
+   "影响": "体现双方对安置方案存在分歧，刘翔不愿意接受体育局方案",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海体育局",
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   },
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S35",
+  "publish_time": "2026-09-01",
+  "source_credibility": 0.7,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_051",
+  "doc_id": "doc_027",
+  "para_id": "doc_027#p3",
+  "quote": "刘翔微博发文（图源：网络）\n刘翔面对二选一。透过这扇个体命运的窗口，我们能够看见，整个中国体育也站在了二选一的路口。\n刘翔的“二选一”是怎么来的\n2015年4月刘翔退役后，人事关系保留在上海体育系统，挂任市体育局团委副书记——兼职、不坐班、无行政级别。这一挂，就是十一年，是典型的“在编不在岗”。",
+  "char_start": 267,
+  "char_end": 415,
+  "fact_des": "刘翔2015年退役后挂任上海体育局团委副书记，十一年“在编不在岗”。",
+  "argument": {
+   "时间": "2015-04",
+   "主体": "news.ifeng.com",
+   "地点": "上海",
+   "内容": "刘翔退役后挂任上海体育局团委副书记，十一年处于“在编不在岗”状态",
+   "影响": "说明体育局未及时调整刘翔人事关系",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "context",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "partial",
+  "cluster": "S36",
+  "publish_time": "2026-09-01",
+  "source_credibility": 0.7,
+  "confidence": 0.72
+ },
+ {
+  "fact_id": "fact_052",
+  "doc_id": "doc_027",
+  "para_id": "doc_027#p4",
+  "quote": "2011年，刘翔刘翔被推举担任上海市体育局团委副书记（图源：网络）\n十一年里，他在体制内是个特殊存在。体制也没闲着：商业代言收入分配时，上海体育局和相关方按规则参与分成；人事安置却一拖再拖。这种不对称，是刘翔愤怒的真正来源。\n拖到2026年才有了动静，不是上海体育局忽然想起了这位功勋。",
+  "char_start": 416,
+  "char_end": 559,
+  "fact_des": "刘翔2011年被推举为上海市体育局团委副书记，十一年内人事安置拖延。",
+  "argument": {
+   "时间": "2011",
+   "主体": "news.ifeng.com",
+   "地点": "上海",
+   "内容": "刘翔被推举为上海市体育局团委副书记，十一年内人事安置拖延",
+   "影响": "支持体育局未及时放行导致拖延",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S37",
+  "publish_time": "2026-09-01",
+  "source_credibility": 0.7,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_053",
+  "doc_id": "doc_027",
+  "para_id": "doc_027#p5",
+  "quote": "近年来全国开展编制专项清理，上海体育系统被巡视点名，要求梳理在编不在岗人员。刘翔遇到的，不是针对他个人的“卸磨杀驴”，而是“吃空饷”和“在编不在岗”专项清理推进到收尾阶段，他恰好是上海体育系统最有名的那个“存量”。\n中国体育的“二选一”：金牌政绩还是全民体质？\n刘翔的个人困境，折射出一个更大的结构性问题。",
+  "char_start": 559,
+  "char_end": 712,
+  "fact_des": "全国开展编制专项清理，刘翔作为“在编不在岗”人员被重点梳理。",
+  "argument": {
+   "时间": "近年",
+   "主体": "news.ifeng.com",
+   "地点": "上海",
+   "内容": "全国开展编制专项清理，刘翔作为“在编不在岗”人员被重点梳理",
+   "影响": "说明体育局人事管理体制问题导致拖延",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育系统"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "context",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "partial",
+  "cluster": "S38",
+  "publish_time": "2026-09-01",
+  "source_credibility": 0.7,
+  "confidence": 0.72
+ },
+ {
+  "fact_id": "fact_054",
+  "doc_id": "doc_028",
+  "para_id": "doc_028#p1",
+  "quote": "每经评论员 付克友\n刘翔上热搜了。这位雅典奥运会110米栏金牌得主，8月26日突然在微博发问：“体育局让我买断或当教练上班，我该怎么办？”\n当晚，上海市体育局回应称将“依规”妥善安置。然而刘翔随即深夜再发文：“继续搞笑吧，我一直没有离开，并不是我不想走，而是你没让我走，10年了，突然现在要‘安置’我。",
+  "char_start": 0,
+  "char_end": 151,
+  "fact_des": "刘翔微博称不是不想走而是体育局没让走，体育局回应将依规安置。",
+  "argument": {
+   "时间": "2026-08-26",
+   "主体": "上海市体育局",
+   "地点": "上海",
+   "内容": "体育局回应将依规安置刘翔，刘翔微博称不是不愿意走而是体育局未放行，拖延10年",
+   "影响": "直接体现双方对拖延责任的不同说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   },
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S39",
+  "publish_time": "2026-08-28",
+  "source_credibility": 0.7,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_055",
+  "doc_id": "doc_028",
+  "para_id": "doc_028#p3",
+  "quote": "刘翔退役后，担任上海市体育局团委副书记，但并非公务员，没有行政级别，也不坐班。如今体育局要了结这段人事关系，给出的两个选项却让43岁的刘翔感到无所适从。当教练？毫无执教经验，“定是毁他人前途”；买断？“这词有点古早，不懂”。\n但刘翔真正在意的是钱吗？显然也不是。以他的知名度和商业价值，他不需要靠安置费度日。",
+  "char_start": 285,
+  "char_end": 439,
+  "fact_des": "刘翔退役后担任上海市体育局团委副书记，但无行政级别且不坐班，体育局提出买断或当教练两种安置方案，刘翔对方案感到无所适从。",
+  "argument": {
+   "时间": "",
+   "主体": "每经热评",
+   "地点": "上海",
+   "内容": "体育局提出买断或当教练两种安置方案，刘翔对方案感到无所适从",
+   "影响": "说明刘翔对安置方案的态度，反驳刘翔不愿意离开的说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局",
+   "每经热评"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "refutes",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "partial",
+  "cluster": "S40",
+  "publish_time": "2026-08-28",
+  "source_credibility": 0.7,
+  "confidence": 0.72
+ },
+ {
+  "fact_id": "fact_056",
+  "doc_id": "doc_029",
+  "para_id": "doc_029#p3",
+  "quote": "随后，他在评论区补充质疑：“十年了想起来安置我了，分广告费的时候怎么不依法依规安置我”，事件迅速引发全网舆论热议。\n相关内容>>>\n8月26日 晚间: 上海市体育局官方回应",
+  "char_start": 282,
+  "char_end": 368,
+  "fact_des": "刘翔质疑体育局十年未依法依规安置自己，事件引发舆论关注。",
+  "argument": {
+   "时间": "2026-08-26",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "质疑体育局十年未依法依规安置自己",
+   "影响": "反映体育局安置拖延问题，支持体育局未放行说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "partial",
+  "cluster": "S41",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_057",
+  "doc_id": "doc_029",
+  "para_id": "doc_029#p4",
+  "quote": "上海市体育局及上海市竞技体育训练管理中心发布声明表示：已于26日下午与刘翔进行面对面沟通，将依据国家及本市退役安置规定，提供组织安置（如担任教练）或自主择业（买断）两种标准方案，强调刘翔是“镌刻上海历史的功勋体育人”，将依法依规做好保障。\n相关内容>>>\n8月27日 刘翔回应体育局：继续搞笑吧，不是我不想走而是你没让我走",
+  "char_start": 369,
+  "char_end": 530,
+  "fact_des": "上海市体育局声明已与刘翔沟通，依据规定提供买断或教练两种安置方案，强调依法依规保障刘翔权益。",
+  "argument": {
+   "时间": "2026-08-26",
+   "主体": "上海市体育局及上海市竞技体育训练管理中心",
+   "地点": "上海市",
+   "内容": "已与刘翔沟通，依据国家及本市退役安置规定，提供买断或教练两种安置方案，依法依规保障刘翔权益",
+   "影响": "支持体育局未放行导致安置拖延的说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海市体育局",
+   "上海市竞技体育训练管理中心",
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "full",
+  "cluster": "S42",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.84
+ },
+ {
+  "fact_id": "fact_058",
+  "doc_id": "doc_030",
+  "para_id": "doc_030#p8",
+  "quote": "等到2026年清理在编不在岗，突然二选一，换谁都懵。\n回田径中心当技术总监吧，他自认多年不蹲一线、没成熟执教方案；说买断吧，49.4万一次性，后面和上海体育人事再无关联。\n9月2日把982,934.67元工资补助凑整982,935元捐出去，回单写着中华慈善总会、西藏吉隆泥石流，这操作很“刘翔式”——不吵了，直接掏回单。",
+  "char_start": 1150,
+  "char_end": 1310,
+  "fact_des": "2026年体育局清理在编不在岗人员，要求刘翔二选一安置，导致其迷茫。",
+  "argument": {
+   "时间": "2026-09",
+   "主体": "163.com",
+   "地点": "上海",
+   "内容": "2026年体育局清理在编不在岗人员，要求刘翔选择教练或买断，导致其迷茫。",
+   "影响": "支持说法B",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局",
+   "163.com"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S48",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.66
+ },
+ {
+  "fact_id": "fact_059",
+  "doc_id": "doc_033",
+  "para_id": "doc_033#p4",
+  "quote": "十年了想起来安置我了，分广告费的时候怎么不依法依规安置我？”\n刘翔星期三深夜再发文，“继续搞笑吧，我一直没有离开，并不是我不想走，而是你没让我走，10年了，突然现在要‘安置’我。当教练或买断二选一，这才导致我一阵迷茫。”\n延伸阅读\n他说：“当教练也不是不行，只是我这岁数没有执教经验突然就要上岗定是毁他人前途，所以迷茫。买断，这词有点古早，不懂。",
+  "char_start": 458,
+  "char_end": 631,
+  "fact_des": "刘翔称自己不是不愿意离开，而是体育局没有依法依规安置他。",
+  "argument": {
+   "时间": "",
+   "主体": "联合早报网",
+   "地点": "上海",
+   "内容": "刘翔回应称自己不是不想走，而是体育局没有让他走，安置问题拖延多年。",
+   "影响": "支持说法B，反驳说法A",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局",
+   "联合早报网"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "refutes",
+    "strength": "full"
+   },
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S49",
+  "publish_time": "",
+  "source_credibility": 0.85,
+  "confidence": 0.8
+ },
+ {
+  "fact_id": "fact_060",
+  "doc_id": "doc_044",
+  "para_id": "doc_044#p3",
+  "quote": "自己不是不可以接受安置，但当年是组织没放他。\n刘翔自2015年退役十年来尚未“安置”，究竟是自己愿走，组织没放，还是双方当时达成了某种默契与平衡，抑或与商业利益分成有关，目前不得而知。",
+  "char_start": 298,
+  "char_end": 390,
+  "fact_des": "刘翔称自己不是不愿接受安置，而是组织当年没有放他，安置拖延与双方默契或商业利益有关尚不明确。",
+  "argument": {
+   "时间": "2015",
+   "主体": "刘翔",
+   "地点": "上海市",
+   "内容": "刘翔称自己不是不愿接受安置，而是组织没放他，安置拖延原因不明",
+   "影响": "支持体育局未放行说法，反驳刘翔不愿意离开的说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "组织"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "partial",
+  "cluster": "S52",
+  "publish_time": "2026-09-02",
+  "source_credibility": 0.7,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_061",
+  "doc_id": "doc_045",
+  "para_id": "doc_045#p4",
+  "quote": "第三回合，8月26日23时57分刘翔再发文：“继续搞笑吧，我一直没有离开，并不是我不想走，而是你没让我走，10年了，突然现在要‘安置’我。当教练或买断二选一，这才导致我一阵迷茫。”他补充说自认年纪到了又没执教经验，突然上岗怕耽误别人，买断这个词古早听不懂，所以两头都懵。",
+  "char_start": 417,
+  "char_end": 552,
+  "fact_des": "刘翔表示自己一直没有离开，不是他不想走，而是对方没让他走，导致安置拖延。",
+  "argument": {
+   "时间": "2023-08-26",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔称自己一直没有离开，并不是不想走，而是对方没让他走，导致安置拖延。",
+   "影响": "支持体育局未放行导致安置拖延的说法。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S49",
+  "publish_time": "8月27日",
+  "source_credibility": 0.6,
+  "confidence": 0.66
+ },
+ {
+  "fact_id": "fact_062",
+  "doc_id": "doc_045",
+  "para_id": "doc_045#p8",
+  "quote": "或许很多人也和刘翔最新回应持同一个观点：当初刘翔退役后，上海体育部门为什么既不予以更好的安置，又不让他走人？\n那是因为，2015年前后，刘翔处于舆论的风口浪尖。两次奥运退赛让他背负了巨大的公众压力，在那个时候做任何安置决定，都容易引发新一轮争议。\n直接让他退役离岗，外界会质疑体制对功勋运动员的态度。",
+  "char_start": 1023,
+  "char_end": 1173,
+  "fact_des": "2015年前后刘翔处于舆论风口浪尖，体育部门不予更好安置也不让其离开，避免引发争议。",
+  "argument": {
+   "时间": "2015",
+   "主体": "上海体育部门",
+   "地点": "上海",
+   "内容": "2015年前后，刘翔处于舆论风口浪尖，体育部门既不予更好安置，也不让他离开，避免引发争议。",
+   "影响": "说明体育局未放行是安置拖延原因之一。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育部门"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S55",
+  "publish_time": "8月27日",
+  "source_credibility": 0.6,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_063",
+  "doc_id": "doc_046",
+  "para_id": "doc_046#p2",
+  "quote": "质疑：“十年了才想起安置我了，分广告费的时候怎么不依法依规安置我？”并表示：“我一直没有离开，并不是我不想走，而是你没让我走。”\n对于“当教练”的选项，刘翔坦言自己对“买断”一词感到迷茫，同时认为自己缺乏执教经验，担心“误人子弟”。\n从“奥运功勋”到“在编不在岗”",
+  "char_start": 154,
+  "char_end": 286,
+  "fact_des": "刘翔质疑十年才安置自己，强调自己一直没有离开，不是自己不愿意走，而是对方没让他走。",
+  "argument": {
+   "时间": "",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔质疑十年才安置自己，强调自己一直没有离开，不是自己不愿意走，而是对方没让他走。",
+   "影响": "支持体育局未放行导致安置拖延的说法。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S56",
+  "publish_time": "",
+  "source_credibility": 0.6,
+  "confidence": 0.66
+ },
+ {
+  "fact_id": "fact_064",
+  "doc_id": "doc_046",
+  "para_id": "doc_046#p3",
+  "quote": "公开资料显示，刘翔2015年4月正式退役，但人事关系一直保留在上海体育系统，挂任团委副书记虚职，长期处于“在编不在岗”状态。\n此次被要求选择“买断或上班”，或与近几年全国范围内的编制专项清理工作直接相关。据了解，上海市委巡视组此前曾点名 批评体育系统运动员管理存在“宽松软”现象，并明确要求对长期在编不在岗的人员进行全面梳理与规范。",
+  "char_start": 287,
+  "char_end": 453,
+  "fact_des": "刘翔退役后人事关系保留在上海体育系统，长期处于在编不在岗状态，涉及全国编制专项清理工作。",
+  "argument": {
+   "时间": "2015-04",
+   "主体": "大众新闻",
+   "地点": "上海",
+   "内容": "刘翔2015年退役后人事关系保留在上海体育系统，挂任团委副书记虚职，长期处于在编不在岗状态，与全国编制专项清理工作相关",
+   "影响": "说明体育系统未及时安置刘翔，涉及管理问题",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育系统",
+   "上海市委巡视组"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S57",
+  "publish_time": "",
+  "source_credibility": 0.6,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_065",
+  "doc_id": "doc_046",
+  "para_id": "doc_046#p4",
+  "quote": "8月26日晚，上海体育局回应肯定了刘翔是“镌刻上海历史的功勋体育人”。据新华社消息，上海市体育局、上海市竞技体育训练管理中心均表示将与刘翔保持良好沟通，妥善做好各项保障安置工作。\n8月27日，记者致电上海市竞技体育训练管理中心和市体育局政务服务中心，均被告知“不太清楚”或“暂不清楚”。截至发稿前，记者未获进一步回应。",
+  "char_start": 454,
+  "char_end": 613,
+  "fact_des": "上海体育局肯定刘翔功勋身份，表示将与其保持沟通，妥善做好安置工作。",
+  "argument": {
+   "时间": "2023-08",
+   "主体": "上海体育局",
+   "地点": "上海",
+   "内容": "上海体育局肯定刘翔功勋身份，表示将与其保持良好沟通，妥善做好安置工作。",
+   "影响": "表明体育局承认责任并愿意安置，暗示之前未放行。",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海体育局",
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "partial",
+  "cluster": "S58",
+  "publish_time": "",
+  "source_credibility": 0.6,
+  "confidence": 0.72
+ },
+ {
+  "fact_id": "fact_066",
+  "doc_id": "doc_050",
+  "para_id": "doc_050#p10",
+  "quote": "退役之后，刘翔的人事关系一直保留在上海竞技体育训练管理中心，挂有上海市体育局团委副书记的荣誉虚职，\n这个岗位无行政级别、不用日常坐班，属于专门给顶尖功勋运动员设置的过渡安置模式。\n而近些年全国开展事业单位编制清理整治，重点排查“在编不在岗”的情况，\n这份搁置了十多年的历史遗留问题，才被重新拿出来处理。",
+  "char_start": 1458,
+  "char_end": 1609,
+  "fact_des": "刘翔退役后挂职上海市体育局团委副书记，属于过渡安置模式，因全国编制清理才被重新处理。",
+  "argument": {
+   "时间": "",
+   "主体": "163.com",
+   "地点": "上海",
+   "内容": "刘翔退役后挂职上海市体育局团委副书记，属于过渡安置模式，因全国编制清理才被重新处理",
+   "影响": "说明体育局未及时放行安置，存在历史遗留问题",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局团委副书记",
+   "上海竞技体育训练管理中心"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S60",
+  "publish_time": "",
+  "source_credibility": 0.7,
+  "confidence": 0.66
+ },
+ {
+  "fact_id": "fact_067",
+  "doc_id": "doc_050",
+  "para_id": "doc_050#p11",
+  "quote": "国内《运动员聘用暂行办法》明确，运动员退役安置手续，原则上要在退役12个月之内完成，\n刘翔当年退役之后，这项流程一直搁置，并没有按时办结。\n我觉得，对照政策来看，十一年后才启动安置，确实超出了常规处理周期，这也是争议的核心来源。\n在我看来，大众对这件事的好奇，不止是好奇刘翔个人的选择，",
+  "char_start": 1610,
+  "char_end": 1753,
+  "fact_des": "运动员退役安置原则上应12个月内完成，刘翔安置拖延11年超出常规周期。",
+  "argument": {
+   "时间": "",
+   "主体": "163.com",
+   "地点": "",
+   "内容": "运动员退役安置应12个月内完成，刘翔安置拖延11年，超出常规处理周期",
+   "影响": "说明体育局未按政策及时安置，支持体育局未放行说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "运动员聘用暂行办法"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S61",
+  "publish_time": "",
+  "source_credibility": 0.7,
+  "confidence": 0.66
+ },
+ {
+  "fact_id": "fact_068",
+  "doc_id": "doc_051",
+  "para_id": "doc_051#p4",
+  "quote": "8月26日深夜，刘翔再发文：\n继续搞笑吧，我一直没有离开，并不是我不想走，而是你没让我走，10年了，突然现在要“安置”我。当教练或买断二选一，这才导致我一阵迷茫。\n当教练也不是不行，只是我这岁数没有执教经验突然就要上岗定是毁他人前途，所以迷茫。\n买断，这词有点古早，不懂。所以也迷茫。没有第三条路给我选，征求广大网友意见也是真的想知道该怎么做选择。十年物是人非，当断不断必有后患，人生本是断舍离。",
+  "char_start": 489,
+  "char_end": 687,
+  "fact_des": "刘翔称自己一直没有离开体育系统，不是自己不愿走，而是体育局不让走，导致安置拖延。",
+  "argument": {
+   "时间": "2026-08-26",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔发文表示自己不是不想离开，而是体育局不让走，导致十年未安置",
+   "影响": "支持刘翔不愿走说法不成立，责任在体育局未放行",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_002",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "full",
+  "cluster": "S49",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.7
+ },
+ {
+  "fact_id": "fact_069",
+  "doc_id": "doc_006",
+  "para_id": "doc_006#p3",
+  "quote": "刘翔表示，官方说按规定处理“在编不在岗”，但其退役至今，没有接到过任何编制及岗位。",
+  "char_start": 318,
+  "char_end": 359,
+  "fact_des": "刘翔表示退役至今未接到任何编制及岗位。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "china.caixin.com",
+   "地点": "",
+   "内容": "刘翔称退役至今未接到任何编制及岗位。",
+   "影响": "支持刘翔退役后无编制与岗位的说法。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S4",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.85,
+  "confidence": 0.86
+ },
+ {
+  "fact_id": "fact_070",
+  "doc_id": "doc_007",
+  "para_id": "doc_007#p2",
+  "quote": "一纸“买断协议”，看似为退役安置问题画上了句号，但字里行间不难看出刘翔的怨气仍未消减，刘翔的疑问仍未得到解答。“‘没有接到过任何编制及岗位’何谈按规处理‘在编不在岗’”“为何11年后让我‘二选一’”，这些困扰刘翔的问题，也是公众共同的追问。",
+  "char_start": 172,
+  "char_end": 292,
+  "fact_des": "刘翔质疑官方“在编不在岗”处理，称未接到任何编制及岗位。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "news.qq.com",
+   "地点": "",
+   "内容": "刘翔质疑官方“在编不在岗”处理，称未接到任何编制及岗位。",
+   "影响": "部分支持刘翔无编制岗位的说法，质疑官方说法。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S5",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.66
+ },
+ {
+  "fact_id": "fact_071",
+  "doc_id": "doc_008",
+  "para_id": "doc_008#p10",
+  "quote": "In his latest post, Liu also addressed what he described as the issue of being \"on the payroll but not at his post\", saying he had not been assigned a formal position since his retirement.",
+  "char_start": 2494,
+  "char_end": 2682,
+  "fact_des": "刘翔称退役后未被分配正式岗位，存在“在编不在岗”问题。",
+  "argument": {
+   "时间": "2026-09-11",
+   "主体": "global.chinadaily.com.cn",
+   "地点": "",
+   "内容": "刘翔表示退役后未被分配正式岗位，存在“在编不在岗”问题。",
+   "影响": "支持刘翔退役后无实际岗位的说法。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S6",
+  "publish_time": "2026-09-11",
+  "source_credibility": 0.9,
+  "confidence": 0.88
+ },
+ {
+  "fact_id": "fact_072",
+  "doc_id": "doc_012",
+  "para_id": "doc_012#p5",
+  "quote": "上海体育局发布该声明的背景是，体育局因应巡视组整改要求清理“在编不在岗”人员，刘翔因长期人事关系在体育系统却无实际岗位，被要求“买断或当教练”二选一。然而，据《潮新闻》等媒体披露，上海体育局曾按当时规则分得刘翔广告收入约20%。",
+  "char_start": 554,
+  "char_end": 668,
+  "fact_des": "上海体育局称刘翔因长期人事关系在编不在岗，被要求买断或当教练二选一。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "guancha.cn",
+   "地点": "上海",
+   "内容": "上海体育局称刘翔因长期人事关系在体育系统在编不在岗，被要求买断或当教练二选一。",
+   "影响": "支持官方称刘翔在编不在岗的说法。",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海体育局",
+   "刘翔"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "C",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S8",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.85,
+  "confidence": 0.72
+ },
+ {
+  "fact_id": "fact_073",
+  "doc_id": "doc_013",
+  "para_id": "doc_013#p3",
+  "quote": "分享至好友和朋友圈\n声明：本文内容均是根据权威材料，结合个人观点撰写的原创内容，辛苦各位看官支持，文末已标注信息来源，请知悉。\n\"在编不在岗\"11年，这道选择题从哪来\n刘翔2015年4月宣布退役，但人事关系一直挂在上海市体育系统，职位是团委副书记——没有行政级别，不坐班，属于典型的\"在编不在岗\"。这一挂就是11年。",
+  "char_start": 422,
+  "char_end": 580,
+  "fact_des": "刘翔2015年退役后人事关系挂在上海体育系统，职位为团委副书记，属于“在编不在岗”。",
+  "argument": {
+   "时间": "2015-04",
+   "主体": "163.com",
+   "地点": "上海",
+   "内容": "刘翔2015年退役后人事关系挂在上海体育系统，职位为团委副书记，属于“在编不在岗”。",
+   "影响": "支持刘翔退役后有编制岗位但不在岗，官方说法可被人事档案证实。",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育系统",
+   "团委副书记"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   },
+   {
+    "claim_id": "C",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S11",
+  "publish_time": "",
+  "source_credibility": 0.7,
+  "confidence": 0.74
+ },
+ {
+  "fact_id": "fact_074",
+  "doc_id": "doc_016",
+  "para_id": "doc_016#p1",
+  "quote": "国际体育专业媒体报道刘翔接受49.4万元人民币的退役买断费用，结束了与中国国家体育系统的联系。文章引用了刘翔关于从未被告知拥有编制的言论。\n国际体育垂直媒体跟进报道；确认买断金额细节；引述刘翔对不知情编制的辩解",
+  "char_start": 0,
+  "char_end": 105,
+  "fact_des": "刘翔接受49.4万元退役买断费用，结束与国家体育系统联系，称未被告知拥有编制。",
+  "argument": {
+   "时间": "2026-09-11",
+   "主体": "insidethegames.biz",
+   "地点": "",
+   "内容": "刘翔接受退役买断费用，结束与国家体育系统联系，称未被告知拥有编制。",
+   "影响": "部分支持刘翔无编制的说法。",
+   "数值口径": "买断金额49.4万元人民币"
+  },
+  "entities": [
+   "刘翔",
+   "中国国家体育系统"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "partial",
+  "cluster": "S15",
+  "publish_time": "2026-09-11",
+  "source_credibility": 0.6,
+  "confidence": 0.68
+ },
+ {
+  "fact_id": "fact_075",
+  "doc_id": "doc_017",
+  "para_id": "doc_017#p1",
+  "quote": "报道刘翔正式切断与上海市体育局的行政关系，通过买断方式结束长达11年的“在编不在岗”状态。文章详细列出了49.4万元补偿金及刘翔捐赠全部薪资的举动。\n英文媒体报道刘翔与体育局解绑；确认买断金额为49.4万元人民币；记录刘翔捐赠薪资的行为",
+  "char_start": 0,
+  "char_end": 118,
+  "fact_des": "刘翔通过买断方式结束了长达11年的“在编不在岗”状态，与上海市体育局行政关系正式切断。",
+  "argument": {
+   "时间": "2026-09-10",
+   "主体": "thestandard.com.hk",
+   "地点": "上海",
+   "内容": "刘翔通过买断方式结束了长达11年的“在编不在岗”状态，与上海市体育局行政关系正式切断",
+   "影响": "证明刘翔退役后确实有编制与岗位，但处于不在岗状态，且已于2026年买断结束该状态",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海市体育局"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   }
+  ],
+  "source_level": "权威媒体",
+  "strength": "full",
+  "cluster": "S16",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.6,
+  "confidence": 0.76
+ },
+ {
+  "fact_id": "fact_076",
+  "doc_id": "doc_030",
+  "para_id": "doc_030#p4",
+  "quote": "刘翔这次被二选一推到台前，核心不是49.4万补偿，而是2015年退役后编制一直没闭环。\n2015年4月7日他宣布退役，男子110米栏那道红影子就算翻篇了；2004雅典他跑12.91拿中国男子田径首金，2006洛桑跑12.88破世界纪录，跟腱后来反复伤。 人退了，人事关系还挂上海体育系统。",
+  "char_start": 565,
+  "char_end": 709,
+  "fact_des": "刘翔2015年退役后人事关系仍挂上海体育系统，编制未关闭。",
+  "argument": {
+   "时间": "2015-04-07",
+   "主体": "163.com",
+   "地点": "上海",
+   "内容": "刘翔2015年退役后编制一直没闭环，人事关系仍挂上海体育系统",
+   "影响": "支持刘翔退役后有编制",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育系统"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S45",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.66
+ },
+ {
+  "fact_id": "fact_077",
+  "doc_id": "doc_030",
+  "para_id": "doc_030#p6",
+  "quote": "钱不多不少，可真正的瓜在工资：2015年4月7日到2026年9月2日，工资加补助合计982,934.67元，他9月2日转中华慈善总会982,935元，自己补0.33，定向西藏吉隆泥石流。\n9月10日上海体育局通报说前期给过田径中心负责人、技术总监、体育类高校等组织安置方向，他选自主择业；刘翔自己回一句“退役至今没接到任何编制及岗位”。",
+  "char_start": 822,
+  "char_end": 990,
+  "fact_des": "刘翔称退役至今未接到任何编制及岗位。",
+  "argument": {
+   "时间": "2026-09-02",
+   "主体": "163.com",
+   "地点": "",
+   "内容": "刘翔自己称退役至今没接到任何编制及岗位",
+   "影响": "反驳刘翔有编制与岗位的说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "B",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S47",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.66
+ },
+ {
+  "fact_id": "fact_078",
+  "doc_id": "doc_033",
+  "para_id": "doc_033#p6",
+  "quote": "刘翔的职位是上海体育局团委副书记，不过上海体育局也曾解释，刘翔并不是公务员，也没有行政级别的说法，他会参与一些工作，但是不会坐班。\n现年43岁的刘翔在2004年奥运会缔造历史后，2008年在北京奥运会上伤退，2012年伦敦奥运会，在预赛中跨越第一个栏时就被绊倒，最后单脚跳到终点。",
+  "char_start": 742,
+  "char_end": 882,
+  "fact_des": "刘翔职位为上海体育局团委副书记，但非公务员无行政级别，参与部分工作不坐班。",
+  "argument": {
+   "时间": "",
+   "主体": "联合早报网",
+   "地点": "上海",
+   "内容": "刘翔职位是上海体育局团委副书记，但不是公务员，无行政级别，会参与一些工作但不坐班",
+   "影响": "支持刘翔有编制与岗位但不在岗的说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育局",
+   "团委副书记"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S50",
+  "publish_time": "",
+  "source_credibility": 0.85,
+  "confidence": 0.72
+ },
+ {
+  "fact_id": "fact_079",
+  "doc_id": "doc_035",
+  "para_id": "doc_035#p7",
+  "quote": "9月7日，人事关系手续基本办理完结，并按规定给予了自主择业经济补偿金。对于刘翔同志将2015年4月以来全部工资收入捐赠用于西藏吉隆泥石流救灾的善举，我们深表敬意！\n本市运动员安置工作依据国家及本市事业单位人事管理、退役运动员安置相关政策实施。",
+  "char_start": 1151,
+  "char_end": 1272,
+  "fact_des": "上海体育局通报运动员安置依据国家及本市事业单位人事管理政策。",
+  "argument": {
+   "时间": "2026-09-07",
+   "主体": "上观新闻",
+   "地点": "上海",
+   "内容": "运动员安置工作依据国家及本市事业单位人事管理及退役运动员安置相关政策实施",
+   "影响": "说明官方安置政策背景，有助于通过人事档案证实情况",
+   "数值口径": ""
+  },
+  "entities": [
+   "上海体育局",
+   "上观新闻"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "C",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S2",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.6,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_080",
+  "doc_id": "doc_045",
+  "para_id": "doc_045#p11",
+  "quote": "刘翔挣的钱足够花几辈子，不需要体制内那点工资。但他要的是别的东西。\n一个体制内身份意味着社会资源、荣誉体系、人脉网络和政治保障。团委副书记虽然是兼职，但那张名片本身就有不小的分量。\n在商业合作、社会活动、个人形象维护等层面，体制身份带来的隐性价值远超一份工资。",
+  "char_start": 1502,
+  "char_end": 1632,
+  "fact_des": "刘翔拥有体制内身份，兼职团委副书记，身份带来社会资源和政治保障。",
+  "argument": {
+   "时间": "",
+   "主体": "虎嗅网",
+   "地点": "",
+   "内容": "刘翔拥有体制内身份，兼职团委副书记，身份带来社会资源和政治保障。",
+   "影响": "支持刘翔退役后确实有编制与岗位的说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "团委副书记",
+   "虎嗅网"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S53",
+  "publish_time": "8月27日",
+  "source_credibility": 0.6,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_081",
+  "doc_id": "doc_045",
+  "para_id": "doc_045#p6",
+  "quote": "这个身份不是公务员，属于事业编制，而且是兼职性质，不坐班，也不承担具体工作职责，不用干活，自然也就不发工资（可能有少量岗位补贴），但编制在。\n这个编制意味着什么？\n刘翔是体制培养出来的运动员，他最懂编制的价值。\n从进少体校开始，到进上海队，再到进国家队，一路上的训练、比赛、医疗、后勤保障，全部由财政负担。",
+  "char_start": 723,
+  "char_end": 876,
+  "fact_des": "刘翔退役后属于事业编制兼职身份，不坐班不承担具体工作职责，但编制在。",
+  "argument": {
+   "时间": "",
+   "主体": "虎嗅网",
+   "地点": "",
+   "内容": "刘翔退役后属于事业编制兼职身份，不坐班不承担具体工作职责，但编制在。",
+   "影响": "支持刘翔退役后确实有编制与岗位的说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "事业编制",
+   "虎嗅网"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "partial",
+  "cluster": "S54",
+  "publish_time": "8月27日",
+  "source_credibility": 0.6,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_082",
+  "doc_id": "doc_046",
+  "para_id": "doc_046#p3",
+  "quote": "公开资料显示，刘翔2015年4月正式退役，但人事关系一直保留在上海体育系统，挂任团委副书记虚职，长期处于“在编不在岗”状态。\n此次被要求选择“买断或上班”，或与近几年全国范围内的编制专项清理工作直接相关。据了解，上海市委巡视组此前曾点名 批评体育系统运动员管理存在“宽松软”现象，并明确要求对长期在编不在岗的人员进行全面梳理与规范。",
+  "char_start": 287,
+  "char_end": 453,
+  "fact_des": "刘翔2015年退役后人事关系保留在上海体育系统，挂团委副书记虚职，处于在编不在岗状态，官方巡视组要求清理此类人员。",
+  "argument": {
+   "时间": "2015-04",
+   "主体": "大众新闻",
+   "地点": "上海",
+   "内容": "刘翔退役后人事关系保留在上海体育系统，挂团委副书记虚职，长期在编不在岗，官方巡视组要求清理此类人员",
+   "影响": "支持刘翔有编制与岗位且官方称在编不在岗的说法可通过人事档案证实",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海体育系统",
+   "团委副书记",
+   "上海市委巡视组"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   },
+   {
+    "claim_id": "C",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S57",
+  "publish_time": "",
+  "source_credibility": 0.6,
+  "confidence": 0.7
+ },
+ {
+  "fact_id": "fact_083",
+  "doc_id": "doc_050",
+  "para_id": "doc_050#p10",
+  "quote": "退役之后，刘翔的人事关系一直保留在上海竞技体育训练管理中心，挂有上海市体育局团委副书记的荣誉虚职，\n这个岗位无行政级别、不用日常坐班，属于专门给顶尖功勋运动员设置的过渡安置模式。\n而近些年全国开展事业单位编制清理整治，重点排查“在编不在岗”的情况，\n这份搁置了十多年的历史遗留问题，才被重新拿出来处理。",
+  "char_start": 1458,
+  "char_end": 1609,
+  "fact_des": "刘翔退役后人事关系保留在上海竞技体育训练管理中心，挂有团委副书记荣誉虚职，属于“在编不在岗”过渡安置模式。",
+  "argument": {
+   "时间": "",
+   "主体": "163.com",
+   "地点": "上海竞技体育训练管理中心",
+   "内容": "刘翔退役后人事关系保留在上海竞技体育训练管理中心，挂有团委副书记荣誉虚职，属于“在编不在岗”过渡安置模式。",
+   "影响": "支持刘翔退役后有编制岗位且官方称其在编不在岗，可通过人事档案证实",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海竞技体育训练管理中心",
+   "上海市体育局团委副书记",
+   "163.com"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "full"
+   },
+   {
+    "claim_id": "C",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "主流媒体",
+  "strength": "full",
+  "cluster": "S60",
+  "publish_time": "",
+  "source_credibility": 0.7,
+  "confidence": 0.74
+ },
+ {
+  "fact_id": "fact_084",
+  "doc_id": "doc_051",
+  "para_id": "doc_051#p4",
+  "quote": "8月26日深夜，刘翔再发文：\n继续搞笑吧，我一直没有离开，并不是我不想走，而是你没让我走，10年了，突然现在要“安置”我。当教练或买断二选一，这才导致我一阵迷茫。\n当教练也不是不行，只是我这岁数没有执教经验突然就要上岗定是毁他人前途，所以迷茫。\n买断，这词有点古早，不懂。所以也迷茫。没有第三条路给我选，征求广大网友意见也是真的想知道该怎么做选择。十年物是人非，当断不断必有后患，人生本是断舍离。",
+  "char_start": 489,
+  "char_end": 687,
+  "fact_des": "刘翔发文称退役后一直未离开体制，面临教练或买断二选一的安置选择。",
+  "argument": {
+   "时间": "2026-08-26",
+   "主体": "刘翔",
+   "地点": "",
+   "内容": "刘翔发文称退役后一直未离开体制，面临教练或买断二选一的安置选择。",
+   "影响": "反映刘翔退役后岗位状态存在不确定性，质疑其岗位实质性",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "refutes",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "当事人自述",
+  "strength": "partial",
+  "cluster": "S49",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.62
+ },
+ {
+  "fact_id": "fact_085",
+  "doc_id": "doc_051",
+  "para_id": "doc_051#p5",
+  "quote": "9月3日，记者致电上海市竞技体育训练管理中心，一工作人员表示，刘翔目前还在该单位，后续需关注官网统一发布的公告。",
+  "char_start": 688,
+  "char_end": 744,
+  "fact_des": "2026年9月3日上海竞技体育训练管理中心工作人员称刘翔仍在该单位，后续公告待关注。",
+  "argument": {
+   "时间": "2026-09-03",
+   "主体": "上海竞技体育训练管理中心",
+   "地点": "上海竞技体育训练管理中心",
+   "内容": "工作人员称刘翔仍在该单位，后续公告待关注。",
+   "影响": "支持刘翔退役后仍有编制岗位的说法",
+   "数值口径": ""
+  },
+  "entities": [
+   "刘翔",
+   "上海竞技体育训练管理中心"
+  ],
+  "question_id": "q_003",
+  "links": [
+   {
+    "claim_id": "A",
+    "relation": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "source_level": "官方表态",
+  "strength": "partial",
+  "cluster": "S65",
+  "publish_time": "2026-09-10",
+  "source_credibility": 0.7,
+  "confidence": 0.76
+ }
+]

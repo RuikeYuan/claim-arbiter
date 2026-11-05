@@ -1,0 +1,104 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "事故发生时间为官方通报的19时29分 ⟷ 事故发生时间为财新与新浪报道的19时35分",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "事故发生时间为官方通报的19时29分"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "事故发生时间为财新与新浪报道的19时35分"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "19时29分同时得到5月27日国务院调查组通报、5月23日长治市新闻发布会和5月25日井下生产视频记录支持；时间更晚、来源等级更高，且有客观记录可核验。",
+  "why_rejected": "适用Most_Recent：19时35分主要见于5月23日早期媒体快讯，随后5月25日出现“根据井下生产视频记录”指向19时29分，5月27日国务院调查组通报继续采用19时29分。被排除说法缺少正式通报、发布会实录或视频/调度日志等原始记录支持，且未获后续官方口径延续。",
+  "adopted_key_evidence": [
+   "doc_003#p1",
+   "doc_040#p1",
+   "doc_060#p1"
+  ],
+  "rejected_key_evidence": [
+   "doc_030#p1",
+   "doc_039#p7",
+   "doc_021#p2"
+  ],
+  "evidence_count": {
+   "adopted_linked": 26,
+   "rejected_linked": 7
+  },
+  "intermediate_conclusion": "该事故发生时间的认定应以5月22日19时29分为基准。",
+  "minority_opinion": "19时35分是部分5月23日媒体快讯口径，见于财新、新浪及转载稿，但未见官方正式确认。",
+  "reopen_if": "若出现事故调查报告、发布会更正稿，或井下监控/调度日志/报警系统时间戳等原始记录明确写明19时35分，应重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "截至5月23日，事故遇难人数为官方公布的数字 ⟷ 截至5月23日，事故遇难人数为其他报道或非官方数字",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "截至5月23日，事故遇难人数为官方公布的数字"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "截至5月23日，事故遇难人数为其他报道或非官方数字"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "同日14时官方通报为82死9失联，晚间发布会更新为82死2失联，死亡数始终为82；其后5月24日至29日官方/权威跟进仍沿用82死2失联，形成稳定统一口径。",
+  "why_rejected": "适用Most_Recent，因为同一事故同一指标在5月23日内持续滚动更新，较晚的新闻发布会与23日晚10点37分权威通稿统一为82人死亡。被排除一方缺少被更晚正式记录承接的官方通报，且其所据90人、73人、超50人等数字彼此矛盾，多为早期或零散媒体快讯。",
+  "adopted_key_evidence": [
+   "doc_004#p11",
+   "doc_004#p12",
+   "doc_046#p2",
+   "doc_065#p2"
+  ],
+  "rejected_key_evidence": [
+   "doc_017#p1"
+  ],
+  "evidence_count": {
+   "adopted_linked": 20,
+   "rejected_linked": 6
+  },
+  "intermediate_conclusion": "截至5月23日，公开可确定的遇难规模按官方统一口径为82人；同日失联人数由9人更新为2人。",
+  "minority_opinion": "未采纳立场认为，5月23日部分媒体快讯曾报90人死亡、73人死亡或超50人死亡，且现场早期统计混乱，因此存在82以外的同日数字。",
+  "reopen_if": "如出现5月23日当日的官方书面通报、新闻发布会实录或程序记录，明确将死亡人数更正为82以外数字，应重新评估。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "矿工未佩戴定位卡的状况主要归因于企业管理环节的责任 ⟷ 矿工未佩戴定位卡的状况主要归因于企业其他环节的责任",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "矿工未佩戴定位卡的状况主要归因于企业管理环节的责任",
+    "key_evidence": [
+     "doc_049#p4",
+     "doc_005#p6",
+     "doc_005#p6",
+     "doc_040#p11",
+     "doc_069#p1"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "矿工未佩戴定位卡的状况主要归因于企业其他环节的责任",
+    "key_evidence": [
+     "doc_040#p9"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "责任归因仅有矿工陈述与媒体转述，缺少事故调查报告、发卡台账、外包合同职责划分等正式记录。",
+  "intermediate_conclusion": "公开信息层面不可判定“未/少佩戴定位卡”现象主要归因于企业管理环节还是其他环节。",
+  "minority_opinion": "B认为主要责任在外包/承包用工与现场执行链条，依据是部分工人与外包队签约、矿上按进尺结算、并非矿方直管员工。",
+  "reopen_if": "如出现事故期间的承包合同、职责划分文件、定位卡发放台账或井口检身记录，能证明定位卡管理已书面移交并实际由外包方独立执行，应重新评估。"
+ }
+]

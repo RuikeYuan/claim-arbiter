@@ -1,0 +1,239 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "泰方出动F-16两次打击柬军事目标属实，有可核查证据支持 ⟷ 柬方境内军事设施未遭空袭属实，有可核查证据支持",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "泰方出动F-16两次打击柬军事目标属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_074#p3",
+     "doc_088#p4",
+     "doc_085#p2",
+     "doc_085#p6",
+     "doc_098#p3"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "柬方境内军事设施未遭空袭属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_072#p2",
+     "doc_075#p3"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "“两次”及“军事目标”缺独立核证，且柬方同时有“空袭”与“未遭空袭军事设施”两种口径并存",
+  "intermediate_conclusion": "公开信息仅显示泰方宣称24日两次出动F-16打击军事目标，柬方后续称曾有F-16空袭并另称境内军事设施未遭空袭；哪方有可核查证据支持不可判定。",
+  "minority_opinion": "柬方称境内军事设施未遭空袭，并反驳‘第8、第9轻步兵师指挥部被毁’；但该立场主要依赖单方声明，且未出示目标核验记录。",
+  "reopen_if": "如出现泰军原始任务记录、带坐标时标的打击影像/卫星图，或柬方对被指目标的现场勘验与第三方损害评估，应重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "泰方率先开火属实，有可核查证据支持 ⟷ 柬方率先开火属实，有可核查证据支持",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "泰方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_006#p7"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "柬方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_054#p3",
+     "doc_054#p1",
+     "doc_054#p3",
+     "doc_009#p12"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "适用 parallel：同一时点同一地点（12月7日下午）仅有泰方与柬方各自官方声明对冲，双方都未出示联络机制原始记录、交战日志或第三方观察记录。虽各自给出精确时间，但精确性不等于独立核验。",
+  "intermediate_conclusion": "12月7日普帕莱克/普兰欣帕孔交火谁先开火，公开信息不可判定。",
+  "minority_opinion": "泰方称柬军14:16先开火后泰军还击；柬方称泰军14:15左右先开火、柬方未还击并要求停火。",
+  "reopen_if": "若公开AOT观察记录、两军联络机制通信时间戳、交战日志或可核验监测数据，可重评。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G2",
+  "record_type": "parallel",
+  "conflict_point": "泰方率先开火属实，有可核查证据支持 ⟷ 柬方率先开火属实，有可核查证据支持",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "泰方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_006#p7"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "柬方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_054#p3",
+     "doc_054#p1",
+     "doc_054#p3",
+     "doc_009#p12"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "适用 parallel：12月8日双方仅以官方表态互指对方发动袭击；缺少共同可核对的起始时点、地点、火力序列及第三方调查。",
+  "intermediate_conclusion": "围绕12月8日前后袭击责任，公开信息不可判定谁先动武。",
+  "minority_opinion": "泰方称柬方用重武器攻击；柬方称泰方两次袭击且柬方未还击。",
+  "reopen_if": "若有联合调查、AOT报告、弹道或落点取证公开，可重评。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G3",
+  "record_type": "parallel",
+  "conflict_point": "泰方率先开火属实，有可核查证据支持 ⟷ 柬方率先开火属实，有可核查证据支持",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "泰方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_006#p7"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "柬方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_054#p3",
+     "doc_054#p1",
+     "doc_054#p3",
+     "doc_009#p12"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "适用 parallel：12月15日双方就同日多地交火各执一词，现有材料仍是互相指责的单方通报，没有中立程序记录归责。",
+  "intermediate_conclusion": "12月15日边境多地交火谁先开火，公开信息不可判定。",
+  "minority_opinion": "泰方称柬方先以重型武器开火；柬方称泰军继续发动空袭和炮击。",
+  "reopen_if": "若公开停火监督、空袭/炮击记录或联合核查结论，可重评。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G4",
+  "record_type": "parallel",
+  "conflict_point": "泰方率先开火属实，有可核查证据支持 ⟷ 柬方率先开火属实，有可核查证据支持",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "泰方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_006#p7"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "柬方率先开火属实，有可核查证据支持",
+    "key_evidence": [
+     "doc_054#p3",
+     "doc_054#p1",
+     "doc_054#p3",
+     "doc_009#p12"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "适用 parallel：12月24日虽有泰方“8:20先开火”和柬方“泰军首先发动武装攻击”两套可比口径，但媒体多为同源转述，且无第三方或原始交战记录印证。",
+  "intermediate_conclusion": "12月24日达蒙通寺/争议地区交火谁先开火，公开信息不可判定。",
+  "minority_opinion": "泰方称柬方8:20先开火；柬方称泰军先攻、柬军自卫反击。",
+  "reopen_if": "若公开无人机、射击定位、部队日志或联合机制调查结果，可重评。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G5",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 泰方率先开火属实，有可核查证据支持",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "泰方率先开火属实，有可核查证据支持"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "可判定的是：现有公开记录不足以把任一单方口径提升为“属实且有可核查证据支持”的整体结论。",
+  "why_rejected": "适用语义可信度：题目问的是2025年12月边境冲突整体谁先动武，但A把不同日期、地点的柬方单方口径外推为总括结论；其缺少中立原始记录，且后续12月29日官方程序记录未归责任何一方。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_006#p7"
+  ],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 10
+  },
+  "intermediate_conclusion": "不能据现有公开记录判定2025年12月边境冲突整体由哪一方先动武。",
+  "minority_opinion": "泰柬双方在若干具体日期均指责对方先开火，但都停留在单方声明层面。",
+  "reopen_if": "若出现联合边界委员会、AOT或其他官方程序性调查对具体首发火力作出公开认定，应整体重评。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G5",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 柬方率先开火属实，有可核查证据支持",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "柬方率先开火属实，有可核查证据支持"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "可判定的是：现有公开记录不足以把任一单方口径提升为“属实且有可核查证据支持”的整体结论。",
+  "why_rejected": "适用语义可信度：B同样把12月7日、15日、24日等不同事件的泰方单方通报概括为整体已属实；其缺少AOT/联合调查/交战原始记录，且12月29日官方程序记录仅确认冲突与停火、未认定柬方先动武。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_054#p1",
+   "doc_054#p3",
+   "doc_009#p12"
+  ],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 14
+  },
+  "intermediate_conclusion": "不能据现有公开记录判定2025年12月边境冲突整体由哪一方先动武。",
+  "minority_opinion": "泰柬双方在若干具体日期均指责对方先开火，但都停留在单方声明层面。",
+  "reopen_if": "若出现联合边界委员会、AOT或其他官方程序性调查对具体首发火力作出公开认定，应整体重评。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "中国向柬埔寨提供大量武器援助偏帮一方不属实，无可核查证据 ⟷ 中国向柬埔寨提供大量武器援助偏帮一方属实，有可核查证据支持",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "中国向柬埔寨提供大量武器援助偏帮一方不属实，无可核查证据"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "中国向柬埔寨提供大量武器援助偏帮一方属实，有可核查证据支持"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "就现有证据，可确定的只有中方公开承认与柬、泰均有正常军备合作，并明确称不针对第三方、与边境冲突无关；同时多条记录显示中方持续劝和促谈。相对地，支持A所必需的可核查客观记录完全缺席，因此只能判定‘未见可证实证据支撑该西方媒体说法’。",
+  "why_rejected": "适用“语义可信度”，因争议核心是是否有‘可核查证据’证明‘大量武器援助并偏帮一方’；现有材料仅到‘正常军备合作’与冲突背景。被排除说法缺少援助协议、交付清单、数量、时间、用途、运输或程序记录等原始可核验证据，且无法从‘合作’直接推出‘大量援助’‘偏帮一方’。",
+  "adopted_key_evidence": [
+   "doc_023#p3",
+   "doc_024#p1",
+   "doc_024#p2",
+   "doc_029#p2"
+  ],
+  "rejected_key_evidence": [],
+  "evidence_count": {
+   "adopted_linked": 7,
+   "rejected_linked": 0
+  },
+  "intermediate_conclusion": "现有公开证据不足以证实中国向柬埔寨提供大量武器援助并偏帮一方；更可成立的是未见可核查证据支撑该说法。",
+  "minority_opinion": "未采纳立场认为：中柬存在军备合作，且发生于柬泰冲突背景下，因而怀疑中方偏向柬方。但这只是从‘合作’推到‘援助偏帮’的外推。",
+  "reopen_if": "如出现与冲突时点对应的军援协议、赠与文件、交付清单、运输/海关记录、第三方调查或可核验战场识别证据，应重新评估。"
+ }
+]

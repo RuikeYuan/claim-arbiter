@@ -1,0 +1,151 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "AI171空难死亡人数为机上241人 ⟷ AI171空难死亡人数为全部242人",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "AI171空难死亡人数为机上241人"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "AI171空难死亡人数为全部242人"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "印度航空官方证实‘机上241人遇难，仅1人生还’，且到2026-05更晚报道仍沿用该口径；同时‘242人全部遇难’缺乏后续维持。",
+  "why_rejected": "适用时效性：同日稍后及此后更晚来源持续确认‘241人遇难、1人生还’。被排除方缺少后续正式更正支撑，且无撤销幸存者记录，主要仅是事故初期误报/转述。",
+  "adopted_key_evidence": [
+   "doc_002#p8",
+   "doc_020#p17"
+  ],
+  "rejected_key_evidence": [
+   "doc_003#p1"
+  ],
+  "evidence_count": {
+   "adopted_linked": 10,
+   "rejected_linked": 10
+  },
+  "intermediate_conclusion": "机上遇难人数应以241人为准，不是242人全部遇难。",
+  "minority_opinion": "事故初期曾有媒体快讯称机上242人全部遇难。",
+  "reopen_if": "若出现官方更正文件，明确撤销幸存者身份或载明机上242人全部死亡。"
+ },
+ {
+  "question_id": "q_001",
+  "group_id": "G2",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ AI171空难死亡人数含地面共274人",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "C",
+   "text": "AI171空难死亡人数含地面共274人"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "无可采纳候选。现有更晚公开报道不支持274。",
+  "why_rejected": "适用时效性：截至2026-05出现更晚且更具体口径，载明机上242人中241人遇难、地面19人遇难。被排除方缺少官方最终名单式通报或调查报告确认‘274’，其核心依据多为早期/后续媒体统计或遗体数转述。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_002#p3",
+   "doc_001#p3",
+   "doc_003#p1",
+   "doc_010#p7",
+   "doc_025#p2",
+   "doc_028#p10",
+   "doc_034#p4",
+   "doc_039#p4"
+  ],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 24
+  },
+  "intermediate_conclusion": "若按机上+地面总遇难人数，公开信息不支持以274人为准。",
+  "minority_opinion": "部分媒体曾称包括地面人员在内共274人遇难，或现场找到274具遗体。",
+  "reopen_if": "若出现截至2026-05前后的官方最终伤亡通报、去重名单或调查报告明确总遇难人数为274。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 官方调查认定AI171坠机系机组关闭燃油开关所致",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "官方调查认定AI171坠机系机组关闭燃油开关所致"
+  },
+  "resolution_type": "Most_Recent",
+  "why_adopted": "现有最高等级且较新的官方材料只能确认：起飞后两台发动机燃油开关从“运行”切到“切断”，导致断油熄火；但AAIB明确表示调查未完成、现在下结论过早。故‘官方已认定机组所致’与‘官方已认定设计缺陷所致’均不成立。",
+  "why_rejected": "适用时效性：AAIB先有初步报告，后又公开表示‘调查仍在进行、现阶段得出任何确切结论都为时尚早’，后者限定了前者效力。被排除说法缺少AAIB最终原因认定、未说明开关为何切换，也未点明哪名飞行员实施操作。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [
+   "doc_006#p3",
+   "doc_015#p6"
+  ],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 34
+  },
+  "intermediate_conclusion": "官方调查目前仅确认燃油开关切至CUT OFF导致断油这一直接机制，尚未正式认定是机组关闭还是波音燃油开关设计缺陷。",
+  "minority_opinion": "一方据初步报告与匿名消息主张系机组操作；另一方据2018年FAA提示、后续专项检查与诉讼主张怀疑设计/锁定缺陷。两者都未达到官方认定层级。",
+  "reopen_if": "若AAIB最终报告、正式原因认定、FAA/制造商安全指令或经核验的原始黑匣子/部件检验记录公开，应重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 官方调查认定AI171坠机系波音燃油开关设计缺陷所致",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "官方调查认定AI171坠机系波音燃油开关设计缺陷所致"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "现有最高等级且较新的官方材料只能确认：起飞后两台发动机燃油开关从“运行”切到“切断”，导致断油熄火；但AAIB明确表示调查未完成、现在下结论过早。故‘官方已认定机组所致’与‘官方已认定设计缺陷所致’均不成立。",
+  "why_rejected": "适用来源优先级：B所依赖多为2018年建议性公告、检查部署、专家/诉讼主张，低于AAIB正式报告与后续官方检查记录。被排除说法缺少任何AAIB正式认定或适航指令；相反，现有官方检查未发现该锁定机构问题。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 6
+  },
+  "intermediate_conclusion": "官方调查目前仅确认燃油开关切至CUT OFF导致断油这一直接机制，尚未正式认定是机组关闭还是波音燃油开关设计缺陷。",
+  "minority_opinion": "一方据初步报告与匿名消息主张系机组操作；另一方据2018年FAA提示、后续专项检查与诉讼主张怀疑设计/锁定缺陷。两者都未达到官方认定层级。",
+  "reopen_if": "若AAIB最终报告、正式原因认定、FAA/制造商安全指令或经核验的原始黑匣子/部件检验记录公开，应重新评估。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "11A座位靠近紧急出口提高了AI171幸存者的生还概率 ⟷ 11A座位靠近紧急出口生还概率提高纯属侥幸",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "11A座位靠近紧急出口提高了AI171幸存者的生还概率",
+    "key_evidence": [
+     "doc_005#p3",
+     "doc_002#p37",
+     "doc_030#p2",
+     "doc_045#p3",
+     "doc_004#p5",
+     "doc_028#p10"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "11A座位靠近紧急出口生还概率提高纯属侥幸",
+    "key_evidence": [
+     "doc_055#p15",
+     "doc_004#p3",
+     "doc_004#p8",
+     "doc_004#p6"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "公开证据只能确定幸存者坐11A，且该位紧邻舱门/紧急出口附近；但“因此提高生还概率”与“与座位无关、纯属侥幸”都主要来自专家或媒体分析，缺少本次事故的正式调查、实际逃生路径、出口是否可用、邻近座位乘客结局等客观记录，属于单方因果推断并存。",
+  "intermediate_conclusion": "可确定11A位置事实；就AI171个案而言，11A是否因靠近紧急出口而提高生还概率，或是否纯属侥幸，现阶段公开信息不足，不能选边。",
+  "minority_opinion": "A方依据是11A紧邻舱门/紧急出口，且有分析称可更快逃生、局部冲击较小；B方依据是专家称该级别坠毁中幸存与座位位置无关，可能与解体、落点屏蔽物、非着火区等偶然条件有关。",
+  "reopen_if": "若出现正式事故调查报告、黑匣子官方解读、机体重建、幸存者经何处脱离的程序记录，或对邻近座位乘客结局的系统分析，应重新评估。"
+ }
+]

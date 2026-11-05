@@ -1,0 +1,3059 @@
+{
+ "gold_root": "data/trs_test_data",
+ "run_root": "runs/trs-gpt54-thinking",
+ "matching": "段落键精确匹配（para_id 自带 doc 前缀时只用 para_id），不含语义匹配",
+ "stages": [
+  "①初筛未选中",
+  "②抽取丢弃",
+  "③标成none",
+  "③标到另一侧",
+  "③未标注",
+  "④标对未交",
+  "⑤交到另一侧",
+  "⑥命中"
+ ],
+ "dedup": {
+  "removed": 0,
+  "detail": []
+ },
+ "unresolved": [],
+ "topics_without_run": [],
+ "anomalies": {},
+ "totals": {
+  "support": {
+   "标准": 119,
+   "①初筛未选中": 44,
+   "②抽取丢弃": 20,
+   "③标成none": 0,
+   "③标到另一侧": 3,
+   "③未标注": 0,
+   "④标对未交": 27,
+   "⑤交到另一侧": 1,
+   "⑥命中": 24,
+   "附注：③标到另一侧中已交到另一侧": 3,
+   "累计": {
+    "标准": 119,
+    "过初筛": 75,
+    "进候选": 55,
+    "挑选员标对": 52,
+    "命中": 24
+   },
+   "命中率": 0.202
+  },
+  "conflict": {
+   "标准": 85,
+   "①初筛未选中": 27,
+   "②抽取丢弃": 9,
+   "③标成none": 0,
+   "③标到另一侧": 16,
+   "③未标注": 0,
+   "④标对未交": 6,
+   "⑤交到另一侧": 0,
+   "⑥命中": 27,
+   "附注：③标到另一侧中已交到另一侧": 4,
+   "累计": {
+    "标准": 85,
+    "过初筛": 58,
+    "进候选": 49,
+    "挑选员标对": 33,
+    "命中": 27
+   },
+   "命中率": 0.318
+  }
+ },
+ "topics": [
+  {
+   "topic": "宁波医疗事故争议",
+   "totals": {
+    "support": {
+     "标准": 22,
+     "①初筛未选中": 6,
+     "②抽取丢弃": 5,
+     "③标成none": 0,
+     "③标到另一侧": 0,
+     "③未标注": 0,
+     "④标对未交": 7,
+     "⑤交到另一侧": 0,
+     "⑥命中": 4,
+     "附注：③标到另一侧中已交到另一侧": 0,
+     "累计": {
+      "标准": 22,
+      "过初筛": 16,
+      "进候选": 11,
+      "挑选员标对": 11,
+      "命中": 4
+     },
+     "命中率": 0.182
+    },
+    "conflict": {
+     "标准": 18,
+     "①初筛未选中": 4,
+     "②抽取丢弃": 1,
+     "③标成none": 0,
+     "③标到另一侧": 6,
+     "③未标注": 0,
+     "④标对未交": 1,
+     "⑤交到另一侧": 0,
+     "⑥命中": 6,
+     "附注：③标到另一侧中已交到另一侧": 0,
+     "累计": {
+      "标准": 18,
+      "过初筛": 14,
+      "进候选": 13,
+      "挑选员标对": 7,
+      "命中": 6
+     },
+     "命中率": 0.333
+    }
+   },
+   "questions": [
+    {
+     "question_id": "q_001",
+     "support": {
+      "标准": 6,
+      "①初筛未选中": 1,
+      "②抽取丢弃": 1,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 2,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 6,
+       "过初筛": 5,
+       "进候选": 4,
+       "挑选员标对": 4,
+       "命中": 2
+      },
+      "命中率": 0.333
+     },
+     "conflict": {
+      "标准": 4,
+      "①初筛未选中": 0,
+      "②抽取丢弃": 1,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 3,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 4,
+       "过初筛": 4,
+       "进候选": 3,
+       "挑选员标对": 3,
+       "命中": 3
+      },
+      "命中率": 0.75
+     }
+    },
+    {
+     "question_id": "q_002",
+     "support": {
+      "标准": 8,
+      "①初筛未选中": 4,
+      "②抽取丢弃": 2,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 1,
+      "⑤交到另一侧": 0,
+      "⑥命中": 1,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 8,
+       "过初筛": 4,
+       "进候选": 2,
+       "挑选员标对": 2,
+       "命中": 1
+      },
+      "命中率": 0.125
+     },
+     "conflict": {
+      "标准": 10,
+      "①初筛未选中": 4,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 3,
+      "③未标注": 0,
+      "④标对未交": 1,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 10,
+       "过初筛": 6,
+       "进候选": 6,
+       "挑选员标对": 3,
+       "命中": 2
+      },
+      "命中率": 0.2
+     }
+    },
+    {
+     "question_id": "q_003",
+     "support": {
+      "标准": 8,
+      "①初筛未选中": 1,
+      "②抽取丢弃": 2,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 4,
+      "⑤交到另一侧": 0,
+      "⑥命中": 1,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 8,
+       "过初筛": 7,
+       "进候选": 5,
+       "挑选员标对": 5,
+       "命中": 1
+      },
+      "命中率": 0.125
+     },
+     "conflict": {
+      "标准": 4,
+      "①初筛未选中": 0,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 3,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 1,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 4,
+       "过初筛": 4,
+       "进候选": 4,
+       "挑选员标对": 1,
+       "命中": 1
+      },
+      "命中率": 0.25
+     }
+    }
+   ]
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "totals": {
+    "support": {
+     "标准": 29,
+     "①初筛未选中": 5,
+     "②抽取丢弃": 6,
+     "③标成none": 0,
+     "③标到另一侧": 0,
+     "③未标注": 0,
+     "④标对未交": 14,
+     "⑤交到另一侧": 0,
+     "⑥命中": 4,
+     "附注：③标到另一侧中已交到另一侧": 0,
+     "累计": {
+      "标准": 29,
+      "过初筛": 24,
+      "进候选": 18,
+      "挑选员标对": 18,
+      "命中": 4
+     },
+     "命中率": 0.138
+    },
+    "conflict": {
+     "标准": 13,
+     "①初筛未选中": 0,
+     "②抽取丢弃": 4,
+     "③标成none": 0,
+     "③标到另一侧": 1,
+     "③未标注": 0,
+     "④标对未交": 3,
+     "⑤交到另一侧": 0,
+     "⑥命中": 5,
+     "附注：③标到另一侧中已交到另一侧": 0,
+     "累计": {
+      "标准": 13,
+      "过初筛": 13,
+      "进候选": 9,
+      "挑选员标对": 8,
+      "命中": 5
+     },
+     "命中率": 0.385
+    }
+   },
+   "questions": [
+    {
+     "question_id": "q_001",
+     "support": {
+      "标准": 10,
+      "①初筛未选中": 3,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 5,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 10,
+       "过初筛": 7,
+       "进候选": 7,
+       "挑选员标对": 7,
+       "命中": 2
+      },
+      "命中率": 0.2
+     },
+     "conflict": {
+      "标准": 7,
+      "①初筛未选中": 0,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 1,
+      "③未标注": 0,
+      "④标对未交": 3,
+      "⑤交到另一侧": 0,
+      "⑥命中": 3,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 7,
+       "过初筛": 7,
+       "进候选": 7,
+       "挑选员标对": 6,
+       "命中": 3
+      },
+      "命中率": 0.429
+     }
+    },
+    {
+     "question_id": "q_002",
+     "support": {
+      "标准": 10,
+      "①初筛未选中": 1,
+      "②抽取丢弃": 5,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 3,
+      "⑤交到另一侧": 0,
+      "⑥命中": 1,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 10,
+       "过初筛": 9,
+       "进候选": 4,
+       "挑选员标对": 4,
+       "命中": 1
+      },
+      "命中率": 0.1
+     },
+     "conflict": {
+      "标准": 5,
+      "①初筛未选中": 0,
+      "②抽取丢弃": 3,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 5,
+       "过初筛": 5,
+       "进候选": 2,
+       "挑选员标对": 2,
+       "命中": 2
+      },
+      "命中率": 0.4
+     }
+    },
+    {
+     "question_id": "q_003",
+     "support": {
+      "标准": 9,
+      "①初筛未选中": 1,
+      "②抽取丢弃": 1,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 6,
+      "⑤交到另一侧": 0,
+      "⑥命中": 1,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 9,
+       "过初筛": 8,
+       "进候选": 7,
+       "挑选员标对": 7,
+       "命中": 1
+      },
+      "命中率": 0.111
+     },
+     "conflict": {
+      "标准": 1,
+      "①初筛未选中": 0,
+      "②抽取丢弃": 1,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 0,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 1,
+       "过初筛": 1,
+       "进候选": 0,
+       "挑选员标对": 0,
+       "命中": 0
+      },
+      "命中率": 0.0
+     }
+    }
+   ]
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "totals": {
+    "support": {
+     "标准": 30,
+     "①初筛未选中": 10,
+     "②抽取丢弃": 7,
+     "③标成none": 0,
+     "③标到另一侧": 1,
+     "③未标注": 0,
+     "④标对未交": 3,
+     "⑤交到另一侧": 0,
+     "⑥命中": 9,
+     "附注：③标到另一侧中已交到另一侧": 1,
+     "累计": {
+      "标准": 30,
+      "过初筛": 20,
+      "进候选": 13,
+      "挑选员标对": 12,
+      "命中": 9
+     },
+     "命中率": 0.3
+    },
+    "conflict": {
+     "标准": 25,
+     "①初筛未选中": 9,
+     "②抽取丢弃": 3,
+     "③标成none": 0,
+     "③标到另一侧": 3,
+     "③未标注": 0,
+     "④标对未交": 2,
+     "⑤交到另一侧": 0,
+     "⑥命中": 8,
+     "附注：③标到另一侧中已交到另一侧": 1,
+     "累计": {
+      "标准": 25,
+      "过初筛": 16,
+      "进候选": 13,
+      "挑选员标对": 10,
+      "命中": 8
+     },
+     "命中率": 0.32
+    }
+   },
+   "questions": [
+    {
+     "question_id": "q_001",
+     "support": {
+      "标准": 10,
+      "①初筛未选中": 3,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 1,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 6,
+      "附注：③标到另一侧中已交到另一侧": 1,
+      "累计": {
+       "标准": 10,
+       "过初筛": 7,
+       "进候选": 7,
+       "挑选员标对": 6,
+       "命中": 6
+      },
+      "命中率": 0.6
+     },
+     "conflict": {
+      "标准": 8,
+      "①初筛未选中": 4,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 1,
+      "③未标注": 0,
+      "④标对未交": 2,
+      "⑤交到另一侧": 0,
+      "⑥命中": 1,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 8,
+       "过初筛": 4,
+       "进候选": 4,
+       "挑选员标对": 3,
+       "命中": 1
+      },
+      "命中率": 0.125
+     }
+    },
+    {
+     "question_id": "q_002",
+     "support": {
+      "标准": 10,
+      "①初筛未选中": 4,
+      "②抽取丢弃": 3,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 1,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 10,
+       "过初筛": 6,
+       "进候选": 3,
+       "挑选员标对": 3,
+       "命中": 2
+      },
+      "命中率": 0.2
+     },
+     "conflict": {
+      "标准": 10,
+      "①初筛未选中": 4,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 2,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 4,
+      "附注：③标到另一侧中已交到另一侧": 1,
+      "累计": {
+       "标准": 10,
+       "过初筛": 6,
+       "进候选": 6,
+       "挑选员标对": 4,
+       "命中": 4
+      },
+      "命中率": 0.4
+     }
+    },
+    {
+     "question_id": "q_003",
+     "support": {
+      "标准": 10,
+      "①初筛未选中": 3,
+      "②抽取丢弃": 4,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 2,
+      "⑤交到另一侧": 0,
+      "⑥命中": 1,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 10,
+       "过初筛": 7,
+       "进候选": 3,
+       "挑选员标对": 3,
+       "命中": 1
+      },
+      "命中率": 0.1
+     },
+     "conflict": {
+      "标准": 7,
+      "①初筛未选中": 1,
+      "②抽取丢弃": 3,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 3,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 7,
+       "过初筛": 6,
+       "进候选": 3,
+       "挑选员标对": 3,
+       "命中": 3
+      },
+      "命中率": 0.429
+     }
+    }
+   ]
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "totals": {
+    "support": {
+     "标准": 38,
+     "①初筛未选中": 23,
+     "②抽取丢弃": 2,
+     "③标成none": 0,
+     "③标到另一侧": 2,
+     "③未标注": 0,
+     "④标对未交": 3,
+     "⑤交到另一侧": 1,
+     "⑥命中": 7,
+     "附注：③标到另一侧中已交到另一侧": 2,
+     "累计": {
+      "标准": 38,
+      "过初筛": 15,
+      "进候选": 13,
+      "挑选员标对": 11,
+      "命中": 7
+     },
+     "命中率": 0.184
+    },
+    "conflict": {
+     "标准": 29,
+     "①初筛未选中": 14,
+     "②抽取丢弃": 1,
+     "③标成none": 0,
+     "③标到另一侧": 6,
+     "③未标注": 0,
+     "④标对未交": 0,
+     "⑤交到另一侧": 0,
+     "⑥命中": 8,
+     "附注：③标到另一侧中已交到另一侧": 3,
+     "累计": {
+      "标准": 29,
+      "过初筛": 15,
+      "进候选": 14,
+      "挑选员标对": 8,
+      "命中": 8
+     },
+     "命中率": 0.276
+    }
+   },
+   "questions": [
+    {
+     "question_id": "q_001",
+     "support": {
+      "标准": 10,
+      "①初筛未选中": 7,
+      "②抽取丢弃": 1,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 10,
+       "过初筛": 3,
+       "进候选": 2,
+       "挑选员标对": 2,
+       "命中": 2
+      },
+      "命中率": 0.2
+     },
+     "conflict": {
+      "标准": 3,
+      "①初筛未选中": 0,
+      "②抽取丢弃": 1,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 3,
+       "过初筛": 3,
+       "进候选": 2,
+       "挑选员标对": 2,
+       "命中": 2
+      },
+      "命中率": 0.667
+     }
+    },
+    {
+     "question_id": "q_002",
+     "support": {
+      "标准": 10,
+      "①初筛未选中": 5,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 1,
+      "③未标注": 0,
+      "④标对未交": 2,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 1,
+      "累计": {
+       "标准": 10,
+       "过初筛": 5,
+       "进候选": 5,
+       "挑选员标对": 4,
+       "命中": 2
+      },
+      "命中率": 0.2
+     },
+     "conflict": {
+      "标准": 10,
+      "①初筛未选中": 6,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 1,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 3,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 10,
+       "过初筛": 4,
+       "进候选": 4,
+       "挑选员标对": 3,
+       "命中": 3
+      },
+      "命中率": 0.3
+     }
+    },
+    {
+     "question_id": "q_003",
+     "support": {
+      "标准": 10,
+      "①初筛未选中": 6,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 1,
+      "③未标注": 0,
+      "④标对未交": 1,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 1,
+      "累计": {
+       "标准": 10,
+       "过初筛": 4,
+       "进候选": 4,
+       "挑选员标对": 3,
+       "命中": 2
+      },
+      "命中率": 0.2
+     },
+     "conflict": {
+      "标准": 6,
+      "①初筛未选中": 3,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 1,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 2,
+      "附注：③标到另一侧中已交到另一侧": 1,
+      "累计": {
+       "标准": 6,
+       "过初筛": 3,
+       "进候选": 3,
+       "挑选员标对": 2,
+       "命中": 2
+      },
+      "命中率": 0.333
+     }
+    },
+    {
+     "question_id": "q_004",
+     "support": {
+      "标准": 8,
+      "①初筛未选中": 5,
+      "②抽取丢弃": 1,
+      "③标成none": 0,
+      "③标到另一侧": 0,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 1,
+      "⑥命中": 1,
+      "附注：③标到另一侧中已交到另一侧": 0,
+      "累计": {
+       "标准": 8,
+       "过初筛": 3,
+       "进候选": 2,
+       "挑选员标对": 2,
+       "命中": 1
+      },
+      "命中率": 0.125
+     },
+     "conflict": {
+      "标准": 10,
+      "①初筛未选中": 5,
+      "②抽取丢弃": 0,
+      "③标成none": 0,
+      "③标到另一侧": 4,
+      "③未标注": 0,
+      "④标对未交": 0,
+      "⑤交到另一侧": 0,
+      "⑥命中": 1,
+      "附注：③标到另一侧中已交到另一侧": 2,
+      "累计": {
+       "标准": 10,
+       "过初筛": 5,
+       "进候选": 5,
+       "挑选员标对": 1,
+       "命中": 1
+      },
+      "命中率": 0.1
+     }
+    }
+   ]
+  }
+ ],
+ "items": [
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_001#p8",
+   "fact_ids": [
+    "fact_002"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_006#p8",
+   "fact_ids": [
+    "fact_005"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_019#p8",
+   "fact_ids": [
+    "fact_013"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_042#p2",
+   "fact_ids": [
+    "fact_025"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_046#p17",
+   "fact_ids": [
+    "fact_028"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_046#p16",
+   "fact_ids": [
+    "fact_027"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_013#p4",
+   "fact_ids": [
+    "fact_011"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_041#p2",
+   "fact_ids": [
+    "fact_024"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_054#p3",
+   "fact_ids": [
+    "fact_040"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_058#p5",
+   "fact_ids": [
+    "fact_041"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_001#p4",
+   "fact_ids": [
+    "fact_042"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_009#p7",
+   "fact_ids": [
+    "fact_046"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_009#p8",
+   "fact_ids": [
+    "fact_047"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_024#p3",
+   "fact_ids": [
+    "fact_056"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_036#p3",
+   "fact_ids": [
+    "fact_063"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_036#p4",
+   "fact_ids": [
+    "fact_064"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_045#p4",
+   "fact_ids": [
+    "fact_078"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_046#p12",
+   "fact_ids": [
+    "fact_080"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_009#p7",
+   "fact_ids": [
+    "fact_046"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_009#p8",
+   "fact_ids": [
+    "fact_047"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_036#p4",
+   "fact_ids": [
+    "fact_064"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_036#p2",
+   "fact_ids": [
+    "fact_062"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_050#p3",
+   "fact_ids": [
+    "fact_085"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_050#p2",
+   "fact_ids": [
+    "fact_084"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_053#p3",
+   "fact_ids": [
+    "fact_095"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_056#p8",
+   "fact_ids": [
+    "fact_106"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_055#p4",
+   "fact_ids": [
+    "fact_100"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_004#p4",
+   "fact_ids": [
+    "fact_043"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_001#p5",
+   "fact_ids": [
+    "fact_115"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_001#p6",
+   "fact_ids": [
+    "fact_116"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_001#p7",
+   "fact_ids": [
+    "fact_117"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_011#p6",
+   "fact_ids": [
+    "fact_128"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_024#p4",
+   "fact_ids": [
+    "fact_136"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_024#p5",
+   "fact_ids": [
+    "fact_137"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_044#p4",
+   "fact_ids": [
+    "fact_153"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_046#p13",
+   "fact_ids": [
+    "fact_157"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_013#p4",
+   "fact_ids": [
+    "fact_132"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_036#p4",
+   "fact_ids": [
+    "fact_140"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_050#p3",
+   "fact_ids": [
+    "fact_161"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "宁波医疗事故争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_055#p3",
+   "fact_ids": [
+    "fact_174"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_003#p1",
+   "fact_ids": [
+    "fact_001"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_010#p2",
+   "fact_ids": [
+    "fact_015"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_015#p1",
+   "fact_ids": [
+    "fact_018"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_018#p1",
+   "fact_ids": [
+    "fact_021"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_028#p2",
+   "fact_ids": [
+    "fact_026"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_041#p7",
+   "fact_ids": [
+    "fact_037"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_046#p2",
+   "fact_ids": [
+    "fact_038"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_048#p1",
+   "fact_ids": [
+    "fact_039"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_060#p1",
+   "fact_ids": [
+    "fact_044"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_066#p1",
+   "fact_ids": [
+    "fact_049"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_021#p2",
+   "fact_ids": [
+    "fact_022"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_030#p1",
+   "fact_ids": [
+    "fact_027"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_036#p2",
+   "fact_ids": [
+    "fact_029"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_040#p1",
+   "fact_ids": [
+    "fact_033"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "both"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_058#p2",
+   "fact_ids": [
+    "fact_043"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_061#p11",
+   "fact_ids": [
+    "fact_045"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "both"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_061#p5",
+   "fact_ids": [
+    "fact_046"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_001#p2",
+   "fact_ids": [
+    "fact_054"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_021#p2",
+   "fact_ids": [
+    "fact_067"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_034#p1",
+   "fact_ids": [
+    "fact_075"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_039#p3",
+   "fact_ids": [
+    "fact_079"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_040#p39",
+   "fact_ids": [
+    "fact_084"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_046#p2",
+   "fact_ids": [
+    "fact_089"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_039#p7",
+   "fact_ids": [
+    "fact_080"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_058#p2",
+   "fact_ids": [
+    "fact_097"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_058#p3",
+   "fact_ids": [
+    "fact_098"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_072#p1",
+   "fact_ids": [
+    "fact_111"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_017#p1",
+   "fact_ids": [
+    "fact_065"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_039#p7",
+   "fact_ids": [
+    "fact_080"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_058#p3",
+   "fact_ids": [
+    "fact_098"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_061#p10",
+   "fact_ids": [
+    "fact_101"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_004#p12",
+   "fact_ids": [
+    "fact_057"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "both"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p4",
+   "fact_ids": [
+    "fact_124"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_007#p10",
+   "fact_ids": [
+    "fact_127"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p5",
+   "fact_ids": [
+    "fact_125"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_040#p7",
+   "fact_ids": [
+    "fact_136"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_049#p4",
+   "fact_ids": [
+    "fact_140"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p2",
+   "fact_ids": [
+    "fact_122"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p3",
+   "fact_ids": [
+    "fact_123"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_040#p8",
+   "fact_ids": [
+    "fact_137"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_064#p2",
+   "fact_ids": [
+    "fact_144"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "山西留神峪煤矿爆炸事故",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_054#p5",
+   "fact_ids": [
+    "fact_143"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_002#p4",
+   "fact_ids": [
+    "fact_004"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_002#p7",
+   "fact_ids": [
+    "fact_007"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_005#p6",
+   "fact_ids": [
+    "fact_019"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_002#p5",
+   "fact_ids": [
+    "fact_005"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_005#p1",
+   "fact_ids": [
+    "fact_015"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_009#p2",
+   "fact_ids": [
+    "fact_038"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_006#p1",
+   "fact_ids": [
+    "fact_023"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_002#p1",
+   "fact_ids": [
+    "fact_001"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_008#p11",
+   "fact_ids": [
+    "fact_032"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_005#p7",
+   "fact_ids": [
+    "fact_020"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_006#p1",
+   "fact_ids": [
+    "fact_023"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_004#p1",
+   "fact_ids": [
+    "fact_009"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_032#p5",
+   "fact_ids": [
+    "fact_102"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_035#p5",
+   "fact_ids": [
+    "fact_107"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_035#p2",
+   "fact_ids": [
+    "fact_104"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_040#p10",
+   "fact_ids": [
+    "fact_110"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_048#p3",
+   "fact_ids": [
+    "fact_127"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_048#p7",
+   "fact_ids": [
+    "fact_130"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "both"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_002#p2",
+   "fact_ids": [
+    "fact_153"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_002#p3",
+   "fact_ids": [
+    "fact_154"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_002#p4",
+   "fact_ids": [
+    "fact_155"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_002#p5",
+   "fact_ids": [
+    "fact_156"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_002#p6",
+   "fact_ids": [
+    "fact_157"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_005#p3",
+   "fact_ids": [
+    "fact_169"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_005#p4",
+   "fact_ids": [
+    "fact_170"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_005#p7",
+   "fact_ids": [
+    "fact_172"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_006#p3",
+   "fact_ids": [
+    "fact_175"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_006#p7",
+   "fact_ids": [
+    "fact_177"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_002#p4",
+   "fact_ids": [
+    "fact_155"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_009#p2",
+   "fact_ids": [
+    "fact_186"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_004#p16",
+   "fact_ids": [
+    "fact_161"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_004#p4",
+   "fact_ids": [
+    "fact_164"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "both"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_004#p8",
+   "fact_ids": [
+    "fact_167"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_004#p7",
+   "fact_ids": [
+    "fact_166"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_013#p7",
+   "fact_ids": [
+    "fact_193"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_013#p8",
+   "fact_ids": [
+    "fact_194"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_030#p3",
+   "fact_ids": [
+    "fact_231"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_030#p21",
+   "fact_ids": [
+    "fact_230"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_002#p4",
+   "fact_ids": [
+    "fact_287"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_002#p1",
+   "fact_ids": [
+    "fact_286"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_002#p7",
+   "fact_ids": [
+    "fact_288"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p1",
+   "fact_ids": [
+    "fact_292"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p6",
+   "fact_ids": [
+    "fact_293"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_008#p5",
+   "fact_ids": [
+    "fact_300"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_004#p15",
+   "fact_ids": [
+    "fact_290"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_019#p1",
+   "fact_ids": [
+    "fact_312"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_011#p7",
+   "fact_ids": [
+    "fact_304"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_013#p1",
+   "fact_ids": [
+    "fact_306"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_004#p1",
+   "fact_ids": [
+    "fact_289"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_010#p1",
+   "fact_ids": [
+    "fact_303"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_020#p1",
+   "fact_ids": [
+    "fact_313"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_028#p1",
+   "fact_ids": [
+    "fact_326"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_030#p1",
+   "fact_ids": [
+    "fact_328"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_030#p3",
+   "fact_ids": [
+    "fact_330"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "韩杰医疗事故案",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_035#p1",
+   "fact_ids": [
+    "fact_333"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_007#p6",
+   "fact_ids": [
+    "fact_002"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_010#p8",
+   "fact_ids": [
+    "fact_007"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_020#p6",
+   "fact_ids": [
+    "fact_014"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_031#p6",
+   "fact_ids": [
+    "fact_022"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_031#p7",
+   "fact_ids": [
+    "fact_023"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_036#p4",
+   "fact_ids": [
+    "fact_029"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_036#p7",
+   "fact_ids": [
+    "fact_031"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_037#p10",
+   "fact_ids": [
+    "fact_032"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_032#p7",
+   "fact_ids": [
+    "fact_025"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "support",
+   "para_id": "doc_033#p10",
+   "fact_ids": [
+    "fact_026"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_009#p2",
+   "fact_ids": [
+    "fact_004"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_031#p2",
+   "fact_ids": [
+    "fact_021"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_001",
+   "side": "conflict",
+   "para_id": "doc_054#p1",
+   "fact_ids": [
+    "fact_042"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_005#p3",
+   "fact_ids": [
+    "fact_046"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_007#p7",
+   "fact_ids": [
+    "fact_055"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_006#p6",
+   "fact_ids": [
+    "fact_049"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_006#p7",
+   "fact_ids": [
+    "fact_050"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_007#p5",
+   "fact_ids": [
+    "fact_054"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_031#p6",
+   "fact_ids": [
+    "fact_082"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_029#p4",
+   "fact_ids": [
+    "fact_077"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_037#p10",
+   "fact_ids": [
+    "fact_088"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_037#p2",
+   "fact_ids": [
+    "fact_090"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "support",
+   "para_id": "doc_045#p6",
+   "fact_ids": [
+    "fact_107"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_005#p3",
+   "fact_ids": [
+    "fact_046"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_009#p8",
+   "fact_ids": [
+    "fact_057"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_006#p6",
+   "fact_ids": [
+    "fact_049"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_006#p3",
+   "fact_ids": [
+    "fact_048"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_007#p3",
+   "fact_ids": [
+    "fact_052"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_007#p5",
+   "fact_ids": [
+    "fact_054"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_010#p6",
+   "fact_ids": [
+    "fact_062"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_013#p4",
+   "fact_ids": [
+    "fact_066"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_017#p3",
+   "fact_ids": [
+    "fact_068"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_002",
+   "side": "conflict",
+   "para_id": "doc_033#p6",
+   "fact_ids": [
+    "fact_086"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p4",
+   "fact_ids": [
+    "fact_122"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p5",
+   "fact_ids": [
+    "fact_123"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p2",
+   "fact_ids": [
+    "fact_120"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_005#p6",
+   "fact_ids": [
+    "fact_124"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_006#p6",
+   "fact_ids": [
+    "fact_129"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_007#p3",
+   "fact_ids": [
+    "fact_134"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_018#p5",
+   "fact_ids": [
+    "fact_162"
+   ],
+   "stage": "④标对未交",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_017#p5",
+   "fact_ids": [
+    "fact_158"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_018#p3",
+   "fact_ids": [
+    "fact_160"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "support",
+   "para_id": "doc_018#p4",
+   "fact_ids": [
+    "fact_161"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_012#p3",
+   "fact_ids": [
+    "fact_145"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_017#p4",
+   "fact_ids": [
+    "fact_157"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_024#p4",
+   "fact_ids": [
+    "fact_172"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_048#p5",
+   "fact_ids": [
+    "fact_222"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_052#p6",
+   "fact_ids": [
+    "fact_233"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "conflict"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_003",
+   "side": "conflict",
+   "para_id": "doc_006#p3",
+   "fact_ids": [
+    "fact_127"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "support",
+   "para_id": "doc_010#p8",
+   "fact_ids": [
+    "fact_243"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "support",
+   "para_id": "doc_032#p3",
+   "fact_ids": [
+    "fact_262"
+   ],
+   "stage": "⑤交到另一侧",
+   "selector_label": "both"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "support",
+   "para_id": "doc_037#p2",
+   "fact_ids": [
+    "fact_268"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "support",
+   "para_id": "doc_041#p7",
+   "fact_ids": [
+    "fact_276"
+   ],
+   "stage": "②抽取丢弃",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "support",
+   "para_id": "doc_049#p4",
+   "fact_ids": [
+    "fact_282"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "support",
+   "para_id": "doc_048#p4",
+   "fact_ids": [
+    "fact_279"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "support",
+   "para_id": "doc_054#p3",
+   "fact_ids": [
+    "fact_290"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "support",
+   "para_id": "doc_049#p2",
+   "fact_ids": [
+    "fact_281"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_009#p9",
+   "fact_ids": [
+    "fact_239"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_010#p4",
+   "fact_ids": [
+    "fact_240"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_010#p5",
+   "fact_ids": [
+    "fact_241"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_013#p11",
+   "fact_ids": [
+    "fact_245"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_013#p4",
+   "fact_ids": [
+    "fact_247"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_017#p4",
+   "fact_ids": [
+    "fact_250"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_031#p4",
+   "fact_ids": [
+    "fact_260"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_032#p4",
+   "fact_ids": [
+    "fact_263"
+   ],
+   "stage": "①初筛未选中",
+   "selector_label": null
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_032#p3",
+   "fact_ids": [
+    "fact_262"
+   ],
+   "stage": "⑥命中",
+   "selector_label": "both"
+  },
+  {
+   "topic": "黄天鹅鸡蛋角黄素争议",
+   "question_id": "q_004",
+   "side": "conflict",
+   "para_id": "doc_032#p6",
+   "fact_ids": [
+    "fact_264"
+   ],
+   "stage": "③标到另一侧",
+   "selector_label": "support"
+  }
+ ]
+}

@@ -242,9 +242,11 @@ class LLM:
             try:
                 # 流式接收：思考模型单次请求可能超过 5 分钟，非流式长连接会被网络中间层切断
                 _rate_wait(self.base_url, self.rpm)
+                is_oai_reasoning = self.model.startswith(("gpt-5", "o1", "o3", "o4"))
+                token_kw = {"max_completion_tokens": max_tokens} if is_oai_reasoning else {"max_tokens": max_tokens}
                 kwargs = dict(
                     model=self.model,
-                    max_tokens=max_tokens,
+                    **token_kw,
                     extra_body=self.extra_body or None,
                     stream=True,
                     stream_options={"include_usage": True},
@@ -254,7 +256,7 @@ class LLM:
                     ],
                 )
                 # 新一代模型（如 Claude 5 系、GPT-5 系）不再接受 temperature，报错后自动去掉并记住
-                if not self._omit_temperature:
+                if not self._omit_temperature and not is_oai_reasoning:
                     kwargs["temperature"] = self.temperature
                 stream = self.client.chat.completions.create(**kwargs)
                 parts, finish, pt, ct = [], None, 0, 0

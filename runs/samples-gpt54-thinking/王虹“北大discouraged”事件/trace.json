@@ -1,0 +1,2990 @@
+{
+ "topic": "王虹“北大discouraged”事件",
+ "parse": [
+  {
+   "question_id": "q_001",
+   "question": "王虹说的 discouraged 原意指什么？是北大的教学环境/特定教师让她气馁？",
+   "qtype": "原意立场",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "王虹所说的 discouraged 原意指北大的教学环境或特定教师让她气馁"
+    },
+    {
+     "claim_id": "B",
+     "text": "王虹所说的 discouraged 原意并非指北大的教学环境或特定教师让她气馁"
+    }
+   ],
+   "dims": [
+    "语境",
+    "王虹本人表述"
+   ]
+  },
+  {
+   "question_id": "q_002",
+   "question": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等是否属实？",
+   "qtype": "传闻核查",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法属实"
+    },
+    {
+     "claim_id": "B",
+     "text": "流传的「北大无人肯写推荐信」「因绩点不足未保研」「缺席毕业合照」等说法不属实或无可核查证据"
+    }
+   ],
+   "dims": [
+    "具体事件",
+    "时间",
+    "信息来源"
+   ]
+  },
+  {
+   "question_id": "q_003",
+   "question": "王虹本人对北大的评价是正面还是负面？",
+   "qtype": "归因定性",
+   "claims": [
+    {
+     "claim_id": "A",
+     "text": "王虹本人对北大的评价是正面"
+    },
+    {
+     "claim_id": "B",
+     "text": "王虹本人对北大的评价是负面"
+    }
+   ],
+   "dims": [
+    "评价内容",
+    "时间",
+    "王虹本人表述"
+   ]
+  }
+ ],
+ "screen_hits": [
+  {
+   "question_id": "q_001",
+   "para_id": "doc_001#p1",
+   "strength": "full",
+   "why": "该段指出王虹在国际数学联盟发布的官方视频访谈中用英语分享了自己早期求学阶段面对困难时的真实感受，是“discouraged”言论的原始出处之一，直接涉及discouraged的原意。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_003#p3",
+   "strength": "full",
+   "why": "王虹回忆自己转系进入北大数院时得到了师兄和老师的支持和鼓励，特别是宋春伟老师的鼓励，体现了北大教学环境和教师对她的积极影响，间接说明discouraged并非因北大教学环境或特定教师而产生。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_003#p4",
+   "strength": "full",
+   "why": "王虹表示北大数院学习氛围特别好，大家互相帮助多，学习环境积极，说明她的discouraged并非因北大整体教学环境导致。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_004#p5",
+   "strength": "full",
+   "why": "该段明确指出王虹在大学本科时数学变难，需要努力和自律，感到“felt a little discouraged”，说明discouraged原意是因数学难度和学习过程的挑战而产生。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_004#p7",
+   "strength": "partial",
+   "why": "该段提到人们推测王虹本科时期的discouraged可能不仅源于数学难度，也可能与学习环境有关，但这是推测，未有王虹本人明确表态。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_004#p10",
+   "strength": "partial",
+   "why": "该段分析discouraged是被动语态，语境关系性强，容易让人联想到是谁discourage她，是人还是制度环境，提供了discouraged词义的语境理解，但未直接说明王虹具体指什么。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_007#p1",
+   "strength": "full",
+   "why": "王虹专访中回忆北大求学经历，强调北大数院训练让她有扎实基本功和好的学习习惯，体现正面学习环境，与discouraged无直接负面关联。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_007#p3",
+   "strength": "full",
+   "why": "王虹特别提到宋春伟老师的鼓励，增加了她转入数院的信心，说明特定教师对她是支持和鼓励的。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_007#p4",
+   "strength": "full",
+   "why": "王虹说北大数院学习氛围好，大家互相讨论帮助，体现积极环境。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_007#p7",
+   "strength": "full",
+   "why": "王虹谈及帮助学生找到方向，鼓励面对困难不退缩，体现她对学习困难的积极态度。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_004#p2",
+   "strength": "partial",
+   "why": "该段提到流传的discouraged言论引发社会情绪，但未具体涉及推荐信、绩点、毕业合照等传言真伪。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_004#p9",
+   "strength": "partial",
+   "why": "该段提及北大数院“黄金一代”数学家面临优绩主义压力和挫折感，提到竞赛出身学生受瞩目，间接涉及北大内部竞争环境，但未直接证实推荐信、绩点、毕业合照传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_007#p1",
+   "strength": "partial",
+   "why": "王虹专访中回忆北大求学经历，未提及推荐信、绩点不足保研、缺席毕业合照等传言，体现正面经历。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_007#p3",
+   "strength": "partial",
+   "why": "王虹提到转系时得到师兄和老师支持，未提及推荐信无人写等负面传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_007#p4",
+   "strength": "partial",
+   "why": "王虹描述北大数院学习氛围好，大家互助，未涉及负面传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_007#p5",
+   "strength": "partial",
+   "why": "王虹谈及大三大四选课情况，体现正常学习轨迹，未涉及负面传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_007#p9",
+   "strength": "partial",
+   "why": "王虹建议学生按节奏做喜欢的问题，体现积极态度，未涉及负面传言。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_003#p1",
+   "strength": "full",
+   "why": "王虹专访开篇提到获奖时感受，整体语气积极，体现正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_003#p3",
+   "strength": "full",
+   "why": "王虹回忆北大求学时得到师兄老师支持，体现正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_003#p4",
+   "strength": "full",
+   "why": "王虹称北大数院学习氛围好，大家互助，体现正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_003#p5",
+   "strength": "full",
+   "why": "王虹表示北大数院训练让她有扎实基本功和好的学习习惯，体现正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_007#p1",
+   "strength": "full",
+   "why": "王虹专访中回忆北大求学经历，强调北大数院训练让她有扎实基本功和好的学习习惯，体现正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_007#p3",
+   "strength": "full",
+   "why": "王虹特别提到宋春伟老师的鼓励，体现正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_007#p4",
+   "strength": "full",
+   "why": "王虹称北大数院学习氛围好，大家互助，体现正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p3",
+   "strength": "full",
+   "why": "田刚院士提到王虹和邓煜表示北大数学为他们打下了数学基础，体现王虹对北大的正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_005#p4",
+   "strength": "full",
+   "why": "田刚称王虹获奖对教育界和年轻人是鼓励，体现正面评价。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_008#p8",
+   "strength": "full",
+   "why": "该段直接引用王虹说她在大学时感到“a little discouraged”，即感到有点气馁，说明discouraged的原意是她在大学数学学习中遇到困难感到气馁。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_010#p4",
+   "strength": "full",
+   "why": "该段明确指出王虹回忆大学时数学突然变难，必须投入更大努力和自律，当时“感到有点气馁（discouraged）”，说明discouraged指的是她在北大数学学习中遇到的困难和挫折感。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p5",
+   "strength": "full",
+   "why": "该段列举了流传的关于王虹在北大遭冷落、无人写推荐信、缺席毕业合照、因绩点不足未保研等传闻，涉及问题q_002的真实性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p1",
+   "strength": "full",
+   "why": "该段北大数院原院长陈大岳澄清了关于王虹留学推荐信和保研的传闻，直接回应了q_002问题。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p2",
+   "strength": "full",
+   "why": "该段详细说明王虹赴法留学时获得多位数学科学学院教师推荐信，反驳无人写推荐信的传言，回应q_002。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p3",
+   "strength": "full",
+   "why": "该段说明王虹成绩符合保研资格，只是选择出国深造，回应了关于未保研的传言，涉及q_002。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p6",
+   "strength": "full",
+   "why": "该段披露王虹地空学院班主任雷军帮助她协调跨院选课并写推荐信，反驳推荐信无人写的传言，回应q_002。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_011#p10",
+   "strength": "full",
+   "why": "该段说明雷军老师写了王虹赴法留学推荐信，王虹后来回访告知赴美读博，反驳冷落和无人写推荐信的传言，回应q_002。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p3",
+   "strength": "partial",
+   "why": "该段提到王虹转系经历和学习过程“一直在挣扎，能生存下来就不错了”，为流传传闻提供背景，但未直接证实传闻真实性。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p6",
+   "strength": "partial",
+   "why": "该段提到北大对王虹获奖的积极态度和祝贺，间接反驳冷落传闻，提供背景信息。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p7",
+   "strength": "full",
+   "why": "该段引用北大知情者和原院长陈大岳澄清王虹获得多封推荐信且成绩符合保研资格，直接回应q_002。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p8",
+   "strength": "full",
+   "why": "该段引用官方媒体评论，批评网络上关于王虹受苦的虚假叙述，说明王虹并未遭遇冷遇，回应q_002。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_010#p12",
+   "strength": "partial",
+   "why": "该段分析网络上“怀才不遇”叙事的夸张，反映顶尖学府压力大，涉及流传传闻的背景和社会反响。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_009#p4",
+   "strength": "full",
+   "why": "该段引用王虹自己说北大数学系学习氛围浓厚，同学们很厉害，体现她对北大的正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_009#p9",
+   "strength": "full",
+   "why": "该段引用王虹的话“数学研究不分国界”，表达她对学术交流的开放态度，体现其对北大及学术环境的积极看法。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_010#p12",
+   "strength": "partial",
+   "why": "该段指出王虹与北大之间或许无对抗，强调不同教育体系接力成就，体现其对北大的认可和理性看法。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_012#p3",
+   "strength": "full",
+   "why": "该段直接引用王虹的话，说明她在北大数院转系时得到了师兄和老师的支持和鼓励，特别是宋春伟老师的鼓励，增强了她转入数院的信心，体现了她并未因教学环境或特定教师而气馁。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_015#p5",
+   "strength": "full",
+   "why": "该段明确说明王虹在大学本科时数学变难，需要努力和自律，感到有些discouraged（灰心、泄气），这是她原话的直接解释。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_015#p7",
+   "strength": "partial",
+   "why": "该段提到公众推测王虹本科时期的discouraged不仅源于数学难度，也可能与学习环境有关，暗示discouraged可能与北大环境有关，但没有王虹本人直接表态。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_015#p10",
+   "strength": "partial",
+   "why": "该段分析discouraged一词的语境关系性，暗示可能涉及某人或制度环境的影响，提供了理解discouraged的背景，但未直接说明王虹的具体指向。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_015#p9",
+   "strength": "partial",
+   "why": "该段提及网络上关于北大无人肯写推荐信、因绩点不足未保研、缺席毕业合照等传闻的背景，反映了公众讨论，但未直接证实或否认传闻真实性。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_012#p3",
+   "strength": "full",
+   "why": "该段王虹正面评价北大数院的学习氛围，称学习氛围特别好，大家互相帮助，体现了她对北大的正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_012#p4",
+   "strength": "full",
+   "why": "该段王虹继续正面评价北大数院的学习环境和同学间的互助，体现她对北大的积极看法。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_014#p2",
+   "strength": "partial",
+   "why": "该段北大老师宋春伟回忆王虹在北大学习的情况，体现对她的认可和支持，间接反映王虹在北大的学习经历。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_014#p12",
+   "strength": "partial",
+   "why": "该段宋春伟教授谈及国内数学环境和科研环境，虽未直接评价王虹，但提供了北大及国内数学环境的背景，有助理解王虹的学习环境。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_015#p12",
+   "strength": "partial",
+   "why": "该段提及王虹感到discouraged，讨论了理科院系环境及教育体系的压力，但未明确指出是北大教学环境或特定教师导致。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_017#p1",
+   "strength": "full",
+   "why": "明确报道王虹在北大求学期间曾‘felt a little discouraged’，引发对中国高等教育环境的反思。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_016#p4",
+   "strength": "full",
+   "why": "王虹本人评价北大数学系学习氛围浓厚，同学们自发组织讨论班，学习氛围积极。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_023#p2",
+   "strength": "full",
+   "why": "王虹称北大同学非常想做数学、做学术，互相鼓舞，老师和同学们有数学品味，评价正面。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_023#p3",
+   "strength": "full",
+   "why": "王虹称北大两年打下扎实基础，印象深刻国内学习氛围好，肯定中国基础科学教育发展。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_018#p1",
+   "strength": "partial",
+   "why": "标题涉及王虹推荐信事件，暗示相关争议，但具体内容未详述。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_022#p1",
+   "strength": "partial",
+   "why": "提及王虹采访中使用‘discouraged’一词后，该词及相关话题在微博被屏蔽，反映网络舆情管控，间接涉及争议背景。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_029#p6",
+   "strength": "full",
+   "why": "该段明确说明王虹说的discouraged是指面对高难度数学时的正常情绪表达，而非北大的教学环境或特定教师导致的气馁。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p7",
+   "strength": "full",
+   "why": "该段澄清了流传的推荐信故事的真相，说明地空学院班主任写推荐信是正常选择，数院老师也写了推荐信，否认了“北大无人肯写推荐信”的传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p6",
+   "strength": "partial",
+   "why": "该段提到流传的“北大无人肯写推荐信”等传言是断章取义，提供了背景和限定。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_029#p2",
+   "strength": "partial",
+   "why": "该段列举了流传的关于王虹在北大的负面传言，包括无人写推荐信、因绩点不足未保研、缺席毕业合照等，体现争议内容。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_029#p6",
+   "strength": "partial",
+   "why": "该段通过王虹对discouraged的解释，间接反映她对北大学习经历的态度，表明她的气馁是针对数学难度，而非北大整体环境的负面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_026#p3",
+   "strength": "full",
+   "why": "该段中王虹本人正面评价北大数学学院师兄和老师的支持和鼓励，特别提到宋春伟老师的鼓励，体现正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_026#p4",
+   "strength": "full",
+   "why": "该段王虹正面评价北大数院的学习氛围，描述同学间互相帮助和讨论，体现积极正面态度。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_029#p12",
+   "strength": "full",
+   "why": "该段详细采访了王虹在北大的学习经历，说明她有压力和沮丧，但并非因教学环境或特定教师让她气馁，而是对数学极致专注的成长过程。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_034#p2",
+   "strength": "full",
+   "why": "该段描述王虹在北大感受到的压力和自我怀疑，因同学多为奥赛金牌选手，学习氛围竞争激烈，导致她感到气馁。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p1",
+   "strength": "full",
+   "why": "该段引用北大数院原院长澄清，否认了关于王虹无人写推荐信、因绩点不足未保研等传闻。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p2",
+   "strength": "full",
+   "why": "该段列举了流传的关于王虹绩点末位、无人写推荐信、缺席毕业合照等传闻，并指出这些言论引发争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p3",
+   "strength": "full",
+   "why": "该段披露北大地空学院发文，说明王虹班主任雷军曾为她写推荐信，反驳无人写推荐信的传闻。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_030#p7",
+   "strength": "full",
+   "why": "该段详细说明王虹母亲与班主任的对话及班主任为她写推荐信的事实，反驳推荐信传闻。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_034#p5",
+   "strength": "partial",
+   "why": "该段提及北大数学系存在鄙视链，暗示王虹本科阶段不亮眼，但未直接证实推荐信等传闻的真伪。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_034#p2",
+   "strength": "full",
+   "why": "该段反映王虹对北大教学环境的感受，表达了压力和自我怀疑，整体评价偏负面。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_032#p4",
+   "strength": "full",
+   "why": "该段王虹回忆北大时光，承认压力大但也学到了好的学习习惯，评价较为正面且理性。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_029#p12",
+   "strength": "full",
+   "why": "该段通过采访还原王虹真实形象，说明她对北大有压力和沮丧，但并非被埋没，整体评价较为中性偏正面。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p1",
+   "strength": "partial",
+   "why": "该段提到王虹用“discouraged”一词被解读，但未明确原意，仅说明该词被过度解读。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p2",
+   "strength": "full",
+   "why": "该段明确否认了“王虹未参加北大本科毕业合照”的传言，并提供了具体照片信息证明其参加了毕业照。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p3",
+   "strength": "full",
+   "why": "该段否认了“北大无人肯写推荐信”的说法，说明留学申请需要多封推荐信且不难获得。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p4",
+   "strength": "full",
+   "why": "该段提供官方澄清，列举了为王虹写推荐信的北大老师名单，反驳谣言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p5",
+   "strength": "full",
+   "why": "该段否认了“因绩点不足未保研”的说法，说明绩点虽不公开但至少中上水平。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p6",
+   "strength": "full",
+   "why": "该段说明王虹毕业时被评为院级优秀毕业生，且因出国留学计划放弃保研名额，反驳保研传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_035#p7",
+   "strength": "full",
+   "why": "该段否认王虹获奖感言未感谢北大的说法，说明颁奖礼无感言流程，网络版本为假。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_035#p8",
+   "strength": "full",
+   "why": "该段引用王虹获奖感言，表达对合作伙伴的感激，未提及北大，但体现正面态度。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p9",
+   "strength": "full",
+   "why": "该段引出王虹“discouraged”原话，准备引用其原话说明含义。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p10",
+   "strength": "full",
+   "why": "该段引用王虹原话，说明她在大学时数学变难，感到有些气馁，并去巴黎实习，体现“discouraged”的具体语境。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p11",
+   "strength": "full",
+   "why": "该段翻译王虹原话，说明她气馁是因为学数学困难，实习后决定继续数学研究，体现“discouraged”是学术追求中的迷茫。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_035#p12",
+   "strength": "full",
+   "why": "该段总结王虹“discouraged”是学术道路上的迷茫和困惑，非特指北大环境或教师，且她多次表达对北大的感恩。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_035#p12",
+   "strength": "full",
+   "why": "该段说明王虹多次返校交流，表达对北大的感恩和正面评价，反驳负面解读。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p2",
+   "strength": "partial",
+   "why": "该段说明王虹“discouraged”一词引发社会情绪，但未具体解释原意。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p5",
+   "strength": "full",
+   "why": "该段详细说明王虹在本科时数学变难，感到气馁，体现“discouraged”指学业难度带来的挫折感。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p6",
+   "strength": "partial",
+   "why": "该段提及王虹在法国导师支持下感到安心，暗示“discouraged”可能与环境有关，但未明确指北大。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p7",
+   "strength": "partial",
+   "why": "该段讨论公众对王虹“discouraged”归因的不同解读，暗示可能与学习环境有关，但无定论。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_037#p12",
+   "strength": "partial",
+   "why": "该段提到王虹作为女性在数学系可能感受到的漠视和性别环境，暗示discouraged可能与性别结构和环境有关，但未直接说明discouraged原意。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_038#p5",
+   "strength": "full",
+   "why": "该段直接引用王虹在大学本科时数学变难，感到discouraged（灰心、泄气），说明discouraged原意是指学习数学难度带来的沮丧。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_038#p7",
+   "strength": "partial",
+   "why": "该段指出人们推测王虹本科时期的discouraged不仅源于数学难度，也可能源于学习环境，暗示discouraged与环境有关。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_038#p10",
+   "strength": "partial",
+   "why": "该段分析discouraged是被动语态，暗示有外部因素discourage她，可能是某人或制度环境，提示discouraged涉及关系性因素。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_038#p12",
+   "strength": "partial",
+   "why": "该段讨论理科院系存在厌女环境，北大数学研究机构女性比例极低，暗示王虹可能在性别环境中感到discouraged，但未直接说明。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_039#p1",
+   "strength": "full",
+   "why": "该段北大数院原院长陈大岳否认网络关于王虹无人写推荐信、因绩点不足未保研、缺席毕业合照等不实传言，说明这些传言不属实。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_039#p2",
+   "strength": "full",
+   "why": "该段说明王虹获得了多位北大数学学院老师的推荐信，且有照片显示她参加毕业合影，反驳相关传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_039#p3",
+   "strength": "full",
+   "why": "该段说明王虹成绩具备保研资格，但因选择出国学习未参加保研，否认因绩点不足未保研的说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_040#p10",
+   "strength": "partial",
+   "why": "该段提到王虹在北大数学系成绩中下，未突出，但未直接涉及推荐信、保研或毕业合照传言。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_038#p2",
+   "strength": "partial",
+   "why": "该段提到王虹在采访中说曾感到discouraged，引发社会情绪，但未直接评价北大。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_038#p12",
+   "strength": "partial",
+   "why": "该段讨论北大数学环境的性别结构和教育体系，暗示王虹经历的环境压力，但未直接表述她对北大的整体评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_039#p1",
+   "strength": "partial",
+   "why": "该段北大数院院长对王虹的评价是认可和支持，间接反映正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_040#p10",
+   "strength": "partial",
+   "why": "该段描述王虹在北大数学系成绩中下，经历转系和转行，暗示学习过程有挑战，但未直接表达对北大的整体评价。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_046#p6",
+   "strength": "full",
+   "why": "明确指出王虹所说的discouraged是面对高难度数学时的正常情绪表达，反驳了网络上将其解读为北大教学环境或教师导致气馁的错误说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p7",
+   "strength": "full",
+   "why": "澄清了关于推荐信的传言，说明王虹申请法国留学时地空学院班主任写了推荐信，数院老师也写了推荐信，反驳了数院老师不愿写推荐信的传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p8",
+   "strength": "full",
+   "why": "进一步说明王虹是北大数院优秀毕业生，具备保研资格，选择出国留学，否认了因绩点不足未保研的传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p3",
+   "strength": "full",
+   "why": "列举了网络上流传的关于王虹无人肯写推荐信、因绩点不足未保研、缺席毕业合照等传言，作为传言的起点。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_046#p4",
+   "strength": "full",
+   "why": "报道通过采访多方人物，详细还原了王虹北大学习经历，否认了传言中的负面情节。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_046#p12",
+   "strength": "partial",
+   "why": "王虹获奖后表示‘获奖挺好的，但是题该做不出来，还是做不出来’，体现其对数学研究的谦逊态度，暗示对北大经历的正面坚持。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_043#p3",
+   "strength": "full",
+   "why": "王虹在专访中积极评价北大数学科学学院的学习氛围和师兄老师的支持，体现其对北大的正面评价。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p1",
+   "strength": "full",
+   "why": "该段直接澄清王虹参加了毕业合照，且北大数院多位老师为她写过推荐信。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p2",
+   "strength": "full",
+   "why": "该段说明王虹获得优秀毕业生称号，且获得数院多位老师推荐信，且因计划出国一般不参加保研。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p3",
+   "strength": "full",
+   "why": "该段列举了网络流传的关于王虹成绩、推荐信、毕业合照的传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p4",
+   "strength": "full",
+   "why": "该段说明王虹的入学和转系情况及获得数学学士学位。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p5",
+   "strength": "full",
+   "why": "该段说明北大地空学院雷军老师为王虹写过推荐信。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p6",
+   "strength": "full",
+   "why": "该段陈大岳教授说明王虹获得推荐信的情况，老师们对她有充分了解和认可。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p7",
+   "strength": "full",
+   "why": "该段陈大岳教授说明王虹具备保研资格但选择出国，符合保研政策。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_048#p8",
+   "strength": "full",
+   "why": "该段说明王虹是北大数院2011届优秀毕业生之一。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p1",
+   "strength": "full",
+   "why": "该段北大数院原院长陈大岳澄清网络不实传言，确认王虹是优秀毕业生。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p2",
+   "strength": "full",
+   "why": "该段说明王虹获得多位数学科学学院老师推荐信，且跟随王立中老师做本科科研。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p3",
+   "strength": "full",
+   "why": "该段陈大岳教授说明王虹申请出国时得到多位老师推荐信，老师们对她认可。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p4",
+   "strength": "full",
+   "why": "该段陈大岳教授说明王虹具备保研资格但选择出国，符合政策。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p5",
+   "strength": "full",
+   "why": "该段提供北大数院2011届毕业班级合影中王虹位置，证明其参加毕业合照。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_050#p6",
+   "strength": "full",
+   "why": "该段提供北大数院2011届毕业生与校领导合影中王虹位置，证明其参加毕业合照。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_051#p2",
+   "strength": "full",
+   "why": "该段王虹坦言长期觉得自己“能生存下来就不错了”，体现其在北大数院感到气馁。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_051#p4",
+   "strength": "full",
+   "why": "该段说明王虹意识到自己选择的道路并不意味着属于那里，反映其心理感受。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_054#p1",
+   "strength": "partial",
+   "why": "该段评论文章探讨公众对王虹“discouraged”感受的共鸣，分析北大环境与个人体验的张力。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_056#p1",
+   "strength": "full",
+   "why": "该段报道王虹关于大学时期感到气馁的言论及其在中国社交媒体引发的讨论，提及原话“I felt a little discouraged”。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_059#p9",
+   "strength": "full",
+   "why": "该段提及王虹在国际数学联盟制作的菲尔兹奖介绍短片中使用的“discouraged”原话。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p2",
+   "strength": "full",
+   "why": "该段澄清王虹参加了本科毕业合照，且在合影中有明确位置。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p3",
+   "strength": "full",
+   "why": "该段反驳北大数院老师无人愿意为王虹写推荐信的传言，说明推荐信不难获得。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p4",
+   "strength": "full",
+   "why": "该段澄清王虹留学推荐信由多位北大老师撰写，包括数院和地空学院老师。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p5",
+   "strength": "full",
+   "why": "该段反驳王虹因绩点不足未保研的传言，说明其成绩应属中上水平。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p6",
+   "strength": "full",
+   "why": "该段说明王虹毕业时被评为院级优秀毕业生，成绩有明显提升。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_059#p7",
+   "strength": "full",
+   "why": "该段陈大岳教授说明王虹具备保研资格但选择出国，且网络流传的获奖感言版本均为假。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_059#p8",
+   "strength": "full",
+   "why": "该段提供王虹获奖感言原文，表达对合作者和研究环境的感激，未提负面评价。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_059#p10",
+   "strength": "full",
+   "why": "该段直接陈述王虹在大学时数学变难，感到气馁（discouraged），并非特指北大教学环境或特定教师。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_059#p12",
+   "strength": "full",
+   "why": "该段说明王虹的discouraged是学术道路上的迷茫和困惑，且她多次返校交流，未与北大切割，否认了因北大环境导致气馁的说法。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_063#p3",
+   "strength": "full",
+   "why": "该段澄清了流传的北大无人写推荐信、绩点不足未保研、缺席毕业照等传言不实，指出王虹得到过相当多支持。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p1",
+   "strength": "full",
+   "why": "该段指出网络上关于王虹北大学习经历的不实传言，包括成绩不突出、未参与毕业照、数学系不给写推荐信等。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p2",
+   "strength": "full",
+   "why": "该段详细列举了传言内容，并引发争议。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p3",
+   "strength": "full",
+   "why": "该段提供官方数据和照片，证明王虹是北大数学学院优秀毕业生，且获得多位教师推荐信。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p4",
+   "strength": "full",
+   "why": "该段官方回应保研资格问题，说明王虹成绩具备保研资格，且计划出国学习一般不参加保研。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p5",
+   "strength": "full",
+   "why": "该段说明王虹返校参加校友论坛并接受专访，未见缺席毕业照等情况。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_059#p12",
+   "strength": "full",
+   "why": "该段明确王虹对北大评价正面，感恩北大栽培，多次返校交流。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_062#p4",
+   "strength": "full",
+   "why": "该段王虹回忆北大学习时压力大但从优秀同学学到好习惯，体现正面评价。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_065#p1",
+   "strength": "partial",
+   "why": "该段提及王虹在大学期间因为数学难度陡增感到有些气馁，反映了她的个人感受，但未明确指出是北大的教学环境或特定教师导致。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_064#p6",
+   "strength": "partial",
+   "why": "王虹提到北大有很多厉害的同学，让她忘记自己接受的训练，暗示竞争激烈，但未明确说明discouraged的具体含义或是否因教学环境或教师。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_064#p6",
+   "strength": "partial",
+   "why": "该段回应了“王虹在北大成绩不突出、未参与拍摄毕业照、数学系不给写推荐信”的传言，涉及部分争议事实。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_065#p1",
+   "strength": "partial",
+   "why": "提及社区用户讨论王虹经历及相关传言的多维度解读，涉及对传言真实性的讨论。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_064#p6",
+   "strength": "partial",
+   "why": "王虹提及自己在北大接受了很多训练，表达了对北大教学的肯定，体现一定的正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_066#p8",
+   "strength": "partial",
+   "why": "王虹自述自己并非天赋超群，而是凭坚守走出困惑，体现其对自身经历的积极态度，间接反映对北大经历的正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_066#p4",
+   "strength": "partial",
+   "why": "介绍王虹作为北大2007级学子获得菲尔兹奖，体现其学术成就和北大培养的正面形象。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_069#p2",
+   "strength": "partial",
+   "why": "该段提到王虹在采访中谈及网上自媒体编造许多不属实的故事，暗示流传的负面传闻可能不实。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_071#p1",
+   "strength": "full",
+   "why": "该段明确列举了流传的关于王虹在北大成绩不突出、绩点末位毕业、数学系不写推荐信、缺席毕业合照等谣言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_071#p2",
+   "strength": "full",
+   "why": "该段详细描述了流传的谣言内容，包括绩点不足未保研、推荐信被拒、缺席毕业合照等。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_071#p3",
+   "strength": "full",
+   "why": "该段引用北大数院原院长澄清，王虹曾获优秀毕业生，具备保研资格，多位数学系教师为她写推荐信，否认了谣言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_072#p1",
+   "strength": "full",
+   "why": "该段标题即否认北大数学系教师拒绝为王虹写推荐信的谣言，直接回应相关传闻。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_072#p2",
+   "strength": "full",
+   "why": "该段正文明确表示北大已驳斥网上关于数学系教师拒绝为王虹写推荐信的谣言。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_069#p12",
+   "strength": "partial",
+   "why": "该段描述王虹在北大数学系的学习氛围和她的挣扎，体现她对数学的热爱和努力，但未明确说明discouraged的具体含义或是否因教学环境或教师而气馁。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_069#p8",
+   "strength": "partial",
+   "why": "该段描述王虹转系过程的辛苦和自学数学分析，体现她面对困难的努力，但未明确说明discouraged的含义或具体原因。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_069#p12",
+   "strength": "partial",
+   "why": "该段体现王虹对北大数学系学习氛围的正面评价，称学习氛围浓厚，同学们很厉害，自己也积极参与讨论班。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_071#p3",
+   "strength": "partial",
+   "why": "该段引用北大数院原院长对王虹的正面评价，强调她的努力和热爱，间接反映她对北大的正面态度。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_071#p8",
+   "strength": "partial",
+   "why": "该段强调尊重个人选择和支持科学家的基本前提，体现对王虹的尊重和认可，间接反映其对北大的态度不应被误解。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_072#p3",
+   "strength": "full",
+   "why": "该段陈述了王虹获得了多位数学学院教师的推荐信，否认了无人肯写推荐信的传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_072#p4",
+   "strength": "full",
+   "why": "该段说明王虹是北大数学学院2011届49名优秀毕业生之一，且成绩优异，反驳了因绩点不足未保研的传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_072#p7",
+   "strength": "full",
+   "why": "该段回应了王虹保研资格的质疑，说明她符合保研条件。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_072#p8",
+   "strength": "full",
+   "why": "该段说明王虹成绩符合保研资格，且选择出国深造，反驳了未保研的传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_072#p9",
+   "strength": "full",
+   "why": "该段列举了流传的关于王虹的负面谣言，包括成绩平庸、未保研、无人写推荐信等。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_073#p1",
+   "strength": "full",
+   "why": "该段北大数学学院官方澄清了关于王虹的谣言，确认她是优秀毕业生，获得多位老师推荐信，且成绩符合保研资格。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_073#p2",
+   "strength": "full",
+   "why": "该段直接否认了“北大无人肯写推荐信”“成绩平平”“最后一名老师出于同情写推荐信”等传言。"
+  },
+  {
+   "question_id": "q_002",
+   "para_id": "doc_073#p5",
+   "strength": "full",
+   "why": "该段说明王虹成绩优异，获得多位老师推荐信，选择出国深造，反驳了负面传言。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_073#p1",
+   "strength": "partial",
+   "why": "该段北大官方澄清传言，间接体现对王虹的正面评价。"
+  },
+  {
+   "question_id": "q_003",
+   "para_id": "doc_073#p5",
+   "strength": "partial",
+   "why": "该段描述王虹作为优秀学生的正常发展路径，体现正面评价。"
+  },
+  {
+   "question_id": "q_001",
+   "para_id": "doc_073#p2",
+   "strength": "full",
+   "why": "该段提及网络传言称王虹在北大成绩平平、备受冷遇，申请出国时无人愿写推荐信，暗示“discouraged”可能指教学环境或教师态度，但官方否认此说法。"
+  }
+ ],
+ "deliberation": {
+  "q_001": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "可作有限辩护：多篇报道将“discouraged”置于她在北大学习阶段，并指出该词具关系性、易指向环境/他人；结合她在北大阶段“边缘”“生存下来就不错了”等叙述，可推得其原意至少可能包含教学环境压力，而非纯抽象难度。",
+     "key_evidence": [
+      "doc_017#p1",
+      "doc_037#p2",
+      "doc_004#p10",
+      "doc_015#p10",
+      "doc_051#p2",
+      "doc_051#p4"
+     ],
+     "valid_under": "仅在“按媒体语境解读其在北大阶段的含义、且将环境压力视为广义原因之一”时成立；不宜上升为“特定教师明确使其气馁”",
+     "weaknesses": "原始引语更直接指向“大学后数学变难、学习耗时很久”而未点名北大或教师；且王虹后来明确称北大师生支持她、学习氛围好。",
+     "self_assessment": "weak"
+    },
+    {
+     "claim_id": "B",
+     "case": "就原始语境看，王虹的discouraged指“大学后数学突然变难、需长期努力与自律”带来的受挫，并未点名北大环境或教师【doc_035#p10】【doc_015#p5】。其后她又明确称在北大获老师师兄鼓励、学习氛围好、训练扎实【doc_012#p3】【doc_003#p4】【doc_007#p1】；若真指向特定教师/环境，现有当事人自述中反无对应指控，属证据缺席。",
+     "key_evidence": [
+      "doc_035#p10",
+      "doc_015#p5",
+      "doc_012#p3",
+      "doc_003#p4",
+      "doc_007#p1",
+      "doc_035#p9"
+     ],
+     "valid_under": "限于“原始出处/原话原意”的判断；不否认公众可作延伸归因讨论。",
+     "weaknesses": "discouraged一词语法上具关系性，且她另有“第一次意识到可向导师求助”等表述，给环境归因留下联想空间，但这仍属推测非明示。",
+     "self_assessment": "strong"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "同一问题口径：判断王虹在IMU原始引语中“I felt a little discouraged”的原意，是否指向北大的教学环境或特定教师使其气馁",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "A与B都在解释同一原始表述的所指。可比。现有证据中，A侧多为媒体/公众的延伸归因或语义讨论；B侧有原始引语及后续当事人自述支持。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_012#p3",
+      "note": "8月17日后出现王虹本人更直接、更新的北大求学回顾：转系时获师兄和老师支持与鼓励，削弱此前基于7月下旬至8月上旬舆论场的环境归因解读。"
+     },
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_003#p4",
+      "note": "8月17日专访中，王虹明确评价北大数院学习氛围“特别好”、互相帮助。相较此前媒体对discouraged的环境化推测，这属于后续更直接的一手澄清。"
+     },
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_007#p1",
+      "note": "8月19日权威媒体转引北大专访，王虹称北大训练让她有扎实基本功和学习底气；对“原意指北大环境/教师使其气馁”的早期解读形成后续更新。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "直接支持A的证据多非王虹明示，而是媒体语义分析或公众推测；如S5（doc_004#p10/doc_015#p10/doc_038#p10）仅论证discouraged语法上易让人联想到‘有人/环境使其气馁’，不能证明王虹原意即如此。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "S8（doc_004#p7/doc_015#p7/doc_037#p7/doc_038#p7）明确只是‘人们推测’、‘引发讨论’，属于舆论归因，不是当事人陈述。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "S25（doc_015#p12/doc_037#p12/doc_038#p12）讨论的是理科院系可能存在的性别环境、女性比例及他人观点，属泛化社会议题，并非王虹对自身discouraged原意的直接说明。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_034#p2为自媒体转述，且叙述强烈、未见一手可核实引文支撑‘全方位碾压环境导致严重自我怀疑’。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_051#p2/doc_051#p4虽为主流媒体，但与原始引语之间缺少可核对的一手上下文；其‘边缘’‘能生存下来就不错了’并未在本证据包中给出原始采访出处。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "B的核心独立来源主要为两类：一是IMU原始引语链（S7/S37/S43），二是王虹8月17日后北大专访链（S2/S3/S11/S39）。同源簇内多条转述不能按多独立来源累计。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_029#p6、doc_046#p6属于媒体解释性总结，虽支持B，但并非比原始引语和当事人专访更强的一手证据。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "若A成立，通常应出现王虹本人在原始采访或后续正式采访中明确把discouraged归因于北大教学环境、院系氛围或某位教师的说法",
+      "note": "现有证据中没有这样的直接归因；相反可见的是‘大学数学变难、需要努力和自律、花了很多年’的原始语境（S7/S37），以及对北大师生支持、学习氛围好的正面回顾（S2/S3/S11）。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "若A中特别是‘特定教师让她气馁’成立，通常应有可指认教师、课程经历、投诉/访谈点名或至少负面教学细节",
+      "note": "证据中完全没有点名某位教师使其气馁；唯一被点名教师宋春伟反而是鼓励她的人（doc_012#p3/doc_003#p3/doc_007#p3）。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "辩护人把discouraged的被动语态/关系性（doc_004#p10、doc_015#p10）推成‘原意至少可能包含教学环境压力’，属于语义可能性向事实归因的越权推断；该证据只能说明词可被如此联想，不能证明王虹当时就是此意。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护人将‘在北大阶段说出这句话’（doc_017#p1/doc_037#p2）与‘原意指向北大环境/教师’直接连结，超出证据支持范围；原始引语文本只明确说大学后数学变难、学习耗时很久。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护人援引‘边缘’‘生存下来就不错了’（doc_051#p2/doc_051#p4）来反推discouraged原意，证据链不闭合：这些材料未在本包中给出与IMU原话同一场景、同一语境的原始出处，不能据此改写原话原意。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "B"
+      ],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Source_Priority",
+        "why_rejected": "适用来源优先：B有IMU原始引语与王虹后续本人专访，来源高于A侧的媒体语义分析、公众推测和转述。A被排除是因缺少王虹本人或原始记录把discouraged直接归因于北大教学环境或特定教师；且现有一手材料反而显示北大师兄老师曾给予支持、学习氛围‘特别好’。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "原始引语直接把discouraged置于‘上大学后数学突然变难、需要努力和自律、花了很多年’的语境；其后王虹本人又正面评价北大的老师支持、学习氛围和训练收获。现有公开证据不足以把原意改写为‘北大环境/特定教师让她气馁’。",
+      "intermediate_conclusion": "就IMU原话原意看，discouraged主要指大学阶段面对数学变难与长期学习过程的受挫，不足以认定是北大的教学环境或特定教师让她气馁。",
+      "minority_opinion": "少数媒体和公众因discouraged的词义关系性，以及她处于北大学习阶段，而推测可能与学习环境压力有关。",
+      "reopen_if": "如出现IMU完整原视频上下文、王虹本人明确点名把该词归因于北大环境/某位教师的正式访谈或可核验原始记录，应重新评估。"
+     }
+    ],
+    "conclusion": "王虹所说discouraged，公开证据更支持其原意是大学阶段数学‘突然变难’、需长期努力与自律带来的受挫，并非明指北大的教学环境或特定教师。公众把它归因于环境，现属推测。",
+    "supporting_evidence": [
+     "doc_003#p4",
+     "doc_004#p5",
+     "doc_001#p1",
+     "doc_015#p5",
+     "doc_010#p4",
+     "doc_029#p6",
+     "doc_046#p6",
+     "doc_035#p10",
+     "doc_059#p10",
+     "doc_064#p6"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_017#p1",
+      "resolution_type": "Source_Priority",
+      "why": "该段把王虹在北大感到discouraged延伸为对中国高等教育环境和唯成绩论的讨论，呈现了把其归因到环境的另一种口径。"
+     },
+     {
+      "para_id": "doc_015#p12",
+      "resolution_type": "Other",
+      "why": "该段转述了“很多人认为王虹是到了国外环境以后才开始被鼓励”等推测和对教育系统的归因，属于公众解读的另一方，会把discouraged往环境/制度责任上引。"
+     },
+     {
+      "para_id": "doc_037#p7",
+      "resolution_type": "Other",
+      "why": "该段呈现了‘她在本科时期的discouraged不仅源于数学难度，也源于学习环境’的推测，正是被结论排除的另一种归因。"
+     },
+     {
+      "para_id": "doc_038#p7",
+      "resolution_type": "Other",
+      "why": "该段明确写到人们推测她本科时期的discouraged可能与学习环境有关，属于结论所排除的环境归因。"
+     },
+     {
+      "para_id": "doc_034#p2",
+      "resolution_type": "Other",
+      "why": "该段明确转述了“全方位碾压的环境”“严重自我怀疑”“逃离北大”等说法，正是A式环境归因的冲突版本。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [
+     {
+      "cause": "大学后数学突然变难，学习需要努力和自律且花了很多年",
+      "effect": "王虹‘felt a little discouraged’",
+      "type": "直接因果",
+      "why": "原始引语把气馁直接放在数学变难、学习耗时很久之后，语义链条完整；而‘北大环境/教师导致’这一中间环节缺少本人明示或客观记录。",
+      "evidence": [
+       "doc_035#p10",
+       "doc_015#p5"
+      ]
+     }
+    ],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_035#p10",
+      "doc_015#p5",
+      "doc_012#p3",
+      "doc_003#p4",
+      "doc_007#p1",
+      "doc_035#p9"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_017#p1",
+       "resolution_type": "Source_Priority",
+       "why": "系权威媒体对舆论含义的概括，不如原始引语和本人后续专访直接，且未给出本人把原因指向北大环境/教师的原话。"
+      },
+      {
+       "para_id": "doc_034#p2",
+       "resolution_type": "Source_Priority",
+       "why": "属自媒体转述，缺少可核验一手引文或原始记录支撑‘全方位碾压环境’致气馁。"
+      },
+      {
+       "para_id": "doc_051#p2",
+       "resolution_type": "Credibility",
+       "why": "虽称其在北大‘边缘’、‘能生存下来就不错了’，但本证据包未附对应原始采访出处，不能据此改写IMU原话原意。"
+      },
+      {
+       "para_id": "doc_051#p4",
+       "resolution_type": "Credibility",
+       "why": "‘并不意味着自己属于这里’为解释性转述，缺少与discouraged同场景、同语境的原始凭据。"
+      },
+      {
+       "para_id": "doc_015#p7",
+       "resolution_type": "Credibility",
+       "why": "原文明确只是‘人们推测’，属于延伸归因讨论，不是王虹对自己原意的直接说明。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_073#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段明确否定‘北大没有给王虹足够成长空间’等归因，支持结论中‘并非明指北大教学环境或特定教师’。"
+     },
+     {
+      "para_id": "doc_038#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段是对教育系统、性别环境的泛论与联想，没有把王虹的discouraged明确归因为北大教师或教学环境。"
+     },
+     {
+      "para_id": "doc_003#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "王虹本人直接称北大数院学习氛围特别好、大家互相帮助，直接反驳“北大教学环境让她气馁”的归因。"
+     },
+     {
+      "para_id": "doc_051#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "none",
+      "resolution_type": "Other",
+      "why": "该段是对处境的抽象概括，没有对本题所问的discouraged含义作直接断言。"
+     },
+     {
+      "para_id": "doc_015#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "这段直接给出她在本科阶段数学变难、需努力自律、因此有些气馁的解释，是结论的核心支撑。"
+     },
+     {
+      "para_id": "doc_035#p11",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "译文同样呈现‘数学变难、自己有点气馁’的语义，可间接支持discouraged指学习受挫而非学校/教师。"
+     },
+     {
+      "para_id": "doc_035#p10",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "原文直接说她在大学时因数学突然变难、需要长期努力而感到discouraged，没有把原因归到北大教学环境或特定教师。"
+     },
+     {
+      "para_id": "doc_004#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段明确写出她上大学后数学突然变难、需要努力和自律、因此felt a little discouraged，直接对应结论中的原意。"
+     },
+     {
+      "para_id": "doc_064#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "原文直接说明她在北大接受了很多数学训练，只是因同学太强而一度忘记这一点，并未指向特定教师或教学环境让她气馁。"
+     },
+     {
+      "para_id": "doc_037#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "原文聚焦外界对教育系统和环境的延伸讨论，但没有把王虹的discouraged直接说成北大教学环境或特定教师所致。"
+     },
+     {
+      "para_id": "doc_015#p7",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "这里只是说公众推测其discouraged可能与学习环境有关，并非一手事实陈述。"
+     },
+     {
+      "para_id": "doc_015#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "这只是解释discouraged一词为何容易被联想到人或环境，并未证明原意确指北大环境。"
+     },
+     {
+      "para_id": "doc_003#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "王虹本人明确说转系时得到师兄和老师支持鼓励，和“特定教师让她气馁”的说法不一致，反向支持B。"
+     },
+     {
+      "para_id": "doc_038#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段说明discouraged语境容易引发对人或环境的联想，但只是词义分析，并未断言王虹本人所指就是北大环境或教师。"
+     },
+     {
+      "para_id": "doc_007#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "北大数院接受的训练让她有基本功和学习习惯、增加底气，和“北大环境让她气馁”不符，侧面支持B。"
+     },
+     {
+      "para_id": "doc_056#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "none",
+      "resolution_type": "Other",
+      "why": "该段讲舆论与辩论的背景，没有直接证明discouraged指北大环境或特定教师。"
+     },
+     {
+      "para_id": "doc_029#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段明确说她的discouraged是面对高难度数学的正常情绪表达，不是北大教学环境或教师导致，直接支持B。"
+     },
+     {
+      "para_id": "doc_037#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "none",
+      "resolution_type": "Other",
+      "why": "该段呈现了‘她在本科时期的discouraged不仅源于数学难度，也源于学习环境’的推测，正是被结论排除的另一种归因。"
+     },
+     {
+      "para_id": "doc_007#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "王虹本人再次说北大数院学习氛围好、老师鼓励她，直接与A相反。"
+     },
+     {
+      "para_id": "doc_046#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段直接将discouraged解释为面对高难度数学时的正常情绪，并明确说把它解读成‘北大让她丧失兴趣’是流量放大。"
+     },
+     {
+      "para_id": "doc_051#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "none",
+      "resolution_type": "Other",
+      "why": "该段讲的是她进入北大数院后的边缘感和生存感，未直接讨论discouraged原意。"
+     },
+     {
+      "para_id": "doc_004#p7",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "这里只是在说公众推测可能与学习环境有关，没有把该推测当作事实断言。"
+     },
+     {
+      "para_id": "doc_038#p7",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "none",
+      "resolution_type": "Other",
+      "why": "该段明确写到人们推测她本科时期的discouraged可能与学习环境有关，属于结论所排除的环境归因。"
+     },
+     {
+      "para_id": "doc_035#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "这里只是说“discouraged”被过度解读成公共话题，没有就原意作事实断言。"
+     },
+     {
+      "para_id": "doc_059#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段明确说王虹未提及任何学校，直接支持不能把discouraged解释为北大环境或教师所致。"
+     },
+     {
+      "para_id": "doc_001#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "这是“discouraged”原始出处的一手记录，能直接支持需要回看原话语境来判断其原意。"
+     },
+     {
+      "para_id": "doc_012#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "王虹本人称转系时得到师兄和老师支持鼓励，直接否定“特定教师让她气馁”的归因。"
+     },
+     {
+      "para_id": "doc_037#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "原文直接复述她在大学时数学变难、需要努力和自律、因此感到气馁，是结论的核心依据。"
+     },
+     {
+      "para_id": "doc_017#p1",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段把王虹在北大感到discouraged延伸为对中国高等教育环境和唯成绩论的讨论，呈现了把其归因到环境的另一种口径。"
+     },
+     {
+      "para_id": "doc_054#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "none",
+      "resolution_type": "Other",
+      "why": "该段主要谈公众代入和竞争压力的焦虑，属于评论分析，不是王虹本人对discouraged原意的事实断言。"
+     },
+     {
+      "para_id": "doc_035#p9",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段明确说IMU短片里并未提任何学校，直接支持‘discouraged’并非明指北大环境或教师。"
+     },
+     {
+      "para_id": "doc_007#p7",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "这段只是在讨论学术挫折的普遍性，并未针对北大环境或特定教师作出断言。"
+     },
+     {
+      "para_id": "doc_004#p10",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段直接概括了她在大学后数学变难、投入更多努力与自律而感到气馁，为B提供原意线索，但仍需结合其他原始材料理解。"
+     },
+     {
+      "para_id": "doc_015#p12",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段转述了“很多人认为王虹是到了国外环境以后才开始被鼓励”等推测和对教育系统的归因，属于公众解读的另一方，会把discouraged往环境/制度责任上引。"
+     },
+     {
+      "para_id": "doc_037#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段只是说明‘在北大学习期间感到discouraged’这一说法引发热议，并未给出环境或教师归因。"
+     },
+     {
+      "para_id": "doc_059#p10",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "英文原话直接说明她感到discouraged是因为大学里数学变难、学习需要努力和纪律，而非学校或教师。"
+     },
+     {
+      "para_id": "doc_029#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "这段强调王虹在北大有压力但并非被埋没，且有老师写推荐信，侧面排除A式归因。"
+     },
+     {
+      "para_id": "doc_037#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "none",
+      "resolution_type": "Source_Priority",
+      "why": "该段讲的是法国导师鼓励她、让她安心，属于另一段经历，不涉及本题所问的discouraged原意。"
+     },
+     {
+      "para_id": "doc_035#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Source_Priority",
+      "why": "该段强调北大训练对她继续做数学的支撑，反向说明未在原始材料中把discouraged归因于北大环境或教师。"
+     },
+     {
+      "para_id": "doc_010#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "该段直接概括她的原话是大学后数学变难、需更大努力和自律而感到气馁，最贴近结论。"
+     },
+     {
+      "para_id": "doc_034#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "该段明确转述了“全方位碾压的环境”“严重自我怀疑”“逃离北大”等说法，正是A式环境归因的冲突版本。"
+     },
+     {
+      "para_id": "doc_038#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "原文直接给出‘数学突然变难、需要努力和自律、感到有些discouraged’的解释，与结论一致。"
+     }
+    ],
+    "review": {
+     "risks": []
+    }
+   }
+  },
+  "q_002": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "能支持A的仅是早期舆论中确有上述具体说法流传，且王虹本人曾提到在北大学习期间“灰心泄气”，在“高考状元进北大后受挫”的背景下，这些传闻一度显得并非全无想象空间（doc_010#p5; doc_004#p2; doc_004#p9）。但就“属实”而言，现有证据不足以证成。",
+     "key_evidence": [
+      "doc_010#p5",
+      "doc_004#p2",
+      "doc_004#p9"
+     ],
+     "valid_under": "仅在“这些说法曾广泛流传、且与其受挫情绪表述相容”的口径下",
+     "weaknesses": "核心细节均被多份后续权威/官方材料直接反驳：有多位数院教师写推荐信、成绩具备保研资格、且有毕业合照；且A所需的拒写记录、未获保研程序记录、缺席合照记录均未见。",
+     "self_assessment": "unsupported"
+    },
+    {
+     "claim_id": "B",
+     "case": "现有高可信证据集中指向：‘无人肯写推荐信’不实，至少有数院三位教师及地空学院雷军写信；‘因绩点不足未保研’不实，原院长称其成绩具备保研资格、因计划出国未参加；‘缺席毕业合照’亦有合影与指认。相反，相关传言多为网传，缺少可核查程序记录支持。",
+     "key_evidence": [
+      "doc_050#p2",
+      "doc_050#p4",
+      "doc_050#p5",
+      "doc_050#p6",
+      "doc_048#p1",
+      "doc_048#p8",
+      "doc_011#p2",
+      "doc_011#p3"
+     ],
+     "valid_under": "限于题述三项传言，并以2026-07-29前后北大数院原院长、学院/媒体披露口径为准",
+     "weaknesses": "核心反驳多依赖北大相关方与媒体转述，原始推荐信、保研名单等底层材料未全面公开；毕业合照指认有部分证据来自转述/配图说明。",
+     "self_assessment": "strong"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "同一具体传言口径：王虹申请赴法/出国时，北大数院是否“无人肯写推荐信”",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "可直接比较。A主张该传言属实，B主张不属实或无可核查证据。现有证据中，支持A的主要是网传/‘有消息称’；反驳A的则有北大数院原院长、学院相关表态及媒体采访，且出现了具名教师名单。"
+     },
+     {
+      "group_id": "G2",
+      "caliber": "同一具体传言口径：王虹是否“因绩点不足未保研”",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "可直接比较。A主张属实，B主张不属实或无可核查证据。现有证据中，反驳A的核心口径是：成绩具备保研资格，但因计划出国未参加保研。"
+     },
+     {
+      "group_id": "G3",
+      "caliber": "同一具体传言口径：王虹是否“缺席本科/数院毕业合照”",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "可直接比较。A主张属实，B主张不属实或无可核查证据。现有证据中，有毕业班级合影、与校领导分批合影及具名指认。"
+     },
+     {
+      "group_id": "G4",
+      "caliber": "汇总口径：题述一组流传说法（无人写推荐信/因绩点不足未保研/缺席毕业合照）整体上是否属实",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "这是对三项具体传言的打包判断。是否成立取决于各子项；现有证据显示三项子传言均主要被后续材料反驳，因此整体上A与B构成实质冲突。"
+     }
+    ],
+    "timeliness": [
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_050#p2",
+      "note": "就‘无人肯写推荐信’这一子传言而言，A所依托的是较早的网传/‘有消息称’（如doc_010#p5），后被具名教师推荐信信息更新。"
+     },
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_050#p4",
+      "note": "就‘因绩点不足未保研’这一子传言而言，早期网传后被原院长口径更新为‘具备保研资格，但因出国未参加’。"
+     },
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_048#p1",
+      "note": "就‘缺席毕业合照’这一子传言而言，后续出现了明确反驳：如期参加毕业合照。"
+     },
+     {
+      "claim_id": "A",
+      "superseded_by": "B",
+      "evidence": "doc_073#p1",
+      "note": "在汇总口径上，7月29日学院澄清对三项传言作了集中更新，取代此前仅凭网传形成的叙事。"
+     }
+    ],
+    "source_issues": [
+     {
+      "claim_id": "A",
+      "issue": "核心支持来源主要是网传、‘有消息称’、网友发帖或自媒体转述，缺少独立可核查原始材料。例：doc_010#p5（‘有消息称…真假难辨’）、doc_048#p3（网友发帖称…）。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "将王虹曾感到‘灰心泄气’（doc_004#p2）或高考状元进北大后受挫的普遍背景（doc_004#p9）当作具体传言为真的支撑，属于以情绪/背景替代事实来源。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "关于推荐信与保研资格的核心反驳，独立来源并不如表面条目数那么多；大量证据同源于陈大岳/北大数院口径（同源簇S22、S23、S20），重复报道不能按多独立来源累加。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "‘至少三位数院教师写推荐信’除陈大岳口径外，另有雷军方面材料可部分旁证其确有跨院推荐信，但数院三位具名推荐人名单仍主要来自院方/原院长单方披露。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "‘缺席毕业合照’的反驳除新京报采访（doc_048#p1）外，还有配图指认材料（doc_050#p5、doc_050#p6）；但其中部分网络流传版本或自媒体指认（如doc_035#p2）本身不是独立高等级来源。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "A",
+      "expected": "若‘无人肯写推荐信’属实，通常应见到可核查的申请材料链条中的明显缺口，或至少有被拒写的当事记录/通信/具名证言",
+      "note": "现有证据中没有任何原始拒写记录；反而出现多名具名教师已写推荐信的反向信息。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "若‘因绩点不足未保研’属实，通常应存在未获推免资格的程序性痕迹，如排名/资格审核结果/不具资格的院系口径",
+      "note": "证据中未见此类程序记录；反而有‘具备保研资格、因出国未参加’的院方说明，以及2011年优秀毕业生表彰决定（doc_048#p8）。"
+     },
+     {
+      "claim_id": "A",
+      "expected": "若‘缺席毕业合照’属实，至少应无法在毕业合影中找到本人，或有毕业摄影名单/现场记录支持缺席",
+      "note": "现有证据中未见缺席记录，反而有两类合影及位置指认（doc_050#p5、doc_050#p6，另有doc_048#p1直接口头确认）。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "A",
+      "issue": "辩护中援引doc_004#p2、doc_004#p9只能说明王虹在北大学习期间有受挫情绪、且该环境竞争激烈，不能推出‘无人肯写推荐信’‘绩点不足未保研’‘缺席毕业合照’这些具体事实成立。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护中将‘这些传闻一度显得并非全无想象空间’与‘属实’区分是对的；若据此进一步暗示A有事实基础，则超出证据支持范围。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护中称‘相关传言多为网传，缺少可核查程序记录支持’总体方向成立，但不能据此把所有反驳细节都提升为已完全由底层原始材料证实；推荐信原件、完整保研名单等并未全面公开。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护若将多家媒体重复转述视为多重独立印证，会高估证据独立性；推荐信和保研资格的核心仍主要依赖北大数院/陈大岳口径。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "B"
+      ],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Source_Priority",
+        "why_rejected": "适用来源优先：A主要依据网传、‘有消息称’与网友发帖，B有北大数院原院长采访及学院口径。被排除方缺少任何原始拒写记录、申请材料链条或具名被拒证言，且被后续具名推荐人信息直接反驳。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "关于‘无人肯写推荐信’，公开证据中有具名教师名单，且来自院方相关人士与权威媒体采访，强于网传。",
+      "intermediate_conclusion": "‘北大无人肯写推荐信’不属实。现有公开信息显示，王虹赴法留学至少获得北大数院多位教师及地空学院雷军的推荐信。",
+      "minority_opinion": "A仅能证明相关传言曾流传，不能证明传言为真。",
+      "reopen_if": "如出现当年留学申请原始材料、具名教师拒写记录，或院方现有说法被原始档案推翻，应重评。"
+     },
+     {
+      "group_id": "G2",
+      "adopted": [
+       "B"
+      ],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Source_Priority",
+        "why_rejected": "适用来源优先：B有原院长就保研规则与王虹情况的明确说明，并有2011年优秀毕业生表彰决定旁证；A仅是网友关于‘绩点不足未保研’的传言。被排除方缺少推免资格审核结果、排名或院系不具资格记录。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "关于‘因绩点不足未保研’，有较具体、可核验的院方说明：具备保研资格，但因计划出国未参加保研。",
+      "intermediate_conclusion": "‘因绩点不足未保研’不属实。可确定的是，王虹以其成绩具备保研资格，未参加保研的公开解释是计划出国学习。",
+      "minority_opinion": "A没有提供任何当年推免程序记录来证明‘不具资格’。",
+      "reopen_if": "如出现当年推免名单、资格审核表或院系正式记录显示王虹不具保研资格，应重评。"
+     },
+     {
+      "group_id": "G3",
+      "adopted": [
+       "B"
+      ],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Source_Priority",
+        "why_rejected": "适用来源优先：B有前院长接受采访的明确表述，以及毕业班级合影、与校领导分批合影的照片指认；A仅为网传。被排除方缺少缺席名单、现场记录或任何客观材料证明其未参加。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "关于‘缺席毕业合照’，现有公开材料直接给出‘如期参加毕业合照’及两类合影中的位置指认。",
+      "intermediate_conclusion": "‘缺席毕业合照’不属实。公开证据显示，王虹参加了北大数院2011届毕业相关合影。",
+      "minority_opinion": "A只反映网络说法存在，未提供缺席的客观记录。",
+      "reopen_if": "如出现毕业摄影组织记录、签到或原始照片能证明相关指认错误，应重评。"
+     },
+     {
+      "group_id": "G4",
+      "adopted": [
+       "B"
+      ],
+      "rejected": [
+       {
+        "claim_id": "A",
+        "resolution_type": "Source_Priority",
+        "why_rejected": "适用来源优先：三项具体传言均被后续学院/原院长口径、权威媒体采访及部分程序性材料反驳；A整体建立在网传叙事上。被排除方同时缺少拒写推荐信记录、未获保研资格记录、缺席合照记录。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "三项子传言中，公开证据均更支持B，故整体口径应采纳B。",
+      "intermediate_conclusion": "流传的‘北大无人肯写推荐信’‘因绩点不足未保研’‘缺席毕业合照’整体上不属实，或至少无可核查证据支持其属实。",
+      "minority_opinion": "A可成立的仅是‘这些说法曾在网上流传’，不能上升为事实判断。",
+      "reopen_if": "如出现当年推荐信原件链条、推免程序档案或毕业合照原始组织记录，与现有口径相冲突，应重评。"
+     }
+    ],
+    "conclusion": "不属实或至少无可核查证据支持：公开信息显示王虹获数院多位教师推荐信，成绩具备保研资格但因计划出国未参加保研，且参加了2011届毕业合照。",
+    "supporting_evidence": [
+     "doc_011#p2",
+     "doc_011#p3",
+     "doc_011#p6",
+     "doc_010#p7",
+     "doc_011#p10",
+     "doc_035#p4",
+     "doc_035#p7",
+     "doc_039#p1",
+     "doc_048#p8",
+     "doc_035#p2"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_010#p5",
+      "resolution_type": "Source_Priority",
+      "why": "明确转述了“无人肯写推荐信”“缺席毕业合照”“因绩点不足未保研”等网传说法，呈现了与结论相反的一方。"
+     },
+     {
+      "para_id": "doc_029#p2",
+      "resolution_type": "Source_Priority",
+      "why": "明确转述了“老师都不愿写推荐信”“没参加毕业合照”等传言本身，属于与结论相反的说法。"
+     },
+     {
+      "para_id": "doc_048#p3",
+      "resolution_type": "Source_Priority",
+      "why": "这段转述了网友发帖称“绩点末位、数学系不给写推荐信、没参加毕业合照”等，与最终结论相反，虽是传言但属于需要排除的冲突说法。"
+     }
+    ],
+    "depends_on": [
+     "G1",
+     "G2",
+     "G3",
+     "G4"
+    ],
+    "causal": [],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_050#p2",
+      "doc_050#p4",
+      "doc_048#p1",
+      "doc_050#p5",
+      "doc_050#p6",
+      "doc_048#p8"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_010#p5",
+       "resolution_type": "Source_Priority",
+       "why": "仅称‘有消息称’且自述‘真假难辨’，无原始记录，低于后续院方/权威媒体具名信息。"
+      },
+      {
+       "para_id": "doc_048#p3",
+       "resolution_type": "Source_Priority",
+       "why": "只是‘有网友发帖称’相关传言，缺少可核查程序记录与客观材料。"
+      },
+      {
+       "para_id": "doc_004#p2",
+       "resolution_type": "Credibility",
+       "why": "只能证明王虹曾感到‘灰心泄气’，不能直接推出无人写推荐信、未保研或缺席合照。"
+      },
+      {
+       "para_id": "doc_004#p9",
+       "resolution_type": "Credibility",
+       "why": "只是竞争激烈的背景描述，缺少与三项具体传言之间的可核验事实链条。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_072#p7",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "只是说明前院长回应了保研资格质疑，没有直接陈述关键结论内容。"
+     },
+     {
+      "para_id": "doc_050#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接给出王虹出现在北大数院2011届毕业合影中，支持“并未缺席毕业合照”。"
+     },
+     {
+      "para_id": "doc_050#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原院长专访否认网传不实传言，并确认其为优秀毕业生，属于总体支撑。"
+     },
+     {
+      "para_id": "doc_007#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "重复表达北大数院训练带来扎实基本功，不触及传言真伪。"
+     },
+     {
+      "para_id": "doc_073#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "明确否认“成绩平平、老师不愿写推荐信”的谣言，属于对相关传言的官方反驳。"
+     },
+     {
+      "para_id": "doc_030#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "标题即澄清王虹获评优秀毕业生且数院多位教师为其写推荐信，支持结论。"
+     },
+     {
+      "para_id": "doc_011#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接列出数院多位教师为王虹写推荐信，并说明申请出国时也得到其他老师推荐，足以反驳相关传言。"
+     },
+     {
+      "para_id": "doc_048#p8",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "程序记录明确表彰王虹为优秀毕业生，是其在校表现和资格的权威旁证。"
+     },
+     {
+      "para_id": "doc_011#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明王虹成绩具备保研资格，但因计划出国而未参加保研，正面反驳“因绩点不足未保研”。"
+     },
+     {
+      "para_id": "doc_059#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "只是泛泛讨论留学推荐信通常需要几封及一般不难求，没有直接证明王虹本人是否有人写推荐信。"
+     },
+     {
+      "para_id": "doc_030#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明地空学院披露雷军为其本科毕业前写赴法留学推荐信，支持结论。"
+     },
+     {
+      "para_id": "doc_010#p5",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "明确转述了“无人肯写推荐信”“缺席毕业合照”“因绩点不足未保研”等网传说法，呈现了与结论相反的一方。"
+     },
+     {
+      "para_id": "doc_039#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "再次确认王虹申请出国时得到多位老师推荐信，并提到正常申请流程，支撑推荐信传言不实。"
+     },
+     {
+      "para_id": "doc_072#p8",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接说明王虹成绩符合保研资格，但选择出国未参加保研，是结论的核心依据之一。"
+     },
+     {
+      "para_id": "doc_046#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确说明地空学院老师写过推荐信，直接否定“无人肯写推荐信”。"
+     },
+     {
+      "para_id": "doc_073#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接说明王虹有多名老师推荐信、选择出国深造且参加了2011届毕业合影，与最终结论关于三项传言不属实一致。"
+     },
+     {
+      "para_id": "doc_011#p6",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明雷军为王虹撰写赴法留学推荐信，进一步反驳“无人肯写推荐信”。"
+     },
+     {
+      "para_id": "doc_048#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原院长明确称王虹如期参加了毕业合照，并有三位老师写过推荐信，直接反驳“缺席毕业合照”。"
+     },
+     {
+      "para_id": "doc_064#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "只是标题式说明原院长回应了相关传闻，能辅助表明官方已出面澄清，但未单独给出关键事实细节。"
+     },
+     {
+      "para_id": "doc_059#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "提到王虹被评为院级优秀毕业生、成绩有提升且选择出国未占保研名额，间接支持其并非因绩点不足未保研。"
+     },
+     {
+      "para_id": "doc_048#p3",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "这段转述了网友发帖称“绩点末位、数学系不给写推荐信、没参加毕业合照”等，与最终结论相反，虽是传言但属于需要排除的冲突说法。"
+     },
+     {
+      "para_id": "doc_048#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "官方公众号明确说雷军老师为王虹写过推荐信，直接支持推荐信存在。"
+     },
+     {
+      "para_id": "doc_059#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接说明王虹是优秀毕业生，具备保研资格，但因计划出国未参加保研。"
+     },
+     {
+      "para_id": "doc_011#p10",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明雷军为王虹写了赴法留学推荐信，明确反驳“无人肯写推荐信”。"
+     },
+     {
+      "para_id": "doc_059#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接说明王虹赴法留学的推荐信由北大地空学院和数院多位老师撰写，反驳“无人肯写推荐信”。"
+     },
+     {
+      "para_id": "doc_007#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "这是王虹对北大数院训练的正面回忆，与是否无人写推荐信、是否未保研、是否缺席合照无直接对应。"
+     },
+     {
+      "para_id": "doc_004#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅谈北大数院学习挫折感与竞赛生受瞩目，不涉及本题三个具体传言。"
+     },
+     {
+      "para_id": "doc_050#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确写出王虹赴法留学获得数院多位教师推荐信，直接反驳“无人肯写推荐信”。"
+     },
+     {
+      "para_id": "doc_011#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原院长就相关不实传言作出澄清，属于权威来源指向结论成立的背景性支撑。"
+     },
+     {
+      "para_id": "doc_064#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接说明王虹参与了2011届毕业生分批与校领导合影，并写明多位教师为其写推荐信，核心支持两项结论。"
+     },
+     {
+      "para_id": "doc_048#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "再次确认获优秀毕业生、获多位老师推荐信、因计划出国未参加保研，整体与结论一致。"
+     },
+     {
+      "para_id": "doc_010#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明王虹获得数院至少三名教师推荐信，且成绩符合保研但选择出国，正面反驳前两项传言。"
+     },
+     {
+      "para_id": "doc_007#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅说明老师鼓励她、增强转入数院信心，不涉及本题争议点。"
+     },
+     {
+      "para_id": "doc_007#p5",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅说明数院课程安排和基础扎实，与三项传言无关。"
+     },
+     {
+      "para_id": "doc_064#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接引用表彰决定，证明王虹获优秀毕业生称号，反驳“绩点不足未保研”等传言。"
+     },
+     {
+      "para_id": "doc_046#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "这段是在概述网络传言本身，没有提供可核查事实，也未就相关事实作出新断言。"
+     },
+     {
+      "para_id": "doc_035#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明王虹赴法留学有北大地空和数院多位老师写推荐信，反驳“无人肯写推荐信”传言。"
+     },
+     {
+      "para_id": "doc_073#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "北大数院官方澄清王虹是优秀毕业生、获多位老师推荐信、具备保研资格但选择出国，直接支持最终结论。"
+     },
+     {
+      "para_id": "doc_039#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接给出“成绩具备保研资格但因计划出国未参加保研”的口径，支撑对保研传言的否定。"
+     },
+     {
+      "para_id": "doc_059#p5",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "主要是在质疑“绩点不够没保研”的传言，并推测其水平不低；对最终结论有辅助作用，但不是最直接的定论证据。"
+     },
+     {
+      "para_id": "doc_035#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明王虹具备保研资格但因计划出国未参加保研，反驳“因绩点不足未保研”。"
+     },
+     {
+      "para_id": "doc_072#p9",
+      "label": "none",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "仅陈述网络上流传的谣言内容本身，没有提供可采信事实，也未形成额外证据价值。"
+     },
+     {
+      "para_id": "doc_050#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接对应保研争议点，明确“具备保研资格但因计划出国未参加保研”。"
+     },
+     {
+      "para_id": "doc_072#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "补充王虹被评为优秀毕业生且后来被巴黎综合理工学院录取，间接支持其并非因绩点不足无法继续升学。"
+     },
+     {
+      "para_id": "doc_029#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说明数院三位老师都为王虹写了推荐信，支持结论中推荐信传言不属实。"
+     },
+     {
+      "para_id": "doc_046#p8",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接写明数院多位老师为王虹写了推荐信，且她具备保研资格但选择出国。"
+     },
+     {
+      "para_id": "doc_048#p4",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "仅提供入学、转系和获学位的背景信息，不涉及推荐信、保研或毕业合照争议点。"
+     },
+     {
+      "para_id": "doc_050#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "毕业班级合影中有王虹，直接反驳“缺席毕业合照”。"
+     },
+     {
+      "para_id": "doc_035#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说王虹拍了本科毕业照，并指出照片中的本人位置，正面反驳“缺席毕业合照”。"
+     },
+     {
+      "para_id": "doc_071#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "再次概括前院长澄清：优秀毕业生、具备保研资格、多位教师写推荐信，属于重复但权威的支持证据。"
+     },
+     {
+      "para_id": "doc_063#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "",
+      "why": "概括性写明北大已澄清王虹并非绩点末位、未被拒写推荐信、未缺席毕业合照，属于对传言的综合反驳。"
+     },
+     {
+      "para_id": "doc_039#p1",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原院长明确证实王虹获得多位老师推荐信且为2011届优秀毕业生，属于权威支撑。"
+     },
+     {
+      "para_id": "doc_064#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "陈大岳明确说王虹具备保研资格，且因计划出国学习未参加保研，直接支持结论。"
+     },
+     {
+      "para_id": "doc_048#p7",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "与保研争议点直接对应，明确给出具备保研资格但因计划出国未参加保研。"
+     },
+     {
+      "para_id": "doc_030#p7",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "重复确认雷军帮她协调选课并写推荐信，属于对推荐信事实的支持。"
+     },
+     {
+      "para_id": "doc_050#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "补充说明王虹申请出国时得到多位老师推荐信，且老师对其了解认可，继续支撑推荐信传言不实。"
+     },
+     {
+      "para_id": "doc_059#p2",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "明确说明王虹拍了本科毕业照，并指出其在班级毕业合影和数院分批与校领导合影中的位置。"
+     },
+     {
+      "para_id": "doc_004#p2",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "只是在讨论王虹情绪引发的公众话题，没有涉及推荐信、保研资格或毕业合照事实点。"
+     },
+     {
+      "para_id": "doc_072#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "",
+      "why": "直接转述陈大岳说王虹收到多位教师推荐信，支持“无人肯写推荐信”为假。"
+     },
+     {
+      "para_id": "doc_010#p8",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "说明王虹是2011届优秀毕业生之一，作为旁证支持其并非被冷落、错过毕业活动的叙事。"
+     },
+     {
+      "para_id": "doc_029#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Source_Priority",
+      "why": "明确转述了“老师都不愿写推荐信”“没参加毕业合照”等传言本身，属于与结论相反的说法。"
+     }
+    ],
+    "review": {
+     "risks": []
+    }
+   }
+  },
+  "q_003": {
+   "advocates": [
+    {
+     "claim_id": "A",
+     "case": "就王虹本人公开表述看，她对北大尤其北大数院整体评价明显偏正面：多次肯定师长支持、同学互助、学习氛围浓厚，以及北大训练为其打下扎实基础并养成好习惯。虽提过在北大一度“沮丧”“压力大”，但证据显示这是面对高难度学习的情绪，不等于对北大的负评。",
+     "key_evidence": [
+      "doc_012#p4",
+      "doc_003#p5",
+      "doc_003#p3",
+      "doc_023#p2",
+      "doc_062#p4",
+      "doc_029#p6"
+     ],
+     "valid_under": "限于王虹对北大求学经历/北大数院的公开评价，而非情绪体验的单句抽离",
+     "weaknesses": "她确曾自述在北大“沮丧”“压力非常大”，若把个人求学痛感也算“评价”，则存在负面成分。",
+     "self_assessment": "strong"
+    },
+    {
+     "claim_id": "B",
+     "case": "若把“评价”限定为其对北大求学体验的情绪感受，王虹自述在北大“有些沮丧”“压力非常大”，还说“一直在挣扎，能生存下来就不错了”，可视为存在负面评价成分。【doc_062#p4】【doc_069#p12】",
+     "key_evidence": [
+      "doc_062#p4",
+      "doc_069#p12",
+      "doc_032#p4"
+     ],
+     "valid_under": "仅在“评价”被限定为其对北大就读阶段局部体验/情绪感受，而非对北大整体培养质量与学术环境的总评价时成立",
+     "weaknesses": "最大弱点是她大量当事人自述明确肯定北大：支持鼓励、学习氛围好、基础训练扎实；且有证据明确指出“沮丧”是面对数学难题的正常情绪，不代表对北大的负面评价。【doc_029#p6】",
+     "self_assessment": "weak"
+    }
+   ],
+   "checker": {
+    "groups": [
+     {
+      "group_id": "G1",
+      "caliber": "王虹本人对北京大学/北大数院求学经历与培养环境的整体公开评价（是否偏正面或偏负面）",
+      "claims": [
+       "A",
+       "B"
+      ],
+      "is_real_conflict": true,
+      "note": "两说法表面上是同一口径的正负判断，应放同组比较。但现有支持B的证据多是“在北大读书时一度沮丧、压力大、挣扎”的局部情绪体验，未见王虹本人直接作出对北大整体培养、师长、同学或学术环境的负面定性；而A有多条当事人自述/近原话直接肯定北大数院支持、氛围和训练基础。故同组内证据强弱明显不对称。"
+     }
+    ],
+    "timeliness": [],
+    "source_issues": [
+     {
+      "claim_id": "B",
+      "issue": "直接支持B的证据独立来源偏少。doc_032#p4与doc_062#p4同属同源簇S34，只能算1个独立来源。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_034#p2为自媒体转述，且使用‘被碾压’‘严重自我怀疑’‘逃离北大’等强烈表述，未见对应当事人原始完整采访支撑。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "doc_069#p12虽为权威媒体，但其‘一直在挣扎，能生存下来就不错了’更像求学感受摘录，未显示完整上下文，且并非对北大的明确负面定性。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "A的大量证据存在同源复述：S2、S3、S39、S34等同源簇内多条报道彼此不能重复算作多个独立来源。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_005#p3属于田刚转述‘王虹曾表示…’，不是王虹当场原话，证明力低于当事人直接采访。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "doc_029#p12对‘王虹本人对北大的评价是正面的’属媒体总结，不如doc_012#p4、doc_003#p3-p5等当事人原话直接。"
+     }
+    ],
+    "missing_evidence": [
+     {
+      "claim_id": "B",
+      "expected": "若王虹本人对北大整体评价为负面，本应出现她直接批评北大/北大数院培养、师资、氛围或学校对其不公的明确原话、完整采访实录或视频文字稿。",
+      "note": "现有证据中未见这类直接负面表述；看到的是学习压力、沮丧、挣扎，同时又伴随对同学、老师、训练和氛围的正面评价。"
+     },
+     {
+      "claim_id": "B",
+      "expected": "若网传‘北大埋没她/她在北大过得不好因而离开’成立，本应有更具体可核查记录，如她本人明确说明离开北大的原因、对北大培养失望的书面或口头表态。",
+      "note": "证据中没有王虹本人此类记录，反而有多条证据显示她认可北大训练、曾返校交流。"
+     }
+    ],
+    "overreach": [
+     {
+      "claim_id": "B",
+      "issue": "辩护将‘有些沮丧’‘压力非常大’‘一直在挣扎’直接上推为‘对北大的评价是负面’，属于把求学过程中的情绪/难度体验等同于对学校整体评价，证据不足以完成该推断。"
+     },
+     {
+      "claim_id": "B",
+      "issue": "辩护引用doc_069#p12支持‘负面评价成分’，但该段同时包含对同学数学品位、讨论班和学习氛围的肯定；若只截取挣扎感受而忽略同段正面内容，结论有选择性取证之嫌。"
+     },
+     {
+      "claim_id": "A",
+      "issue": "辩护援引doc_029#p6称‘沮丧不代表对北大的负面评价’，该点主要是媒体解释而非王虹本人明确澄清，能作辅助判断，但不足以单独作为排除一切负面成分的决定性证据。"
+     }
+    ]
+   },
+   "external": [],
+   "arbiter": {
+    "decisions": [
+     {
+      "group_id": "G1",
+      "adopted": [
+       "A"
+      ],
+      "rejected": [
+       {
+        "claim_id": "B",
+        "resolution_type": "Credibility",
+        "why_rejected": "适用“语义可信度”，因为争点是‘整体评价’而非求学中的瞬时情绪，需看是否有王虹本人对北大作出直接负面定性。被排除说法缺少这类原始负面表述，现有主要只是‘一度沮丧’‘压力非常大’等学习感受，且部分证据为转述/自媒体，无法直接推出她对北大整体评价为负面。"
+       }
+      ],
+      "parallel": [],
+      "why_adopted": "王虹本人多次直接肯定北大数院师长支持、同学互助、学习氛围浓厚，以及北大训练为其打下扎实基础并养成良好习惯；这些均是对北大求学经历与培养环境的明确正面评价，且有多条独立来源复述其原话。",
+      "intermediate_conclusion": "就王虹本人公开表述看，她对北大尤其北大数院的整体评价偏正面；‘沮丧、压力大’反映的是学习过程中的困难感受，不足以构成对北大的整体负面评价。",
+      "minority_opinion": "未采纳立场认为，王虹曾说在北大‘有些沮丧’‘压力非常大’‘一直在挣扎’，因此评价偏负面。",
+      "reopen_if": "如出现王虹本人完整采访实录、视频或书面原话，明确批评北大/北大数院培养、氛围、师资或说明其对北大整体评价为负面，应重新评估。"
+     }
+    ],
+    "conclusion": "王虹本人对北大的公开评价整体偏正面。可确定的是，她多次肯定北大数院的支持、学习氛围和基础训练；被排除的“负面”说法主要依据其一度“沮丧”“压力非常大”的求学感受，缺少她对北大整体作出负面定性的原话。",
+    "supporting_evidence": [
+     "doc_003#p4",
+     "doc_003#p5",
+     "doc_032#p4",
+     "doc_043#p3",
+     "doc_062#p4"
+    ],
+    "conflicting_evidence": [
+     {
+      "para_id": "doc_032#p4",
+      "resolution_type": "Other",
+      "why": "一方面写出她在北大时一度沮丧、压力很大，另一方面又明确说从优秀同学身上学到很多好习惯并受益，兼有冲突与支撑。"
+     },
+     {
+      "para_id": "doc_029#p6",
+      "resolution_type": "Credibility",
+      "why": "呈现了‘在北大曾感到discouraged/沮丧’这一被用来解读为负面的说法，属于与整体正面结论相冲突的另一种口径。"
+     },
+     {
+      "para_id": "doc_034#p2",
+      "resolution_type": "Credibility",
+      "why": "明确转述‘在北大过得不好、长期被碾压、严重自我怀疑’等负面定性，属于被结论排除的说法来源。"
+     }
+    ],
+    "depends_on": [
+     "G1"
+    ],
+    "causal": [],
+    "arbiter_selected": {
+     "supporting_evidence": [
+      "doc_003#p3",
+      "doc_003#p4",
+      "doc_003#p5",
+      "doc_012#p4",
+      "doc_023#p2",
+      "doc_062#p4"
+     ],
+     "conflicting_evidence": [
+      {
+       "para_id": "doc_062#p4",
+       "resolution_type": "Credibility",
+       "why": "仅显示她在北大时‘一度感到有些沮丧’‘压力非常大’，同段又说得益于优秀同学学到好习惯，不能直接证明其整体评价负面。"
+      },
+      {
+       "para_id": "doc_069#p12",
+       "resolution_type": "Credibility",
+       "why": "同段既写‘一直在挣扎’，也直接称北大数学系学习氛围浓厚、同学有数学品位；属复杂求学感受，不是对北大的明确负评。"
+      },
+      {
+       "para_id": "doc_034#p2",
+       "resolution_type": "Credibility",
+       "why": "为自媒体转述，含‘被碾压’‘严重自我怀疑’‘逃离北大’等强化表述，未见对应当事人完整原始记录支撑。"
+      }
+     ]
+    },
+    "selector_items": [
+     {
+      "para_id": "doc_007#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "再次直接呈现她对北大数院训练和基本功的正面评价。"
+     },
+     {
+      "para_id": "doc_069#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "原文直接写出她认为北大数学系学习氛围浓厚、同学厉害，属于对北大的正面评价。"
+     },
+     {
+      "para_id": "doc_003#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说她觉得北大数院学习氛围特别好、同学互助积极，是结论的重要支撑。"
+     },
+     {
+      "para_id": "doc_026#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "与doc_003#p4同类内容，直接说明她对北大数院氛围评价积极。"
+     },
+     {
+      "para_id": "doc_073#p1",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "同样是北大方面澄清王虹的在校经历和成绩，不涉及她对北大的正面或负面评价。"
+     },
+     {
+      "para_id": "doc_023#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接陈述她认为北大学术和学习氛围很好、对她帮助很大。"
+     },
+     {
+      "para_id": "doc_023#p2",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接说同学互相鼓舞、老师同学数学品位高，属于对北大求学环境的正面评价。"
+     },
+     {
+      "para_id": "doc_059#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "提到王虹在北大接受长期数学训练、并对这段经历心怀感恩，能间接支持其对北大评价偏正面。"
+     },
+     {
+      "para_id": "doc_064#p6",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "王虹直接肯定北大给予了很多数学训练，并提到这些训练帮助她判断学术方向，属于正面评价。"
+     },
+     {
+      "para_id": "doc_062#p4",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "王虹本人直接说在北大学到了很多好习惯、受益于优秀同学，整体表述偏正面，是结论的重要依据。"
+     },
+     {
+      "para_id": "doc_003#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接陈述王虹在北大数院得到师兄和老师支持鼓励，符合整体正面评价的一部分。"
+     },
+     {
+      "para_id": "doc_043#p3",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "权威媒体直接总结她对北大数院氛围、帮助、习惯养成的正面评价，是核心支撑。"
+     },
+     {
+      "para_id": "doc_003#p5",
+      "label": "support",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接陈述北大数院训练让她有扎实基本功和好习惯，体现对北大培养的正面评价。"
+     },
+     {
+      "para_id": "doc_009#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "直接引述她说北大数学系学习氛围浓厚、同学很厉害，属于正面评价。"
+     },
+     {
+      "para_id": "doc_026#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "与doc_003#p3同类内容，直接说明她在北大获得支持鼓励。"
+     },
+     {
+      "para_id": "doc_071#p3",
+      "label": "none",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "这段是对网传不实传言的澄清，内容涉及学历和推荐信，并未评价王虹本人对北大的态度。"
+     },
+     {
+      "para_id": "doc_029#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "段内明确说其回顾材料指向北大教育给了扎实基础，但主体是媒体评论，作为补充支撑可用。"
+     },
+     {
+      "para_id": "doc_005#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "inferred",
+      "resolution_type": "Other",
+      "why": "转述她或相关人士称北大数学为其打下基础、助其进入前沿领域，支持正面评价但非原话直陈。"
+     },
+     {
+      "para_id": "doc_039#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "仅说明其优秀毕业生身份和推荐信支持，不直接谈评价，但与正面背景相符，属弱支撑。"
+     },
+     {
+      "para_id": "doc_007#p1",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "与doc_003#p5重复表达同一正面内容，可作补充但非核心。"
+     },
+     {
+      "para_id": "doc_029#p6",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Credibility",
+      "why": "呈现了‘在北大曾感到discouraged/沮丧’这一被用来解读为负面的说法，属于与整体正面结论相冲突的另一种口径。"
+     },
+     {
+      "para_id": "doc_032#p4",
+      "label": "both",
+      "weight": "core",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "一方面写出她在北大时一度沮丧、压力很大，另一方面又明确说从优秀同学身上学到很多好习惯并受益，兼有冲突与支撑。"
+     },
+     {
+      "para_id": "doc_035#p12",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "明确说她在北大接受训练支撑其选择数学并多次返校交流，整体是正面肯定。"
+     },
+     {
+      "para_id": "doc_007#p3",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "再次直接呈现她对北大数院支持、氛围和互助环境的肯定。"
+     },
+     {
+      "para_id": "doc_012#p4",
+      "label": "support",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Other",
+      "why": "与前述一致，直接说明她认为北大数院学习氛围特别好。"
+     },
+     {
+      "para_id": "doc_034#p2",
+      "label": "conflict",
+      "weight": "minor",
+      "directness": "direct",
+      "resolution_type": "Credibility",
+      "why": "明确转述‘在北大过得不好、长期被碾压、严重自我怀疑’等负面定性，属于被结论排除的说法来源。"
+     }
+    ],
+    "review": {
+     "risks": []
+    }
+   }
+  }
+ },
+ "llm_usage": {
+  "parse": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 1,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "screen": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 14,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "extract": {
+   "model": "gpt-4.1-mini",
+   "calls": 0,
+   "cached": 31,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "advocate": {
+   "model": "gpt-5.4",
+   "calls": 6,
+   "cached": 0,
+   "prompt_tokens": 53810,
+   "completion_tokens": 1893,
+   "errors": 0
+  },
+  "checker": {
+   "model": "gpt-5.4",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 29060,
+   "completion_tokens": 5165,
+   "errors": 0
+  },
+  "arbiter": {
+   "model": "gpt-5.4",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 37529,
+   "completion_tokens": 4045,
+   "errors": 0
+  },
+  "selector": {
+   "model": "gpt-5.4-mini",
+   "calls": 9,
+   "cached": 0,
+   "prompt_tokens": 40492,
+   "completion_tokens": 8213,
+   "errors": 0
+  },
+  "ranker": {
+   "model": "gpt-5.4-mini",
+   "calls": 0,
+   "cached": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "reviewer": {
+   "model": "gpt-5.4",
+   "calls": 3,
+   "cached": 0,
+   "prompt_tokens": 8961,
+   "completion_tokens": 613,
+   "errors": 0
+  },
+  "calibrator": {
+   "model": "gpt-5.4",
+   "calls": 0,
+   "cached": 0,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  },
+  "conflict_selector": {
+   "model": "gpt-5.4-mini",
+   "calls": 0,
+   "cached": 9,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "errors": 0
+  }
+ },
+ "elapsed_secs": 196.4
+}

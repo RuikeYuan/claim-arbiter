@@ -1,0 +1,174 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "AI事故通报热线能在2026年11月的中美对话后就绪启用 ⟷ AI事故通报热线短期内不会就绪启用，如WIRED所称",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "AI事故通报热线能在2026年11月的中美对话后就绪启用",
+    "key_evidence": [
+     "doc_047#p4",
+     "doc_053#p1"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "AI事故通报热线短期内不会就绪启用，如WIRED所称",
+    "key_evidence": [
+     "doc_048#p6",
+     "doc_048#p4"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "该组争议是对2026年11月后是否‘就绪启用’的前瞻判断。现有官方程序记录仅证明双方‘同意建立’沟通渠道并将于11月再对话，未见实施细则、联络点、触发程序或启用公告；而WIRED口径的具体时程又主要来自同一匿名信源报道，不能当作客观记录定案。",
+  "intermediate_conclusion": "可确定的是：截至2026年10月5日，双方已原则同意建立AI事件沟通渠道，但其是否能在11月对话后即进入可实际启用的运行状态，公开信息层面未定。",
+  "minority_opinion": "A依据官方共识与‘常态化平台’表述，主张11月后可启用；B依据WIRED称细节未定、仍需数周，主张短期难就绪。两者都未提供操作层面的原始实施记录。",
+  "reopen_if": "如出现11月前后正式实施文件、联络机制细则、指定联系人/值守安排、试运行或启用公告，可重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "中美AI对话机制应定性为危机管理安排 ⟷ 中美AI对话机制应定性为联合国主渠道下的全球AI治理安排",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "中美AI对话机制应定性为危机管理安排"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "中美AI对话机制应定性为联合国主渠道下的全球AI治理安排"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "就双边机制本身，已公开的直接表述集中指向风险沟通、事件沟通和安全风险管控；同时未见联合国程序记录将其列为联合国平台组成部分。故在公开信息层面，更应定性为危机管理/风险管控安排，而非联合国主渠道下的正式全球治理安排。",
+  "why_rejected": "适用来源优先级：现有最直接的机制定性来自较新的正式公开表述，明确写明“建立人工智能对话和事件沟通渠道”，用于“管控安全风险、开展务实协作”。被排除方缺少联合国大会/秘书处/平台程序文件或中美共同文本，证明该双边机制被正式纳入或授权为“联合国主渠道下”的安排。",
+  "adopted_key_evidence": [
+   "doc_024#p1",
+   "doc_023#p4",
+   "doc_059#p4",
+   "doc_059#p5",
+   "doc_063#p5"
+  ],
+  "rejected_key_evidence": [
+   "doc_011#p11",
+   "doc_024#p6"
+  ],
+  "evidence_count": {
+   "adopted_linked": 21,
+   "rejected_linked": 11
+  },
+  "intermediate_conclusion": "中美AI对话机制就其已公布功能，更像双边危机管理与风险管控安排；其可服务全球治理，但未见证据表明其已属联合国主渠道下安排。",
+  "minority_opinion": "B方依据是：中方主张全球AI治理应发挥联合国主渠道作用，且中美对话具有全球公共属性、可为全球治理提供示范。",
+  "reopen_if": "如出现联合国大会、秘书处或中美共同文件，明确将该机制纳入、授权或挂接至联合国AI对话平台，应重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "中美AI对话机制应定性为危机管理安排 ⟷ 中美AI对话机制应定性为联合国主渠道下的全球AI治理安排",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "中美AI对话机制应定性为危机管理安排"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "中美AI对话机制应定性为联合国主渠道下的全球AI治理安排"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "就双边机制本身，已公开的直接表述集中指向风险沟通、事件沟通和安全风险管控；同时未见联合国程序记录将其列为联合国平台组成部分。故在公开信息层面，更应定性为危机管理/风险管控安排，而非联合国主渠道下的正式全球治理安排。",
+  "why_rejected": "适用语义可信度：B主要依赖“联合国主渠道”原则立场、联合国另设全球AI对话平台，以及评论性“全球公共属性”推论，不能直接推出该双边机制的程序归属。被排除方缺少把“中美AI对话机制”与联合国平台正式挂接的可核验原始记录，且核心推断存在跨步。",
+  "adopted_key_evidence": [
+   "doc_024#p1",
+   "doc_023#p4",
+   "doc_059#p4",
+   "doc_059#p5",
+   "doc_063#p5"
+  ],
+  "rejected_key_evidence": [
+   "doc_011#p11",
+   "doc_024#p6"
+  ],
+  "evidence_count": {
+   "adopted_linked": 21,
+   "rejected_linked": 11
+  },
+  "intermediate_conclusion": "中美AI对话机制就其已公布功能，更像双边危机管理与风险管控安排；其可服务全球治理，但未见证据表明其已属联合国主渠道下安排。",
+  "minority_opinion": "B方依据是：中方主张全球AI治理应发挥联合国主渠道作用，且中美对话具有全球公共属性、可为全球治理提供示范。",
+  "reopen_if": "如出现联合国大会、秘书处或中美共同文件，明确将该机制纳入、授权或挂接至联合国AI对话平台，应重新评估。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "AI失控责任应由OpenAI管理层等企业承担 ⟷ AI失控责任应由政府介入承担，如Anthropic和奥尔特曼所主张",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "AI失控责任应由OpenAI管理层等企业承担",
+    "key_evidence": [
+     "doc_017#p12",
+     "doc_058#p2",
+     "doc_058#p1",
+     "doc_062#p10",
+     "doc_017#p12",
+     "doc_026#p12"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "AI失控责任应由政府介入承担，如Anthropic和奥尔特曼所主张",
+    "key_evidence": [
+     "doc_017#p12",
+     "doc_058#p3",
+     "doc_017#p12",
+     "doc_043#p12"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "事故后首要归责仅见官员、企业人士和媒体转述表态，缺少法律裁判、处罚决定或正式归责程序记录，且原问题混合事故责任与治理主责的规范性分歧。",
+  "intermediate_conclusion": "就失控事故后的首要归责责任，公开信息层面不可判定；现有证据仅显示贝森特、萨克斯等称责任在开发者/管理层，阿莫迪、奥尔特曼主张政府介入监管。",
+  "minority_opinion": "B侧证据主要主张政府应建立监管框架、推动第三方评估和放缓前沿研发。",
+  "reopen_if": "若出现法院判决、监管处罚决定，或明确规定政府接管/代替企业承担事故责任的正式文件，应重新评估。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G2",
+  "record_type": "rejected",
+  "conflict_point": "AI失控责任应由政府介入承担，如Anthropic和奥尔特曼所主张 ⟷ AI失控责任应由OpenAI管理层等企业承担",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "AI失控责任应由政府介入承担，如Anthropic和奥尔特曼所主张"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "AI失控责任应由OpenAI管理层等企业承担"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "官方程序记录已载明‘加强风险监测评估和安全监管’‘构建技术监测、风险预警、应急响应体系’，且多份权威媒体一致转述阿莫迪与奥尔特曼支持政府监管/合作。就治理框架而言，政府介入建立规则更有直接依据。",
+  "why_rejected": "本组讨论的是治理/监管主责，适用来源优先级；B有官方程序记录和政府官员明确支持建立法律法规、风险预警和监管体系，A主要是官员或企业人士强调企业应被追责，缺少直接否定政府介入监管的同级原始制度文件。",
+  "adopted_key_evidence": [
+   "doc_017#p12",
+   "doc_058#p3"
+  ],
+  "rejected_key_evidence": [
+   "doc_017#p12",
+   "doc_026#p12"
+  ],
+  "evidence_count": {
+   "adopted_linked": 17,
+   "rejected_linked": 18
+  },
+  "intermediate_conclusion": "就前沿AI失控风险的治理与监管，公开证据支持政府介入建立规则、评估和约束机制。",
+  "minority_opinion": "A侧观点强调现有法律足以追究企业责任，担心新增监管被企业用作责任豁免。",
+  "reopen_if": "若出现正式政策明确排除新增政府监管、仅依企业自律与既有法律处理前沿AI风险，应重新评估。"
+ }
+]

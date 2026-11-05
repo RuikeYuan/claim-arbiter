@@ -1,0 +1,192 @@
+[
+ {
+  "question_id": "q_001",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "这笔49.4万元应认定为自主择业经济补偿金 ⟷ 这笔49.4万元应认定为买断费",
+  "adopted_claims": [
+   {
+    "claim_id": "B",
+    "text": "这笔49.4万元应认定为自主择业经济补偿金"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "A",
+   "text": "这笔49.4万元应认定为买断费"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "现有最高等级证据为官方程序记录，明确写明刘翔提交的是“自愿选择自主择业申请表”，9月7日“按规定给予了自主择业经济补偿金”；制度解释材料亦说明“买断”对应的是自主择业的一次性经济补偿。",
+  "why_rejected": "本组争议是同一笔安置款的正式性质认定，应优先采用官方程序记录/官方通报用语。A主要依据刘翔本人社媒及媒体转述，缺少任何使用“买断费”称谓的申请表、协议、审批表或付款凭证等原始记录。",
+  "adopted_key_evidence": [
+   "doc_002#p3",
+   "doc_012#p2",
+   "doc_024#p1"
+  ],
+  "rejected_key_evidence": [
+   "doc_006#p2",
+   "doc_008#p3",
+   "doc_014#p1",
+   "doc_012#p6",
+   "doc_016#p1",
+   "doc_017#p1",
+   "doc_023#p1",
+   "doc_029#p6",
+   "doc_029#p8",
+   "doc_043#p4"
+  ],
+  "evidence_count": {
+   "adopted_linked": 12,
+   "rejected_linked": 13
+  },
+  "intermediate_conclusion": "以正式制度和程序口径，这笔款项应认定为“自主择业经济补偿金”；“买断费”属刘翔个人/媒体俗称。",
+  "minority_opinion": "刘翔本人多次称已“买断”并获得49.4万元“买断费”，因此在个人表述或公众传播口径下，A可作为俗称存在。",
+  "reopen_if": "若出现载明49.4万元并正式使用“买断费”称谓的协议、审批表、补偿决定书或付款凭证，应重新评估。"
+ },
+ {
+  "question_id": "q_002",
+  "group_id": "G1",
+  "record_type": "parallel",
+  "conflict_point": "拖了11年才安置是因为体育局未放行 ⟷ 拖了11年才安置是因为刘翔不愿意离开",
+  "parallel_claims": [
+   {
+    "claim_id": "B",
+    "text": "拖了11年才安置是因为体育局未放行",
+    "key_evidence": [
+     "doc_019#p10",
+     "doc_019#p7",
+     "doc_023#p2",
+     "doc_027#p2",
+     "doc_029#p4",
+     "doc_028#p1",
+     "doc_025#p3",
+     "doc_033#p4",
+     "doc_026#p6",
+     "doc_027#p2",
+     "doc_028#p1",
+     "doc_026#p1",
+     "doc_033#p4",
+     "doc_026#p6",
+     "doc_026#p5",
+     "doc_045#p4",
+     "doc_046#p2"
+    ]
+   },
+   {
+    "claim_id": "A",
+    "text": "拖了11年才安置是因为刘翔不愿意离开",
+    "key_evidence": [
+     "doc_027#p2",
+     "doc_028#p1",
+     "doc_026#p6",
+     "doc_027#p2",
+     "doc_028#p1",
+     "doc_026#p6",
+     "doc_026#p5"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "原采信B涉及对“未放行”因果的越界判断；A缺正式程序记录，B也缺足以坐实11年拖延主因的官方直接证据。",
+  "intermediate_conclusion": "公开信息仅能确认安置长期未办结、至2026年在整改背景下启动处理；A、B成因之争不可判定。",
+  "minority_opinion": "未采纳立场认为：刘翔不愿当教练、也未签买断，导致人事关系悬置；但这只能说明其对2026年二选一方案态度保留，不能证明2015-2025整段拖延主要由其造成。",
+  "reopen_if": "若出现2015-2025年体育局正式安置通知、送达回执、买断协议、催办记录，或刘翔书面拒绝/逾期不选材料；或出现体育局明确延后办理的内部审批、会议纪要。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G1",
+  "record_type": "rejected",
+  "conflict_point": "刘翔退役至今确实有编制与岗位 ⟷ 刘翔退役至今没有编制与岗位",
+  "adopted_claims": [
+   {
+    "claim_id": "A",
+    "text": "刘翔退役至今确实有编制与岗位"
+   }
+  ],
+  "rejected_claim": {
+   "claim_id": "B",
+   "text": "刘翔退役至今没有编制与岗位"
+  },
+  "resolution_type": "Source_Priority",
+  "why_adopted": "官方表态称刘翔当时“还在该单位”，后续又有“买断结束长达11年的在编不在岗状态”的程序性报道；这与多家媒体关于人事关系挂靠体育系统的口径一致，足以支持存在挂靠/虚职安置。",
+  "why_rejected": "本组争议是是否存在体制内人事关系挂靠/虚职安置，适用来源优先级：官方表态与后续程序性处理记录，优先于当事人单方否认。被排除一方缺少能推翻挂靠关系的原始人事记录；其“未接到任何编制及岗位”更像否认正式通知/实际分岗，不能直接否定内部挂靠状态。",
+  "adopted_key_evidence": [
+   "doc_013#p3",
+   "doc_017#p1",
+   "doc_030#p4",
+   "doc_046#p3",
+   "doc_050#p10"
+  ],
+  "rejected_key_evidence": [
+   "doc_006#p3",
+   "doc_008#p10",
+   "doc_007#p2",
+   "doc_016#p1",
+   "doc_030#p6"
+  ],
+  "evidence_count": {
+   "adopted_linked": 9,
+   "rejected_linked": 5
+  },
+  "intermediate_conclusion": "就“是否存在体制内挂靠/虚职安置”这一口径，公开信息更支持存在“在编不在岗”式人事关系。",
+  "minority_opinion": "刘翔本人称退役至今未接到任何编制及岗位，否认自己被正式安置到具体岗位。",
+  "reopen_if": "若公开正式任命通知、入编审批、岗位聘任表，或公开文件证实从未建立任何挂靠人事关系，应重新评估。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G2",
+  "record_type": "parallel",
+  "conflict_point": "刘翔退役至今确实有编制与岗位 ⟷ 刘翔退役至今没有编制与岗位",
+  "parallel_claims": [
+   {
+    "claim_id": "A",
+    "text": "刘翔退役至今确实有编制与岗位",
+    "key_evidence": [
+     "doc_013#p3",
+     "doc_017#p1",
+     "doc_030#p4",
+     "doc_046#p3",
+     "doc_050#p10"
+    ]
+   },
+   {
+    "claim_id": "B",
+    "text": "刘翔退役至今没有编制与岗位",
+    "key_evidence": [
+     "doc_006#p3",
+     "doc_008#p10",
+     "doc_007#p2",
+     "doc_016#p1",
+     "doc_030#p6"
+    ]
+   }
+  ],
+  "resolution_type": "Credibility",
+  "why_parallel": "A侧证据多指向挂靠、虚职、“在编不在岗”，并不直接证明已正式通知并分配实际到岗岗位；B侧则是刘翔称未接到任何编制及岗位、未被分配正式岗位。两者口径不同，公开信息层面不可直接比胜负。",
+  "intermediate_conclusion": "就“是否被正式通知/分配了实际到岗履职的正式岗位”，现有公开信息不可判定；仅见刘翔否认，未见送达记录或岗位安排函公开。",
+  "minority_opinion": "一方强调内部挂靠关系存在，另一方强调本人未收到正式分岗通知。",
+  "reopen_if": "若出现岗位安排函、送达记录、聘任通知或到岗履职记录，可重新裁决。"
+ },
+ {
+  "question_id": "q_003",
+  "group_id": "G3",
+  "record_type": "rejected",
+  "conflict_point": " ⟷ 官方称刘翔在编不在岗的说法可以通过人事档案证实",
+  "adopted_claims": [],
+  "rejected_claim": {
+   "claim_id": "C",
+   "text": "官方称刘翔在编不在岗的说法可以通过人事档案证实"
+  },
+  "resolution_type": "Credibility",
+  "why_adopted": "现有材料最多说明官方曾这样表述，并按人事政策办理补偿；但没有任何一条直接展示档案或原始人事记录。",
+  "why_rejected": "本组争议是‘能否以人事档案证实’，应看是否有直接、可核验的原始人事记录公开。被排除一方缺少人事档案页、任命文件、入编手续、编制册页或工资人事台账原件；现有仅是官方口径与媒体转述，不能等同于‘已被档案证实’。",
+  "adopted_key_evidence": [],
+  "rejected_key_evidence": [],
+  "evidence_count": {
+   "adopted_linked": 0,
+   "rejected_linked": 5
+  },
+  "intermediate_conclusion": "公开证据不能证明“官方称其在编不在岗”已被人事档案直接证实；至多可说若属实通常应留有档案待核。",
+  "minority_opinion": "有观点认为既有人事关系、工资补助与买断补偿，原则上应能在档案或配套记录中核验。",
+  "reopen_if": "若公开人事档案页、任命通知、入编审批、岗位聘任表、工资台账或买断协议原件，可重新评估。"
+ }
+]

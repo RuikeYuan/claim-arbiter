@@ -1,0 +1,2616 @@
+[
+ {
+  "question_id": "q_001",
+  "nodes": [
+   {
+    "id": "q_001",
+    "type": "question",
+    "label": "截至2026年5月，AI171空难死亡人数应以机上241人、全部242人还是含地面共274人为准？"
+   },
+   {
+    "id": "q_001/C",
+    "type": "conclusion",
+    "label": "截至2026年5月，应以机上241人遇难为准；“机上242人全部遇难”已被后续官方幸存者记录排除；“含地面共274人”也无更晚官方定案支持。",
+    "confidence": 0.432,
+    "tier": "低"
+   },
+   {
+    "id": "q_001/G1",
+    "type": "intermediate",
+    "label": "机上遇难人数应以241人为准，不是242人全部遇难。",
+    "status": "decided"
+   },
+   {
+    "id": "q_001/A",
+    "type": "claim",
+    "label": "AI171空难死亡人数为机上241人",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/B",
+    "type": "claim",
+    "label": "AI171空难死亡人数为全部242人",
+    "status": "rejected",
+    "resolution_type": "Most_Recent",
+    "why": "适用时效性：同日稍后及此后更晚来源持续确认‘241人遇难、1人生还’。被排除方缺少后续正式更正支撑，且无撤销幸存者记录，主要仅是事故初期误报/转述。"
+   },
+   {
+    "id": "q_001/G2",
+    "type": "intermediate",
+    "label": "若按机上+地面总遇难人数，公开信息不支持以274人为准。",
+    "status": "decided"
+   },
+   {
+    "id": "q_001/C",
+    "type": "claim",
+    "label": "AI171空难死亡人数含地面共274人",
+    "status": "rejected",
+    "resolution_type": "Most_Recent",
+    "why": "适用时效性：截至2026-05出现更晚且更具体口径，载明机上242人中241人遇难、地面19人遇难。被排除方缺少官方最终名单式通报或调查报告确认‘274’，其核心依据多为早期/后续媒体统计或遗体数转述。"
+   },
+   {
+    "id": "q_001/doc_001#p1",
+    "type": "evidence",
+    "para_id": "doc_001#p1",
+    "doc_id": "doc_001",
+    "label": "印度空难造成客机上242人中241人遇难，仅一位乘客生还。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_001#p3",
+    "type": "evidence",
+    "para_id": "doc_001#p3",
+    "doc_id": "doc_001",
+    "label": "印度警方公布空难造成至少265人死亡，含机上241人和地面人员。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_002#p22",
+    "type": "evidence",
+    "para_id": "doc_002#p22",
+    "doc_id": "doc_002",
+    "label": "印度警方消息称印度飞机坠毁事故造成超过290人死亡。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_001/doc_002#p3",
+    "type": "evidence",
+    "para_id": "doc_002#p3",
+    "doc_id": "doc_002",
+    "label": "印度警方公布空难造成至少265人死亡，含机上241人和地面人员。",
+    "confidence": 0.872
+   },
+   {
+    "id": "q_001/doc_002#p37",
+    "type": "evidence",
+    "para_id": "doc_002#p37",
+    "doc_id": "doc_002",
+    "label": "警方表示幸存者在失事客机座位11A处被发现，最终遇难人数尚未确定。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_001/doc_002#p45",
+    "type": "evidence",
+    "para_id": "doc_002#p45",
+    "doc_id": "doc_002",
+    "label": "印度失事客机上所有人员全部遇难的说法被否定。",
+    "confidence": 0.832
+   },
+   {
+    "id": "q_001/doc_002#p46",
+    "type": "evidence",
+    "para_id": "doc_002#p46",
+    "doc_id": "doc_002",
+    "label": "印度失事客机上242人全部遇难。",
+    "confidence": 0.832
+   },
+   {
+    "id": "q_001/doc_002#p5",
+    "type": "evidence",
+    "para_id": "doc_002#p5",
+    "doc_id": "doc_002",
+    "label": "事故造成地面人员伤亡，至少50名地面人员被送医院治疗。",
+    "confidence": 0.792
+   },
+   {
+    "id": "q_001/doc_002#p8",
+    "type": "evidence",
+    "para_id": "doc_002#p8",
+    "doc_id": "doc_002",
+    "label": "印度航空证实空难造成机上241人遇难，1人生还。",
+    "confidence": 0.872
+   },
+   {
+    "id": "q_001/doc_002#p81",
+    "type": "evidence",
+    "para_id": "doc_002#p81",
+    "doc_id": "doc_002",
+    "label": "印度民航部部长发帖称印度民航部门处于最高警戒状态。",
+    "confidence": 0.792
+   },
+   {
+    "id": "q_001/doc_002#p83",
+    "type": "evidence",
+    "para_id": "doc_002#p83",
+    "doc_id": "doc_002",
+    "label": "计划飞往伦敦的客机在印度坠毁，机上载有242人。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_001/doc_003#p1",
+    "type": "evidence",
+    "para_id": "doc_003#p1",
+    "doc_id": "doc_003",
+    "label": "印度航空AI-171航班坠毁，机上242人全部遇难，地面5名医学院学生遇难。",
+    "confidence": 0.772
+   },
+   {
+    "id": "q_001/doc_005#p10",
+    "type": "evidence",
+    "para_id": "doc_005#p10",
+    "doc_id": "doc_005",
+    "label": "事故造成地面人员伤亡，至少50名地面人员被送医院治疗。",
+    "confidence": 0.792
+   },
+   {
+    "id": "q_001/doc_005#p2",
+    "type": "evidence",
+    "para_id": "doc_005#p2",
+    "doc_id": "doc_005",
+    "label": "印度警方公布事故造成至少265人死亡。",
+    "confidence": 0.792
+   },
+   {
+    "id": "q_001/doc_010#p7",
+    "type": "evidence",
+    "para_id": "doc_010#p7",
+    "doc_id": "doc_010",
+    "label": "印度民航官员称事故造成机上和地面共270余人遇难。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_001/doc_015#p5",
+    "type": "evidence",
+    "para_id": "doc_015#p5",
+    "doc_id": "doc_015",
+    "label": "2025年6月12日印度航空波音787-8客机坠毁，机上242人中241人遇难，地面19人遇难。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_017#p4",
+    "type": "evidence",
+    "para_id": "doc_017#p4",
+    "doc_id": "doc_017",
+    "label": "2024年6月12日印度航空波音787客机坠毁，机上241人遇难，1人生还。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_001/doc_017#p5",
+    "type": "evidence",
+    "para_id": "doc_017#p5",
+    "doc_id": "doc_017",
+    "label": "2024年6月12日印度航空波音787坠机事故造成至少265人死亡，包括地面人员。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_018#p1",
+    "type": "evidence",
+    "para_id": "doc_018#p1",
+    "doc_id": "doc_018",
+    "label": "2024年6月12日印度航空波音787客机坠毁，机上242人，发现一名幸存者。",
+    "confidence": 0.792
+   },
+   {
+    "id": "q_001/doc_018#p21",
+    "type": "evidence",
+    "para_id": "doc_018#p21",
+    "doc_id": "doc_018",
+    "label": "印度媒体报道失事客机上242人全部遇难。",
+    "confidence": 0.652
+   },
+   {
+    "id": "q_001/doc_020#p17",
+    "type": "evidence",
+    "para_id": "doc_020#p17",
+    "doc_id": "doc_020",
+    "label": "印航171航班机上241人遇难，地面19人遇难。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_001/doc_022#p1",
+    "type": "evidence",
+    "para_id": "doc_022#p1",
+    "doc_id": "doc_022",
+    "label": "印度航空波音787-8客机事故中242人中241人罹难，仅一人生还。",
+    "confidence": 0.772
+   },
+   {
+    "id": "q_001/doc_025#p2",
+    "type": "evidence",
+    "para_id": "doc_025#p2",
+    "doc_id": "doc_025",
+    "label": "印度航空波音787客机坠毁事故造成机上242人和地面共274人遇难。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_001/doc_028#p10",
+    "type": "evidence",
+    "para_id": "doc_028#p10",
+    "doc_id": "doc_028",
+    "label": "印度航空波音787-8型客机坠毁事故造成至少265人死亡，机上242人中仅1人幸存。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_001/doc_030#p2",
+    "type": "evidence",
+    "para_id": "doc_030#p2",
+    "doc_id": "doc_030",
+    "label": "印度航空确认坠机事故造成机上241人死亡，唯一幸存者为英籍印裔乘客。",
+    "confidence": 0.732
+   },
+   {
+    "id": "q_001/doc_032#p1",
+    "type": "evidence",
+    "para_id": "doc_032#p1",
+    "doc_id": "doc_032",
+    "label": "2025年6月12日，印度航空AI171航班在艾哈迈达巴德机场附近坠毁，机上载有242人。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_001/doc_034#p4",
+    "type": "evidence",
+    "para_id": "doc_034#p4",
+    "doc_id": "doc_034",
+    "label": "2025年6月12日，印度航空AI171航班坠毁，造成包括33名地面人员在内的274人遇难。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_035#p4",
+    "type": "evidence",
+    "para_id": "doc_035#p4",
+    "doc_id": "doc_035",
+    "label": "2025年6月12日，AI171航班机上241人遇难，地面19人遇难。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_036#p19",
+    "type": "evidence",
+    "para_id": "doc_036#p19",
+    "doc_id": "doc_036",
+    "label": "2025年6月12日，AI171航班坠毁，机上241人遇难，地面19人遇难。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_037#p20",
+    "type": "evidence",
+    "para_id": "doc_037#p20",
+    "doc_id": "doc_037",
+    "label": "艾哈迈达巴德警察局长称发现一名幸存者，遇难人数尚未确定。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_001/doc_037#p21",
+    "type": "evidence",
+    "para_id": "doc_037#p21",
+    "doc_id": "doc_037",
+    "label": "印度媒体报道失事客机上242人全部遇难。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_037#p22",
+    "type": "evidence",
+    "para_id": "doc_037#p22",
+    "doc_id": "doc_037",
+    "label": "当地警方称已找到超过200具遇难者遗体，可能包含地面人员。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_001/doc_037#p30",
+    "type": "evidence",
+    "para_id": "doc_037#p30",
+    "doc_id": "doc_037",
+    "label": "印度航空公司证实坠毁客机载有242名乘客和机组人员。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_038#p59",
+    "type": "evidence",
+    "para_id": "doc_038#p59",
+    "doc_id": "doc_038",
+    "label": "报道称印度空难酿265死，暗示遇难人数含地面人员。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_001/doc_039#p4",
+    "type": "evidence",
+    "para_id": "doc_039#p4",
+    "doc_id": "doc_039",
+    "label": "印度民用航空部声明称机上和地面共270余人遇难。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_001/doc_040#p1",
+    "type": "evidence",
+    "para_id": "doc_040#p1",
+    "doc_id": "doc_040",
+    "label": "印度航空AI171航班机上242人全部遇难，地面5人死亡，合计246人遇难。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_001/doc_046#p4",
+    "type": "evidence",
+    "para_id": "doc_046#p4",
+    "doc_id": "doc_046",
+    "label": "AI171航班机上241人遇难，1人幸存，地面19人遇难。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_001/doc_047#p8",
+    "type": "evidence",
+    "para_id": "doc_047#p8",
+    "doc_id": "doc_047",
+    "label": "救援人员在事故现场找到274具遗体。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_047#p9",
+    "type": "evidence",
+    "para_id": "doc_047#p9",
+    "doc_id": "doc_047",
+    "label": "飞机上241人遇难，地面33人遇难。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_049#p1",
+    "type": "evidence",
+    "para_id": "doc_049#p1",
+    "doc_id": "doc_049",
+    "label": "AI171航班除1人幸存外，机上240人遇难，地面19人遇难。",
+    "confidence": 0.588
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_001/C",
+    "to": "q_001",
+    "type": "answers"
+   },
+   {
+    "from": "q_001/G1",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/A",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/B",
+    "to": "q_001/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_001/G2",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/C",
+    "to": "q_001/G2",
+    "type": "rejected"
+   },
+   {
+    "from": "q_001/doc_001#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_001#p3",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_002#p22",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_002#p3",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_002#p37",
+    "to": "q_001/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_002#p45",
+    "to": "q_001/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_002#p46",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_002#p5",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_002#p8",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_002#p81",
+    "to": "q_001/C",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_002#p83",
+    "to": "q_001/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_003#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_003#p1",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_005#p10",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_005#p2",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_010#p7",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_015#p5",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_015#p5",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_017#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_017#p5",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_018#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_018#p21",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_020#p17",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_020#p17",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_022#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_025#p2",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_028#p10",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_030#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_032#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_034#p4",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_035#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_035#p4",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_036#p19",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_036#p19",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_037#p20",
+    "to": "q_001/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_037#p20",
+    "to": "q_001/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_037#p21",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_037#p22",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_037#p30",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_038#p59",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_039#p4",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_040#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_040#p1",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_046#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_046#p4",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_047#p8",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_047#p9",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_047#p9",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_049#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_049#p1",
+    "to": "q_001/C",
+    "type": "asserts",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_002#p8",
+    "doc_001#p1",
+    "doc_015#p5",
+    "doc_020#p17"
+   ],
+   "conflict": [
+    "doc_002#p3",
+    "doc_001#p3",
+    "doc_003#p1",
+    "doc_010#p7",
+    "doc_022#p1",
+    "doc_025#p2",
+    "doc_028#p10",
+    "doc_034#p4",
+    "doc_039#p4"
+   ]
+  }
+ },
+ {
+  "question_id": "q_002",
+  "nodes": [
+   {
+    "id": "q_002",
+    "type": "question",
+    "label": "官方调查是否已认定AI171坠机系机组关闭燃油开关所致，而非波音燃油开关设计缺陷？"
+   },
+   {
+    "id": "q_002/C",
+    "type": "conclusion",
+    "label": "没有。官方现仅确认燃油开关切至“切断”致发动机断油；AAIB称调查仍在进行、现下结论过早。官方既未认定系机组关闭所致，也未认定系波音燃油开关设计缺陷所致。",
+    "confidence": 0.339,
+    "tier": "低"
+   },
+   {
+    "id": "q_002/G1",
+    "type": "intermediate",
+    "label": "官方调查目前仅确认燃油开关切至CUT OFF导致断油这一直接机制，尚未正式认定是机组关闭还是波音燃油开关设计缺陷。",
+    "status": "decided"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "官方调查认定AI171坠机系机组关闭燃油开关所致",
+    "status": "rejected",
+    "resolution_type": "Most_Recent",
+    "why": "适用时效性：AAIB先有初步报告，后又公开表示‘调查仍在进行、现阶段得出任何确切结论都为时尚早’，后者限定了前者效力。被排除说法缺少AAIB最终原因认定、未说明开关为何切换，也未点明哪名飞行员实施操作。"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "官方调查认定AI171坠机系波音燃油开关设计缺陷所致",
+    "status": "rejected",
+    "resolution_type": "Source_Priority",
+    "why": "适用来源优先级：B所依赖多为2018年建议性公告、检查部署、专家/诉讼主张，低于AAIB正式报告与后续官方检查记录。被排除说法缺少任何AAIB正式认定或适航指令；相反，现有官方检查未发现该锁定机构问题。"
+   },
+   {
+    "id": "q_002/doc_001#p3",
+    "type": "evidence",
+    "para_id": "doc_001#p3",
+    "doc_id": "doc_001",
+    "label": "专家分析飞机起飞后爬升困难可能因多种原因，事故原因尚需调查。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_002#p10",
+    "type": "evidence",
+    "para_id": "doc_002#p10",
+    "doc_id": "doc_002",
+    "label": "印度航空事故调查局已启动对AI171坠机事故的正式调查。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_002/doc_002#p11",
+    "type": "evidence",
+    "para_id": "doc_002#p11",
+    "doc_id": "doc_002",
+    "label": "印度民航部长确认印度航空事故调查局已根据国际协定启动正式调查。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_002/doc_002#p14",
+    "type": "evidence",
+    "para_id": "doc_002#p14",
+    "doc_id": "doc_002",
+    "label": "波音公司表示愿全力配合印度坠机事故调查。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_002/doc_002#p15",
+    "type": "evidence",
+    "para_id": "doc_002#p15",
+    "doc_id": "doc_002",
+    "label": "波音CEO奥特伯格表示波音团队随时准备支持调查。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_002/doc_002#p27",
+    "type": "evidence",
+    "para_id": "doc_002#p27",
+    "doc_id": "doc_002",
+    "label": "坠毁客机黑匣子已找到，初步数据显示起落系统异常。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_002/doc_006#p3",
+    "type": "evidence",
+    "para_id": "doc_006#p3",
+    "doc_id": "doc_006",
+    "label": "印度航空事故调查局初步调查显示，AI171航班起飞后两台发动机燃油开关被机组关闭，导致燃油供应中断。",
+    "confidence": 0.772
+   },
+   {
+    "id": "q_002/doc_007#p3",
+    "type": "evidence",
+    "para_id": "doc_007#p3",
+    "doc_id": "doc_007",
+    "label": "印度航空事故调查局发布的初步调查报告显示，AI171航班起飞后两台发动机燃油开关被短暂切断，导致燃油供应中断，飞行员对话显示燃油开关被关闭。",
+    "confidence": 0.912
+   },
+   {
+    "id": "q_002/doc_009#p8",
+    "type": "evidence",
+    "para_id": "doc_009#p8",
+    "doc_id": "doc_009",
+    "label": "印度飞机事故调查局初步报告显示，AI171航班两台发动机在起飞后数秒内熄火。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_002/doc_009#p9",
+    "type": "evidence",
+    "para_id": "doc_009#p9",
+    "doc_id": "doc_009",
+    "label": "印度媒体报道印度事故调查局报告称，AI171航班两台发动机燃油开关在一秒内从运行切换至切断，驾驶舱录音显示飞行员对话涉及燃油开关关闭。",
+    "confidence": 0.848
+   },
+   {
+    "id": "q_002/doc_010#p11",
+    "type": "evidence",
+    "para_id": "doc_010#p11",
+    "doc_id": "doc_010",
+    "label": "美国联邦航空局及制造商未发布针对该型号飞机潜在问题的安全指令。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_002/doc_010#p12",
+    "type": "evidence",
+    "para_id": "doc_010#p12",
+    "doc_id": "doc_010",
+    "label": "调查重点缩小到发动机燃料控制开关动作，调查可能需一年或更长时间。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_010#p3",
+    "type": "evidence",
+    "para_id": "doc_010#p3",
+    "doc_id": "doc_010",
+    "label": "《华尔街日报》援引匿名消息称，AI171航班两台发动机燃油开关被关闭，导致起飞后失去推力。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_002/doc_010#p4",
+    "type": "evidence",
+    "para_id": "doc_010#p4",
+    "doc_id": "doc_010",
+    "label": "飞行过程中燃油开关通常被打开，目前尚不清楚为何被关闭。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_002/doc_010#p5",
+    "type": "evidence",
+    "para_id": "doc_010#p5",
+    "doc_id": "doc_010",
+    "label": "关闭燃油开关会切断发动机燃油供应，可能导致发动机失能。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_002/doc_010#p9",
+    "type": "evidence",
+    "para_id": "doc_010#p9",
+    "doc_id": "doc_010",
+    "label": "美国早期评估未发现飞机或发动机存在问题。",
+    "confidence": 0.708
+   },
+   {
+    "id": "q_002/doc_011#p2",
+    "type": "evidence",
+    "para_id": "doc_011#p2",
+    "doc_id": "doc_011",
+    "label": "《华尔街日报》报道黑匣子录音显示机长关闭了控制两台引擎燃油供应的开关，可能导致坠机。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_012#p8",
+    "type": "evidence",
+    "para_id": "doc_012#p8",
+    "doc_id": "doc_012",
+    "label": "印度民航总局及多国航司对波音燃油开关及锁定系统进行紧急检查，未发现普遍问题。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_013#p1",
+    "type": "evidence",
+    "para_id": "doc_013#p1",
+    "doc_id": "doc_013",
+    "label": "印度航空完成波音飞机燃油开关锁定机构检查，未发现问题。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_013#p13",
+    "type": "evidence",
+    "para_id": "doc_013#p13",
+    "doc_id": "doc_013",
+    "label": "AAIB声明回应《华尔街日报》报道，称录音显示机长切断燃油导致失去推力。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_013#p3",
+    "type": "evidence",
+    "para_id": "doc_013#p3",
+    "doc_id": "doc_013",
+    "label": "印航称燃油开关锁定机构检查未发现问题。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_013#p5",
+    "type": "evidence",
+    "para_id": "doc_013#p5",
+    "doc_id": "doc_013",
+    "label": "印度飞机事故调查局初步报告称，AI171坠机因燃油开关从运行位置切换至切断位置导致发动机断油。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_013#p8",
+    "type": "evidence",
+    "para_id": "doc_013#p8",
+    "doc_id": "doc_013",
+    "label": "印度飞机事故调查局称目前尚不能得出结论，最终报告预计一年内完成。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_014#p1",
+    "type": "evidence",
+    "para_id": "doc_014#p1",
+    "doc_id": "doc_014",
+    "label": "空难航班驾驶舱录音显示机长关闭了控制发动机燃油流动的开关。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_014#p2",
+    "type": "evidence",
+    "para_id": "doc_014#p2",
+    "doc_id": "doc_014",
+    "label": "美国官方早期评估显示副驾驶询问机长为何将燃油开关切换至关闭位置。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_014#p7",
+    "type": "evidence",
+    "para_id": "doc_014#p7",
+    "doc_id": "doc_014",
+    "label": "燃油切断是否人为操作引发争议，飞行员协会强烈反对相关猜测。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_015#p6",
+    "type": "evidence",
+    "para_id": "doc_015#p6",
+    "doc_id": "doc_015",
+    "label": "印度AAIB初步报告称发动机燃油供应因驾驶舱内机组对发动机开关操作混淆而被切断。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_016#p10",
+    "type": "evidence",
+    "para_id": "doc_016#p10",
+    "doc_id": "doc_016",
+    "label": "调查报告显示起飞后发动机燃油开关几乎同步从运行位切换至切断位，导致发动机燃料供应中断。",
+    "confidence": 0.888
+   },
+   {
+    "id": "q_002/doc_016#p11",
+    "type": "evidence",
+    "para_id": "doc_016#p11",
+    "doc_id": "doc_016",
+    "label": "驾驶舱语音记录显示飞行员之间对燃油开关切断操作存在疑问和否认。",
+    "confidence": 0.808
+   },
+   {
+    "id": "q_002/doc_016#p17",
+    "type": "evidence",
+    "para_id": "doc_016#p17",
+    "doc_id": "doc_016",
+    "label": "AAIB报告未明确燃油开关切换原因，遇难者家属质疑报告公正性，未认定机组关闭燃油开关或设计缺陷。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_002/doc_016#p18",
+    "type": "evidence",
+    "para_id": "doc_016#p18",
+    "doc_id": "doc_016",
+    "label": "印度飞行员协会批评AAIB报告偏见飞行员，反对党讽刺政府发布报告时机，完整调查报告尚未完成。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_002/doc_016#p19",
+    "type": "evidence",
+    "para_id": "doc_016#p19",
+    "doc_id": "doc_016",
+    "label": "英国前飞行员称初步调查报告暂无证据显示飞行员操作错误导致事故。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_002/doc_016#p20",
+    "type": "evidence",
+    "para_id": "doc_016#p20",
+    "doc_id": "doc_016",
+    "label": "英国前飞行员认为事故可能由控制发动机燃油供应的芯片故障引起。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_002/doc_020#p27",
+    "type": "evidence",
+    "para_id": "doc_020#p27",
+    "doc_id": "doc_020",
+    "label": "飞机黑匣子数据显示两台发动机燃油控制开关先后被切断，导致发动机断供燃油，推力下降无法维持飞行。",
+    "confidence": 0.668
+   },
+   {
+    "id": "q_002/doc_020#p34",
+    "type": "evidence",
+    "para_id": "doc_020#p34",
+    "doc_id": "doc_020",
+    "label": "FAA2018年公告称燃油开关锁定功能可能因磨损失效，但未强制检查，印航未进行相应检查。",
+    "confidence": 0.768
+   },
+   {
+    "id": "q_002/doc_020#p35",
+    "type": "evidence",
+    "para_id": "doc_020#p35",
+    "doc_id": "doc_020",
+    "label": "两台发动机燃油开关以一秒间隔关闭，符合手动关闭情况，可能非误触。",
+    "confidence": 0.668
+   },
+   {
+    "id": "q_002/doc_020#p36",
+    "type": "evidence",
+    "para_id": "doc_020#p36",
+    "doc_id": "doc_020",
+    "label": "初步调查报告显示驾驶舱录音中飞行员互问为何切断燃油，一飞行员否认关闭燃油开关，且无证据显示蓄意关闭燃油开关制造空难。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_002/doc_020#p37",
+    "type": "evidence",
+    "para_id": "doc_020#p37",
+    "doc_id": "doc_020",
+    "label": "燃油控制开关操作需多个步骤且无锁定失效证据，飞行员可能误操作关闭发动机油路，具体原因待最终调查报告澄清。",
+    "confidence": 0.728
+   },
+   {
+    "id": "q_002/doc_024#p1",
+    "type": "evidence",
+    "para_id": "doc_024#p1",
+    "doc_id": "doc_024",
+    "label": "印度航空事故调查局初步报告显示起飞后发动机燃油开关几乎同步切换至切断位，导致发动机熄火，飞行员否认操作燃油开关。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_025#p3",
+    "type": "evidence",
+    "para_id": "doc_025#p3",
+    "doc_id": "doc_025",
+    "label": "印度官方尚未对事故原因给出最终结论。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_002/doc_025#p7",
+    "type": "evidence",
+    "para_id": "doc_025#p7",
+    "doc_id": "doc_025",
+    "label": "初步报告未明确燃油开关切换是人为还是技术故障，未提及飞行员身份。",
+    "confidence": 0.748
+   },
+   {
+    "id": "q_002/doc_025#p8",
+    "type": "evidence",
+    "para_id": "doc_025#p8",
+    "doc_id": "doc_025",
+    "label": "航空安全专家称波音787燃油开关操作需两个动作且有护栏，误触可能性极低。",
+    "confidence": 0.668
+   },
+   {
+    "id": "q_002/doc_031#p4",
+    "type": "evidence",
+    "para_id": "doc_031#p4",
+    "doc_id": "doc_031",
+    "label": "印航787空难初步调查结果显示两台发动机的燃油控制开关在起飞后被关闭。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_002/doc_034#p12",
+    "type": "evidence",
+    "para_id": "doc_034#p12",
+    "doc_id": "doc_034",
+    "label": "美国航空安全专家分析燃油开关操作非标准程序，飞行员对开关状态变化感到意外。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_034#p13",
+    "type": "evidence",
+    "para_id": "doc_034#p13",
+    "doc_id": "doc_034",
+    "label": "调查报告指出当时无紧急情况，燃油开关切断操作异常，调查重点为燃油开关操作。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_034#p19",
+    "type": "evidence",
+    "para_id": "doc_034#p19",
+    "doc_id": "doc_034",
+    "label": "美国航空专家约翰·南斯指出燃油开关被切断的时序特征与人为操作相符，飞行员正常不会触碰燃油开关。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_034#p20",
+    "type": "evidence",
+    "para_id": "doc_034#p20",
+    "doc_id": "doc_034",
+    "label": "专家提出燃油开关不可能意外触动，可能存在设计缺陷导致自动切换，但波音未回应。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_034#p23",
+    "type": "evidence",
+    "para_id": "doc_034#p23",
+    "doc_id": "doc_034",
+    "label": "印度航空事故调查局表示调查仍在进行，完整报告需数月完成。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_034#p24",
+    "type": "evidence",
+    "para_id": "doc_034#p24",
+    "doc_id": "doc_034",
+    "label": "事故调查将重点研究飞机燃油控制系统设计原理和操作逻辑。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_034#p25",
+    "type": "evidence",
+    "para_id": "doc_034#p25",
+    "doc_id": "doc_034",
+    "label": "印度政府承诺彻查事故原因并公布调查进展。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_034#p5",
+    "type": "evidence",
+    "para_id": "doc_034#p5",
+    "doc_id": "doc_034",
+    "label": "初步调查显示印度航空宽体客机起飞后发动机燃油供应被切断导致动力丧失。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_034#p9",
+    "type": "evidence",
+    "para_id": "doc_034#p9",
+    "doc_id": "doc_034",
+    "label": "报告指出燃油开关坠毁前自动回到运行位置，发动机短暂恢复。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_035#p13",
+    "type": "evidence",
+    "para_id": "doc_035#p13",
+    "doc_id": "doc_035",
+    "label": "模拟机测试显示发动机推力大幅下降导致空难，初步调查报告支持该结论。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_035#p21",
+    "type": "evidence",
+    "para_id": "doc_035#p21",
+    "doc_id": "doc_035",
+    "label": "FAA在2018年发布公告称燃油开关锁定功能可能因磨损失效，但未强制检查。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_035#p22",
+    "type": "evidence",
+    "para_id": "doc_035#p22",
+    "doc_id": "doc_035",
+    "label": "两台发动机燃油开关以一秒间隔关闭，符合手动关闭情况。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_035#p23",
+    "type": "evidence",
+    "para_id": "doc_035#p23",
+    "doc_id": "doc_035",
+    "label": "初步调查报告显示飞行员否认关闭燃油开关，且无证据表明有人蓄意关闭燃油开关制造空难。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_035#p24",
+    "type": "evidence",
+    "para_id": "doc_035#p24",
+    "doc_id": "doc_035",
+    "label": "燃油控制开关操作复杂，飞行员可能误操作关闭发动机燃油。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_035#p26",
+    "type": "evidence",
+    "para_id": "doc_035#p26",
+    "doc_id": "doc_035",
+    "label": "初步调查报告归咎飞行员人为失误，印度舆论认为轻易撇清波音责任不合理。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_002/doc_035#p28",
+    "type": "evidence",
+    "para_id": "doc_035#p28",
+    "doc_id": "doc_035",
+    "label": "初步报告未公开黑匣子原始数据和驾驶舱对话，论证不充分但结论可能正确。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_035#p29",
+    "type": "evidence",
+    "para_id": "doc_035#p29",
+    "doc_id": "doc_035",
+    "label": "印度空难调查局一个月内发布初步原因，最终报告需提供扎实材料以服众。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_036#p14",
+    "type": "evidence",
+    "para_id": "doc_036#p14",
+    "doc_id": "doc_036",
+    "label": "美国《华尔街日报》援引知情人士称黑匣子录音显示机长关闭燃油开关导致双引擎失效。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_002/doc_036#p16",
+    "type": "evidence",
+    "para_id": "doc_036#p16",
+    "doc_id": "doc_036",
+    "label": "美国调查人员初步评估认为机长手动关闭了控制两台发动机燃油供应的开关。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_036#p18",
+    "type": "evidence",
+    "para_id": "doc_036#p18",
+    "doc_id": "doc_036",
+    "label": "印度航空事故调查局发布初步报告未明确关闭燃油开关者身份，但多位知情人士和专家认为是机长操作。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_002/doc_036#p23",
+    "type": "evidence",
+    "para_id": "doc_036#p23",
+    "doc_id": "doc_036",
+    "label": "印度民航部及事故调查局批评《华尔街日报》报道片面，拒绝进一步评论。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_038#p189",
+    "type": "evidence",
+    "para_id": "doc_038#p189",
+    "doc_id": "doc_038",
+    "label": "印航787刚离地时驾驶舱有人切断燃油开关。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_002/doc_043#p1",
+    "type": "evidence",
+    "para_id": "doc_043#p1",
+    "doc_id": "doc_043",
+    "label": "美方初步调查评估显示机长关闭了控制两台引擎燃油供应的开关，可能直接导致坠机。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_043#p20",
+    "type": "evidence",
+    "para_id": "doc_043#p20",
+    "doc_id": "doc_043",
+    "label": "涉事客机发动机燃油供应开关配备锁止机构，防止意外碰触导致开关状态变化。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_043#p22",
+    "type": "evidence",
+    "para_id": "doc_043#p22",
+    "doc_id": "doc_043",
+    "label": "燃油供应开关设计需外拉才能打开或关闭，专家认为飞行员意外移动开关可能性较低。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_043#p25",
+    "type": "evidence",
+    "para_id": "doc_043#p25",
+    "doc_id": "doc_043",
+    "label": "报告指出发动机燃油开关曾被短暂切断，导致驾驶舱混乱，关注机长和副驾驶。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_043#p34",
+    "type": "evidence",
+    "para_id": "doc_043#p34",
+    "doc_id": "doc_043",
+    "label": "是否人为因素导致燃油开关关闭还需继续调查。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_043#p35",
+    "type": "evidence",
+    "para_id": "doc_043#p35",
+    "doc_id": "doc_043",
+    "label": "调查重点已缩小到发动机燃油开关的操作上，完整报告尚未完成。",
+    "confidence": 0.56
+   },
+   {
+    "id": "q_002/doc_043#p36",
+    "type": "evidence",
+    "para_id": "doc_043#p36",
+    "doc_id": "doc_043",
+    "label": "飞行员正常情况下不会关闭燃油开关，切断燃油开关会立即导致发动机熄火，且当时无紧急情况。",
+    "confidence": 0.56
+   },
+   {
+    "id": "q_002/doc_043#p7",
+    "type": "evidence",
+    "para_id": "doc_043#p7",
+    "doc_id": "doc_043",
+    "label": "报告显示客机坠毁前发动机燃油开关在一秒内先后切换至切断位置，飞行员对话显示有人切断燃油。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_046#p14",
+    "type": "evidence",
+    "para_id": "doc_046#p14",
+    "doc_id": "doc_046",
+    "label": "黑匣子数据显示两台发动机燃油开关先后被切断，导致发动机断供燃油，推力下降无法维持飞行。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_046#p19",
+    "type": "evidence",
+    "para_id": "doc_046#p19",
+    "doc_id": "doc_046",
+    "label": "燃油开关设计有双重防呆措施，防止误操作关闭发动机。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_002/doc_046#p21",
+    "type": "evidence",
+    "para_id": "doc_046#p21",
+    "doc_id": "doc_046",
+    "label": "FAA2018年公告称燃油开关锁定功能可能因磨损失效，但未强制检查。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_002/doc_046#p22",
+    "type": "evidence",
+    "para_id": "doc_046#p22",
+    "doc_id": "doc_046",
+    "label": "两台发动机燃油开关以一秒间隔关闭，符合手动关闭而非误触，暗示非设计缺陷导致。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_002/doc_046#p23",
+    "type": "evidence",
+    "para_id": "doc_046#p23",
+    "doc_id": "doc_046",
+    "label": "初步调查报告显示驾驶舱录音中飞行员询问为何切断燃油，另一飞行员否认关闭燃油开关，随后尝试重新打开燃油开关。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_002/doc_046#p24",
+    "type": "evidence",
+    "para_id": "doc_046#p24",
+    "doc_id": "doc_046",
+    "label": "燃油控制开关操作需多个步骤且无证据显示锁定失效，飞行员可能误操作关闭燃油开关。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_002/doc_047#p13",
+    "type": "evidence",
+    "para_id": "doc_047#p13",
+    "doc_id": "doc_047",
+    "label": "遇难者家属在法庭上称波音将燃油开关装错位置，装在推力杆正后方。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_047#p15",
+    "type": "evidence",
+    "para_id": "doc_047#p15",
+    "doc_id": "doc_047",
+    "label": "美国监管部门2018年警告燃油开关锁定装置易脱落，波音和霍尼韦尔未采取措施。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_047#p3",
+    "type": "evidence",
+    "para_id": "doc_047#p3",
+    "doc_id": "doc_047",
+    "label": "初步调查显示飞机两台发动机燃油开关起飞后数秒内被同步切断，导致动力丧失。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_049#p1",
+    "type": "evidence",
+    "para_id": "doc_049#p1",
+    "doc_id": "doc_049",
+    "label": "印度飞机事故调查局初步报告称起飞三秒后两个燃油开关几乎同时跳至切断位，导致发动机燃油中断，调查倾向人为失误或飞行员故意操作。",
+    "confidence": 0.588
+   },
+   {
+    "id": "q_002/doc_050#p3",
+    "type": "evidence",
+    "para_id": "doc_050#p3",
+    "doc_id": "doc_050",
+    "label": "初步调查显示飞机发动机燃油开关被关闭，导致失去推力，未发现波音787或发动机问题。",
+    "confidence": 0.688
+   },
+   {
+    "id": "q_002/doc_051#p6",
+    "type": "evidence",
+    "para_id": "doc_051#p6",
+    "doc_id": "doc_051",
+    "label": "印度航空事故调查局初步报告指出燃油开关从运行切换到切断导致发动机燃油中断，FAA否认燃油开关构成不安全。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_002/doc_056#p3",
+    "type": "evidence",
+    "para_id": "doc_056#p3",
+    "doc_id": "doc_056",
+    "label": "印度调查报告称燃油开关在坠机前从运行切换到切断，导致发动机停止工作，驾驶舱录音显示飞行员对切断供油表示疑问。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_002/doc_057#p3",
+    "type": "evidence",
+    "para_id": "doc_057#p3",
+    "doc_id": "doc_057",
+    "label": "诉讼称飞行数据表明印度航空飞行员误关闭波音787发动机燃油，导致推力完全丧失。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_002/doc_057#p5",
+    "type": "evidence",
+    "para_id": "doc_057#p5",
+    "doc_id": "doc_057",
+    "label": "2018年FAA报告确认波音和霍尼韦尔知晓燃油开关锁定机制可能失效导致飞行中燃油意外切断。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_057#p6",
+    "type": "evidence",
+    "para_id": "doc_057#p6",
+    "doc_id": "doc_057",
+    "label": "律师称霍尼韦尔和波音知晓危险却未采取措施防止2025年6月12日事故。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_002/doc_057#p7",
+    "type": "evidence",
+    "para_id": "doc_057#p7",
+    "doc_id": "doc_057",
+    "label": "诉讼称AI171航班燃油开关起飞后3秒意外切断燃油，驾驶员未意图关闭燃油。",
+    "confidence": 0.78
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_002/C",
+    "to": "q_002",
+    "type": "answers"
+   },
+   {
+    "from": "q_002/G1",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_002/doc_001#p3",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_001#p3",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p10",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p10",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p11",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p11",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p14",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p14",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p15",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p15",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p27",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_002#p27",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_006#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_007#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_009#p8",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_009#p9",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p11",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p12",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p4",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p5",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_010#p9",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_011#p2",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_012#p8",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_013#p1",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_013#p13",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_013#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_013#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_013#p8",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_014#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_014#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_014#p7",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_015#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_016#p10",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_016#p11",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_016#p17",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_016#p17",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_016#p18",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_016#p18",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_016#p19",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_016#p20",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_020#p27",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_020#p34",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_020#p35",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_020#p36",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_020#p37",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_024#p1",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_025#p3",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_025#p3",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_025#p7",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_025#p7",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_025#p8",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_031#p4",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p12",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p13",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p19",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p20",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p23",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_034#p23",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_034#p24",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p24",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p25",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p25",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p9",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_034#p9",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p13",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p13",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p21",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p22",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p23",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p24",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p26",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p28",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p28",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p29",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_035#p29",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_036#p14",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_036#p16",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_036#p18",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_036#p23",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_038#p189",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_043#p20",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p22",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p25",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p34",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p34",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p35",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p36",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_043#p7",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_046#p14",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_046#p19",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_046#p21",
+    "to": "q_002/B",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_046#p22",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": null
+   },
+   {
+    "from": "q_002/doc_046#p22",
+    "to": "q_002/B",
+    "type": "refutes",
+    "strength": null
+   },
+   {
+    "from": "q_002/doc_046#p23",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_046#p24",
+    "to": "q_002/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_047#p13",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_047#p15",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_047#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_049#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_050#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_051#p6",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_056#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_057#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_057#p5",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_057#p6",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_057#p7",
+    "to": "q_002/A",
+    "type": "refutes",
+    "strength": "partial"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_007#p3",
+    "doc_006#p3",
+    "doc_016#p10",
+    "doc_013#p8",
+    "doc_013#p5",
+    "doc_024#p1",
+    "doc_020#p27",
+    "doc_031#p4",
+    "doc_034#p5",
+    "doc_034#p13"
+   ],
+   "conflict": [
+    "doc_006#p3",
+    "doc_013#p3",
+    "doc_015#p6"
+   ]
+  }
+ },
+ {
+  "question_id": "q_003",
+  "nodes": [
+   {
+    "id": "q_003",
+    "type": "question",
+    "label": "11A座位靠近紧急出口是否真的提高了AI171幸存者的生还概率，还是纯属侥幸？"
+   },
+   {
+    "id": "q_003/C",
+    "type": "conclusion",
+    "label": "现阶段不能认定11A靠近紧急出口确实提高了AI171唯一幸存者的生还概率，也不能证成“纯属侥幸”。可确定的仅是幸存者在11A，且该位紧邻舱门。",
+    "confidence": 0.671,
+    "tier": "中"
+   },
+   {
+    "id": "q_003/G1",
+    "type": "intermediate",
+    "label": "可确定11A位置事实；就AI171个案而言，11A是否因靠近紧急出口而提高生还概率，或是否纯属侥幸，现阶段公开信息不足，不能选边。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "11A座位靠近紧急出口提高了AI171幸存者的生还概率",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "11A座位靠近紧急出口生还概率提高纯属侥幸",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/doc_002#p37",
+    "type": "evidence",
+    "para_id": "doc_002#p37",
+    "doc_id": "doc_002",
+    "label": "印度航空证实AI171航班11A座位发现唯一幸存者。",
+    "confidence": 0.752
+   },
+   {
+    "id": "q_003/doc_004#p2",
+    "type": "evidence",
+    "para_id": "doc_004#p2",
+    "doc_id": "doc_004",
+    "label": "幸存者维什瓦什·库马尔·拉梅什乘坐波音787客机11A座位。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_004#p3",
+    "type": "evidence",
+    "para_id": "doc_004#p3",
+    "doc_id": "doc_004",
+    "label": "专家否认11A座位幸存原因与座位有关，认为纯属侥幸。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_004#p5",
+    "type": "evidence",
+    "para_id": "doc_004#p5",
+    "doc_id": "doc_004",
+    "label": "分析认为11A座位靠前且靠近紧急出口，可能减少冲击力并加快逃生。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_003/doc_004#p6",
+    "type": "evidence",
+    "para_id": "doc_004#p6",
+    "doc_id": "doc_004",
+    "label": "《航空知识》主编认为幸存原因复杂，可能因飞机解体和落点屏蔽，非座位因素。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_003/doc_004#p8",
+    "type": "evidence",
+    "para_id": "doc_004#p8",
+    "doc_id": "doc_004",
+    "label": "王亚男认为该名旅客幸存原因与座位位置无关，纯属侥幸。",
+    "confidence": 0.82
+   },
+   {
+    "id": "q_003/doc_005#p3",
+    "type": "evidence",
+    "para_id": "doc_005#p3",
+    "doc_id": "doc_005",
+    "label": "印度警方确认AI171航班唯一幸存者为11A座位英国籍男子。",
+    "confidence": 0.832
+   },
+   {
+    "id": "q_003/doc_005#p4",
+    "type": "evidence",
+    "para_id": "doc_005#p4",
+    "doc_id": "doc_005",
+    "label": "幸存者拉梅什·维斯瓦什库马尔坐在11A座位，该位置紧邻舱门。",
+    "confidence": 0.692
+   },
+   {
+    "id": "q_003/doc_005#p6",
+    "type": "evidence",
+    "para_id": "doc_005#p6",
+    "doc_id": "doc_005",
+    "label": "幸存者维斯瓦什库马尔和兄弟埃杰坐在紧急出口附近的座位上。",
+    "confidence": 0.692
+   },
+   {
+    "id": "q_003/doc_017#p13",
+    "type": "evidence",
+    "para_id": "doc_017#p13",
+    "doc_id": "doc_017",
+    "label": "幸存者维什瓦斯库马尔·拉梅什坐在11A座位，该位置紧邻舱门。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_017#p14",
+    "type": "evidence",
+    "para_id": "doc_017#p14",
+    "doc_id": "doc_017",
+    "label": "幸存者是位于该客机11A座的乘客。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_017#p15",
+    "type": "evidence",
+    "para_id": "doc_017#p15",
+    "doc_id": "doc_017",
+    "label": "维什瓦斯库马尔·拉梅什和其兄弟埃杰坐在紧急出口附近的座位上。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_018#p20",
+    "type": "evidence",
+    "para_id": "doc_018#p20",
+    "doc_id": "doc_018",
+    "label": "警方在11A座位上发现一名幸存者，尚未确定最终遇难人数。",
+    "confidence": 0.652
+   },
+   {
+    "id": "q_003/doc_028#p10",
+    "type": "evidence",
+    "para_id": "doc_028#p10",
+    "doc_id": "doc_028",
+    "label": "印度航空波音787坠毁事故中唯一幸存者坐在11A座位，紧邻舱门，成功逃生。",
+    "confidence": 0.832
+   },
+   {
+    "id": "q_003/doc_030#p2",
+    "type": "evidence",
+    "para_id": "doc_030#p2",
+    "doc_id": "doc_030",
+    "label": "唯一幸存者是坐在11A座位的英籍印裔男子Vidhi Chaudhary。",
+    "confidence": 0.652
+   },
+   {
+    "id": "q_003/doc_044#p16",
+    "type": "evidence",
+    "para_id": "doc_044#p16",
+    "doc_id": "doc_044",
+    "label": "航空专家认为11A座位因靠近紧急出口是印度空难中最安全的座位。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_003/doc_044#p18",
+    "type": "evidence",
+    "para_id": "doc_044#p18",
+    "doc_id": "doc_044",
+    "label": "全球空难数据库显示紧急出口5排内座位生存率最高为72%，靠近出口乘客逃生速度更快。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_003/doc_044#p19",
+    "type": "evidence",
+    "para_id": "doc_044#p19",
+    "doc_id": "doc_044",
+    "label": "专家认为11A幸存者生还纯属巧合，因飞机解体后暴露于非着火区域且应急门未堵塞。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_044#p23",
+    "type": "evidence",
+    "para_id": "doc_044#p23",
+    "doc_id": "doc_044",
+    "label": "资深机长指出空难事故各异，生还率受事故具体情况影响，靠近机翼油箱起火座位生存率降低。",
+    "confidence": 0.64
+   },
+   {
+    "id": "q_003/doc_044#p25",
+    "type": "evidence",
+    "para_id": "doc_044#p25",
+    "doc_id": "doc_044",
+    "label": "黑匣子数据显示11A幸存者生还主要因安全带、防冲击姿势和逃生决断力，而非座位编号。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_003/doc_044#p9",
+    "type": "evidence",
+    "para_id": "doc_044#p9",
+    "doc_id": "doc_044",
+    "label": "11A座位被称为“奇迹座位”，因两次空难幸存者均坐此位。",
+    "confidence": 0.58
+   },
+   {
+    "id": "q_003/doc_045#p3",
+    "type": "evidence",
+    "para_id": "doc_045#p3",
+    "doc_id": "doc_045",
+    "label": "印度航空AI171航班坠机事故中，唯一幸存者维什瓦斯库马尔·拉梅什坐在11A座位，事故发生后他能走出残骸并被送医。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_003/doc_054#p6",
+    "type": "evidence",
+    "para_id": "doc_054#p6",
+    "doc_id": "doc_054",
+    "label": "专家分析11A座位靠近紧急出口，机身结构较结实，避开了承重墙，给幸存者生存空间。",
+    "confidence": 0.732
+   },
+   {
+    "id": "q_003/doc_055#p13",
+    "type": "evidence",
+    "para_id": "doc_055#p13",
+    "doc_id": "doc_055",
+    "label": "《航空知识》主编王亚男认为，幸存者生还原因不明，可能因飞机解体和落点屏蔽物，生还带有偶然性。",
+    "confidence": 0.628
+   },
+   {
+    "id": "q_003/doc_055#p14",
+    "type": "evidence",
+    "para_id": "doc_055#p14",
+    "doc_id": "doc_055",
+    "label": "网友认为11A座位靠近紧急出口可能是逃生位置，但没有必然联系，幸存可能是偶然。",
+    "confidence": 0.628
+   },
+   {
+    "id": "q_003/doc_055#p15",
+    "type": "evidence",
+    "para_id": "doc_055#p15",
+    "doc_id": "doc_055",
+    "label": "专家王亚男认为该旅客幸存与座位位置无关，纯属侥幸。",
+    "confidence": 0.808
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_003/C",
+    "to": "q_003",
+    "type": "answers"
+   },
+   {
+    "from": "q_003/G1",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/doc_002#p37",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_004#p2",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_004#p3",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_004#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_004#p6",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_004#p8",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_005#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_005#p4",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_005#p6",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_017#p13",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_017#p14",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_017#p15",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_018#p20",
+    "to": "q_003/A",
+    "type": "context",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_028#p10",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_030#p2",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_044#p16",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_044#p18",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_044#p19",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_044#p23",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_044#p25",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_044#p9",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_045#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_054#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_055#p13",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_055#p14",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_055#p15",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_005#p3",
+    "doc_002#p37",
+    "doc_005#p4",
+    "doc_030#p2",
+    "doc_045#p3"
+   ],
+   "conflict": [
+    "doc_055#p15",
+    "doc_004#p3",
+    "doc_004#p8",
+    "doc_004#p5",
+    "doc_004#p6",
+    "doc_028#p10"
+   ]
+  }
+ }
+]

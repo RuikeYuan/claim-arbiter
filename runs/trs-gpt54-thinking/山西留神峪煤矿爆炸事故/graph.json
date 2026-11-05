@@ -1,0 +1,1215 @@
+[
+ {
+  "question_id": "q_001",
+  "nodes": [
+   {
+    "id": "q_001",
+    "type": "question",
+    "label": "官方通报爆炸发生于19时29分、财新与新浪报道为19时35分，事故时间认定应以哪一时点作为基准？"
+   },
+   {
+    "id": "q_001/C",
+    "type": "conclusion",
+    "label": "应以19时29分为基准。可确定：国务院调查组通报、长治发布会及井下生产视频记录均指向5月22日19时29分。19时35分仅见部分5月23日媒体快讯，缺正式通报或原始记录。",
+    "confidence": 0.731,
+    "tier": "中"
+   },
+   {
+    "id": "q_001/G1",
+    "type": "intermediate",
+    "label": "该事故发生时间的认定应以5月22日19时29分为基准。",
+    "status": "decided"
+   },
+   {
+    "id": "q_001/A",
+    "type": "claim",
+    "label": "事故发生时间为官方通报的19时29分",
+    "status": "adopted"
+   },
+   {
+    "id": "q_001/B",
+    "type": "claim",
+    "label": "事故发生时间为财新与新浪报道的19时35分",
+    "status": "rejected",
+    "resolution_type": "Most_Recent",
+    "why": "适用Most_Recent：19时35分主要见于5月23日早期媒体快讯，随后5月25日出现“根据井下生产视频记录”指向19时29分，5月27日国务院调查组通报继续采用19时29分。被排除说法缺少正式通报、发布会实录或视频/调度日志等原始记录支持，且未获后续官方口径延续。"
+   },
+   {
+    "id": "q_001/doc_003#p1",
+    "type": "evidence",
+    "para_id": "doc_003#p1",
+    "doc_id": "doc_003",
+    "label": "官方通报事故发生时间为5月22日19时29分。",
+    "confidence": 0.94
+   },
+   {
+    "id": "q_001/doc_004#p1",
+    "type": "evidence",
+    "para_id": "doc_004#p1",
+    "doc_id": "doc_004",
+    "label": "新华社报道事故发生时间为5月22日19时29分。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_004#p2",
+    "type": "evidence",
+    "para_id": "doc_004#p2",
+    "doc_id": "doc_004",
+    "label": "新华社报道事故发生时间为5月22日19时29分。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_004#p3",
+    "type": "evidence",
+    "para_id": "doc_004#p3",
+    "doc_id": "doc_004",
+    "label": "新华社报道事故发生时间为5月22日19时29分。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_004#p4",
+    "type": "evidence",
+    "para_id": "doc_004#p4",
+    "doc_id": "doc_004",
+    "label": "新华社报道事故发生时间为5月22日19时29分。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_007#p1",
+    "type": "evidence",
+    "para_id": "doc_007#p1",
+    "doc_id": "doc_007",
+    "label": "新华网报道事故发生时间为5月22日19时29分。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_010#p2",
+    "type": "evidence",
+    "para_id": "doc_010#p2",
+    "doc_id": "doc_010",
+    "label": "根据井下生产视频记录，山西留神峪煤矿瓦斯爆炸时间为5月22日19时29分。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_001/doc_013#p1",
+    "type": "evidence",
+    "para_id": "doc_013#p1",
+    "doc_id": "doc_013",
+    "label": "2026年5月22日19时29分，山西留神峪煤矿发生瓦斯爆炸事故。",
+    "confidence": 0.6
+   },
+   {
+    "id": "q_001/doc_015#p1",
+    "type": "evidence",
+    "para_id": "doc_015#p1",
+    "doc_id": "doc_015",
+    "label": "2026年5月22日19时29分，山西留神峪煤矿发生瓦斯爆炸事故。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_016#p1",
+    "type": "evidence",
+    "para_id": "doc_016#p1",
+    "doc_id": "doc_016",
+    "label": "根据井下生产视频记录，山西留神峪煤矿爆炸时间为5月22日19时29分。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_018#p1",
+    "type": "evidence",
+    "para_id": "doc_018#p1",
+    "doc_id": "doc_018",
+    "label": "5月22日19时29分，山西留神峪煤矿发生瓦斯爆炸事故。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_021#p2",
+    "type": "evidence",
+    "para_id": "doc_021#p2",
+    "doc_id": "doc_021",
+    "label": "2026年5月22日19时35分，山西留神峪煤矿发生瓦斯爆炸事故。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_025#p2",
+    "type": "evidence",
+    "para_id": "doc_025#p2",
+    "doc_id": "doc_025",
+    "label": "官方通报山西留神峪煤矿爆炸事故发生时间为5月22日19时29分。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_026#p1",
+    "type": "evidence",
+    "para_id": "doc_026#p1",
+    "doc_id": "doc_026",
+    "label": "新浪报道山西留神峪煤矿爆炸事故发生时间为5月22日19时29分。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_028#p2",
+    "type": "evidence",
+    "para_id": "doc_028#p2",
+    "doc_id": "doc_028",
+    "label": "央视根据井下生产视频记录确认爆炸时间为5月22日19时29分。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_030#p1",
+    "type": "evidence",
+    "para_id": "doc_030#p1",
+    "doc_id": "doc_030",
+    "label": "新浪新闻报道爆炸时间为5月22日19时35分。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_036#p2",
+    "type": "evidence",
+    "para_id": "doc_036#p2",
+    "doc_id": "doc_036",
+    "label": "新华社报道爆炸时间为5月22日19时35分。",
+    "confidence": 0.84
+   },
+   {
+    "id": "q_001/doc_039#p7",
+    "type": "evidence",
+    "para_id": "doc_039#p7",
+    "doc_id": "doc_039",
+    "label": "财新报道山西留神峪煤矿瓦斯爆炸事故发生时间为2026年5月22日19时35分。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_040#p1",
+    "type": "evidence",
+    "para_id": "doc_040#p1",
+    "doc_id": "doc_040",
+    "label": "官方通报事故发生时间为2026年5月22日19时29分。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_040#p14",
+    "type": "evidence",
+    "para_id": "doc_040#p14",
+    "doc_id": "doc_040",
+    "label": "官方视频记录显示爆炸时间为2026年5月22日19时29分。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_040#p34",
+    "type": "evidence",
+    "para_id": "doc_040#p34",
+    "doc_id": "doc_040",
+    "label": "官方通报山西通洲集团留神峪煤矿瓦斯爆炸事故发生时间为2026年5月22日19时29分。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_040#p44",
+    "type": "evidence",
+    "para_id": "doc_040#p44",
+    "doc_id": "doc_040",
+    "label": "多条报道提及2026年5月22日19时35分为爆炸时间，且救援工作仍在进行。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_046#p2",
+    "type": "evidence",
+    "para_id": "doc_046#p2",
+    "doc_id": "doc_046",
+    "label": "财新报道爆炸发生时间为2026年5月22日19时29分，官方通报当班下井人数247人，82人死亡。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_053#p1",
+    "type": "evidence",
+    "para_id": "doc_053#p1",
+    "doc_id": "doc_053",
+    "label": "官方通报事故发生时间为2026年5月22日19时29分。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_001/doc_058#p2",
+    "type": "evidence",
+    "para_id": "doc_058#p2",
+    "doc_id": "doc_058",
+    "label": "财新报道事故发生时间为2026年5月22日19时35分。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_001/doc_060#p1",
+    "type": "evidence",
+    "para_id": "doc_060#p1",
+    "doc_id": "doc_060",
+    "label": "官方初步核查确认爆炸时间为2026年5月22日19时29分。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_061#p11",
+    "type": "evidence",
+    "para_id": "doc_061#p11",
+    "doc_id": "doc_061",
+    "label": "不同时间点报道事故发生时间分别为19时29分和19时35分。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_001/doc_061#p5",
+    "type": "evidence",
+    "para_id": "doc_061#p5",
+    "doc_id": "doc_061",
+    "label": "井下生产视频记录爆炸时间为2026年5月22日19时29分。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_065#p1",
+    "type": "evidence",
+    "para_id": "doc_065#p1",
+    "doc_id": "doc_065",
+    "label": "官方通报事故发生时间为2026年5月22日19时29分。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_001/doc_068#p11",
+    "type": "evidence",
+    "para_id": "doc_068#p11",
+    "doc_id": "doc_068",
+    "label": "救援指挥部确认事故发生时间为2026年5月22日19时29分。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_001/doc_075#p1",
+    "type": "evidence",
+    "para_id": "doc_075#p1",
+    "doc_id": "doc_075",
+    "label": "广州日报报道事故发生时间为2026年5月22日19时29分。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_001/doc_078#p2",
+    "type": "evidence",
+    "para_id": "doc_078#p2",
+    "doc_id": "doc_078",
+    "label": "长治市政府新闻发布会确认事故发生时间为2026年5月22日19时29分。",
+    "confidence": 0.76
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_001/C",
+    "to": "q_001",
+    "type": "answers"
+   },
+   {
+    "from": "q_001/G1",
+    "to": "q_001/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_001/A",
+    "to": "q_001/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_001/B",
+    "to": "q_001/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_001/doc_003#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_004#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_004#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_004#p3",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_004#p4",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_007#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_010#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_013#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_015#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_016#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_018#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_021#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_025#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_026#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_028#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_030#p1",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_036#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_039#p7",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_040#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_040#p14",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_040#p34",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_040#p44",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_046#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_053#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_058#p2",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_060#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_061#p11",
+    "to": "q_001/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_061#p11",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_001/doc_061#p5",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_065#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_068#p11",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_075#p1",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_001/doc_078#p2",
+    "to": "q_001/A",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_003#p1",
+    "doc_040#p1",
+    "doc_060#p1"
+   ],
+   "conflict": [
+    "doc_030#p1",
+    "doc_039#p7",
+    "doc_040#p1",
+    "doc_021#p2"
+   ]
+  }
+ },
+ {
+  "question_id": "q_002",
+  "nodes": [
+   {
+    "id": "q_002",
+    "type": "question",
+    "label": "截至5月23日，该事故的遇难规模如何？"
+   },
+   {
+    "id": "q_002/C",
+    "type": "conclusion",
+    "label": "截至5月23日，公开可确定的遇难规模按官方统一口径为82人。可确定部分：14时通报82死9失联，晚间更新为82死2失联。90死、73死、超50死仅见快讯，缺正式记录承接。",
+    "confidence": 0.925,
+    "tier": "高"
+   },
+   {
+    "id": "q_002/G1",
+    "type": "intermediate",
+    "label": "截至5月23日，公开可确定的遇难规模按官方统一口径为82人；同日失联人数由9人更新为2人。",
+    "status": "decided"
+   },
+   {
+    "id": "q_002/A",
+    "type": "claim",
+    "label": "截至5月23日，事故遇难人数为官方公布的数字",
+    "status": "adopted"
+   },
+   {
+    "id": "q_002/B",
+    "type": "claim",
+    "label": "截至5月23日，事故遇难人数为其他报道或非官方数字",
+    "status": "rejected",
+    "resolution_type": "Most_Recent",
+    "why": "适用Most_Recent，因为同一事故同一指标在5月23日内持续滚动更新，较晚的新闻发布会与23日晚10点37分权威通稿统一为82人死亡。被排除一方缺少被更晚正式记录承接的官方通报，且其所据90人、73人、超50人等数字彼此矛盾，多为早期或零散媒体快讯。"
+   },
+   {
+    "id": "q_002/doc_004#p10",
+    "type": "evidence",
+    "para_id": "doc_004#p10",
+    "doc_id": "doc_004",
+    "label": "截至2026年5月23日14时，山西留神峪煤矿瓦斯爆炸事故已造成82人死亡，9人失联，送医救治123人，回家33人。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_002/doc_004#p11",
+    "type": "evidence",
+    "para_id": "doc_004#p11",
+    "doc_id": "doc_004",
+    "label": "截至2026年5月23日14时，山西留神峪煤矿瓦斯爆炸事故已造成82人死亡，9人失联，送医救治123人。",
+    "confidence": 0.92
+   },
+   {
+    "id": "q_002/doc_004#p12",
+    "type": "evidence",
+    "para_id": "doc_004#p12",
+    "doc_id": "doc_004",
+    "label": "截至2026年5月23日12时46分，山西留神峪煤矿瓦斯爆炸事故已造成82人死亡，事故救援工作仍在进行中。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_004#p5",
+    "type": "evidence",
+    "para_id": "doc_004#p5",
+    "doc_id": "doc_004",
+    "label": "截至2026年5月23日晚10点37分，山西留神峪煤矿瓦斯爆炸事故造成82人死亡、2人失联、128人受伤。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_002/doc_005#p1",
+    "type": "evidence",
+    "para_id": "doc_005#p1",
+    "doc_id": "doc_005",
+    "label": "截至2026年5月23日，山西留神峪煤矿瓦斯爆炸事故已造成82人遇难、2人失联、128人送医治疗。",
+    "confidence": 0.9
+   },
+   {
+    "id": "q_002/doc_007#p2",
+    "type": "evidence",
+    "para_id": "doc_007#p2",
+    "doc_id": "doc_007",
+    "label": "截至5月23日发布会前，事故已致82人遇难，2人失联，128人受伤。",
+    "confidence": 0.88
+   },
+   {
+    "id": "q_002/doc_008#p1",
+    "type": "evidence",
+    "para_id": "doc_008#p1",
+    "doc_id": "doc_008",
+    "label": "截至2026年5月23日，山西留神峪煤矿瓦斯爆炸事故造成82人遇难，9人失联，156人被救出。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_017#p1",
+    "type": "evidence",
+    "para_id": "doc_017#p1",
+    "doc_id": "doc_017",
+    "label": "截至5月23日，事故已造成90人死亡。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_021#p2",
+    "type": "evidence",
+    "para_id": "doc_021#p2",
+    "doc_id": "doc_021",
+    "label": "截至5月23日，事故已造成82人死亡，现场搜救仍在进行。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_022#p1",
+    "type": "evidence",
+    "para_id": "doc_022#p1",
+    "doc_id": "doc_022",
+    "label": "截至5月23日，事故已造成82人死亡，另有9人失联。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_027#p1",
+    "type": "evidence",
+    "para_id": "doc_027#p1",
+    "doc_id": "doc_027",
+    "label": "截至5月22日，山西留神峪煤矿爆炸事故已致82人遇难，2人失联。",
+    "confidence": 0.8
+   },
+   {
+    "id": "q_002/doc_029#p1",
+    "type": "evidence",
+    "para_id": "doc_029#p1",
+    "doc_id": "doc_029",
+    "label": "截至5月23日，有报道称山西留神峪煤矿瓦斯爆炸致90人遇难。",
+    "confidence": 0.66
+   },
+   {
+    "id": "q_002/doc_030#p1",
+    "type": "evidence",
+    "para_id": "doc_030#p1",
+    "doc_id": "doc_030",
+    "label": "2026年5月22日19时35分山西省沁源县通洲集团留神峪煤矿发生瓦斯爆炸，事故已造成90人死亡。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_034#p1",
+    "type": "evidence",
+    "para_id": "doc_034#p1",
+    "doc_id": "doc_034",
+    "label": "5月22日事故共造成82人遇难，两名失联人员尚未找到，搜救仍在进行中。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_036#p2",
+    "type": "evidence",
+    "para_id": "doc_036#p2",
+    "doc_id": "doc_036",
+    "label": "截至5月23日，山西通洲集团留神峪煤矿瓦斯爆炸事故已致超50人遇难。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_037#p1",
+    "type": "evidence",
+    "para_id": "doc_037#p1",
+    "doc_id": "doc_037",
+    "label": "截至5月23日，山西通洲集团留神峪煤矿瓦斯爆炸事故已致超50人遇难。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_039#p3",
+    "type": "evidence",
+    "para_id": "doc_039#p3",
+    "doc_id": "doc_039",
+    "label": "截至2026年5月23日，山西留神峪煤矿瓦斯爆炸事故已造成82人死亡，2人失联。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_041#p2",
+    "type": "evidence",
+    "para_id": "doc_041#p2",
+    "doc_id": "doc_041",
+    "label": "截至2026年5月23日14时，山西留神峪煤矿事故已造成82人死亡。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_002/doc_041#p3",
+    "type": "evidence",
+    "para_id": "doc_041#p3",
+    "doc_id": "doc_041",
+    "label": "事故已造成82人死亡，目前仍有9名被困人员。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_002/doc_046#p2",
+    "type": "evidence",
+    "para_id": "doc_046#p2",
+    "doc_id": "doc_046",
+    "label": "5月23日晚间官方通报，事故造成82人死亡、2人失联。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_002/doc_061#p11",
+    "type": "evidence",
+    "para_id": "doc_061#p11",
+    "doc_id": "doc_061",
+    "label": "截至5月23日6时，事故死亡8人，井下38人正在搜救。",
+    "confidence": 0.62
+   },
+   {
+    "id": "q_002/doc_065#p2",
+    "type": "evidence",
+    "para_id": "doc_065#p2",
+    "doc_id": "doc_065",
+    "label": "截至5月23日晚官方通报，事故遇难82人，2人失联，128人受伤。",
+    "confidence": 0.74
+   },
+   {
+    "id": "q_002/doc_066#p1",
+    "type": "evidence",
+    "para_id": "doc_066#p1",
+    "doc_id": "doc_066",
+    "label": "事故已造成超50人死亡。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_067#p1",
+    "type": "evidence",
+    "para_id": "doc_067#p1",
+    "doc_id": "doc_067",
+    "label": "事故已致73人死亡，伤亡数据仍在统计中。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_002/doc_068#p8",
+    "type": "evidence",
+    "para_id": "doc_068#p8",
+    "doc_id": "doc_068",
+    "label": "事故共造成82人遇难，两名失联人员尚未找到。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_002/doc_075#p1",
+    "type": "evidence",
+    "para_id": "doc_075#p1",
+    "doc_id": "doc_075",
+    "label": "截至5月23日，山西煤矿瓦斯爆炸事故已致82人遇难。",
+    "confidence": 0.76
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_002/C",
+    "to": "q_002",
+    "type": "answers"
+   },
+   {
+    "from": "q_002/G1",
+    "to": "q_002/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_002/A",
+    "to": "q_002/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_002/B",
+    "to": "q_002/G1",
+    "type": "rejected"
+   },
+   {
+    "from": "q_002/doc_004#p10",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_004#p11",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_004#p12",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_004#p5",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_005#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_007#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_008#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_017#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_021#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_022#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_027#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_029#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_030#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_034#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_036#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_037#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_039#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_041#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_041#p3",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_046#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_061#p11",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_065#p2",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_066#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_067#p1",
+    "to": "q_002/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_002/doc_068#p8",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_002/doc_075#p1",
+    "to": "q_002/A",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_004#p11",
+    "doc_004#p12",
+    "doc_046#p2",
+    "doc_065#p2"
+   ],
+   "conflict": [
+    "doc_004#p12",
+    "doc_017#p1",
+    "doc_036#p2"
+   ]
+  }
+ },
+ {
+  "question_id": "q_003",
+  "nodes": [
+   {
+    "id": "q_003",
+    "type": "question",
+    "label": "矿工称同队18人几乎无人佩戴定位卡、记者称部分工人未携带，这一状况应归因于企业哪一环节的责任？"
+   },
+   {
+    "id": "q_003/C",
+    "type": "conclusion",
+    "label": "公开信息层面不可判定该状况主要归因于企业哪一环节。A依据：煤矿“应当严格落实标识卡入井管理”，且有“18个人中几乎没人佩戴、并未有人要求必须佩戴”及“暗面”不发卡说法；B依据：部分工人与外包队签合同，并有“矿上只跟外包公司签合同，至于怎么管人、安不安全，矿上不管”的说法。",
+    "confidence": 0.663,
+    "tier": "中"
+   },
+   {
+    "id": "q_003/G1",
+    "type": "intermediate",
+    "label": "公开信息层面不可判定“未/少佩戴定位卡”现象主要归因于企业管理环节还是其他环节。",
+    "status": "parallel"
+   },
+   {
+    "id": "q_003/A",
+    "type": "claim",
+    "label": "矿工未佩戴定位卡的状况主要归因于企业管理环节的责任",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/B",
+    "type": "claim",
+    "label": "矿工未佩戴定位卡的状况主要归因于企业其他环节的责任",
+    "status": "adopted"
+   },
+   {
+    "id": "q_003/doc_005#p2",
+    "type": "evidence",
+    "para_id": "doc_005#p2",
+    "doc_id": "doc_005",
+    "label": "矿工张勇称矿上不发放定位卡的工作面均为未纳入监管的“暗面”，反映企业管理对定位卡发放的缺失。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_005#p3",
+    "type": "evidence",
+    "para_id": "doc_005#p3",
+    "doc_id": "doc_005",
+    "label": "张勇表示自己在“暗面”工作未领到定位卡，矿方对此默认不发放，反映企业管理缺失。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_005#p5",
+    "type": "evidence",
+    "para_id": "doc_005#p5",
+    "doc_id": "doc_005",
+    "label": "事故中247名下井人员中有103人未携带定位卡，导致地面调度无法实时掌握其位置，影响救援效率。",
+    "confidence": 0.78
+   },
+   {
+    "id": "q_003/doc_005#p6",
+    "type": "evidence",
+    "para_id": "doc_005#p6",
+    "doc_id": "doc_005",
+    "label": "矿方为规避监管故意不发放定位卡给“暗面”矿工，属于企业管理层面的责任。",
+    "confidence": 0.86
+   },
+   {
+    "id": "q_003/doc_034#p1",
+    "type": "evidence",
+    "para_id": "doc_034#p1",
+    "doc_id": "doc_034",
+    "label": "事故当班矿工称所在队组18人几乎无人佩戴定位卡，且未被要求必须佩戴，部分工人与煤矿非直接签订合同，实行外包承包模式。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_040#p11",
+    "type": "evidence",
+    "para_id": "doc_040#p11",
+    "doc_id": "doc_040",
+    "label": "涉事企业留神峪煤业有限公司安全监管不力，企业管理层存在侥幸心理，未严格落实安全生产主体责任。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_040#p7",
+    "type": "evidence",
+    "para_id": "doc_040#p7",
+    "doc_id": "doc_040",
+    "label": "事故当天下矿井的矿工宋月平称其所在队组18人几乎无人佩戴定位卡，且无人要求必须佩戴。",
+    "confidence": 0.76
+   },
+   {
+    "id": "q_003/doc_040#p8",
+    "type": "evidence",
+    "para_id": "doc_040#p8",
+    "doc_id": "doc_040",
+    "label": "涉事煤矿工人与外包队签订合同，实行承包模式，矿方不直接管理员工。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_040#p9",
+    "type": "evidence",
+    "para_id": "doc_040#p9",
+    "doc_id": "doc_040",
+    "label": "矿方只与外包公司签合同，不管人员管理和安全。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_049#p4",
+    "type": "evidence",
+    "para_id": "doc_049#p4",
+    "doc_id": "doc_049",
+    "label": "事故当天下矿井的矿工宋月平称其所在队组18人几乎无人佩戴定位卡，且无人要求必须佩戴。",
+    "confidence": 0.7
+   },
+   {
+    "id": "q_003/doc_064#p2",
+    "type": "evidence",
+    "para_id": "doc_064#p2",
+    "doc_id": "doc_064",
+    "label": "留神峪煤矿矿工入井时需登记并携带定位卡，但部分井下工人未携带定位卡。",
+    "confidence": 0.68
+   },
+   {
+    "id": "q_003/doc_065#p5",
+    "type": "evidence",
+    "para_id": "doc_065#p5",
+    "doc_id": "doc_065",
+    "label": "通洲集团及其矿井长期存在安全管理松懈和违规作业问题，多次被处罚。",
+    "confidence": 0.72
+   },
+   {
+    "id": "q_003/doc_069#p1",
+    "type": "evidence",
+    "para_id": "doc_069#p1",
+    "doc_id": "doc_069",
+    "label": "留神峪煤矿事故中井下人员台账造假，定位管理形同虚设，企业安全责任彻底失守。",
+    "confidence": 0.7
+   }
+  ],
+  "edges": [
+   {
+    "from": "q_003/C",
+    "to": "q_003",
+    "type": "answers"
+   },
+   {
+    "from": "q_003/G1",
+    "to": "q_003/C",
+    "type": "supports_conclusion"
+   },
+   {
+    "from": "q_003/A",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/B",
+    "to": "q_003/G1",
+    "type": "adopted"
+   },
+   {
+    "from": "q_003/doc_005#p2",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_005#p3",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_005#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_005#p6",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_034#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_040#p11",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_040#p7",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_040#p8",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_040#p9",
+    "to": "q_003/B",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_049#p4",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   },
+   {
+    "from": "q_003/doc_064#p2",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_065#p5",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "partial"
+   },
+   {
+    "from": "q_003/doc_069#p1",
+    "to": "q_003/A",
+    "type": "asserts",
+    "strength": "full"
+   }
+  ],
+  "side": {
+   "support": [
+    "doc_049#p4",
+    "doc_005#p6",
+    "doc_040#p9"
+   ],
+   "conflict": [
+    "doc_005#p6",
+    "doc_040#p11",
+    "doc_069#p1"
+   ]
+  }
+ }
+]
