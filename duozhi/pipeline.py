@@ -1135,18 +1135,53 @@ class TopicRun:
             "evidence": ev_pids,
         }
 
-    def _causal(self, qid: str, c: Dict) -> Dict:
-        """因果关系条目：所引证据按来源等级权重 × 证据置信度加权（评分标准 4.1.2：证据等级参与加权计算），
-        加独立来源加成得因果证据分，再分强 / 中 / 弱三档；计算式随条目输出，可复算"""
-        by_pid = {e["para_id"]: e for e in self.evidence[qid]}
-        evs = [by_pid[p] for p in c.get("evidence", []) if p in by_pid]
+    # ---------- 因果证据分 ----------
+    # v1（现行，默认）：mean(来源等级权重 lw × 证据置信度 c) + 独立来源加成。c 本身已含 0.4×lw，等级被算了两遍。
+    # v2（DUOZHI_CAUSAL_V2=1）：mean(c) + 独立来源加成，并要求所引证据原文有因果表述才可评"强"。
+    # 说明与离线分布见 docs/dev/因果证据分v2说明.md，阈值由 tools/causal_offline_eval.py 在 7 轮存档上选定。
+    CAUSAL_V1_STRONG, CAUSAL_V1_MID = 0.72, 0.52
+    CAUSAL_V2_STRONG, CAUSAL_V2_MID = 0.84, 0.74
+    CAUSAL_MIN_INDEP_STRONG = 2
+    CAUSAL_CUE = re.compile(
+        r"导致|造成|致使|引发|引起|由于|因为|因此|所以|使得|诱发|酿成|归因于|起因"
+        r"|因而|从而|进而|以致|由此|源于|归咎于|促成|推动下"
+        r"|(?<![A-Za-z])(?:caused by|causes|caused|cause|due to|because|results in|resulted in|result in"
+        r"|led to|leads to|lead to|owing to|triggers|triggered|trigger|attributed to|as a result|contributed to)"
+        r"(?![A-Za-z])",
+        re.I,
+    )
+    _LEVEL_NOTE = "来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3"
+
+    @staticmethod
+    def causal_cue_terms(text: str) -> List[str]:
+        """原文里命中的因果表述（去重、按首次出现顺序，英文统一小写）"""
+        out: List[str] = []
+        for m in TopicRun.CAUSAL_CUE.finditer(text or ""):
+            w = m.group(0).lower()
+            if w not in out:
+                out.append(w)
+        return out
+
+    @staticmethod
+    def causal_evidence(
+        evs: List[Dict], ctype: str | None, v2: bool = False, strong: float | None = None, mid: float | None = None
+    ) -> Dict:
+        """因果证据分与分档。evs 为所引证据（含 para_id / fact_des / source_level / confidence.score / cluster / quote）。
+        v2 由调用方传入（不在导入时读环境变量）；strong / mid 仅供离线评估扫阈值，缺省取对应版本的类常量"""
+        T = TopicRun
+        strong = (T.CAUSAL_V2_STRONG if v2 else T.CAUSAL_V1_STRONG) if strong is None else strong
+        mid = (T.CAUSAL_V2_MID if v2 else T.CAUSAL_V1_MID) if mid is None else mid
         details, parts, weighted = [], [], 0.0
         for e in evs:
             level = e.get("source_level") or "主流媒体"
             lw = LEVEL_WEIGHT.get(level, 0.5)
             cs = e["confidence"]["score"]
-            weighted += lw * cs
-            parts.append(f"{lw}({level})×{cs:.3f}")
+            if v2:
+                weighted += cs
+                parts.append(f"{cs:.3f}({level})")
+            else:
+                weighted += lw * cs
+                parts.append(f"{lw}({level})×{cs:.3f}")
             details.append(
                 {
                     "para_id": e["para_id"],
@@ -1160,14 +1195,58 @@ class TopicRun:
         bonus = round(min(0.15, 0.05 * max(0, n_indep - 1)), 3)
         score = round(min(1.0, (weighted / len(evs) if evs else 0.0) + bonus), 3)
         calc = f"mean({' + '.join(parts)}) + 独立来源加成 {bonus} = {score:.3f}" if parts else "0"
-        if c.get("type") == "仅相关" or not evs:
+        cue_hits = [(e["para_id"], t) for e in evs if (t := T.causal_cue_terms(e.get("quote", "")))] if v2 else []
+        capped = ""
+        if ctype == "仅相关" or not evs:
             grade = "弱"
-        elif score >= 0.72 and n_indep >= 2:
+        elif score >= strong and n_indep >= T.CAUSAL_MIN_INDEP_STRONG:
             grade = "强"
-        elif score >= 0.52:
+            if v2 and not cue_hits:
+                grade = "中"
+                capped = f"分数 {score:.3f} ≥{strong} 且独立来源 {n_indep} 个，但所引证据原文均无因果表述，强→中"
+        elif score >= mid:
             grade = "中"
         else:
             grade = "弱"
+        out = {
+            "evidence_detail": details,
+            "independent_sources": n_indep,
+            "causal_confidence_score": score,
+            "causal_score_calc": calc,
+            "evidence_grade": grade,
+        }
+        if not v2:
+            out["grade_rule"] = (
+                "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；"
+                f"强：分数 ≥{strong} 且独立来源 ≥{T.CAUSAL_MIN_INDEP_STRONG}；中：分数 ≥{mid}；弱：其余或类型为仅相关。"
+                + T._LEVEL_NOTE
+            )
+            return out
+        if capped:
+            out["grade_capped"] = capped
+        terms: List[str] = []
+        for _, t in cue_hits:
+            terms += [w for w in t if w not in terms]
+        out |= {
+            "causal_cue": bool(cue_hits),
+            "causal_cue_terms": terms,
+            "causal_cue_evidence": [p for p, _ in cue_hits],
+            "grade_rule": "因果证据分（v2）= 各证据置信度 c 的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15），上限 1.0；"
+            "c = 0.4×信源可信度 + 0.4×来源等级权重 + 0.2×陈述完整度，来源等级已通过 c 参与加权、不再重复相乘"
+            "（evidence_detail 照列等级与权重供核对）。"
+            f"强：分数 ≥{strong} 且独立来源 ≥{T.CAUSAL_MIN_INDEP_STRONG} 且所引证据原文至少一条含因果表述"
+            "（导致 / 造成 / 由于 / 因此 / because / due to / led to 等）；原文无因果表述时最高为中；"
+            f"中：分数 ≥{mid}；弱：其余或类型为仅相关。" + T._LEVEL_NOTE,
+        }
+        return out
+
+    def _causal(self, qid: str, c: Dict) -> Dict:
+        """因果关系条目：所引证据按来源等级与证据置信度加权（评分标准 4.1.2：证据等级参与加权计算），
+        加独立来源加成得因果证据分，再分强 / 中 / 弱三档；计算式随条目输出，可复算。
+        DUOZHI_CAUSAL_V2=1 改用 v2 公式（去掉等级重复计权 + 原文因果词校验），默认 0 为现行公式"""
+        by_pid = {e["para_id"]: e for e in self.evidence[qid]}
+        evs = [by_pid[p] for p in c.get("evidence", []) if p in by_pid]
+        v2 = os.getenv("DUOZHI_CAUSAL_V2", "0") == "1"
         return {
             "question_id": qid,
             "cause": c.get("cause", ""),
@@ -1175,14 +1254,7 @@ class TopicRun:
             "type": c.get("type", ""),
             "why": c.get("why", ""),
             "evidence": [e["para_id"] for e in evs],
-            "evidence_detail": details,
-            "independent_sources": n_indep,
-            "causal_confidence_score": score,
-            "causal_score_calc": calc,
-            "evidence_grade": grade,
-            "grade_rule": "因果证据分 = 各证据（来源等级权重 × 证据置信度）的均值 + 独立来源加成（每多一个独立来源 +0.05，最多 +0.15）；"
-            "强：分数 ≥0.72 且独立来源 ≥2；中：分数 ≥0.52；弱：其余或类型为仅相关。"
-            "来源等级权重：官方程序记录 1.0 / 官方表态 0.9 / 权威媒体 0.8 / 主流媒体 0.65 / 当事人自述 0.55 / 匿名信源 0.4 / 自媒体转述 0.3",
+            **self.causal_evidence(evs, c.get("type"), v2=v2),
         }
 
     def _graph(self, q, decisions, claim_text, support, conflict, conclusion="", conf=None) -> Dict:
