@@ -140,11 +140,11 @@ def main(root: str, out: str):
             "acc_low": round(k_lo / len(lo), 3) if lo else None,
         }
 
-    for th in (0.8, 0.7):
+    for th in (0.85, 0.8, 0.7):
         report[f"conf_ge_{th}"] = bucket(
             [c for c in confs_all if c["score"] >= th], [c for c in confs_all if c["score"] < th]
         )
-    # 按档位统计（"高"档另需独立来源 ≥2，见 deterministic.claim_tier）：答辩口径的"高置信结论正确率"取这一项
+    # 按档位统计（"高"档：C ≥ 0.85 且独立来源 ≥2，见 deterministic.claim_tier）：答辩口径的"高置信结论正确率"取这一项
     report["conf_tier_high"] = bucket(
         [c for c in confs_all if c.get("tier") == "高"], [c for c in confs_all if c.get("tier") != "高"]
     )

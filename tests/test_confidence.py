@@ -7,6 +7,7 @@ import unittest
 
 from duozhi.deterministic import (
     HIGH_MIN_INDEP,
+    HIGH_THRESHOLD,
     UNRESOLVED_FACTOR,
     chain_coverage,
     claim_confidence,
@@ -18,21 +19,30 @@ from duozhi.eval.stats import wilson
 SUPPORT = [{"confidence": {"score": 0.9}, "cluster": "S1"}, {"confidence": {"score": 0.8}, "cluster": "S2"}]
 REVIEW = {"risks": [{"code": "R4", "severity": "medium", "why": "…"}]}
 OFFICIAL = {"confidence": {"score": 0.92}}  # 官方表态 + 完整陈述：0.4×0.9 + 0.4×0.9 + 0.2×1.0
+RECORD = {"confidence": {"score": 1.0}}  # 官方程序记录 + 完整陈述，可信度 1.0
 
 
 class TierGateTest(unittest.TestCase):
-    """高档另需独立来源 ≥2：单条官方证据算到 0.847 也只能是中档"""
+    """结论高档：C ≥ 0.85 且独立来源 ≥2；单条官方程序记录算到 0.875 也只能是中档"""
 
     def test_single_source_capped(self):
-        c = claim_confidence([OFFICIAL | {"cluster": "S1"}], 0, 2, 2, None)
-        self.assertEqual(c["score"], 0.847)
+        c = claim_confidence([RECORD | {"cluster": "S1"}], 0, 2, 2, None)
+        self.assertEqual(c["score"], 0.875)
         self.assertEqual(c["tier"], "中" if HIGH_MIN_INDEP >= 2 else "高")
         if HIGH_MIN_INDEP >= 2:
             self.assertIn("独立来源 1 个", c["terms"]["tier_capped"])
 
     def test_two_sources_high(self):
-        c = claim_confidence([OFFICIAL | {"cluster": "S1"}, OFFICIAL | {"cluster": "S2"}], 0, 2, 2, None)
+        c = claim_confidence([OFFICIAL | {"cluster": "S1"}, OFFICIAL | {"cluster": "S2"}], 0, 2, 2, None)  # ≈0.909
+        self.assertGreaterEqual(c["score"], HIGH_THRESHOLD)
         self.assertEqual(c["tier"], "高")
+        self.assertNotIn("tier_capped", c["terms"])
+
+    def test_threshold_band(self):
+        """0.80–0.85 之间的结论为中档，且不是"降档"（没有 tier_capped）"""
+        self.assertEqual(claim_tier(0.83, 5), ("中", "") if HIGH_THRESHOLD > 0.83 else ("高", ""))
+        self.assertEqual(claim_tier(HIGH_THRESHOLD, 2), ("高", ""))
+        c = claim_confidence([OFFICIAL | {"cluster": "S1"}], 0, 2, 2, None)  # 0.847
         self.assertNotIn("tier_capped", c["terms"])
 
     def test_gate_only_lowers_high(self):

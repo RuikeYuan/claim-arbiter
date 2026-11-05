@@ -82,10 +82,13 @@ W = {"S_src": 0.35, "S_indep": 0.25, "S_consist": 0.20, "S_chain": 0.20}
 # 存在未消解冲突组（并列/不可判定）时结论整体打折，避免未定论题因支撑证据多而进入高档（qzp-v28 第 8 节）；
 # DUOZHI_CONF_UNRESOLVED_CAP=0 关闭
 UNRESOLVED_FACTOR = 0.85 if os.getenv("DUOZHI_CONF_UNRESOLVED_CAP", "1") != "0" else 1.0
-# "高"档另需至少 2 个独立来源：S_consist、S_chain 在没有并列时几乎恒为 1，单条官方证据即可算到 0.847；
+# 结论"高"档分数线 0.85（证据自身的分档仍按 tier() 的 0.8）：本地样例集 7 轮 126 个题次复算，C 在 0.80–0.85 的结论
+# 只对 3/7，0.85 以上 39/40；留一专题交叉验证（分数线只用其余专题选）合计 40/41。DUOZHI_CONF_HIGH_THRESHOLD 可调
+HIGH_THRESHOLD = float(os.getenv("DUOZHI_CONF_HIGH_THRESHOLD", "0.85"))
+# "高"档另需至少 2 个独立来源：S_consist、S_chain 在没有并列时几乎恒为 1，单条"官方程序记录"证据即可算到 0.875；
 # 与因果"强"档的独立来源要求一致。审校高风险（×0.6）已使 C ≤ 0.6，不必另设条件。DUOZHI_CONF_HIGH_MIN_INDEP=0 关闭
 HIGH_MIN_INDEP = int(os.getenv("DUOZHI_CONF_HIGH_MIN_INDEP", "2"))
-TIER_RULE = f"高：C ≥ 0.8 且独立来源 ≥ {HIGH_MIN_INDEP}（不足时降为中）；中：0.5–0.8；低：< 0.5"
+TIER_RULE = f"高：C ≥ {HIGH_THRESHOLD:g} 且独立来源 ≥ {HIGH_MIN_INDEP}（来源不足时降为中）；中：0.5–{HIGH_THRESHOLD:g}；低：< 0.5"
 
 
 def unresolved_groups(decisions: List[Dict]) -> int:
@@ -126,7 +129,7 @@ def claim_confidence(
         S_chain   推理链完整度：有证据支撑的推理环节 / 推理环节总数，见 chain_coverage
       R（审校风险系数）= 审校员指出的每项风险相乘：高风险 ×0.6，中风险 ×0.85，低风险 ×0.95；无风险为 1
       U（未消解冲突系数）= 有未消解冲突口径组时 0.85，否则 1
-    分档见 claim_tier：高 ≥0.8 且独立来源 ≥2，中 0.5–0.8，低 <0.5。
+    分档见 claim_tier：高 ≥0.85 且独立来源 ≥2，中 0.5–0.85，低 <0.5。
     """
     if not support:
         return {"score": 0.0, "tier": "低", "formula": "无支撑证据", "terms": {}, "calc": "0"}
@@ -176,11 +179,13 @@ def tier(score: float) -> str:
 
 
 def claim_tier(score: float, n_indep: int) -> tuple:
-    """结论分档：分数 ≥0.8 且独立来源 ≥ HIGH_MIN_INDEP 才是"高"，来源不足降为"中"。返回 (档位, 降档原因)"""
-    t = tier(score)
-    if t == "高" and n_indep < HIGH_MIN_INDEP:
-        return "中", f"C={score:.3f} ≥ 0.8，但独立来源 {n_indep} 个 < {HIGH_MIN_INDEP}，降为中"
-    return t, ""
+    """结论分档：分数 ≥ HIGH_THRESHOLD 且独立来源 ≥ HIGH_MIN_INDEP 才是"高"，来源不足降为"中"；
+    低档线与证据分档相同（0.5）。返回 (档位, 降档原因)"""
+    if score >= HIGH_THRESHOLD:
+        if n_indep < HIGH_MIN_INDEP:
+            return "中", f"C={score:.3f} ≥ {HIGH_THRESHOLD:g}，但独立来源 {n_indep} 个 < {HIGH_MIN_INDEP}，降为中"
+        return "高", ""
+    return ("中" if score >= 0.5 else "低"), ""
 
 
 # ---------- 结论数字回查 ----------

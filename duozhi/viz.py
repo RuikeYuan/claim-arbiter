@@ -18,7 +18,15 @@ from pathlib import Path
 
 from duozhi import audit
 from duozhi.corpus import TopicCorpus
-from duozhi.deterministic import HIGH_MIN_INDEP, LEVEL_WEIGHT, RISK_FACTOR, STRENGTH_WEIGHT, UNRESOLVED_FACTOR, W
+from duozhi.deterministic import (
+    HIGH_MIN_INDEP,
+    HIGH_THRESHOLD,
+    LEVEL_WEIGHT,
+    RISK_FACTOR,
+    STRENGTH_WEIGHT,
+    UNRESOLVED_FACTOR,
+    W,
+)
 
 TEMPLATE = Path(__file__).parent / "web" / "panel_template.html"
 
@@ -131,6 +139,7 @@ def render(topics: list, run_name: str, dest: Path) -> Path:
             "RISK_FACTOR": RISK_FACTOR,
             "UNRESOLVED_FACTOR": UNRESOLVED_FACTOR,
             "HIGH_MIN_INDEP": HIGH_MIN_INDEP,
+            "HIGH_THRESHOLD": HIGH_THRESHOLD,
             "W": W,
         },
     }
