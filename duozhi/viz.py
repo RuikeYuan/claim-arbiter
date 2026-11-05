@@ -22,10 +22,13 @@ from duozhi.deterministic import (
     HIGH_MIN_INDEP,
     HIGH_THRESHOLD,
     LEVEL_WEIGHT,
+    OPP_LAMBDA,
+    R_FLOOR_V2,
     RISK_FACTOR,
     STRENGTH_WEIGHT,
     UNRESOLVED_FACTOR,
     W,
+    conf_v2_enabled,
 )
 
 TEMPLATE = Path(__file__).parent / "web" / "panel_template.html"
@@ -141,6 +144,11 @@ def render(topics: list, run_name: str, dest: Path) -> Path:
             "HIGH_MIN_INDEP": HIGH_MIN_INDEP,
             "HIGH_THRESHOLD": HIGH_THRESHOLD,
             "W": W,
+            # 置信度 v2（DUOZHI_CONF_V2=1）：面板按 v2 公式复算；系统输出带 formula_version=v2 的题也自动按 v2 复算。
+            # v2 所需的挑选员 label/directness（selector）、问题原文、候选证据原文与关联说法已在每题数据里
+            "CONF_V2": conf_v2_enabled(),
+            "OPP_LAMBDA": OPP_LAMBDA,
+            "R_FLOOR_V2": R_FLOOR_V2,
         },
     }
     html = TEMPLATE.read_text(encoding="utf-8").replace(

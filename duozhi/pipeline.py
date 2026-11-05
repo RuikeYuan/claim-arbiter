@@ -34,6 +34,8 @@ from duozhi.deterministic import (
     LEVEL_WEIGHT,
     chain_coverage,
     claim_confidence,
+    claim_confidence_v2,
+    conf_v2_enabled,
     evidence_confidence,
     normalize_dates,
     same_source_clusters,
@@ -974,9 +976,20 @@ class TopicRun:
         # 置信度
         sup_ids = {s["para_id"] for s in support}
         sup_ev = [e for e in self.evidence[qid] if e["para_id"] in sup_ids]
-        unresolved = unresolved_groups(decisions)
-        steps, with_ev = chain_coverage(decisions, sup_ev)
-        conf = claim_confidence(sup_ev, unresolved, steps, with_ev, arb.get("review"))
+        if conf_v2_enabled():  # DUOZHI_CONF_V2=1：截断前全量支撑池、反方强度、结论数字覆盖、审校风险去重
+            conf = claim_confidence_v2(
+                self.evidence[qid],
+                arb.get("selector_items"),
+                sup_ev,
+                decisions,
+                arb.get("conclusion", ""),
+                q["question"],
+                arb.get("review"),
+            )
+        else:
+            unresolved = unresolved_groups(decisions)
+            steps, with_ev = chain_coverage(decisions, sup_ev)
+            conf = claim_confidence(sup_ev, unresolved, steps, with_ev, arb.get("review"))
 
         # 冲突消解记录：每条记录对应一个被排除的说法或一组并列说法
         claim_text = {c["claim_id"]: c["text"] for c in q["claims"]}

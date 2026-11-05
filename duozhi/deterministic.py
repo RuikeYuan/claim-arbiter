@@ -174,6 +174,257 @@ def claim_confidence(
     }
 
 
+# ---------- 结论置信度 v2（DUOZHI_CONF_V2=1 开启，默认 0 = 上面的现行公式，行为不变） ----------
+# 说明见 docs/dev/置信度v2说明.md。所有函数都按参数计算，不读环境变量，便于单测与离线复算。
+
+# 反方证据按被排除说法的消解类型折算：时效性更新、来源优先级排除的旧说法对结论威胁小，语义可信度、其他类排除的威胁大；
+# 否定采信/并列说法的证据按 1.0
+OPP_LAMBDA = {"Most_Recent": 0.3, "Source_Priority": 0.5, "Majority_Vote": 0.7, "Credibility": 0.8, "Other": 1.0}
+R_FLOOR_V2 = 0.5  # 审校系数下限
+V2_PARTS = ("pool", "directness", "consist", "chain", "risk")  # v2 的五项改动，见 claim_confidence_v2
+
+
+def conf_v2_enabled() -> bool:
+    """调用时读取开关（不在导入时固定），DUOZHI_CONF_V2 默认 "0"""
+    return os.getenv("DUOZHI_CONF_V2", "0") != "0"
+
+
+def evidence_score_v2(e: Dict, directness: str | None) -> float:
+    """v2 证据分：陈述完整度按证据挑选员的 directness 重算（direct→full，inferred→partial），没有 directness 时用原 strength"""
+    strength = {"direct": "full", "inferred": "partial"}.get(directness or "", e.get("strength", ""))
+    return evidence_confidence(e.get("source_credibility"), e.get("source_level", ""), strength)["score"]
+
+
+def support_pool_v2(candidates: List[Dict], selector_items: List[Dict] | None, submitted: List[Dict]) -> List[Dict]:
+    """v2 支撑池：本题候选中证据挑选员标为 support/both 的全部证据（截断前），与交卷支撑条数上限无关；
+    没有挑选员判定（或挑选员未判出任何支撑）时退回交卷的支撑列表"""
+    labels = {it.get("para_id"): it.get("label") for it in selector_items or [] if isinstance(it, dict)}
+    pool = [e for e in candidates if labels.get(e["para_id"]) in ("support", "both")]
+    return pool or list(submitted)
+
+
+def _cluster_of(e: Dict) -> str:
+    """同源簇编号；没有聚类结果的证据自成一簇"""
+    return e.get("cluster") or e["para_id"]
+
+
+def _cluster_best(evs: List[Dict], scores: Dict[str, float]) -> Dict[str, Dict]:
+    """每个同源簇取分数最高的一条：cluster -> {para_id, score}（同分取先出现的）"""
+    best: Dict[str, Dict] = {}
+    for e in evs:
+        s, cl = scores[e["para_id"]], _cluster_of(e)
+        if cl not in best or s > best[cl]["score"]:
+            best[cl] = {"para_id": e["para_id"], "score": s}
+    return best
+
+
+def opposition_v2(candidates: List[Dict], pool_ids: Set[str], decisions: List[Dict]) -> List[tuple]:
+    """反方证据：不在支撑池中、主张（asserts）某个被排除说法或否定（refutes）某个采信/并列说法的候选。
+    返回 [(证据, 消解类型, λ)]，一条证据命中多个类型时取 λ 最大的类型"""
+    kept: Set[str] = set()
+    rej_type: Dict[str, str] = {}
+    for d in decisions:
+        kept |= set(d.get("adopted") or []) | set(d.get("parallel") or [])
+    for d in decisions:
+        for r in d.get("rejected") or []:
+            if not isinstance(r, dict) or r.get("claim_id") in kept:  # 同一说法在别组被采信时不算"被排除"
+                continue
+            rt = r.get("resolution_type") or "Other"
+            old = rej_type.get(r.get("claim_id"))
+            if old is None or OPP_LAMBDA.get(rt, 1.0) > OPP_LAMBDA.get(old, 1.0):
+                rej_type[r.get("claim_id")] = rt
+    out = []
+    for e in candidates:
+        if e["para_id"] in pool_ids:
+            continue
+        hit = None  # (λ, 类型)
+        for lk in e.get("links") or []:
+            cid, rel = lk.get("claim_id"), lk.get("relation")
+            if rel == "asserts" and cid in rej_type:
+                rt = rej_type[cid] if rej_type[cid] in OPP_LAMBDA else "Other"
+                cand = (OPP_LAMBDA[rt], rt)
+            elif rel == "refutes" and cid in kept:
+                cand = (1.0, "Refutes_Adopted")
+            else:
+                continue
+            if hit is None or cand[0] > hit[0]:
+                hit = cand
+        if hit:
+            out.append((e, hit[1], hit[0]))
+    return out
+
+
+_NUM_RE_ASCII = re.compile(r"[0-9]+(?:\.[0-9]+)?")  # 只认半角数字，与面板 JS 的 \d 一致
+
+
+def number_coverage(conclusion: str, evidence_texts: Iterable[str], question: str = "") -> tuple:
+    """结论数字覆盖：结论里的数字（去重，去掉问题原文出现过的）中，有多少在支撑证据原文里出现（按整数字匹配，
+    "5" 不算出现在 "2025" 里，与 unsupported_numbers 同一口径）。返回 (已覆盖, 总数, 覆盖列表, 未覆盖列表)"""
+    q_nums = set(_NUM_RE_ASCII.findall(question or ""))
+    nums = [n for n in dict.fromkeys(_NUM_RE_ASCII.findall(conclusion or "")) if n not in q_nums]
+    pool = set(_NUM_RE_ASCII.findall(" ".join(evidence_texts)))
+    hit = [n for n in nums if n in pool]
+    return len(hit), len(nums), hit, [n for n in nums if n not in pool]
+
+
+def review_factor_v2(review: Dict | None) -> tuple:
+    """v2 审校系数：按风险 code 去重，每个 code 取最高严重度（系数最小者），再连乘，下限 R_FLOOR_V2。返回 (R, 去重后的风险)"""
+    by_code: Dict[str, Dict] = {}
+    for i, r in enumerate((review or {}).get("risks", []) or []):
+        if not isinstance(r, dict):
+            continue
+        k = r.get("code") or f"_{i}"
+        if k not in by_code or RISK_FACTOR.get(r.get("severity"), 0.85) < RISK_FACTOR.get(
+            by_code[k].get("severity"), 0.85
+        ):
+            by_code[k] = r
+    risks = list(by_code.values())
+    prod = 1.0
+    for r in risks:
+        prod *= RISK_FACTOR.get(r.get("severity"), 0.85)
+    return max(R_FLOOR_V2, prod), risks
+
+
+def claim_confidence_v2(
+    candidates: List[Dict],
+    selector_items: List[Dict] | None,
+    submitted_support: List[Dict],
+    decisions: List[Dict],
+    conclusion: str,
+    question: str = "",
+    review: Dict | None = None,
+    parts: Iterable[str] | None = None,
+) -> Dict:
+    """
+    结论置信度 v2：C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U
+      支撑池   挑选员标为 support/both 的全部候选（见 support_pool_v2），证据分按 directness 重算（evidence_score_v2），
+               每个同源簇只取最高分一条
+      S_src    簇最佳分里最高 5 个的均值；S_indep = 1 − 0.5^n，n = 支撑池簇数
+      S_consist M_sup / (M_sup + Σ λ×M_opp)：M_sup = 支撑池各簇最佳分之和，M_opp = 反方证据各簇最佳分（见 opposition_v2）
+      S_chain  (有证据的环节数 + 被支撑池原文覆盖的结论数字数) / (环节总数 + 结论数字总数)
+      R        按风险 code 去重取最高严重度后连乘，下限 0.5；U 同现行公式（有未消解冲突组时 UNRESOLVED_FACTOR）
+    分档仍用 claim_tier（n = 支撑池簇数）。
+    parts：启用哪几项改动（默认全部 V2_PARTS），去掉的项退回现行公式的算法，供离线消融评估用：
+      pool 截断前全量支撑池 + 每簇取最佳；directness 完整度按挑选员重算；consist 反方强度进一致性；
+      chain 推理链含结论数字；risk 审校风险按 code 去重、下限 0.5
+    """
+    parts = set(V2_PARTS if parts is None else parts)
+    pool = (
+        support_pool_v2(candidates, selector_items, submitted_support) if "pool" in parts else list(submitted_support)
+    )
+    if not pool:
+        return {"score": 0.0, "tier": "低", "formula": "无支撑证据", "terms": {"formula_version": "v2"}, "calc": "0"}
+    directness = (
+        {it.get("para_id"): it.get("directness") for it in selector_items or [] if isinstance(it, dict)}
+        if "directness" in parts
+        else {}
+    )
+    pool_ids = {e["para_id"] for e in pool}
+    opp = opposition_v2(candidates, pool_ids, decisions) if "consist" in parts else []
+    scores = {e["para_id"]: evidence_score_v2(e, directness.get(e["para_id"])) for e in pool + [o[0] for o in opp]}
+
+    sup_best = _cluster_best(pool, scores)
+    # pool 项：各簇最佳分取最高 5 个；去掉该项时同现行公式，交卷支撑逐条取最高 5 条
+    src = [b["score"] for b in sup_best.values()] if "pool" in parts else [scores[e["para_id"]] for e in pool]
+    top = sorted(src, reverse=True)[:5]
+    s_src = sum(top) / len(top)
+    n_indep = len(sup_best)
+    s_indep = 1 - 0.5**n_indep
+    m_sup = sum(b["score"] for b in sup_best.values())
+
+    # 反方：每簇取最高分一条，λ 取该簇各证据中最大的
+    opp_best: Dict[str, Dict] = {}
+    for e, rt, lam in opp:
+        s, b = scores[e["para_id"]], opp_best.get(_cluster_of(e))
+        if b is None:
+            opp_best[_cluster_of(e)] = {"para_id": e["para_id"], "score": s, "type": rt, "lambda": lam}
+            continue
+        if s > b["score"]:
+            b["para_id"], b["score"] = e["para_id"], s
+        if lam > b["lambda"]:
+            b["type"], b["lambda"] = rt, lam
+    m_opp: Dict[str, float] = {}
+    for b in opp_best.values():
+        m_opp[b["type"]] = m_opp.get(b["type"], 0.0) + b["score"]
+    lam_of = {b["type"]: b["lambda"] for b in opp_best.values()}
+    opp_w = sum(lam_of[t] * m for t, m in m_opp.items())
+    unresolved = unresolved_groups(decisions)
+    if "consist" in parts:
+        s_cons = m_sup / (m_sup + opp_w)
+        opp_expr = " + ".join(f"{lam_of[k]:g}×{v:.3f}" for k, v in sorted(m_opp.items())) or "0"
+        cons_calc = f"S_consist = {m_sup:.3f} / ({m_sup:.3f} + {opp_expr}) = {s_cons:.3f}"
+    else:  # 现行：1 / (1 + 未消解组数)
+        s_cons = 1 / (1 + unresolved)
+        cons_calc = f"S_consist = 1 / (1 + {unresolved}) = {s_cons:.3f}"
+
+    steps, with_ev = chain_coverage(decisions, pool)
+    n_hit, n_num, hit, miss = (
+        number_coverage(conclusion, (e.get("quote", "") for e in pool), question)
+        if "chain" in parts
+        else (0, 0, [], [])
+    )
+    s_chain = (with_ev + n_hit) / (steps + n_num) if steps + n_num else 0.0
+
+    base = W["S_src"] * s_src + W["S_indep"] * s_indep + W["S_consist"] * s_cons + W["S_chain"] * s_chain
+    if "risk" in parts:
+        r_factor, risks = review_factor_v2(review)
+    else:  # 现行：每项风险连乘
+        risks = [r for r in (review or {}).get("risks", []) if isinstance(r, dict)]
+        r_factor = 1.0
+        for r in risks:
+            r_factor *= RISK_FACTOR.get(r.get("severity"), 0.85)
+    u_factor = UNRESOLVED_FACTOR if unresolved > 0 else 1.0
+    score = base * r_factor * u_factor
+    t, capped = claim_tier(round(score, 3), n_indep)
+    return {
+        "score": round(score, 3),
+        "tier": t,
+        "tier_rule": TIER_RULE,
+        "formula": "C = (0.35×S_src + 0.25×S_indep + 0.20×S_consist + 0.20×S_chain) × R × U（v2）",
+        "terms": {
+            "formula_version": "v2",
+            "S_src": round(s_src, 3),
+            "S_indep": round(s_indep, 3),
+            "n_independent_sources": n_indep,
+            "pool_size": len(pool),
+            "pool_clusters": n_indep,
+            "M_sup": round(m_sup, 3),
+            "M_opp_by_type": {k: round(v, 3) for k, v in sorted(m_opp.items())},
+            "lambda_by_type": {k: lam_of[k] for k in sorted(m_opp)},
+            "M_opp_weighted": round(opp_w, 3),
+            "opp_size": len(opp),
+            "opp_clusters": len(opp_best),
+            "S_consist": round(s_cons, 3),
+            "unresolved_conflict_groups": unresolved,
+            "S_chain": round(s_chain, 3),
+            "chain_steps": steps,
+            "chain_steps_with_evidence": with_ev,
+            "numbers_covered": f"{n_hit}/{n_num}",
+            "numbers_hit": hit,
+            "numbers_miss": miss,
+            "B": round(base, 3),
+            "R": round(r_factor, 3),
+            "U": round(u_factor, 3),
+            "risks": [{k: r.get(k) for k in ("code", "severity", "why")} for r in risks],
+            "sup_cluster_best": sorted(
+                ({"cluster": c, **b} for c, b in sup_best.items()), key=lambda x: (-x["score"], x["cluster"])
+            ),
+            "opp_cluster_best": sorted(
+                ({"cluster": c, **b} for c, b in opp_best.items()), key=lambda x: (-x["score"], x["cluster"])
+            ),
+            **({"tier_capped": capped} if capped else {}),
+            **({"v2_parts": sorted(parts)} if parts != set(V2_PARTS) else {}),
+        },
+        "calc": (
+            f"S_src = 前{len(top)}{'簇' if 'pool' in parts else '条'}均值 {s_src:.3f}；S_indep = 1 − 0.5^{n_indep} = {s_indep:.3f}；"
+            f"{cons_calc}；"
+            f"S_chain = ({with_ev} + {n_hit}) / ({steps} + {n_num}) = {s_chain:.3f}；"
+            f"(0.35×{s_src:.3f} + 0.25×{s_indep:.3f} + 0.20×{s_cons:.3f} + 0.20×{s_chain:.3f}) × {r_factor:.3f} × {u_factor:.3f}"
+            f" = {base:.3f} × {r_factor:.3f} × {u_factor:.3f} = {score:.3f}"
+        ),
+    }
+
+
 def tier(score: float) -> str:
     return "高" if score >= 0.8 else ("中" if score >= 0.5 else "低")
 
