@@ -441,4 +441,13 @@ def test(pid: str, model: str, key: str | None = None, custom: dict | None = Non
             KEYS[pid] = k
         return {"ok": True, "ms": int((time.time() - t0) * 1000), "reply": (r.choices[0].message.content or "")[:20]}
     except Exception as e:  # noqa: BLE001
-        return {"ok": False, "error": str(e).replace(k, "***")[:200]}
+        err_msg = str(e)
+        if hasattr(e, "body") and isinstance(e.body, dict):
+            inner = e.body.get("error", {})
+            if isinstance(inner, dict) and inner.get("message"):
+                err_msg = inner["message"]
+            elif isinstance(inner, str):
+                err_msg = inner
+        elif hasattr(e, "message") and e.message:
+            err_msg = str(e.message)
+        return {"ok": False, "error": err_msg.replace(k, "***")[:300]}

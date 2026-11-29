@@ -567,7 +567,7 @@ async function testKey(k){
       MC.roles = roles.map(x => ({...MC.roles.find(y => y.role === x.role), ...x}));
       drawRoles(MC.roles); drawKeys(); showProviders();
     }
-    $("tst_"+k).innerHTML = r.ok ? `<span class="tag ok">可用 ${r.ms}ms · 回复「${esc(r.reply)}」</span>` : `<span class="tag bad" title="${esc(r.error)}">失败：${esc((r.error||"").slice(0,60))}</span>`;
+    $("tst_"+k).innerHTML = r.ok ? `<span class="tag ok">可用 ${r.ms}ms · 回复「${esc(r.reply)}」</span>` : `<span class="tag bad" title="${esc(r.error)}">失败：${esc(r.error||"")}</span>`;
   }catch(e){ el.innerHTML = `<span class="tag bad">${esc(e.message)}</span>` }
 }
 async function saveModels(){
