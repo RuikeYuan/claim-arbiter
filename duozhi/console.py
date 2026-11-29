@@ -139,10 +139,21 @@ def summarize(rec: dict) -> str:
 
 
 class Job:
-    def __init__(self, kind: str, topics: list, data_root: Path, mode: str = "multi", run_dir: Path | None = None):
+    def __init__(
+        self,
+        kind: str,
+        topics: list,
+        data_root: Path,
+        mode: str = "multi",
+        run_dir: Path | None = None,
+        no_cache: bool = False,
+    ):
         self.id = datetime.now(BJ).strftime("%Y%m%d-%H%M%S")
         self.kind, self.topics, self.data_root, self.mode = kind, topics, data_root, mode
-        self.run_dir = run_dir or CODE / "runs" / (f"console-{self.id}" + ("" if mode == "multi" else "-single"))
+        self.no_cache = no_cache
+        self.run_dir = run_dir or CODE / "runs" / (
+            f"console-{self.id}" + ("" if mode == "multi" else "-single") + ("-nocache" if no_cache else "")
+        )
         self.events: list = []  # {"i","t","type",...}
         self.calls: list = []  # 完整输入输出，按需取
         self.status, self.error = "running", ""
@@ -263,11 +274,16 @@ def run_job(job: Job):
         format="{message}",
     )
     old_mode = os.environ.get("DUOZHI_MODE")
+    old_no_cache = os.environ.get("DUOZHI_NO_CACHE")
     try:
         if job.mode == "single":
             os.environ["DUOZHI_MODE"] = "single"
         else:
             os.environ.pop("DUOZHI_MODE", None)
+        if getattr(job, "no_cache", False):
+            os.environ["DUOZHI_NO_CACHE"] = "1"
+        else:
+            os.environ["DUOZHI_NO_CACHE"] = "0"
         if job.kind == "run":
             Run = make_run_class(job)
             job.run_dir.mkdir(parents=True, exist_ok=True)
@@ -302,6 +318,10 @@ def run_job(job: Job):
             os.environ.pop("DUOZHI_MODE", None)
         else:
             os.environ["DUOZHI_MODE"] = old_mode
+        if old_no_cache is None:
+            os.environ.pop("DUOZHI_NO_CACHE", None)
+        else:
+            os.environ["DUOZHI_NO_CACHE"] = old_no_cache
 
 
 def score_run(job: Job) -> dict:
@@ -579,7 +599,8 @@ class Handler(BaseHTTPRequestHandler):
                     topics = body.get("topics") or []
                     if not topics:
                         return self._json({"error": "请先选择专题"}, 400)
-                    job = Job("run", topics, State.data_root, body.get("mode", "multi"))
+                    no_cache = not body.get("use_cache", True)
+                    job = Job("run", topics, State.data_root, body.get("mode", "multi"), no_cache=no_cache)
                 else:
                     rd = self._run_dir(body["run"])
                     job = Job("score", run_topics(rd, State.data_root), State.data_root, run_dir=rd)
@@ -605,8 +626,8 @@ def main():
     State.data_root = Path(a.data).resolve()
     State.data_root.mkdir(parents=True, exist_ok=True)
     model_config.init_keys()
-    if a.host not in ("127.0.0.1", "localhost") and not os.getenv("DUOZHI_CONSOLE_PASSWORD"):
-        sys.exit("对外监听（--host 非 127.0.0.1）时必须设置访问密码：环境变量 DUOZHI_CONSOLE_PASSWORD")
+    if a.host not in ("127.0.0.1", "localhost") and not os.getenv("DUOZHI_CONSOLE_PASSWORD") and not os.getenv("DUOZHI_ALLOW_PUBLIC"):
+        sys.exit("对外监听（--host 非 127.0.0.1）时必须设置访问密码：环境变量 DUOZHI_CONSOLE_PASSWORD（或设置 DUOZHI_ALLOW_PUBLIC=1 允许免密公开访问）")
     srv = ThreadingHTTPServer((a.host, a.port), Handler)
     url = f"http://127.0.0.1:{a.port}"
     print(f"演示操作台已启动：{url}    数据目录：{State.data_root}    关闭此窗口即停止")

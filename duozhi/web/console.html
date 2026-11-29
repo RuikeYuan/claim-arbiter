@@ -138,40 +138,46 @@ td.num{font-variant-numeric:tabular-nums}
 </head>
 <body>
 <header>
-  <h1>多智能体可信研判 · 操作台</h1>
+  <h1 id="appTitle">多智能体可信研判 · 操作台</h1>
   <span class="sp"></span>
+  <button id="langBtn" class="ghost" style="padding:3px 10px;font-size:12px;font-weight:600" onclick="toggleLang()">English</button>
   <button id="model" class="ghost" style="padding:3px 10px;font-size:12px" onclick="openModels()">模型配置</button>
   <span id="period" class="tag"></span>
 </header>
 <div class="app">
 <aside>
-  <h2>专题</h2>
+  <h2 id="h_topics">专题</h2>
   <div id="topics"><div class="faint">加载中…</div></div>
   <div class="row" style="margin-top:10px">
-    <button class="ghost" onclick="openUpload()">＋ 上传专题</button>
-    <button class="ghost" onclick="selAll()">全选</button>
+    <button id="btn_upload" class="ghost" onclick="openUpload()">＋ 上传专题</button>
+    <button id="btn_selall" class="ghost" onclick="selAll()">全选</button>
   </div>
-  <h2>模式</h2>
+  <h2 id="h_mode">模式</h2>
   <div class="seg" id="mode">
-    <button class="on" data-m="multi">多智能体协同</button>
-    <button data-m="single">单智能体基线</button>
+    <button class="on" data-m="multi" id="btn_multi">多智能体协同</button>
+    <button data-m="single" id="btn_single">单智能体基线</button>
   </div>
+  <h2 id="h_cache">缓存机制</h2>
+  <div class="seg" id="cacheSeg">
+    <button class="on" data-c="1" id="btn_c1">使用缓存</button>
+    <button data-c="0" id="btn_c0">禁用缓存（全新调用）</button>
+  </div>
+  <div class="faint" id="cacheHint" style="font-size:12px;margin-top:6px">命中缓存时不重复计费；禁用则强制实时调用模型。</div>
   <div class="row" style="margin-top:14px">
     <button class="primary" id="runBtn" style="flex:1" onclick="startRun()">开始研判</button>
     <button class="danger" id="stopBtn" onclick="stopJob()" disabled>停止</button>
   </div>
-  <div class="faint" style="font-size:12px;margin-top:8px">相同输入会命中缓存，重跑不重复计费。</div>
-  <h2>历史运行</h2>
+  <h2 id="h_history">历史运行</h2>
   <div id="runs"></div>
 </aside>
 <main>
   <div class="strip">
-    <div class="stat"><div class="k">状态</div><div class="v small" id="s_status">空闲</div></div>
-    <div class="stat"><div class="k">当前专题 / 题目</div><div class="v small" id="s_where">—</div></div>
-    <div class="stat"><div class="k">用时</div><div class="v" id="s_time">0s</div></div>
-    <div class="stat"><div class="k">模型调用（缓存）</div><div class="v" id="s_calls">0</div></div>
-    <div class="stat"><div class="k">Token 入 / 出</div><div class="v small" id="s_tok">0 / 0</div></div>
-    <div class="stat"><div class="k">估算费用</div><div class="v" id="s_cost">¥0</div></div>
+    <div class="stat"><div class="k" id="k_status">状态</div><div class="v small" id="s_status">空闲</div></div>
+    <div class="stat"><div class="k" id="k_where">当前专题 / 题目</div><div class="v small" id="s_where">—</div></div>
+    <div class="stat"><div class="k" id="k_time">用时</div><div class="v" id="s_time">0s</div></div>
+    <div class="stat"><div class="k" id="k_calls">模型调用（缓存）</div><div class="v" id="s_calls">0</div></div>
+    <div class="stat"><div class="k" id="k_tokens">Token 入 / 出</div><div class="v small" id="s_tok">0 / 0</div></div>
+    <div class="stat"><div class="k" id="k_cost">估算费用</div><div class="v" id="s_cost">¥0</div></div>
   </div>
 
   <div class="flow">
@@ -181,16 +187,16 @@ td.num{font-variant-numeric:tabular-nums}
 
   <div class="cols">
     <div class="card">
-      <div class="hd">智能体事件流 <span class="faint" style="font-weight:400;font-size:12px">点击任一调用查看完整输入输出</span><span class="sp"></span>
-        <label class="faint" style="font-weight:400;font-size:12px;display:flex;gap:4px;align-items:center"><input type="checkbox" id="showlog" style="width:auto"> 显示日志</label></div>
-      <div class="feed" id="feed"><div class="empty">选择左侧专题，点「开始研判」</div></div>
+      <div class="hd"><span id="t_stream">智能体事件流</span> <span class="faint" id="t_streamHint" style="font-weight:400;font-size:12px">点击任一调用查看完整输入输出</span><span class="sp"></span>
+        <label class="faint" style="font-weight:400;font-size:12px;display:flex;gap:4px;align-items:center"><input type="checkbox" id="showlog" style="width:auto"> <span id="t_showlog">显示日志</span></label></div>
+      <div class="feed" id="feed"><div class="empty" id="feedEmpty">选择左侧专题，点「开始研判」</div></div>
     </div>
     <div class="card">
       <div class="hd"><span id="resTitle">研判结论</span><span class="sp"></span><span id="resRun" class="tag"></span></div>
-      <div class="res" id="res"><div class="empty">结论会在每道题研判完成后出现</div></div>
+      <div class="res" id="res"><div class="empty" id="resEmpty">结论会在每道题研判完成后出现</div></div>
       <div class="actions" id="acts" style="display:none">
-        <button onclick="openPanel()">打开研判面板</button>
-        <button onclick="downloadZip()">下载提交包</button>
+        <button id="btn_panel" onclick="openPanel()">打开研判面板</button>
+        <button id="btn_zip" onclick="downloadZip()">下载提交包</button>
         <button id="scoreBtn" onclick="startScore()">对照标准答案评分</button>
       </div>
     </div>
@@ -232,9 +238,146 @@ td.num{font-variant-numeric:tabular-nums}
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const ROLE = {PARSE:"问题解析",SCREEN:"初筛",EXTRACT:"事实抽取",ADVOCATE:"辩护人",CHECKER:"核查员",ARBITER:"仲裁者",SELECTOR:"证据挑选员",RANKER:"证据精选员",REVIEWER:"审校员",JUDGE:"评测员",DEFAULT:"模型"};
+const I18N = {
+  zh: {
+    appTitle: "多智能体可信研判 · 操作台",
+    langToggle: "English",
+    modelCfg: "模型配置",
+    topics: "专题",
+    loading: "加载中…",
+    uploadTopic: "＋ 上传专题",
+    selectAll: "全选",
+    mode: "模式",
+    modeMulti: "多智能体协同",
+    modeSingle: "单智能体基线",
+    cache: "缓存机制",
+    cacheOn: "使用缓存",
+    cacheOff: "禁用缓存（全新调用）",
+    cacheHint: "命中缓存时不重复计费；禁用则强制实时调用模型。",
+    startRun: "开始研判",
+    stop: "停止",
+    history: "历史运行",
+    status: "状态",
+    where: "当前专题 / 题目",
+    time: "用时",
+    calls: "模型调用（缓存）",
+    tokens: "Token 入 / 出",
+    cost: "估算费用",
+    idle: "空闲",
+    streamTitle: "智能体事件流",
+    streamHint: "点击任一调用查看完整输入输出",
+    showLog: "显示日志",
+    feedEmpty: "选择左侧专题，点「开始研判」",
+    resTitle: "研判结论",
+    resEmpty: "结论会在每道题研判完成后出现",
+    openPanel: "打开研判面板",
+    downloadZip: "下载提交包",
+    scoreBtn: "对照标准答案评分",
+    laneOut: "结论与五个 JSON",
+    drawerTabs: { output: "输出 JSON", user: "输入（材料）", system: "输入（提示词）" },
+    roles: {
+      PARSE: "问题解析", SCREEN: "初筛", EXTRACT: "事实抽取", ADVOCATE: "辩护人",
+      CHECKER: "核查员", ARBITER: "仲裁者", SELECTOR: "证据挑选员", RANKER: "证据精选员",
+      REVIEWER: "审校员", JUDGE: "评测员", DEFAULT: "模型"
+    }
+  },
+  en: {
+    appTitle: "Claim Arbiter · Verification Console",
+    langToggle: "中文",
+    modelCfg: "Model Config",
+    topics: "Topics",
+    loading: "Loading…",
+    uploadTopic: "＋ Upload Topic",
+    selectAll: "Select All",
+    mode: "Mode",
+    modeMulti: "Multi-Agent Collaboration",
+    modeSingle: "Single-Agent Baseline",
+    cache: "Cache Engine",
+    cacheOn: "Use Cache",
+    cacheOff: "Bypass Cache (Live API)",
+    cacheHint: "Cached hits avoid extra cost; bypass forces live LLM generation.",
+    startRun: "Start Adjudication",
+    stop: "Stop",
+    history: "Run History",
+    status: "Status",
+    where: "Current Topic / Question",
+    time: "Elapsed",
+    calls: "LLM Calls (Cached)",
+    tokens: "Token In / Out",
+    cost: "Estimated Cost",
+    idle: "Idle",
+    streamTitle: "Agent Event Stream",
+    streamHint: "Click any call to inspect full input prompt & output JSON",
+    showLog: "Show Logs",
+    feedEmpty: "Select a topic on the left and click 'Start Adjudication'",
+    resTitle: "Adjudication Conclusions",
+    resEmpty: "Conclusions appear upon completion of each question",
+    openPanel: "Open Viz Panel",
+    downloadZip: "Download Package",
+    scoreBtn: "Score against Gold Answers",
+    laneOut: "Conclusions & 5 Provenance JSONs",
+    drawerTabs: { output: "Output JSON", user: "Input (Context)", system: "Input (Prompt)" },
+    roles: {
+      PARSE: "Question Parser", SCREEN: "Evidence Screener", EXTRACT: "Fact Extractor", ADVOCATE: "Advocate",
+      CHECKER: "Fact Checker", ARBITER: "Arbiter", SELECTOR: "Evidence Selector", RANKER: "Evidence Ranker",
+      REVIEWER: "Reviewer", JUDGE: "Evaluator", DEFAULT: "Model"
+    }
+  }
+};
+
+let curLang = safeGet("duozhi_lang") || (navigator.language && navigator.language.startsWith("zh") ? "zh" : "en");
+function getRole(r){
+  const dict = I18N[curLang] || I18N.zh;
+  return dict.roles[r] || r;
+}
+
+function applyI18n(){
+  const t = I18N[curLang] || I18N.zh;
+  document.title = t.appTitle;
+  if ($("appTitle")) $("appTitle").textContent = t.appTitle;
+  if ($("langBtn")) $("langBtn").textContent = t.langToggle;
+  if ($("model")) $("model").textContent = t.modelCfg;
+  if ($("h_topics")) $("h_topics").textContent = t.topics;
+  if ($("btn_upload")) $("btn_upload").textContent = t.uploadTopic;
+  if ($("btn_selall")) $("btn_selall").textContent = t.selectAll;
+  if ($("h_mode")) $("h_mode").textContent = t.mode;
+  if ($("btn_multi")) $("btn_multi").textContent = t.modeMulti;
+  if ($("btn_single")) $("btn_single").textContent = t.modeSingle;
+  if ($("h_cache")) $("h_cache").textContent = t.cache;
+  if ($("btn_c1")) $("btn_c1").textContent = t.cacheOn;
+  if ($("btn_c0")) $("btn_c0").textContent = t.cacheOff;
+  if ($("cacheHint")) $("cacheHint").textContent = t.cacheHint;
+  if ($("runBtn") && !job) $("runBtn").textContent = t.startRun;
+  if ($("stopBtn")) $("stopBtn").textContent = t.stop;
+  if ($("h_history")) $("h_history").textContent = t.history;
+
+  if ($("k_status")) $("k_status").textContent = t.status;
+  if ($("k_where")) $("k_where").textContent = t.where;
+  if ($("k_time")) $("k_time").textContent = t.time;
+  if ($("k_calls")) $("k_calls").textContent = t.calls;
+  if ($("k_tokens")) $("k_tokens").textContent = t.tokens;
+  if ($("k_cost")) $("k_cost").textContent = t.cost;
+
+  if ($("t_stream")) $("t_stream").textContent = t.streamTitle;
+  if ($("t_streamHint")) $("t_streamHint").textContent = t.streamHint;
+  if ($("t_showlog")) $("t_showlog").textContent = t.showLog;
+  if ($("feedEmpty")) $("feedEmpty").textContent = t.feedEmpty;
+  if ($("resTitle")) $("resTitle").textContent = t.resTitle;
+  if ($("resEmpty")) $("resEmpty").textContent = t.resEmpty;
+  if ($("btn_panel")) $("btn_panel").textContent = t.openPanel;
+  if ($("btn_zip")) $("btn_zip").textContent = t.downloadZip;
+  if ($("scoreBtn")) $("scoreBtn").textContent = t.scoreBtn;
+  drawLanes();
+}
+
+function toggleLang(){
+  curLang = curLang === "zh" ? "en" : "zh";
+  safeSet("duozhi_lang", curLang);
+  applyI18n();
+}
+
 const PRE = ["PARSE","SCREEN","EXTRACT"], DELIB = ["ADVOCATE","CHECKER","ARBITER","SELECTOR","RANKER","REVIEWER"];
-let topics = [], mode = "multi", job = null, since = 0, poll = null, counts = {}, lastRole = "", curRun = null, curHasGold = false;
+let topics = [], mode = "multi", useCache = true, job = null, since = 0, poll = null, counts = {}, lastRole = "", curRun = null, curHasGold = false;
 let selected = new Set(JSON.parse(safeGet("sel") || "[]"));
 function safeGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function safeSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -248,11 +391,12 @@ async function api(p, body){
 
 // ---------- 流程图
 function drawLanes(){
-  const node = r => `<div class="node" id="n_${r}"><div class="n">${ROLE[r]}</div><div class="c" id="c_${r}">0 次</div><div class="pv" id="pv_${r}"></div></div>`;
+  const t = I18N[curLang] || I18N.zh;
+  const node = r => `<div class="node" id="n_${r}"><div class="n">${getRole(r)}</div><div class="c" id="c_${r}">0 ${curLang==='en'?'calls':'次'}</div><div class="pv" id="pv_${r}"></div></div>`;
   const ar = '<div class="arrow">→</div>';
   $("lanes").innerHTML = PRE.map(node).join(ar) + ar +
     `<div class="box">${DELIB.map(node).join(ar)}</div>` + ar +
-    `<div class="node" id="n_OUT"><div class="n">结论与五个 JSON</div><div class="c" id="c_OUT">0 题</div></div>`;
+    `<div class="node" id="n_OUT"><div class="n">${t.laneOut}</div><div class="c" id="c_OUT">0 ${curLang==='en'?'done':'题'}</div></div>`;
   showProviders();
 }
 function setRole(r){
@@ -285,6 +429,10 @@ function togSel(k, on){on ? selected.add(k) : selected.delete(k); safeSet("sel",
 function selAll(){const all = selected.size < topics.length; topics.forEach(t=>all?selected.add(t.key):selected.delete(t.key)); safeSet("sel", JSON.stringify([...selected])); loadTopics()}
 document.querySelectorAll("#mode button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#mode button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); mode = b.dataset.m});
+document.querySelectorAll("#cacheSeg button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#cacheSeg button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); useCache = b.dataset.c === "1";
+  $("cacheHint").textContent = useCache ? "命中缓存时不重复计费；禁用则强制实时调用模型。" : "已禁用缓存：将重新请求大模型 API，产生真实调用。";
+});
 
 function openUpload(){$("upModal").classList.add("on")}
 function closeUpload(){$("upModal").classList.remove("on")}
@@ -435,7 +583,7 @@ async function saveModels(){
 async function startRun(){
   if (!selected.size) return toast("请先勾选专题");
   try{
-    await api("/api/run", {topics:[...selected], mode});
+    await api("/api/run", {topics:[...selected], mode, use_cache: useCache});
     job = {}; since = 0; resetFeed(); resetLanes(); $("res").innerHTML = ""; $("acts").style.display = "none";
     $("resTitle").textContent = "研判结论"; startPoll();
   }catch(e){toast(e.message)}
@@ -575,9 +723,10 @@ async function downloadZip(){
 let dData = null, dTab = "output";
 async function openCall(n){
   dData = await api("/api/call/" + n);
-  $("dTitle").textContent = `${ROLE[(dData.role||"").toUpperCase()]||dData.role} · ${dData.task}${dData.question?" · "+dData.question:""} · ${dData.cached?"缓存":dData.secs+"s"}`;
-  $("dTabs").innerHTML = [["output","输出 JSON"],["user","输入（材料）"],["system","输入（提示词）"]].map(([k,v]) =>
-    `<button class="${k===dTab?"on":""}" onclick="setTab('${k}')">${v}${k==="user"?` <span class="faint">${(dData.user||"").length} 字</span>`:""}</button>`).join("");
+  const t = I18N[curLang] || I18N.zh;
+  $("dTitle").textContent = `${getRole((dData.role||"").toUpperCase())||dData.role} · ${dData.task}${dData.question?" · "+dData.question:""} · ${dData.cached?(curLang==="en"?"Cached":"缓存"):dData.secs+"s"}`;
+  $("dTabs").innerHTML = [["output", t.drawerTabs.output],["user", t.drawerTabs.user],["system", t.drawerTabs.system]].map(([k,v]) =>
+    `<button class="${k===dTab?"on":""}" onclick="setTab('${k}')">${v}${k==="user"?` <span class="faint">${(dData.user||"").length} ${curLang==="en"?"chars":"字"}</span>`:""}</button>`).join("");
   setTab(dTab); $("drawer").classList.add("on");
 }
 function setTab(k){
@@ -590,7 +739,7 @@ function closeD(){$("drawer").classList.remove("on")}
 function copyD(){navigator.clipboard && navigator.clipboard.writeText($("dBody").textContent).then(()=>toast("已复制"))}
 document.addEventListener("keydown", e => {if (e.key === "Escape"){closeD(); closeUpload(); closeModels()}});
 
-drawLanes();
+applyI18n();
 loadTopics().then(loadStatus);
 loadRuns();
 setInterval(loadStatus, 60000);
