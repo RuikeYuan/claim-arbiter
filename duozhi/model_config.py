@@ -285,7 +285,11 @@ def _has_key(pid: str) -> bool:
 def current() -> dict:
     roles = []
     for r, label, desc, rec in ROLES:
-        pid = provider_of(_env(r, "BASE_URL")) or "deepseek"
+        pid = provider_of(_env(r, "BASE_URL")) or "google"
+        valid_models = PROVIDERS[pid]["models"] or [""]
+        m = _env(r, "MODEL")
+        if not m or (valid_models and m not in valid_models and pid != "custom"):
+            m = valid_models[0]
         roles.append(
             {
                 "role": r,
@@ -293,7 +297,7 @@ def current() -> dict:
                 "desc": desc,
                 "recommend_thinking": rec,
                 "provider": pid,
-                "model": _env(r, "MODEL") or (PROVIDERS[pid]["models"] or [""])[0],
+                "model": m,
                 "thinking": _thinking(_env(r, "EXTRA")),
             }
         )
@@ -424,7 +428,9 @@ def test(pid: str, model: str, key: str | None = None, custom: dict | None = Non
     k = (key or "").strip() or KEYS.get(pid) or ("" if key_required(pid) else "none")
     if not k:
         return {"ok": False, "error": "没有 API Key"}
-    model = model or (p["models"] or [""])[0]
+    valid_models = p.get("models") or [""]
+    if not model or (valid_models and model not in valid_models and pid != "custom"):
+        model = valid_models[0]
     if not model:
         return {"ok": False, "error": "请先填写模型名"}
     t0 = time.time()
