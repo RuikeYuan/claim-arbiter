@@ -619,17 +619,19 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=str(State.data_root))
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=int(os.getenv("PORT", "8765")))
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args()
+    port = int(os.getenv("PORT", a.port))
     State.data_root = Path(a.data).resolve()
     State.data_root.mkdir(parents=True, exist_ok=True)
     model_config.init_keys()
-    if a.host not in ("127.0.0.1", "localhost") and not os.getenv("DUOZHI_CONSOLE_PASSWORD") and not os.getenv("DUOZHI_ALLOW_PUBLIC"):
+    allow_public = os.getenv("DUOZHI_ALLOW_PUBLIC", "0").lower() in ("1", "true", "yes")
+    if a.host not in ("127.0.0.1", "localhost") and not os.getenv("DUOZHI_CONSOLE_PASSWORD") and not allow_public:
         sys.exit("对外监听（--host 非 127.0.0.1）时必须设置访问密码：环境变量 DUOZHI_CONSOLE_PASSWORD（或设置 DUOZHI_ALLOW_PUBLIC=1 允许免密公开访问）")
-    srv = ThreadingHTTPServer((a.host, a.port), Handler)
-    url = f"http://127.0.0.1:{a.port}"
+    srv = ThreadingHTTPServer((a.host, port), Handler)
+    url = f"http://127.0.0.1:{port}"
     print(f"演示操作台已启动：{url}    数据目录：{State.data_root}    关闭此窗口即停止")
     if not a.no_browser:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
