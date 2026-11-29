@@ -143,7 +143,7 @@ PROVIDERS = {
         "name": "Google Gemini",
         "region": "intl",
         "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
-        "models": ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.1-pro-preview"],
+        "models": ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-pro", "gemini-3.5-flash"],
         "think_on": {"reasoning_effort": "medium"},
         "think_off": {"reasoning_effort": "low"},
         "key_url": "https://aistudio.google.com/apikey",
