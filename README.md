@@ -1,3 +1,13 @@
+---
+title: Claim Arbiter
+emoji: ⚖️
+colorFrom: indigo
+colorTo: blue
+sdk: gradio
+app_file: app.py
+pinned: false
+---
+
 # claim-arbiter：多智能体可信研判与证据链溯源
 
 > **2026 怀柔科学城 AI for Science · OPC 创新挑战赛**  
